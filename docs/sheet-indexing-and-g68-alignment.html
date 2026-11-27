@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sheet Indexing & 2-Point G68 Alignment | RotaryCAM Docs</title>
+  <meta name="description" content="Cut oversized DXF and SVG parts on compact 2'x2' or 4'x4' plasma tables using tiled Sheet Indexing, scrap-margin marks, and 2-point G68 alignment." />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <link rel="canonical" href="https://rotarycam.app/docs/sheet-indexing-and-g68-alignment.html" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://rotarycam.app/docs/sheet-indexing-and-g68-alignment.html" />
+  <meta property="og:site_name" content="RotaryCAM" />
+  <meta property="og:title" content="Sheet Indexing & 2-Point G68 Alignment | RotaryCAM Docs" />
+  <meta property="og:description" content="Cut oversized DXF and SVG parts on compact 2'x2' or 4'x4' plasma tables using tiled Sheet Indexing, scrap-margin marks, and 2-point G68 alignment." />
+  <meta property="og:image" content="https://rotarycam.app/assets/og-cad-inspection.jpg" />
+  <meta property="og:image:alt" content="RotaryCAM 3D CAD Tube Inspection and Feature Extraction" />
+
+  <!-- Twitter / X -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Sheet Indexing & 2-Point G68 Alignment | RotaryCAM Docs" />
+  <meta name="twitter:description" content="Cut oversized DXF and SVG parts on compact 2'x2' or 4'x4' plasma tables using tiled Sheet Indexing, scrap-margin marks, and 2-point G68 alignment." />
+  <meta name="twitter:image" content="https://rotarycam.app/assets/og-cad-inspection.jpg" />
+
+  <!-- Favicon -->
+  <link rel="icon" href="../favicon.ico" sizes="any" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='14' fill='%2314171d' stroke='%23f59e0b' stroke-width='2'/><path d='M16 6v20M6 16h20' stroke='%2306b6d4' stroke-width='2' stroke-linecap='round'/><circle cx='16' cy='16' r='4' fill='%23f59e0b'/></svg>" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png" />
+
+  
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "RotaryCAM",
+        "item": "https://rotarycam.app/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Documentation",
+        "item": "https://rotarycam.app/docs/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Sheet Indexing \u0026 2-Point G68 Alignment",
+        "item": "https://rotarycam.app/docs/sheet-indexing-and-g68-alignment.html"
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Sheet Indexing \u0026 2-Point G68 Alignment",
+    "description": "Cut oversized DXF and SVG parts on compact 2\u0027x2\u0027 or 4\u0027x4\u0027 plasma tables using tiled Sheet Indexing, scrap-margin marks, and 2-point G68 alignment.",
+    "image": "https://rotarycam.app/assets/og-cad-inspection.jpg",
+    "url": "https://rotarycam.app/docs/sheet-indexing-and-g68-alignment.html",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://rotarycam.app/docs/sheet-indexing-and-g68-alignment.html"
+    },
+    "author": {
+      "@type": "Person",
+      "name": "Raphael Randschau"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "RotaryCAM",
+      "url": "https://rotarycam.app/"
+    }
+  }
+  </script>
+
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="docs.css?v=20261121" />
+  <style>
+    .site-header { position: sticky; top: 0; z-index: 1000; background: rgba(13, 15, 18, 0.92); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid #232833; width: 100%; box-sizing: border-box; }
+    .site-header nav { max-width: 1240px; margin: 0 auto; padding: 0.85rem 1.5rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; box-sizing: border-box; min-width: 0; }
+    
+    .site-header-left { display: flex; align-items: center; gap: 0.85rem; flex-shrink: 0; }
+    .site-header .brand { display: inline-flex; align-items: center; gap: 0.45rem; font-size: 1.15rem; font-weight: 700; color: #fff; text-decoration: none; font-family: 'Space Grotesk', sans-serif; white-space: nowrap; }
+    .site-header .brand-tag { font-size: 0.65rem; background: rgba(245, 158, 11, 0.15); color: #f59e0b; border: 1px solid rgba(245, 158, 11, 0.3); padding: 2px 6px; border-radius: 4px; letter-spacing: 0.5px; white-space: nowrap; line-height: 1.2; font-family: 'JetBrains Mono', monospace; font-weight: 600; }
+    .site-header .nav-back-link { color: #94a3b8 !important; font-size: 0.78rem; text-decoration: none; display: inline-flex; align-items: center; gap: 0.25rem; transition: color 0.15s ease; white-space: nowrap; }
+    .site-header .nav-back-link:hover { color: #f59e0b !important; }
+    .site-header .nav-divider { width: 1px; height: 16px; background: #232833; }
+
+    .site-header .nav-links { display: flex; align-items: center; gap: 1.1rem; flex-shrink: 0; }
+    .site-header .nav-links > a { position: relative; color: #94a3b8; text-decoration: none; font-size: 0.82rem; line-height: 1.2; white-space: nowrap; transition: color 0.15s ease; padding: 0.35rem 0; font-weight: 500; }
+    .site-header .nav-links > a:hover { color: #fff; }
+    .site-header .nav-links > a.active { color: #fff; font-weight: 600; }
+    .site-header .nav-links > a.active::after { content: ''; position: absolute; bottom: -4px; left: 0; width: 100%; height: 2px; background: #f59e0b; border-radius: 2px; box-shadow: 0 0 8px rgba(245, 158, 11, 0.3); }
+
+    /* Interactive Tutorials Dropdown */
+    .nav-dropdown { position: relative; display: inline-flex; align-items: center; }
+    .nav-dropdown-trigger { background: transparent; border: none; color: #94a3b8; font-size: 0.82rem; font-family: inherit; font-weight: 500; display: inline-flex; align-items: center; gap: 0.4rem; cursor: pointer; padding: 0.35rem 0; transition: color 0.15s ease; }
+    .nav-dropdown-trigger:hover, .nav-dropdown:hover .nav-dropdown-trigger, .nav-dropdown-trigger.active { color: #fff; }
+    .nav-dropdown-trigger.active { font-weight: 600; }
+    .nav-dropdown-trigger .dropdown-caret { transition: transform 0.2s ease; opacity: 0.7; }
+    .nav-dropdown:hover .dropdown-caret, .nav-dropdown:focus-within .dropdown-caret { transform: rotate(180deg); opacity: 1; color: #f59e0b; }
+    .nav-active-badge { font-family: 'JetBrains Mono', monospace; font-size: 0.65rem; background: rgba(245, 158, 11, 0.15); color: #f59e0b; border: 1px solid rgba(245, 158, 11, 0.3); padding: 1px 5px; border-radius: 4px; font-weight: 700; line-height: 1.2; }
+    .nav-count-badge { font-family: 'JetBrains Mono', monospace; font-size: 0.65rem; background: rgba(255, 255, 255, 0.05); color: #94a3b8; border: 1px solid #232833; padding: 1px 5px; border-radius: 4px; font-weight: 600; line-height: 1.2; }
+
+    .nav-dropdown-menu { position: absolute; top: calc(100% + 0.65rem); left: 50%; transform: translateX(-50%) translateY(6px); background: rgba(18, 22, 29, 0.98); border: 1px solid #232833; border-radius: 10px; box-shadow: 0 16px 36px rgba(0,0,0,0.7), 0 0 0 1px rgba(255,255,255,0.05); padding: 0.75rem; width: 560px; max-width: calc(100vw - 2rem); opacity: 0; visibility: hidden; transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s ease; z-index: 1050; backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); pointer-events: none; }
+    .nav-dropdown:hover .nav-dropdown-menu, .nav-dropdown:focus-within .nav-dropdown-menu, .nav-dropdown.open .nav-dropdown-menu { opacity: 1; visibility: visible; transform: translateX(-50%) translateY(0); pointer-events: auto; }
+    .nav-dropdown-header { display: flex; align-items: center; justify-content: space-between; padding: 0.35rem 0.55rem 0.6rem; border-bottom: 1px solid rgba(255,255,255,0.06); margin-bottom: 0.45rem; font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.08em; color: #64748b; font-weight: 700; }
+    .nav-dropdown-count { color: #f59e0b; }
+    .nav-dropdown-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.3rem 0.5rem; max-height: 380px; }
+    .nav-dropdown-item { display: flex; align-items: center; gap: 0.65rem; padding: 0.45rem 0.6rem; border-radius: 6px; text-decoration: none; color: #cbd5e1; transition: background 0.15s ease, color 0.15s ease; position: relative; }
+    .nav-dropdown-item:hover { background: rgba(255, 255, 255, 0.05); color: #fff; }
+    .nav-dropdown-item.active { background: rgba(245, 158, 11, 0.1); color: #f59e0b; font-weight: 600; border: 1px solid rgba(245, 158, 11, 0.25); }
+    .nav-dropdown-num { font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; color: #64748b; background: rgba(255,255,255,0.04); padding: 2px 5px; border-radius: 4px; font-weight: 600; flex-shrink: 0; }
+    .nav-dropdown-item.active .nav-dropdown-num { color: #f59e0b; background: rgba(245, 158, 11, 0.18); }
+    .nav-dropdown-content { display: flex; flex-direction: column; gap: 0.1rem; flex: 1; min-width: 0; }
+    .nav-dropdown-title { font-size: 0.78rem; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .nav-dropdown-sub { font-size: 0.66rem; color: #64748b; line-height: 1.2; }
+    .nav-dropdown-dot { width: 6px; height: 6px; border-radius: 50%; background: #f59e0b; box-shadow: 0 0 6px #f59e0b; flex-shrink: 0; }
+
+    /* Right Section */
+    .site-header-right { display: flex; align-items: center; gap: 0.65rem; flex-shrink: 0; }
+    .site-header .nav-cta { display: inline-flex; align-items: center; background: #14171d; border: 1px solid #232833; color: #f1f5f9; padding: 0.42rem 0.85rem; border-radius: 8px; font-size: 0.8rem; line-height: 1.2; text-decoration: none; white-space: nowrap; transition: all 0.2s ease; font-weight: 500; }
+    .site-header .nav-cta:hover { border-color: #f59e0b; color: #fff; }
+    
+    .nav-mobile-toggle { display: none; background: #14171d; border: 1px solid #232833; color: #94a3b8; border-radius: 8px; width: 36px; height: 36px; align-items: center; justify-content: center; cursor: pointer; transition: all 0.15s ease; padding: 0; }
+    .nav-mobile-toggle:hover { color: #fff; border-color: #f59e0b; }
+
+    /* Mobile Drawer */
+    .docs-mobile-drawer { display: none; position: fixed; inset: 0; top: 57px; background: rgba(10, 12, 16, 0.95); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); z-index: 999; padding: 1.5rem; overflow-y: auto; flex-direction: column; gap: 1.25rem; }
+    .docs-mobile-drawer.open { display: flex; }
+    .docs-mobile-section-title { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: #64748b; font-weight: 700; margin-bottom: 0.5rem; }
+    .docs-mobile-list { display: flex; flex-direction: column; gap: 0.35rem; }
+    .docs-mobile-link { display: flex; align-items: center; gap: 0.75rem; padding: 0.65rem 0.85rem; border-radius: 8px; text-decoration: none; color: #cbd5e1; background: rgba(255,255,255,0.02); border: 1px solid #232833; font-size: 0.88rem; }
+    .docs-mobile-link:hover, .docs-mobile-link.active { background: rgba(245, 158, 11, 0.1); border-color: rgba(245, 158, 11, 0.3); color: #f59e0b; }
+
+    @media (max-width: 960px) {
+      .site-header .nav-links { display: none; }
+      .site-header .nav-divider { display: none; }
+      .nav-mobile-toggle { display: inline-flex; }
+    }
+  </style>
+  <script src="../webmcp.js" defer></script>
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <!-- ========================================================================
+       NAVIGATION (Generated by scripts/build_docs.py)
+       ======================================================================== -->
+  <header class="site-header" id="navbar">
+    <nav aria-label="Documentation Navigation">
+      <div class="site-header-left">
+        <a href="../" class="brand" aria-label="RotaryCAM Home">
+          <span>RotaryCAM</span>
+          <span class="brand-tag">v0.9.4-BETA</span>
+        </a>
+        <div class="nav-divider" aria-hidden="true"></div>
+        <a href="../" class="nav-back-link">← rotarycam.app</a>
+      </div>
+
+      <div class="nav-links">
+        <a href="./">Overview</a>
+
+        <!-- Tutorials Dropdown -->
+        <div class="nav-dropdown">
+          <button type="button" class="nav-dropdown-trigger active" aria-expanded="false" aria-haspopup="true">
+            <span>Tutorials</span>
+            
+            <span class="nav-active-badge">17</span>
+            
+            <svg class="dropdown-caret" width="10" height="6" viewBox="0 0 10 6" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+
+          <div class="nav-dropdown-menu" role="menu">
+            <div class="nav-dropdown-header">
+              <span>All Workflows &amp; Tutorials</span>
+              <span class="nav-dropdown-count">17 Guides</span>
+            </div>
+            <div class="nav-dropdown-grid">
+              
+              <a href="machine-configuration.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">01</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Machine Configuration</span>
+                  <span class="nav-dropdown-sub">7 Steps</span>
+                </span>
+                
+              </a>
+              
+              <a href="cut-path-configuration.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">02</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">UI & Cut Path Config</span>
+                  <span class="nav-dropdown-sub">8 Steps</span>
+                </span>
+                
+              </a>
+              
+              <a href="nesting.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">03</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Multi-Part Stick Nesting</span>
+                  <span class="nav-dropdown-sub">6 Steps</span>
+                </span>
+                
+              </a>
+              
+              <a href="bending.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">04</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Bending HSS & HSS-O</span>
+                  <span class="nav-dropdown-sub">5 Steps</span>
+                </span>
+                
+              </a>
+              
+              <a href="changelog.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">05</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Build Info & Changelog</span>
+                  <span class="nav-dropdown-sub">3 Steps • Diagnostics & Storage</span>
+                </span>
+                
+              </a>
+              
+              <a href="ai-autodetection.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">06</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Fusion 360 & AI Autodetect</span>
+                  <span class="nav-dropdown-sub">8 Steps • 11 Screenshots</span>
+                </span>
+                
+              </a>
+              
+              <a href="simcnc-motion-sync.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">07</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">SimCNC Motion-Sync & 3D Ramp</span>
+                  <span class="nav-dropdown-sub">12 Steps • Technical Guide</span>
+                </span>
+                
+              </a>
+              
+              <a href="cut-charts-and-features.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">08</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Cut Charts & Feature Toggles</span>
+                  <span class="nav-dropdown-sub">7 Steps • Visual Guide</span>
+                </span>
+                
+              </a>
+              
+              <a href="mcp-offline-workflows.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">09</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Offline MCP & AI Automation</span>
+                  <span class="nav-dropdown-sub">8 Steps • Integration Guide</span>
+                </span>
+                
+              </a>
+              
+              <a href="dxf-svg-flat-sheet.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">10</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">DXF/SVG & Imperial Units</span>
+                  <span class="nav-dropdown-sub">5 Steps</span>
+                </span>
+                
+              </a>
+              
+              <a href="rotary-and-sheet-feedrates.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">11</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">G94, G93 & G20/G21 Feeds</span>
+                  <span class="nav-dropdown-sub">5 Sections</span>
+                </span>
+                
+              </a>
+              
+              <a href="interactive-canvas-controls.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">12</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Interactive Canvas Controls</span>
+                  <span class="nav-dropdown-sub">4 Steps</span>
+                </span>
+                
+              </a>
+              
+              <a href="flat-plate-pro-cutting.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">13</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Flat Pro Primitives</span>
+                  <span class="nav-dropdown-sub">4 Steps</span>
+                </span>
+                
+              </a>
+              
+              <a href="no-cad-wizard-and-tube-frames.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">14</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">No-CAD & 3D Tube Frames</span>
+                  <span class="nav-dropdown-sub">7 Steps</span>
+                </span>
+                
+              </a>
+              
+              <a href="tube-wrap-and-open-profiles.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">15</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Tube Wrap & Open Beams</span>
+                  <span class="nav-dropdown-sub">5 Steps</span>
+                </span>
+                
+              </a>
+              
+              <a href="custom-post-processors.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">16</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Custom Post-Processors (Lua)</span>
+                  <span class="nav-dropdown-sub">6 Steps • Lua 5.4 Guide</span>
+                </span>
+                
+              </a>
+              
+              <a href="sheet-indexing-and-g68-alignment.html" class="nav-dropdown-item active" role="menuitem">
+                <span class="nav-dropdown-num">17</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Sheet Indexing & G68 Align</span>
+                  <span class="nav-dropdown-sub">5 Steps</span>
+                </span>
+                
+                <span class="nav-dropdown-dot" title="Current Guide"></span>
+                
+              </a>
+              
+            </div>
+          </div>
+        </div>
+
+        <a href="../#pricing">Pricing</a>
+        <a href="../hardware-thc.html" style="color: #f59e0b; font-weight: 600;">Hardware THC</a>
+        <a href="../build-guide.html">Machine Blueprint</a>
+        <a href="../changelog.html">Changelog</a>
+      </div>
+
+      <div class="site-header-right">
+        <a href="../#download" class="nav-cta">Download Beta</a>
+        <button type="button" class="nav-mobile-toggle" id="navMobileToggle" aria-label="Toggle Mobile Menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M3 5H17M3 10H17M3 15H17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="docs-mobile-drawer" id="docsMobileDrawer" aria-label="Mobile Navigation">
+    <div class="docs-mobile-section-title">Navigation</div>
+    <div class="docs-mobile-list">
+      <a href="../" class="docs-mobile-link">← Return to RotaryCAM Home</a>
+      <a href="../#pricing" class="docs-mobile-link">Founding Pricing &amp; Offline Licenses</a>
+      <a href="./" class="docs-mobile-link">Documentation Hub Overview</a>
+      <a href="../hardware-thc.html" class="docs-mobile-link">10 kHz Hardware THC ($199 CAD)</a>
+      <a href="../build-guide.html" class="docs-mobile-link">Machine Build Guide Blueprint</a>
+      <a href="../changelog.html" class="docs-mobile-link">Release Notes &amp; Downloads</a>
+    </div>
+
+    <div class="docs-mobile-section-title" style="margin-top: 1rem;">Tutorials &amp; Guides</div>
+    <div class="docs-mobile-list">
+      
+      <a href="machine-configuration.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">01</span>
+        <span>Machine Configuration</span>
+      </a>
+      
+      <a href="cut-path-configuration.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">02</span>
+        <span>UI & Cut Path Config</span>
+      </a>
+      
+      <a href="nesting.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">03</span>
+        <span>Multi-Part Stick Nesting</span>
+      </a>
+      
+      <a href="bending.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">04</span>
+        <span>Bending HSS & HSS-O</span>
+      </a>
+      
+      <a href="changelog.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">05</span>
+        <span>Build Info & Changelog</span>
+      </a>
+      
+      <a href="ai-autodetection.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">06</span>
+        <span>Fusion 360 & AI Autodetect</span>
+      </a>
+      
+      <a href="simcnc-motion-sync.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">07</span>
+        <span>SimCNC Motion-Sync & 3D Ramp</span>
+      </a>
+      
+      <a href="cut-charts-and-features.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">08</span>
+        <span>Cut Charts & Feature Toggles</span>
+      </a>
+      
+      <a href="mcp-offline-workflows.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">09</span>
+        <span>Offline MCP & AI Automation</span>
+      </a>
+      
+      <a href="dxf-svg-flat-sheet.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">10</span>
+        <span>DXF/SVG & Imperial Units</span>
+      </a>
+      
+      <a href="rotary-and-sheet-feedrates.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">11</span>
+        <span>G94, G93 & G20/G21 Feeds</span>
+      </a>
+      
+      <a href="interactive-canvas-controls.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">12</span>
+        <span>Interactive Canvas Controls</span>
+      </a>
+      
+      <a href="flat-plate-pro-cutting.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">13</span>
+        <span>Flat Pro Primitives</span>
+      </a>
+      
+      <a href="no-cad-wizard-and-tube-frames.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">14</span>
+        <span>No-CAD & 3D Tube Frames</span>
+      </a>
+      
+      <a href="tube-wrap-and-open-profiles.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">15</span>
+        <span>Tube Wrap & Open Beams</span>
+      </a>
+      
+      <a href="custom-post-processors.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">16</span>
+        <span>Custom Post-Processors (Lua)</span>
+      </a>
+      
+      <a href="sheet-indexing-and-g68-alignment.html" class="docs-mobile-link active">
+        <span class="nav-dropdown-num">17</span>
+        <span>Sheet Indexing & G68 Align</span>
+      </a>
+      
+    </div>
+
+    <div style="margin-top: 1rem;">
+      <a href="../#download" class="primary-btn" style="width: 100%; justify-content: center; text-decoration: none;">Download Beta ↗</a>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      // Mobile drawer toggle
+      const toggle = document.getElementById('navMobileToggle');
+      const drawer = document.getElementById('docsMobileDrawer');
+      if (toggle && drawer) {
+        toggle.addEventListener('click', function () {
+          const isOpen = drawer.classList.toggle('open');
+          toggle.setAttribute('aria-expanded', isOpen);
+          document.body.style.overflow = isOpen ? 'hidden' : '';
+        });
+        drawer.addEventListener('click', function (e) {
+          if (e.target.tagName === 'A') {
+            drawer.classList.remove('open');
+            toggle.setAttribute('aria-expanded', 'false');
+            document.body.style.overflow = '';
+          }
+        });
+      }
+
+      // Desktop/tablet dropdown toggle on click
+      const ddTrigger = document.querySelector('.nav-dropdown-trigger');
+      const dd = document.querySelector('.nav-dropdown');
+      if (ddTrigger && dd) {
+        ddTrigger.addEventListener('click', function (e) {
+          e.stopPropagation();
+          const isOpen = dd.classList.toggle('open');
+          ddTrigger.setAttribute('aria-expanded', isOpen);
+        });
+        document.addEventListener('click', function (e) {
+          if (!dd.contains(e.target)) {
+            dd.classList.remove('open');
+            ddTrigger.setAttribute('aria-expanded', 'false');
+          }
+        });
+        window.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape') {
+            dd.classList.remove('open');
+            ddTrigger.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+    })();
+  </script>
+
+  <main>
+
+    <!-- ======================================================================
+         TUTORIAL HERO
+         ====================================================================== -->
+    <section class="docs-hero">
+      <div class="container">
+        <div class="docs-breadcrumb">
+          <a href="../">RotaryCAM</a>
+          <span class="sep">/</span>
+          <a href="./">Documentation</a>
+          <span class="sep">/</span>
+          <span class="current">17. Sheet Indexing & 2-Point G68 Alignment</span>
+        </div>
+
+        <h1 class="docs-title">17. Sheet Indexing &amp; <span class="text-gradient-amber">2-Point G68 Alignment</span></h1>
+        <p class="docs-subtitle">
+          How to cut oversized <code class="mono">.dxf</code> and <code class="mono">.svg</code> parts on compact <code class="mono">2'&times;2'</code> or <code class="mono">4'&times;4'</code> plasma tables. Split jobs along X, Y, or a 2D grid, spot registration marks strictly in scrap, and slide heavy plate using 2-point <code class="mono">G68</code> coordinate rotation (<code class="mono">Maker</code> &amp; <code class="mono">Pro Shop</code>).
+        </p>
+
+        <div class="docs-meta-bar">
+          <span class="docs-meta-pill amber"><strong>TUTORIAL 17 OF 17</strong> • 5 Steps</span>
+          
+          <span class="docs-meta-pill cyan"><strong>Split Modes:</strong> Auto &bull; Along X &bull; Along Y &bull; Grid (X+Y)</span>
+          
+          <span class="docs-meta-pill"><strong>Controllers &amp; Tiers:</strong> SimCNC, Mach3/Mach4, LinuxCNC/QTPlasmaC, Acorn &bull; <code class="mono">Maker</code> &amp; <code class="mono">Pro Shop</code></span>
+          
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         TWO-COLUMN DOCUMENTATION SHELL
+         ====================================================================== -->
+    <section class="container docs-shell">
+
+      <!-- Left Sticky Sidebar -->
+      <aside class="docs-sidebar" aria-label="Tutorial Navigation">
+        <div class="docs-sidebar-group">
+          <div class="docs-sidebar-heading">Tutorials &amp; Guides</div>
+          <ul class="docs-nav-list">
+            <li>
+              <a href="./">
+                <span class="docs-nav-num">HUB</span>
+                <span>Documentation Overview</span>
+              </a>
+            </li>
+            
+            <li>
+              <a href="machine-configuration.html">
+                <span class="docs-nav-num">01</span>
+                <span>Machine Configuration</span>
+              </a>
+            </li>
+            
+            <li>
+              <a href="cut-path-configuration.html">
+                <span class="docs-nav-num">02</span>
+                <span>UI & Cut Path Config</span>
+              </a>
+            </li>
+            
+            <li>
+              <a href="nesting.html">
+                <span class="docs-nav-num">03</span>
+                <span>Multi-Part Stick Nesting</span>
+              </a>
+            </li>
+            
+            <li>
+              <a href="bending.html">
+                <span class="docs-nav-num">04</span>
+                <span>Bending HSS & HSS-O</span>
+              </a>
+            </li>
+            
+            <li>
+              <a href="changelog.html">
+                <span class="docs-nav-num">05</span>
+                <span>Build Info & Changelog</span>
+              </a>
+            </li>
+            
+            <li>
+              <a href="ai-autodetection.html">
+                <span class="docs-nav-num">06</span>
+                <span>Fusion 360 & AI Autodetect</span>
+              </a>
+            </li>
+            
+            <li>
+              <a href="simcnc-motion-sync.html">
+                <span class="docs-nav-num">07</span>
+                <span>SimCNC Motion-Sync & 3D Ramp</span>
+              </a>
+            </li>
+            
+            <li>
+              <a href="cut-charts-and-features.html">
+                <span class="docs-nav-num">08</span>
+                <span>Cut Charts & Feature Toggles</span>
+              </a>
+            </li>
+            
+            <li>
+              <a href="mcp-offline-workflows.html">
+                <span class="docs-nav-num">09</span>
+                <span>Offline MCP & AI Automation</span>
+              </a>
+            </li>
+            
+            <li>
+              <a href="dxf-svg-flat-sheet.html">
+                <span class="docs-nav-num">10</span>
+                <span>DXF/SVG & Imperial Units</span>
+              </a>
+            </li>
+            
+            <li>
+              <a href="rotary-and-sheet-feedrates.html">
+                <span class="docs-nav-num">11</span>
+                <span>G94, G93 & G20/G21 Feeds</span>
+              </a>
+            </li>
+            
+            <li>
+              <a href="interactive-canvas-controls.html">
+                <span class="docs-nav-num">12</span>
+                <span>Interactive Canvas Controls</span>
+              </a>
+            </li>
+            
+            <li>
+              <a href="flat-plate-pro-cutting.html">
+                <span class="docs-nav-num">13</span>
+                <span>Flat Pro Primitives</span>
+              </a>
+            </li>
+            
+            <li>
+              <a href="no-cad-wizard-and-tube-frames.html">
+                <span class="docs-nav-num">14</span>
+                <span>No-CAD & 3D Tube Frames</span>
+              </a>
+            </li>
+            
+            <li>
+              <a href="tube-wrap-and-open-profiles.html">
+                <span class="docs-nav-num">15</span>
+                <span>Tube Wrap & Open Beams</span>
+              </a>
+            </li>
+            
+            <li>
+              <a href="custom-post-processors.html">
+                <span class="docs-nav-num">16</span>
+                <span>Custom Post-Processors (Lua)</span>
+              </a>
+            </li>
+            
+            <li>
+              <a href="sheet-indexing-and-g68-alignment.html" class="active">
+                <span class="docs-nav-num">17</span>
+                <span>Sheet Indexing & G68 Align</span>
+              </a>
+            </li>
+            
+          </ul>
+        </div>
+
+        <div class="docs-sidebar-group">
+          <div class="docs-sidebar-heading">On This Page</div>
+          <ul class="docs-toc-list">
+            
+            <li><a href="#step-1"><span class="docs-toc-step">01</span> Split Axis, Margin &amp; Marks</a></li>
+            
+            <li><a href="#step-2"><span class="docs-toc-step">02</span> Built-In Shop Safeguards</a></li>
+            
+            <li><a href="#step-3"><span class="docs-toc-step">03</span> 7-Step 2-Point G68 Workflow</a></li>
+            
+            <li><a href="#step-4"><span class="docs-toc-step">04</span> Controller Quick Reference</a></li>
+            
+            <li><a href="#step-5"><span class="docs-toc-step">05</span> Shop Tips for Tight Seams</a></li>
+            
+          </ul>
+        </div>
+      </aside>
+
+      <!-- Main Tutorial Column -->
+      <div class="docs-main">
+
+        <!-- Intro Card -->
+        <div class="doc-intro-card">
+          <h2>Cut Oversized Plate Parts on Compact <code class="mono">2'&times;2'</code> &amp; <code class="mono">4'&times;4'</code> Tables</h2>
+          <p>
+            You do not need an 8-foot or 10-foot plasma table to cut full-size trailer frames, signs, or skid plates. When a 2D <code class="mono">.dxf</code> or <code class="mono">.svg</code> part is bigger than your table envelope, RotaryCAM splits the job into indexed tiles and guides you through a fast 2-point <code class="mono">G68</code> sheet slide between cuts.
+          </p>
+          <p style="margin-top: 0.75rem;">
+            Available on both <code class="mono">Maker</code> and <code class="mono">Pro Shop</code> licenses, Sheet Indexing keeps every cut contour single-pass, puts alignment marks strictly in scrap, and bundles a printable <code class="mono">HOWTO.md</code> sheet with your exact tile order and coordinates.
+          </p>
+          <div class="doc-intro-grid">
+            <div class="doc-intro-stat">
+              <span class="label">Split Options</span>
+              <span class="value">Auto, Along X, Along Y, Grid (X+Y)</span>
+            </div>
+            <div class="doc-intro-stat">
+              <span class="label">Sheet Alignment</span>
+              <span class="value">2-Point G68 Coordinate Rotation</span>
+            </div>
+            <div class="doc-intro-stat">
+              <span class="label">License Tiers</span>
+              <span class="value">Maker &amp; Pro Shop</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================================================================
+             STEP 1
+             ================================================================== -->
+        <article class="doc-step-card" id="step-1">
+          <div class="doc-step-header">
+            <span class="doc-step-badge">Step 01</span>
+            <h2 class="doc-step-title">Configure Split Axis, Index Margin &amp; Registration Marks in <code class="mono">2. Stock Nesting</code></h2>
+          </div>
+
+          <div class="doc-step-body">
+            <p>
+              Load your oversized <code class="mono">.dxf</code> or <code class="mono">.svg</code> drawing, confirm your plate thickness, and open <strong>2. Stock Nesting</strong>. Whenever the part exceeds your table's active sheet envelope, RotaryCAM displays an inline <strong>Sheet Indexing</strong> banner automatically.
+            </p>
+            <ul class="doc-bullet-list">
+              <li><strong>Split Axis:</strong> Choose <span class="ui-chip">Auto</span> (picks the fewest tiles for your sheet), <span class="ui-chip">Along X</span> (slide long stock down the X axis), <span class="ui-chip">Along Y</span> (slide across Y), or <span class="ui-chip">Grid (X+Y)</span> (split both width and length for parts wider and longer than your table).</li>
+              <li><strong>Index Margin:</strong> Set the shared table-travel margin reserved for registration marks and scrap-side lead-ins. Contours are split cleanly at the tile boundary and are never cut twice.</li>
+              <li><strong>Registration Marks:</strong> Choose <span class="ui-chip cyan">Plasma Dimples</span> (quick low-dwell arc spots for centering the nozzle tip by eye), <span class="ui-chip">Pin Holes</span> (small through-holes for dropping alignment pins or centering a torch tip), or <span class="ui-chip">None</span> if you are aligning off a machined fixture stop.</li>
+            </ul>
+
+            <div class="doc-callout tip" style="margin-top: 1.15rem;">
+              <div class="doc-callout-title">✓ Tip: Keep Index Margin Wide Enough for Lead-Ins</div>
+              <p style="margin-bottom: 0;">
+                Leave enough Index Margin for your scrap-side lead-ins and registration marks to sit comfortably inside your table's soft limits on every tile. Your torch stays clear of hard stops without shrinking the finished part.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- ==================================================================
+             STEP 2
+             ================================================================== -->
+        <article class="doc-step-card" id="step-2">
+          <div class="doc-step-header">
+            <span class="doc-step-badge">Step 02</span>
+            <h2 class="doc-step-title">Built-In Shop-Floor Safeguards (Scrap Marks, No <code class="mono">G69/G92</code> Wipe &amp; Tabs)</h2>
+          </div>
+
+          <div class="doc-step-body">
+            <p>
+              Sliding heavy plate across slats can go sideways fast if your G-code wipes out work offsets or fires twice over an existing hole. RotaryCAM builds five safeguards directly into every tiled job:
+            </p>
+            <ul class="doc-bullet-list">
+              <li><strong>Scrap-Only Registration Marks:</strong> Every dimple or pin hole sits strictly in the outer scrap margin and never touches your finished artwork.</li>
+              <li><strong>Single-Shot Seam Marks + Exact Coordinates:</strong> Each shared seam mark is spotted or cut once by the earlier tile. The next tile prints exact <code class="mono">; (INDEX_ALIGN_REF REG# X=... Y=... FROM TILE ...)</code> comments at the top of the file so the torch never double-fires over an existing mark.</li>
+              <li><strong>Preserved <code class="mono">G54</code> to <code class="mono">G59</code> &amp; <code class="mono">G68</code> State:</strong> Tiled programs intentionally omit <code class="mono">G69</code> (cancel rotation) and <code class="mono">G92</code> (coordinate shift) so your active work zero and 2-point <code class="mono">G68</code> rotation stay locked when you press Cycle Start.</li>
+              <li><strong>Automatic Outer Holding Tabs:</strong> Long outer borders automatically include small holding tabs so the heavy plate stays rigid and tied to the scrap skeleton until the final tile finishes.</li>
+              <li><strong>Bundled <code class="mono">HOWTO.md</code> in Every ZIP:</strong> Clicking Download All Tiles saves a <code class="mono">.zip</code> containing every tile G-code file plus a printable <code class="mono">HOWTO.md</code> with your job's exact tile order and registration coordinates.</li>
+            </ul>
+
+            <div class="doc-code-block" style="margin-top: 1.25rem;">
+              <div class="doc-code-bar">
+                <span class="doc-code-title"><span class="dot cyan"></span> Example Header: tile_2.nc (Alignment References Preserved at Top of File)</span>
+                <span class="doc-code-lang">G-Code</span>
+              </div>
+              <pre><code>; (SHEET INDEXING TILE 2 OF 2)
+; (INDEX_ALIGN_REF REG1 X=22.5000 Y=1.2500 FROM TILE 1)
+; (INDEX_ALIGN_REF REG2 X=22.5000 Y=22.7500 FROM TILE 1)
+G20 G90 G40
+(Note: G69 and G92 are intentionally omitted to keep your active G54 and G68 rotation)
+G0 X22.5000 Y3.4000</code></pre>
+            </div>
+          </div>
+        </article>
+
+        <!-- ==================================================================
+             STEP 3
+             ================================================================== -->
+        <article class="doc-step-card" id="step-3">
+          <div class="doc-step-header">
+            <span class="doc-step-badge">Step 03</span>
+            <h2 class="doc-step-title">Step-by-Step 2-Point <code class="mono">G68</code> Alignment Workflow at the Table</h2>
+          </div>
+
+          <div class="doc-step-body">
+            <p>
+              Follow this 7-step shop routine every time you slide the plate from one tile to the next:
+            </p>
+            <ul class="doc-bullet-list">
+              <li><strong>1. Square &amp; Run Tile 1:</strong> Square the full plate against your table rail or squaring pins for Tile 1, zero <code class="mono">X</code> and <code class="mono">Y</code> in <code class="mono">G54</code>, and run Tile 1. Tile 1 cuts the first section and spots or cuts your registration marks in the outer scrap margin.</li>
+              <li><strong>2. Slide the Heavy Sheet:</strong> Unclamp and slide the sheet into position for Tile 2 so the uncut section sits inside your torch travel. You do not need to wrestle the plate dead-square by hand; a few degrees of skew is completely fine.</li>
+              <li><strong>3. Read Your Reference Coordinates:</strong> Open the top of the Tile 2 file (or your bundled <code class="mono">HOWTO.md</code>) and note the two coordinates <code class="mono">(X1, Y1)</code> and <code class="mono">(X2, Y2)</code> from the <code class="mono">INDEX_ALIGN_REF</code> lines.</li>
+              <li><strong>4. Set Point 1 on Mark 1:</strong> Jog the torch directly over Physical Mark 1 on the plate (turn on your laser crosshair or lower the shield tip close to the dimple) and set your controller's work position to <code class="mono">(X1, Y1)</code> as Point 1.</li>
+              <li><strong>5. Set Point 2 on Mark 2 (<code class="mono">G68</code>):</strong> Jog over Physical Mark 2 and apply your controller's 2-Point Material Alignment or <code class="mono">G68 X&lt;X1&gt; Y&lt;Y1&gt; R&lt;angle&gt;</code> coordinate rotation as Point 2.</li>
+              <li><strong>6. Dry-Check &amp; Cut:</strong> Dry-check your alignment by jogging to <code class="mono">(X2, Y2)</code> in MDI (<code class="mono">G0 X&lt;X2&gt; Y&lt;Y2&gt;</code>) to confirm the torch lands dead-center on Mark 2. Once confirmed, press Cycle Start.</li>
+              <li><strong>7. Cancel Rotation &amp; Snap Tabs:</strong> After the final tile finishes, run <code class="mono">G69</code> in MDI to cancel coordinate rotation, then snap the small outer holding tabs to free your finished part.</li>
+            </ul>
+
+            <div class="doc-callout danger" style="margin-top: 1.15rem;">
+              <div class="doc-callout-title">⚠ Always Dry-Check Point 2 &amp; Clear G68 Afterward</div>
+              <p style="margin-bottom: 0;">
+                Running <code class="mono">G0 X&lt;X2&gt; Y&lt;Y2&gt;</code> after applying <code class="mono">G68</code> takes five seconds and guarantees your rotation sign (<code class="mono">+R</code> vs. <code class="mono">-R</code>) is right before firing the torch. Always run <code class="mono">G69</code> in MDI after the last tile so rotation does not carry into your next job.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- ==================================================================
+             STEP 4
+             ================================================================== -->
+        <article class="doc-step-card" id="step-4">
+          <div class="doc-step-header">
+            <span class="doc-step-badge">Step 04</span>
+            <h2 class="doc-step-title">2-Point Alignment Across SimCNC, Mach3/Mach4, LinuxCNC &amp; Centroid Acorn</h2>
+          </div>
+
+          <div class="doc-step-body">
+            <p>
+              Because RotaryCAM keeps <code class="mono">G69</code> and <code class="mono">G92</code> out of tiled headers, you can use your controller's native 2-point alignment screen or direct <code class="mono">G68</code> MDI command:
+            </p>
+
+            <div style="overflow-x: auto; margin: 0.75rem 0 1rem;">
+              <table class="doc-table">
+                <thead>
+                  <tr>
+                    <th>Controller</th>
+                    <th>2-Point Alignment / Rotation</th>
+                    <th>Reset After Final Tile</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>CSLab SimCNC</strong></td>
+                    <td>Use SimCNC's built-in <strong>Coordinate System Rotation</strong> / 2-point wizard, or run <code class="mono">G68 X&lt;X1&gt; Y&lt;Y1&gt; R&lt;angle&gt;</code> in MDI after setting Point 1 to <code class="mono">(X1, Y1)</code>.</td>
+                    <td>Run <code class="mono">G69</code> in MDI (or clear rotation in the DRO panel).</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Mach3 / Mach4</strong></td>
+                    <td>Jog to Mark 1 and type <code class="mono">X1</code> / <code class="mono">Y1</code> into the X/Y DROs. Jog to Mark 2, calculate skew angle, and run <code class="mono">G68 X&lt;X1&gt; Y&lt;Y1&gt; R&lt;angle&gt;</code> in MDI (or use your screen set's 2-point probe/align button).</td>
+                    <td>Run <code class="mono">G69</code> in MDI.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>LinuxCNC / QTPlasmaC</strong></td>
+                    <td>Use QTPlasmaC's <strong>Align</strong> (2-point material rotation) button with your two <code class="mono">INDEX_ALIGN_REF</code> coordinates, or apply <code class="mono">G10 L2 P1 R&lt;angle&gt;</code> in MDI relative to your aligned <code class="mono">G54</code> origin.</td>
+                    <td>Clear alignment in QTPlasmaC or run <code class="mono">G10 L2 P1 R0</code> in MDI.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Centroid Acorn</strong></td>
+                    <td>Use Acorn's <strong>2-Point Part Skew / Coordinate Rotation</strong> cycle or enter <code class="mono">G68 X&lt;X1&gt; Y&lt;Y1&gt; R&lt;angle&gt;</code> in MDI after teaching Point 1 as <code class="mono">(X1, Y1)</code>.</td>
+                    <td>Run <code class="mono">G69</code> in MDI.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </article>
+
+        <!-- ==================================================================
+             STEP 5
+             ================================================================== -->
+        <article class="doc-step-card" id="step-5">
+          <div class="doc-step-header">
+            <span class="doc-step-badge">Step 05</span>
+            <h2 class="doc-step-title">Shop-Floor Tips for Tight Seams &amp; Clean Breakouts</h2>
+          </div>
+
+          <div class="doc-step-body">
+            <ul class="doc-bullet-list">
+              <li><strong>Pick the Right Mark Type:</strong> Use <span class="ui-chip cyan">Plasma Dimples</span> for fast 1-second torch centering by eye or crosshair laser. Switch to <span class="ui-chip">Pin Holes</span> on thick plate or tight tolerance joints where you want a physical dowel pin or nozzle-cone seat.</li>
+              <li><strong>Clamp Flat After Sliding:</strong> Make sure the slid sheet sits flat across the slats without rocking before teaching Point 1 and Point 2. A bowed plate shifts your visual alignment slightly when IHS pushes down.</li>
+              <li><strong>Do Not Re-Zero Mid-Alignment:</strong> Set <code class="mono">(X1, Y1)</code> on Mark 1 once, then rotate around <code class="mono">(X1, Y1)</code> using Mark 2. Re-zeroing X/Y to <code class="mono">0, 0</code> after teaching Point 1 will shift your seam line off the Tile 1 cut.</li>
+              <li><strong>Use Grid (X+Y) for Full Sheets on Mini Tables:</strong> Cutting a <code class="mono">48" &times; 96"</code> sign on a <code class="mono">24" &times; 24"</code> table? Pick <span class="ui-chip">Grid (X+Y)</span> and follow the tile numbers in <code class="mono">HOWTO.md</code> row by row so every seam meets cleanly.</li>
+            </ul>
+          </div>
+        </article>
+
+
+        <!-- Contextual Tutorial CTA -->
+        <div class="compare-cta-box" id="tutorial-download-cta">
+          <div class="compare-cta-copy">
+            <h2>Test This Workflow on Your Own Parts</h2>
+            <p>
+              Try RotaryCAM free for 30 days on macOS, Windows, or Linux. Export zero-bevel 4-axis XYZA or flat-plate G-code for 21 built-in machines 100% offline ($199 Maker / $399 Pro Shop).
+            </p>
+          </div>
+          <div class="compare-cta-actions">
+            <a href="../index.html#download" class="compare-btn-primary">Download 30-Day Free Trial &rarr;</a>
+            <a href="../assets/rotarycam-sample-gcode.zip" download class="compare-btn-secondary">Download Verified Sample G-Code (.nc / .ngc / .tap)</a>
+          </div>
+        </div>
+
+        <!-- Pagination -->
+        <nav class="docs-pagination" aria-label="Tutorial Pagination">
+          
+          <a href="custom-post-processors.html" class="docs-page-link prev">
+            <span class="docs-page-dir">← Previous Tutorial (16 of 17)</span>
+            <span class="docs-page-title">How to Write a Custom Post-Processor (Lua)</span>
+            <span class="docs-page-desc">Write, validate, and assign sandboxed Lua 5.4 posts via Machines UI or local HTTP API</span>
+          </a>
+          
+          
+          <a href="./" class="docs-page-link next">
+            <span class="docs-page-dir">Back to Documentation Hub →</span>
+            <span class="docs-page-title">All Tutorials &amp; Guides</span>
+            <span class="docs-page-desc">Return to the RotaryCAM Documentation Overview</span>
+          </a>
+          
+        </nav>
+
+      </div>
+    </section>
+
+  </main>
+
+
+
+  <!-- ========================================================================
+       FOOTER (Generated by scripts/build_docs.py)
+       ======================================================================== -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a href="../" class="brand">
+          <span class="brand-icon">R</span>
+          <span class="brand-name">RotaryCAM</span>
+          <span class="brand-badge">XYZA</span>
+        </a>
+        <p class="footer-tagline">
+          4-Axis Rotary Tube &amp; Pipe CNC Plasma CAM System.<br />
+          From STEP assembly to shop-ready G-code in seconds.
+        </p>
+      </div>
+
+      <div class="footer-links">
+        <div class="footer-col">
+          <h4>Documentation</h4>
+          <a href="./">Documentation Overview</a>
+          
+          <a href="machine-configuration.html">01. Machine Configuration</a>
+          
+          <a href="cut-path-configuration.html">02. Cut Path Configuration</a>
+          
+          <a href="nesting.html">03. Multi-Part Nesting</a>
+          
+          <a href="bending.html">04. Bending HSS & HSS-O</a>
+          
+          <a href="changelog.html">05. Build Info & Changelog</a>
+          
+          <a href="ai-autodetection.html">06. Fusion 360 & AI Autodetect</a>
+          
+          <a href="simcnc-motion-sync.html">07. SimCNC Motion-Sync & Ramp</a>
+          
+          <a href="cut-charts-and-features.html">08. Cut Charts & Feature Toggles</a>
+          
+          <a href="mcp-offline-workflows.html">09. Offline MCP & AI Automation</a>
+          
+          <a href="dxf-svg-flat-sheet.html">10. DXF/SVG Flat-Sheet CAM</a>
+          
+          <a href="rotary-and-sheet-feedrates.html">11. Rotary & Sheet Feedrates</a>
+          
+          <a href="interactive-canvas-controls.html">12. Interactive Canvas Controls</a>
+          
+          <a href="flat-plate-pro-cutting.html">13. Flat Pro Primitives</a>
+          
+          <a href="no-cad-wizard-and-tube-frames.html">14. No-CAD & 3D Tube Frames</a>
+          
+          <a href="tube-wrap-and-open-profiles.html">15. Tube Wrap & Open Beams</a>
+          
+          <a href="custom-post-processors.html">16. Custom Post-Processors (Lua)</a>
+          
+          <a href="sheet-indexing-and-g68-alignment.html">17. Sheet Indexing & G68 Align</a>
+          
+        </div>
+        <div class="footer-col">
+          <h4>Product</h4>
+          <a href="../#showcase">Showcase</a>
+          <a href="../#features">Capabilities</a>
+          <a href="../#kinematics">4-Axis Kinematics</a>
+          <a href="../hardware-thc.html">10 kHz Hardware THC ($199 CAD)</a>
+          <a href="../build-guide.html">Build Your Own Table</a>
+          <a href="../changelog.html">Release Changelog &amp; Downloads</a>
+        </div>
+        <div class="footer-col">
+          <h4>Compare</h4>
+          
+          <a href="../compare/sheetcam/">RotaryCAM vs. SheetCAM</a>
+          
+          <a href="../compare/pronest/">RotaryCAM vs. ProNest</a>
+          
+          <a href="../compare/rotary-tube-pro/">RotaryCAM vs. Rotary Tube Pro</a>
+          
+          <a href="../compare/fusion-360/">RotaryCAM vs. Fusion 360</a>
+          
+          <a href="../compare/gc-maker/">RotaryCAM vs. GCmaker</a>
+          
+          <a href="../compare/gcnester/">RotaryCAM vs. GCnester</a>
+          
+          <a href="../compare/bend-tech-dragon/">RotaryCAM vs. Bend-Tech Dragon</a>
+          
+          <a href="../compare/sigmatube/">RotaryCAM vs. SigmaTUBE</a>
+          
+          <a href="../compare/tubest/">RotaryCAM vs. TubesT</a>
+          
+        </div>
+        <div class="footer-col">
+          <h4>Application</h4>
+          <a href="https://rotarycam.app/#download">Download Desktop App</a>
+          <a href="https://rotarycam.app/#pricing">Maker &amp; Pro Shop Pricing</a>
+          <a href="https://rotarycam.app/docs/">Documentation Hub</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <span>&copy; 2026 RotaryCAM. Dedicated 4-axis rotary CNC plasma CAM.</span>
+      <span class="mono">G93 + G94 • G20/G21 • ZERO-BEVEL • CUT-AND-BEND • 1D STICK & 2D DXF/SVG NESTING</span>
+    </div>
+  </footer>
+
+
+</body>
+</html>

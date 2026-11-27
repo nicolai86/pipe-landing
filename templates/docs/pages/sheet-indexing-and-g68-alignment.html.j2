@@ -1,0 +1,193 @@
+{% extends "tutorial_base.html.j2" %}
+
+{% block tutorial_body %}
+        <!-- Intro Card -->
+        <div class="doc-intro-card">
+          <h2>Cut Oversized Plate Parts on Compact <code class="mono">2'&times;2'</code> &amp; <code class="mono">4'&times;4'</code> Tables</h2>
+          <p>
+            You do not need an 8-foot or 10-foot plasma table to cut full-size trailer frames, signs, or skid plates. When a 2D <code class="mono">.dxf</code> or <code class="mono">.svg</code> part is bigger than your table envelope, RotaryCAM splits the job into indexed tiles and guides you through a fast 2-point <code class="mono">G68</code> sheet slide between cuts.
+          </p>
+          <p style="margin-top: 0.75rem;">
+            Available on both <code class="mono">Maker</code> and <code class="mono">Pro Shop</code> licenses, Sheet Indexing keeps every cut contour single-pass, puts alignment marks strictly in scrap, and bundles a printable <code class="mono">HOWTO.md</code> sheet with your exact tile order and coordinates.
+          </p>
+          <div class="doc-intro-grid">
+            <div class="doc-intro-stat">
+              <span class="label">Split Options</span>
+              <span class="value">Auto, Along X, Along Y, Grid (X+Y)</span>
+            </div>
+            <div class="doc-intro-stat">
+              <span class="label">Sheet Alignment</span>
+              <span class="value">2-Point G68 Coordinate Rotation</span>
+            </div>
+            <div class="doc-intro-stat">
+              <span class="label">License Tiers</span>
+              <span class="value">Maker &amp; Pro Shop</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================================================================
+             STEP 1
+             ================================================================== -->
+        <article class="doc-step-card" id="step-1">
+          <div class="doc-step-header">
+            <span class="doc-step-badge">Step 01</span>
+            <h2 class="doc-step-title">Configure Split Axis, Index Margin &amp; Registration Marks in <code class="mono">2. Stock Nesting</code></h2>
+          </div>
+
+          <div class="doc-step-body">
+            <p>
+              Load your oversized <code class="mono">.dxf</code> or <code class="mono">.svg</code> drawing, confirm your plate thickness, and open <strong>2. Stock Nesting</strong>. Whenever the part exceeds your table's active sheet envelope, RotaryCAM displays an inline <strong>Sheet Indexing</strong> banner automatically.
+            </p>
+            <ul class="doc-bullet-list">
+              <li><strong>Split Axis:</strong> Choose <span class="ui-chip">Auto</span> (picks the fewest tiles for your sheet), <span class="ui-chip">Along X</span> (slide long stock down the X axis), <span class="ui-chip">Along Y</span> (slide across Y), or <span class="ui-chip">Grid (X+Y)</span> (split both width and length for parts wider and longer than your table).</li>
+              <li><strong>Index Margin:</strong> Set the shared table-travel margin reserved for registration marks and scrap-side lead-ins. Contours are split cleanly at the tile boundary and are never cut twice.</li>
+              <li><strong>Registration Marks:</strong> Choose <span class="ui-chip cyan">Plasma Dimples</span> (quick low-dwell arc spots for centering the nozzle tip by eye), <span class="ui-chip">Pin Holes</span> (small through-holes for dropping alignment pins or centering a torch tip), or <span class="ui-chip">None</span> if you are aligning off a machined fixture stop.</li>
+            </ul>
+
+            <div class="doc-callout tip" style="margin-top: 1.15rem;">
+              <div class="doc-callout-title">✓ Tip: Keep Index Margin Wide Enough for Lead-Ins</div>
+              <p style="margin-bottom: 0;">
+                Leave enough Index Margin for your scrap-side lead-ins and registration marks to sit comfortably inside your table's soft limits on every tile. Your torch stays clear of hard stops without shrinking the finished part.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- ==================================================================
+             STEP 2
+             ================================================================== -->
+        <article class="doc-step-card" id="step-2">
+          <div class="doc-step-header">
+            <span class="doc-step-badge">Step 02</span>
+            <h2 class="doc-step-title">Built-In Shop-Floor Safeguards (Scrap Marks, No <code class="mono">G69/G92</code> Wipe &amp; Tabs)</h2>
+          </div>
+
+          <div class="doc-step-body">
+            <p>
+              Sliding heavy plate across slats can go sideways fast if your G-code wipes out work offsets or fires twice over an existing hole. RotaryCAM builds five safeguards directly into every tiled job:
+            </p>
+            <ul class="doc-bullet-list">
+              <li><strong>Scrap-Only Registration Marks:</strong> Every dimple or pin hole sits strictly in the outer scrap margin and never touches your finished artwork.</li>
+              <li><strong>Single-Shot Seam Marks + Exact Coordinates:</strong> Each shared seam mark is spotted or cut once by the earlier tile. The next tile prints exact <code class="mono">; (INDEX_ALIGN_REF REG# X=... Y=... FROM TILE ...)</code> comments at the top of the file so the torch never double-fires over an existing mark.</li>
+              <li><strong>Preserved <code class="mono">G54</code> to <code class="mono">G59</code> &amp; <code class="mono">G68</code> State:</strong> Tiled programs intentionally omit <code class="mono">G69</code> (cancel rotation) and <code class="mono">G92</code> (coordinate shift) so your active work zero and 2-point <code class="mono">G68</code> rotation stay locked when you press Cycle Start.</li>
+              <li><strong>Automatic Outer Holding Tabs:</strong> Long outer borders automatically include small holding tabs so the heavy plate stays rigid and tied to the scrap skeleton until the final tile finishes.</li>
+              <li><strong>Bundled <code class="mono">HOWTO.md</code> in Every ZIP:</strong> Clicking Download All Tiles saves a <code class="mono">.zip</code> containing every tile G-code file plus a printable <code class="mono">HOWTO.md</code> with your job's exact tile order and registration coordinates.</li>
+            </ul>
+
+            <div class="doc-code-block" style="margin-top: 1.25rem;">
+              <div class="doc-code-bar">
+                <span class="doc-code-title"><span class="dot cyan"></span> Example Header: tile_2.nc (Alignment References Preserved at Top of File)</span>
+                <span class="doc-code-lang">G-Code</span>
+              </div>
+              <pre><code>; (SHEET INDEXING TILE 2 OF 2)
+; (INDEX_ALIGN_REF REG1 X=22.5000 Y=1.2500 FROM TILE 1)
+; (INDEX_ALIGN_REF REG2 X=22.5000 Y=22.7500 FROM TILE 1)
+G20 G90 G40
+(Note: G69 and G92 are intentionally omitted to keep your active G54 and G68 rotation)
+G0 X22.5000 Y3.4000</code></pre>
+            </div>
+          </div>
+        </article>
+
+        <!-- ==================================================================
+             STEP 3
+             ================================================================== -->
+        <article class="doc-step-card" id="step-3">
+          <div class="doc-step-header">
+            <span class="doc-step-badge">Step 03</span>
+            <h2 class="doc-step-title">Step-by-Step 2-Point <code class="mono">G68</code> Alignment Workflow at the Table</h2>
+          </div>
+
+          <div class="doc-step-body">
+            <p>
+              Follow this 7-step shop routine every time you slide the plate from one tile to the next:
+            </p>
+            <ul class="doc-bullet-list">
+              <li><strong>1. Square &amp; Run Tile 1:</strong> Square the full plate against your table rail or squaring pins for Tile 1, zero <code class="mono">X</code> and <code class="mono">Y</code> in <code class="mono">G54</code>, and run Tile 1. Tile 1 cuts the first section and spots or cuts your registration marks in the outer scrap margin.</li>
+              <li><strong>2. Slide the Heavy Sheet:</strong> Unclamp and slide the sheet into position for Tile 2 so the uncut section sits inside your torch travel. You do not need to wrestle the plate dead-square by hand; a few degrees of skew is completely fine.</li>
+              <li><strong>3. Read Your Reference Coordinates:</strong> Open the top of the Tile 2 file (or your bundled <code class="mono">HOWTO.md</code>) and note the two coordinates <code class="mono">(X1, Y1)</code> and <code class="mono">(X2, Y2)</code> from the <code class="mono">INDEX_ALIGN_REF</code> lines.</li>
+              <li><strong>4. Set Point 1 on Mark 1:</strong> Jog the torch directly over Physical Mark 1 on the plate (turn on your laser crosshair or lower the shield tip close to the dimple) and set your controller's work position to <code class="mono">(X1, Y1)</code> as Point 1.</li>
+              <li><strong>5. Set Point 2 on Mark 2 (<code class="mono">G68</code>):</strong> Jog over Physical Mark 2 and apply your controller's 2-Point Material Alignment or <code class="mono">G68 X&lt;X1&gt; Y&lt;Y1&gt; R&lt;angle&gt;</code> coordinate rotation as Point 2.</li>
+              <li><strong>6. Dry-Check &amp; Cut:</strong> Dry-check your alignment by jogging to <code class="mono">(X2, Y2)</code> in MDI (<code class="mono">G0 X&lt;X2&gt; Y&lt;Y2&gt;</code>) to confirm the torch lands dead-center on Mark 2. Once confirmed, press Cycle Start.</li>
+              <li><strong>7. Cancel Rotation &amp; Snap Tabs:</strong> After the final tile finishes, run <code class="mono">G69</code> in MDI to cancel coordinate rotation, then snap the small outer holding tabs to free your finished part.</li>
+            </ul>
+
+            <div class="doc-callout danger" style="margin-top: 1.15rem;">
+              <div class="doc-callout-title">⚠ Always Dry-Check Point 2 &amp; Clear G68 Afterward</div>
+              <p style="margin-bottom: 0;">
+                Running <code class="mono">G0 X&lt;X2&gt; Y&lt;Y2&gt;</code> after applying <code class="mono">G68</code> takes five seconds and guarantees your rotation sign (<code class="mono">+R</code> vs. <code class="mono">-R</code>) is right before firing the torch. Always run <code class="mono">G69</code> in MDI after the last tile so rotation does not carry into your next job.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- ==================================================================
+             STEP 4
+             ================================================================== -->
+        <article class="doc-step-card" id="step-4">
+          <div class="doc-step-header">
+            <span class="doc-step-badge">Step 04</span>
+            <h2 class="doc-step-title">2-Point Alignment Across SimCNC, Mach3/Mach4, LinuxCNC &amp; Centroid Acorn</h2>
+          </div>
+
+          <div class="doc-step-body">
+            <p>
+              Because RotaryCAM keeps <code class="mono">G69</code> and <code class="mono">G92</code> out of tiled headers, you can use your controller's native 2-point alignment screen or direct <code class="mono">G68</code> MDI command:
+            </p>
+
+            <div style="overflow-x: auto; margin: 0.75rem 0 1rem;">
+              <table class="doc-table">
+                <thead>
+                  <tr>
+                    <th>Controller</th>
+                    <th>2-Point Alignment / Rotation</th>
+                    <th>Reset After Final Tile</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>CSLab SimCNC</strong></td>
+                    <td>Use SimCNC's built-in <strong>Coordinate System Rotation</strong> / 2-point wizard, or run <code class="mono">G68 X&lt;X1&gt; Y&lt;Y1&gt; R&lt;angle&gt;</code> in MDI after setting Point 1 to <code class="mono">(X1, Y1)</code>.</td>
+                    <td>Run <code class="mono">G69</code> in MDI (or clear rotation in the DRO panel).</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Mach3 / Mach4</strong></td>
+                    <td>Jog to Mark 1 and type <code class="mono">X1</code> / <code class="mono">Y1</code> into the X/Y DROs. Jog to Mark 2, calculate skew angle, and run <code class="mono">G68 X&lt;X1&gt; Y&lt;Y1&gt; R&lt;angle&gt;</code> in MDI (or use your screen set's 2-point probe/align button).</td>
+                    <td>Run <code class="mono">G69</code> in MDI.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>LinuxCNC / QTPlasmaC</strong></td>
+                    <td>Use QTPlasmaC's <strong>Align</strong> (2-point material rotation) button with your two <code class="mono">INDEX_ALIGN_REF</code> coordinates, or apply <code class="mono">G10 L2 P1 R&lt;angle&gt;</code> in MDI relative to your aligned <code class="mono">G54</code> origin.</td>
+                    <td>Clear alignment in QTPlasmaC or run <code class="mono">G10 L2 P1 R0</code> in MDI.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Centroid Acorn</strong></td>
+                    <td>Use Acorn's <strong>2-Point Part Skew / Coordinate Rotation</strong> cycle or enter <code class="mono">G68 X&lt;X1&gt; Y&lt;Y1&gt; R&lt;angle&gt;</code> in MDI after teaching Point 1 as <code class="mono">(X1, Y1)</code>.</td>
+                    <td>Run <code class="mono">G69</code> in MDI.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </article>
+
+        <!-- ==================================================================
+             STEP 5
+             ================================================================== -->
+        <article class="doc-step-card" id="step-5">
+          <div class="doc-step-header">
+            <span class="doc-step-badge">Step 05</span>
+            <h2 class="doc-step-title">Shop-Floor Tips for Tight Seams &amp; Clean Breakouts</h2>
+          </div>
+
+          <div class="doc-step-body">
+            <ul class="doc-bullet-list">
+              <li><strong>Pick the Right Mark Type:</strong> Use <span class="ui-chip cyan">Plasma Dimples</span> for fast 1-second torch centering by eye or crosshair laser. Switch to <span class="ui-chip">Pin Holes</span> on thick plate or tight tolerance joints where you want a physical dowel pin or nozzle-cone seat.</li>
+              <li><strong>Clamp Flat After Sliding:</strong> Make sure the slid sheet sits flat across the slats without rocking before teaching Point 1 and Point 2. A bowed plate shifts your visual alignment slightly when IHS pushes down.</li>
+              <li><strong>Do Not Re-Zero Mid-Alignment:</strong> Set <code class="mono">(X1, Y1)</code> on Mark 1 once, then rotate around <code class="mono">(X1, Y1)</code> using Mark 2. Re-zeroing X/Y to <code class="mono">0, 0</code> after teaching Point 1 will shift your seam line off the Tile 1 cut.</li>
+              <li><strong>Use Grid (X+Y) for Full Sheets on Mini Tables:</strong> Cutting a <code class="mono">48" &times; 96"</code> sign on a <code class="mono">24" &times; 24"</code> table? Pick <span class="ui-chip">Grid (X+Y)</span> and follow the tile numbers in <code class="mono">HOWTO.md</code> row by row so every seam meets cleanly.</li>
+            </ul>
+          </div>
+        </article>
+{% endblock %}

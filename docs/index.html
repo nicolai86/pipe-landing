@@ -172,7 +172,7 @@
           <button type="button" class="nav-dropdown-trigger" aria-expanded="false" aria-haspopup="true">
             <span>Tutorials</span>
             
-            <span class="nav-count-badge">16</span>
+            <span class="nav-count-badge">17</span>
             
             <svg class="dropdown-caret" width="10" height="6" viewBox="0 0 10 6" fill="none" xmlns="http://www.w3.org/2000/svg">
               <path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
@@ -182,7 +182,7 @@
           <div class="nav-dropdown-menu" role="menu">
             <div class="nav-dropdown-header">
               <span>All Workflows &amp; Tutorials</span>
-              <span class="nav-dropdown-count">16 Guides</span>
+              <span class="nav-dropdown-count">17 Guides</span>
             </div>
             <div class="nav-dropdown-grid">
               
@@ -330,6 +330,15 @@
                 
               </a>
               
+              <a href="sheet-indexing-and-g68-alignment.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">17</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Sheet Indexing & G68 Align</span>
+                  <span class="nav-dropdown-sub">5 Steps</span>
+                </span>
+                
+              </a>
+              
             </div>
           </div>
         </div>
@@ -446,6 +455,11 @@
         <span>Custom Post-Processors (Lua)</span>
       </a>
       
+      <a href="sheet-indexing-and-g68-alignment.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">17</span>
+        <span>Sheet Indexing & G68 Align</span>
+      </a>
+      
     </div>
 
     <div style="margin-top: 1rem;">
@@ -517,7 +531,7 @@
         </p>
 
         <div class="docs-meta-bar">
-          <span class="docs-meta-pill amber"><strong>16 Core Workflows</strong> • 100 Documented Steps</span>
+          <span class="docs-meta-pill amber"><strong>17 Core Workflows</strong> • 105 Documented Steps</span>
           <span class="docs-meta-pill cyan"><strong>Controllers:</strong> Any 4-Axis CNC (G93 / G94) • Native G20 (in) &amp; G21 (mm) • FireControl, WinCNC, Mach4, LinuxCNC</span>
           <span class="docs-meta-pill"><strong>CAD Input:</strong> STEP (.step / .stp) 3D Assemblies &amp; DXF / SVG Flat-Sheet Kits</span>
         </div>
@@ -1114,6 +1128,48 @@
           </div>
         </a>
         
+        <!-- Guide 17: Sheet Indexing &amp; 2-Point G68 Alignment -->
+        <a href="sheet-indexing-and-g68-alignment.html" class="docs-hub-card">
+          <div class="docs-hub-thumb">
+            
+            <div class="docs-hub-code-preview">
+              <div>
+                <div class="code-line-muted">; (SHEET INDEXING TILE 2 OF 2)</div>
+                <div class="code-line-amber">; (INDEX_ALIGN_REF REG1 X=22.5000 Y=1.2500 FROM TILE 1)</div>
+                <div class="code-line-cyan">; (INDEX_ALIGN_REF REG2 X=22.5000 Y=22.7500 FROM TILE 1)</div>
+              </div>
+              <div>
+                <div class="code-line-emerald">G68 X22.5000 Y1.2500 R&lt;angle&gt; (2-Point Skew)</div>
+                <div>Dry-check G0 X22.5000 Y22.7500 &rarr; Cycle Start</div>
+                <div class="code-line-amber">After final tile: G69 in MDI + snap holding tabs</div>
+              </div>
+            </div>
+            
+            <span class="docs-hub-badge">TUTORIAL 17 • 5 STEPS</span>
+          </div>
+          <div class="docs-hub-content">
+            <h2 class="docs-hub-title">Sheet Indexing &amp; 2-Point G68 Alignment</h2>
+            <p class="docs-hub-desc">
+              Cut oversized <code class="mono">.dxf</code> and <code class="mono">.svg</code> parts on compact <code class="mono">2'&times;2'</code> or <code class="mono">4'&times;4'</code> tables. Split jobs in <code class="mono">2. Stock Nesting</code>, spot marks only in outer scrap, and align plate slides with 2-point <code class="mono">G68</code> rotation.
+            </p>
+            <ul class="docs-hub-topics">
+              
+              <li>Inline Sheet Indexing banner in <code class="mono">2. Stock Nesting</code> (<code class="mono">Auto</code>, <code class="mono">X</code>, <code class="mono">Y</code>, <code class="mono">Grid</code>)</li>
+              
+              <li>Scrap-only <code class="mono">Plasma Dimples</code> / <code class="mono">Pin Holes</code> &amp; single-shot seam marks</li>
+              
+              <li><code class="mono">G69</code>/<code class="mono">G92</code> omitted to preserve <code class="mono">G54</code>&ndash;<code class="mono">G59</code> &amp; <code class="mono">G68</code> + bundled <code class="mono">HOWTO.md</code></li>
+              
+              <li>7-step <code class="mono">G68</code> workflow for SimCNC, Mach3/Mach4, LinuxCNC &amp; Acorn (<code class="mono">Maker</code> &amp; <code class="mono">Pro Shop</code>)</li>
+              
+            </ul>
+            <div class="docs-hub-footer">
+              <span>Read Tutorial 17</span>
+              <span>5-Step Shop Guide →</span>
+            </div>
+          </div>
+        </a>
+        
       </div>
 
       <!-- Quick Reference Callout -->
@@ -1133,7 +1189,7 @@
           </div>
           <div class="doc-intro-stat">
             <span class="label">Step 3 • CAD, Sticks &amp; Flat Sheets</span>
-            <span class="value"><a href="nesting.html" style="color: var(--emerald-400);">03. Nesting</a> &amp; <a href="dxf-svg-flat-sheet.html" style="color: var(--emerald-400);">10. DXF/SVG Flat Sheets →</a></span>
+            <span class="value"><a href="nesting.html" style="color: var(--emerald-400);">03. Nesting</a>, <a href="dxf-svg-flat-sheet.html" style="color: var(--emerald-400);">10. DXF/SVG</a> &amp; <a href="sheet-indexing-and-g68-alignment.html" style="color: var(--emerald-400);">17. Sheet Indexing →</a></span>
           </div>
         </div>
       </div>
@@ -1196,6 +1252,8 @@
           <a href="tube-wrap-and-open-profiles.html">15. Tube Wrap & Open Beams</a>
           
           <a href="custom-post-processors.html">16. Custom Post-Processors (Lua)</a>
+          
+          <a href="sheet-indexing-and-g68-alignment.html">17. Sheet Indexing & G68 Align</a>
           
         </div>
         <div class="footer-col">

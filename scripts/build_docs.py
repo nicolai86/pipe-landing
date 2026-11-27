@@ -834,6 +834,57 @@ TUTORIALS = [
         "hub_cta_right": "6-Step Lua Reference",
         "has_lightbox": False,
     },
+    {
+        "num": 17,
+        "slug": "sheet-indexing-and-g68-alignment",
+        "filename": "sheet-indexing-and-g68-alignment.html",
+        "nav_short": "Sheet Indexing",
+        "sidebar_label": "Sheet Indexing & G68 Align",
+        "footer_label": "Sheet Indexing & G68 Align",
+        "breadcrumb_title": "Sheet Indexing & 2-Point G68 Alignment",
+        "meta_title": "Sheet Indexing & 2-Point G68 Alignment | RotaryCAM Docs",
+        "meta_description": "Cut oversized DXF and SVG parts on compact 2'x2' or 4'x4' plasma tables using tiled Sheet Indexing, scrap-margin marks, and 2-point G68 alignment.",
+        "hero_title_html": 'Sheet Indexing &amp; <span class="text-gradient-amber">2-Point G68 Alignment</span>',
+        "hero_subtitle_html": 'How to cut oversized <code class="mono">.dxf</code> and <code class="mono">.svg</code> parts on compact <code class="mono">2\'&times;2\'</code> or <code class="mono">4\'&times;4\'</code> plasma tables. Split jobs along X, Y, or a 2D grid, spot registration marks strictly in scrap, and slide heavy plate using 2-point <code class="mono">G68</code> coordinate rotation (<code class="mono">Maker</code> &amp; <code class="mono">Pro Shop</code>).',
+        "steps_count": 5,
+        "steps_label": "5 Steps",
+        "meta_pills": [
+            {"style": "cyan", "html": "<strong>Split Modes:</strong> Auto &bull; Along X &bull; Along Y &bull; Grid (X+Y)"},
+            {"style": "", "html": '<strong>Controllers &amp; Tiers:</strong> SimCNC, Mach3/Mach4, LinuxCNC/QTPlasmaC, Acorn &bull; <code class="mono">Maker</code> &amp; <code class="mono">Pro Shop</code>'},
+        ],
+        "toc": [
+            {"id": "step-1", "badge": "01", "label": "Split Axis, Margin &amp; Marks"},
+            {"id": "step-2", "badge": "02", "label": "Built-In Shop Safeguards"},
+            {"id": "step-3", "badge": "03", "label": "7-Step 2-Point G68 Workflow"},
+            {"id": "step-4", "badge": "04", "label": "Controller Quick Reference"},
+            {"id": "step-5", "badge": "05", "label": "Shop Tips for Tight Seams"},
+        ],
+        "pagination_title": "Sheet Indexing & 2-Point G68 Alignment",
+        "pagination_desc": "Split oversized DXF/SVG parts across tiles and align plate slides with 2-point G68 rotation",
+        "hub_thumb": None,
+        "hub_custom_thumb_html": """<div class="docs-hub-code-preview">
+              <div>
+                <div class="code-line-muted">; (SHEET INDEXING TILE 2 OF 2)</div>
+                <div class="code-line-amber">; (INDEX_ALIGN_REF REG1 X=22.5000 Y=1.2500 FROM TILE 1)</div>
+                <div class="code-line-cyan">; (INDEX_ALIGN_REF REG2 X=22.5000 Y=22.7500 FROM TILE 1)</div>
+              </div>
+              <div>
+                <div class="code-line-emerald">G68 X22.5000 Y1.2500 R&lt;angle&gt; (2-Point Skew)</div>
+                <div>Dry-check G0 X22.5000 Y22.7500 &rarr; Cycle Start</div>
+                <div class="code-line-amber">After final tile: G69 in MDI + snap holding tabs</div>
+              </div>
+            </div>""",
+        "hub_title": "Sheet Indexing &amp; 2-Point G68 Alignment",
+        "hub_desc": "Cut oversized <code class=\"mono\">.dxf</code> and <code class=\"mono\">.svg</code> parts on compact <code class=\"mono\">2'&times;2'</code> or <code class=\"mono\">4'&times;4'</code> tables. Split jobs in <code class=\"mono\">2. Stock Nesting</code>, spot marks only in outer scrap, and align plate slides with 2-point <code class=\"mono\">G68</code> rotation.",
+        "hub_topics": [
+            'Inline Sheet Indexing banner in <code class="mono">2. Stock Nesting</code> (<code class="mono">Auto</code>, <code class="mono">X</code>, <code class="mono">Y</code>, <code class="mono">Grid</code>)',
+            'Scrap-only <code class="mono">Plasma Dimples</code> / <code class="mono">Pin Holes</code> &amp; single-shot seam marks',
+            '<code class="mono">G69</code>/<code class="mono">G92</code> omitted to preserve <code class="mono">G54</code>&ndash;<code class="mono">G59</code> &amp; <code class="mono">G68</code> + bundled <code class="mono">HOWTO.md</code>',
+            '7-step <code class="mono">G68</code> workflow for SimCNC, Mach3/Mach4, LinuxCNC &amp; Acorn (<code class="mono">Maker</code> &amp; <code class="mono">Pro Shop</code>)',
+        ],
+        "hub_cta_right": "5-Step Shop Guide",
+        "has_lightbox": False,
+    },
 ]
 
 
