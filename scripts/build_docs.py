@@ -861,19 +861,8 @@ TUTORIALS = [
         ],
         "pagination_title": "Sheet Indexing & 2-Point G68 Alignment",
         "pagination_desc": "Split oversized DXF/SVG parts across tiles and align plate slides with 2-point G68 rotation",
-        "hub_thumb": None,
-        "hub_custom_thumb_html": """<div class="docs-hub-code-preview">
-              <div>
-                <div class="code-line-muted">; (SHEET INDEXING TILE 2 OF 2)</div>
-                <div class="code-line-amber">; (INDEX_ALIGN_REF REG1 X=22.5000 Y=1.2500 FROM TILE 1)</div>
-                <div class="code-line-cyan">; (INDEX_ALIGN_REF REG2 X=22.5000 Y=22.7500 FROM TILE 1)</div>
-              </div>
-              <div>
-                <div class="code-line-emerald">G68 X22.5000 Y1.2500 R&lt;angle&gt; (2-Point Skew)</div>
-                <div>Dry-check G0 X22.5000 Y22.7500 &rarr; Cycle Start</div>
-                <div class="code-line-amber">After final tile: G69 in MDI + snap holding tabs</div>
-              </div>
-            </div>""",
+        "hub_thumb": "assets/sheet-indexing-2-tiled-layout.png",
+        "hub_thumb_alt": "RotaryCAM Sheet Indexing splitting an oversized 3x6ft Canada Flag into indexed tiles",
         "hub_title": "Sheet Indexing &amp; 2-Point G68 Alignment",
         "hub_desc": "Cut oversized <code class=\"mono\">.dxf</code> and <code class=\"mono\">.svg</code> parts on compact <code class=\"mono\">2'&times;2'</code> or <code class=\"mono\">4'&times;4'</code> tables. Split jobs in <code class=\"mono\">2. Stock Nesting</code>, spot marks only in outer scrap, and align plate slides with 2-point <code class=\"mono\">G68</code> rotation.",
         "hub_topics": [
@@ -882,8 +871,8 @@ TUTORIALS = [
             '<code class="mono">G69</code>/<code class="mono">G92</code> omitted to preserve <code class="mono">G54</code>&ndash;<code class="mono">G59</code> &amp; <code class="mono">G68</code> + bundled <code class="mono">HOWTO.md</code>',
             '7-step <code class="mono">G68</code> workflow for SimCNC, Mach3/Mach4, LinuxCNC &amp; Acorn (<code class="mono">Maker</code> &amp; <code class="mono">Pro Shop</code>)',
         ],
-        "hub_cta_right": "5-Step Shop Guide",
-        "has_lightbox": False,
+        "hub_cta_right": "3 Annotated Screenshots",
+        "has_lightbox": True,
     },
     {
         "num": 18,
@@ -912,19 +901,8 @@ TUTORIALS = [
         ],
         "pagination_title": "Shop Suite: Quoting, CSV BOM, Batch .zip & Shop Traveler",
         "pagination_desc": "Build customer PDF quotes, reconcile CSV BOMs, batch-export .zip packets, and print Shop Travelers",
-        "hub_thumb": None,
-        "hub_custom_thumb_html": """<div class="docs-hub-code-preview">
-              <div>
-                <div class="code-line-muted"># Stock Actions -&gt; Shop Suite Workflow</div>
-                <div class="code-line-amber">1. Job Cost &amp; Customer Quote PDF (Rates + Markup)</div>
-                <div class="code-line-cyan">2. CSV BOM Sync -&gt; Pack Mode Qty + Buyouts</div>
-              </div>
-              <div>
-                <div class="code-line-emerald">3. Batch Export (.zip) -&gt; Per-Profile .nc</div>
-                <div>4. 00_MANIFEST.json + 00_SHOP_TRAVELER.pdf</div>
-                <div class="code-line-amber">SHA-256 verified from quote to welding jig</div>
-              </div>
-            </div>""",
+        "hub_thumb": "assets/shop-suite-1-quote-modal.png",
+        "hub_thumb_alt": "RotaryCAM Job Cost and Customer Quote modal with live rate cards and PDF downloads",
         "hub_title": "Shop Suite: Quoting, CSV BOM, Batch .zip &amp; Shop Traveler",
         "hub_desc": "Quote multi-profile weldments from live cut stats, import <code class=\"mono\">CSV BOM</code> part counts and non-CAD hardware, batch-compile every tube and plate profile into one <code class=\"mono\">.zip</code>, and print <code class=\"mono\">SHA-256</code> verified Shop Travelers.",
         "hub_topics": [
@@ -933,8 +911,8 @@ TUTORIALS = [
             'One-pass whole-BOM <code class="mono">Batch Export (.zip)</code> with per-profile <code class="mono">.nc</code> &amp; <code class="mono">00_MANIFEST.json</code>',
             'Standalone or embedded <code class="mono">00_SHOP_TRAVELER.pdf</code> with <code class="mono">SHA-256</code> cut verification',
         ],
-        "hub_cta_right": "5-Step Shop Guide",
-        "has_lightbox": False,
+        "hub_cta_right": "4 Annotated Screenshots",
+        "has_lightbox": True,
     },
 ]
 
