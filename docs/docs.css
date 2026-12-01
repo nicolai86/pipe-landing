@@ -871,6 +871,155 @@ picture {
   transition: transform 0.3s ease;
 }
 
+/* ---------- Interactive Embedded PDF Viewer Card ---------- */
+.doc-pdf-card {
+  margin-top: 1.35rem;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--border-light);
+  background: var(--bg-void);
+  box-shadow: 0 18px 45px -12px rgba(0, 0, 0, 0.75);
+  transition: border-color 0.2s ease;
+}
+
+.doc-pdf-card:hover {
+  border-color: rgba(6, 182, 212, 0.45);
+}
+
+.doc-pdf-card-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+  padding: 0.7rem 1rem;
+  background: rgba(15, 21, 32, 0.96);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.doc-pdf-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.85rem;
+  min-width: 0;
+}
+
+.doc-pdf-card-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.doc-pdf-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--cyan-400);
+  box-shadow: 0 0 8px var(--cyan-400);
+  flex-shrink: 0;
+}
+
+.doc-pdf-card-hint {
+  font-family: var(--font-mono);
+  font-size: 0.71rem;
+  color: var(--text-muted);
+}
+
+.doc-pdf-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.doc-pdf-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 0.34rem 0.7rem;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-light);
+  color: var(--text-secondary);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: all 0.16s ease;
+}
+
+.doc-pdf-action:hover {
+  color: #fff;
+  border-color: var(--cyan-400);
+  background: rgba(6, 182, 212, 0.12);
+}
+
+.doc-pdf-action.primary {
+  background: rgba(245, 158, 11, 0.14);
+  border-color: rgba(245, 158, 11, 0.4);
+  color: var(--amber-400);
+}
+
+.doc-pdf-action.primary:hover {
+  background: rgba(245, 158, 11, 0.24);
+  border-color: var(--amber-400);
+  color: #fff;
+}
+
+.doc-pdf-viewer {
+  display: block;
+  width: 100%;
+  height: 680px;
+  border: 0;
+  border-radius: 0 0 10px 10px;
+  background: #1e293b;
+}
+
+.doc-pdf-viewer.doc-pdf-viewer-tall {
+  height: 720px;
+}
+
+.doc-pdf-fallback {
+  padding: 1rem;
+  background: #0b0f17;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.doc-pdf-fallback-note {
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.doc-pdf-fallback-preview img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 6px;
+  border: 1px solid var(--border-subtle);
+}
+
+.doc-pdf-fallback-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+@media (max-width: 640px) {
+  .doc-pdf-viewer,
+  .doc-pdf-viewer.doc-pdf-viewer-tall {
+    height: 460px;
+  }
+}
+
 /* ---------- Next / Prev Tutorial Pagination ---------- */
 .docs-pagination {
   display: grid;
