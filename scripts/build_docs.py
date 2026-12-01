@@ -885,6 +885,57 @@ TUTORIALS = [
         "hub_cta_right": "5-Step Shop Guide",
         "has_lightbox": False,
     },
+    {
+        "num": 18,
+        "slug": "shop-suite-quoting-and-batch",
+        "filename": "shop-suite-quoting-and-batch.html",
+        "nav_short": "Shop Suite",
+        "sidebar_label": "Shop Suite: Quote & Batch",
+        "footer_label": "Shop Suite: Quote & Batch",
+        "breadcrumb_title": "Shop Suite: Quoting, CSV BOM, Batch .zip & Shop Traveler",
+        "meta_title": "Shop Suite: Quoting, CSV BOM, Batch .zip & Shop Traveler | RotaryCAM Docs",
+        "meta_description": "Turn active CAD assemblies into customer PDF quotes, reconcile CSV BOMs with non-CAD hardware, batch-export whole-BOM .zip packets, and print Shop Travelers with SHA-256 hashes.",
+        "hero_title_html": 'Shop Suite: <span class="text-gradient-amber">Quoting, CSV BOM, Batch .zip &amp; Shop Traveler</span>',
+        "hero_subtitle_html": 'Quote jobs from real cut length and pierce counts, reconcile <code class="mono">CSV BOM</code> quantities and buyout hardware into Pack Mode, batch-compile every tube and plate profile into one <code class="mono">.zip</code>, and hand the table a <code class="mono">Shop Traveler PDF</code> stamped with matching <code class="mono">SHA-256</code> hashes.',
+        "steps_count": 5,
+        "steps_label": "5 Steps",
+        "meta_pills": [
+            {"style": "cyan", "html": "<strong>Shop Outputs:</strong> Customer Quote PDF &bull; Batch .zip &bull; Shop Traveler PDF"},
+            {"style": "", "html": '<strong>Verification:</strong> <code class="mono">00_MANIFEST.json</code> &amp; per-<code class="mono">.nc</code> <code class="mono">SHA-256</code> Hashes'},
+        ],
+        "toc": [
+            {"id": "step-1", "badge": "01", "label": "Job Cost &amp; Customer Quote PDF"},
+            {"id": "step-2", "badge": "02", "label": "CSV BOM Import &amp; Reconciliation"},
+            {"id": "step-3", "badge": "03", "label": "Whole-BOM Batch .zip Export"},
+            {"id": "step-4", "badge": "04", "label": "Shop Traveler PDF &amp; SHA-256"},
+            {"id": "step-5", "badge": "05", "label": "Shop Floor Handoff Checklist"},
+        ],
+        "pagination_title": "Shop Suite: Quoting, CSV BOM, Batch .zip & Shop Traveler",
+        "pagination_desc": "Build customer PDF quotes, reconcile CSV BOMs, batch-export .zip packets, and print Shop Travelers",
+        "hub_thumb": None,
+        "hub_custom_thumb_html": """<div class="docs-hub-code-preview">
+              <div>
+                <div class="code-line-muted"># Stock Actions -&gt; Shop Suite Workflow</div>
+                <div class="code-line-amber">1. Job Cost &amp; Customer Quote PDF (Rates + Markup)</div>
+                <div class="code-line-cyan">2. CSV BOM Sync -&gt; Pack Mode Qty + Buyouts</div>
+              </div>
+              <div>
+                <div class="code-line-emerald">3. Batch Export (.zip) -&gt; Per-Profile .nc</div>
+                <div>4. 00_MANIFEST.json + 00_SHOP_TRAVELER.pdf</div>
+                <div class="code-line-amber">SHA-256 verified from quote to welding jig</div>
+              </div>
+            </div>""",
+        "hub_title": "Shop Suite: Quoting, CSV BOM, Batch .zip &amp; Shop Traveler",
+        "hub_desc": "Quote multi-profile weldments from live cut stats, import <code class=\"mono\">CSV BOM</code> part counts and non-CAD hardware, batch-compile every tube and plate profile into one <code class=\"mono\">.zip</code>, and print <code class=\"mono\">SHA-256</code> verified Shop Travelers.",
+        "hub_topics": [
+            'Live shop rate cards, PO reference, markup % &amp; customer PDF quotes',
+            '<code class="mono">CSV BOM</code> import, CAD solid matching, Pack Mode sync &amp; non-CAD buyouts',
+            'One-pass whole-BOM <code class="mono">Batch Export (.zip)</code> with per-profile <code class="mono">.nc</code> &amp; <code class="mono">00_MANIFEST.json</code>',
+            'Standalone or embedded <code class="mono">00_SHOP_TRAVELER.pdf</code> with <code class="mono">SHA-256</code> cut verification',
+        ],
+        "hub_cta_right": "5-Step Shop Guide",
+        "has_lightbox": False,
+    },
 ]
 
 
