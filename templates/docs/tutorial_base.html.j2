@@ -1,6 +1,12 @@
 {% extends "base.html.j2" %}
 
 {% block structured_data %}
+  {%- for spec_path in page.e2e_specs %}
+  <meta name="rotarycam:e2e-spec" content="{{ spec_path }}" />
+  {%- endfor %}
+  {%- if page.e2e_exempt_reason %}
+  <meta name="rotarycam:e2e-exempt" content="{{ page.e2e_exempt_reason }}" />
+  {%- endif %}
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",

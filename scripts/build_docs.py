@@ -938,6 +938,84 @@ TUTORIALS = [
     },
 ]
 
+# Authoritative Tutorial <-> Playwright E2E Spec map (relative to monorepo root).
+# Enforced by `scripts/build_docs.py --verify` and stamped into each tutorial HTML
+# via `<meta name="rotarycam:e2e-spec" content="...">` so tutorials, E2E tests,
+# and `CAPTURE_DOCS_SHOTS=1` screenshots evolve together.
+TUTORIAL_E2E_MAP = {
+    "machine-configuration": {
+        "specs": ["pipe-web/e2e/tutorial-01-machine-config.spec.mjs"],
+    },
+    "cut-path-configuration": {
+        "specs": ["pipe-web/e2e/tutorial-02-cut-path-config.spec.mjs"],
+    },
+    "nesting": {
+        "specs": [
+            "pipe-web/e2e/tutorial-03-stick-nesting.spec.mjs",
+            "pipe-web/e2e/nesting-workflow.spec.mjs",
+        ],
+    },
+    "bending": {
+        "specs": ["pipe-web/e2e/tutorial-04-bending.spec.mjs"],
+    },
+    "changelog": {
+        "specs": ["pipe-web/e2e/tutorial-05-about-changelog.spec.mjs"],
+    },
+    "ai-autodetection": {
+        "specs": ["pipe-web/e2e/tutorial-06-ai-autodetect.spec.mjs"],
+    },
+    "simcnc-motion-sync": {
+        "specs": ["pipe-web/e2e/tutorial-07-simcnc-motion-sync.spec.mjs"],
+    },
+    "cut-charts-and-features": {
+        "specs": ["pipe-web/e2e/tutorial-08-cut-charts-and-features.spec.mjs"],
+    },
+    "mcp-offline-workflows": {
+        "specs": ["pipe-web/e2e/tutorial-09-mcp-offline-workflow.spec.mjs"],
+    },
+    "dxf-svg-flat-sheet": {
+        "specs": [
+            "pipe-web/e2e/tutorial-10-dxf-svg-imperial.spec.mjs",
+            "pipe-web/e2e/flat-sheet-zoom-and-nest.spec.mjs",
+        ],
+    },
+    "rotary-and-sheet-feedrates": {
+        "specs": [],
+        "exempt_reason": "Conceptual G94/G93/G20/G21 feedrate reference guide (no interactive UI workflow)",
+    },
+    "interactive-canvas-controls": {
+        "specs": ["pipe-web/e2e/tutorial-12-interactive-canvas.spec.mjs"],
+    },
+    "flat-plate-pro-cutting": {
+        "specs": ["pipe-web/e2e/tutorial-13-flat-pro-primitives.spec.mjs"],
+    },
+    "no-cad-wizard-and-tube-frames": {
+        "specs": ["pipe-web/e2e/tutorial-14-no-cad-tube-frames.spec.mjs"],
+    },
+    "tube-wrap-and-open-profiles": {
+        "specs": ["pipe-web/e2e/tutorial-15-tube-wrap-and-beams.spec.mjs"],
+    },
+    "custom-post-processors": {
+        "specs": ["pipe-web/e2e/tutorial-16-custom-lua-post.spec.mjs"],
+    },
+    "sheet-indexing-and-g68-alignment": {
+        "specs": ["pipe-web/e2e/tutorial-17-sheet-indexing-g68.spec.mjs"],
+    },
+    "shop-suite-quoting-and-batch": {
+        "specs": [
+            "pipe-web/e2e/shop-suite-quote.spec.mjs",
+            "pipe-web/e2e/shop-suite-csv-bom.spec.mjs",
+            "pipe-web/e2e/shop-suite-batch-zip.spec.mjs",
+            "pipe-web/e2e/shop-suite-traveler-pdf.spec.mjs",
+        ],
+    },
+}
+
+for _t in TUTORIALS:
+    _entry = TUTORIAL_E2E_MAP.get(_t["slug"], {})
+    _t["e2e_specs"] = list(_entry.get("specs", []))
+    _t["e2e_exempt_reason"] = _entry.get("exempt_reason")
+
 
 def bootstrap_missing_page_templates():
     """Extract `<div class="docs-main">` body from existing docs/*.html files if .html.j2 doesn't exist yet."""
@@ -1302,9 +1380,59 @@ def verify_cut_cycle_dom():
     print(f"[verify] Verified 6-phase cut-cycle DOM & escaped G-code placeholders across {checked} controller pages!")
 
 
+def verify_tutorial_e2e_map():
+    """Verify every tutorial is mapped to Playwright E2E spec(s) (or explicitly exempt) and specs exist on disk."""
+    repo_root = ROOT_DIR.parent
+    has_pipe_web = (repo_root / "pipe-web" / "e2e").is_dir()
+    mapped_tutorials = 0
+    exempt_tutorials = 0
+    total_specs = set()
+    errors = []
+
+    for t in TUTORIALS:
+        slug = t["slug"]
+        specs = t.get("e2e_specs") or []
+        exempt = t.get("e2e_exempt_reason")
+        if not specs and not exempt:
+            errors.append(f"Tutorial '{slug}' is missing an entry in TUTORIAL_E2E_MAP (provide specs or exempt_reason).")
+            continue
+        if exempt:
+            exempt_tutorials += 1
+        else:
+            mapped_tutorials += 1
+            for spec_rel in specs:
+                total_specs.add(spec_rel)
+                if has_pipe_web and not (repo_root / spec_rel).is_file():
+                    errors.append(f"Tutorial '{slug}' references missing E2E spec: {spec_rel}")
+
+        # Verify generated HTML carries the machine-readable annotation
+        html_path = DOCS_OUT_DIR / t["filename"]
+        html_text = html_path.read_text(encoding="utf-8")
+        if specs:
+            for spec_rel in specs:
+                expected_meta = f'<meta name="rotarycam:e2e-spec" content="{spec_rel}" />'
+                if expected_meta not in html_text:
+                    errors.append(f"Generated {t['filename']} is missing annotation: {expected_meta}")
+        elif exempt:
+            if '<meta name="rotarycam:e2e-exempt"' not in html_text:
+                errors.append(f"Generated {t['filename']} is missing rotarycam:e2e-exempt annotation")
+
+    if errors:
+        for err in errors:
+            print(f"[ERROR] {err}", file=sys.stderr)
+        sys.exit(1)
+
+    disk_note = " (all spec files verified on disk)" if has_pipe_web else " (standalone repo; skipped disk check)"
+    print(
+        f"[verify] Verified Tutorial <-> E2E map: {mapped_tutorials} tutorials -> {len(total_specs)} unique Playwright specs, "
+        f"{exempt_tutorials} exempt{disk_note}!"
+    )
+
+
 if __name__ == "__main__":
     build_all_docs()
     if "--verify" in sys.argv:
         verify_links_and_assets()
         verify_zero_em_dashes()
         verify_cut_cycle_dom()
+        verify_tutorial_e2e_map()
