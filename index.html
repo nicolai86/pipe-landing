@@ -175,6 +175,22 @@
       },
       {
         "@type": "Question",
+        "name": "How efficient is RotaryCAM's 2D plate nester, and does it fix messy DXFs?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "RotaryCAM hits ~80% utilization on ESICUP irregular nesting benchmarks (comparable to jagua-rs) and adds Matryoshka cutout nesting, common-line cuts, daisy-chain micro-bridges, and guillotine remnant crops. Saving 3 to 5% more steel on 48 x 96 in sheets pays for the $399 Pro license fast. On import, automatic DXF self-healing closes micro-gaps, strips duplicate/overlapping entities, and cleans broken contours so you never bounce customer files back to AutoCAD or Fusion 360."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I script RotaryCAM via REST API or run it on a local shop server?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. RotaryCAM persists jobs locally for instant recall and exposes a local REST API alongside the offline rotarycam-mcp server. You can script batch nesting and quoting into shop ERP workflows, or run it on a local shop PC for multi-client browser access over your shop LAN with zero cloud dependency."
+        }
+      },
+      {
+        "@type": "Question",
         "name": "What is ERW weld-seam avoidance, and when do I need it?",
         "acceptedAnswer": {
           "@type": "Answer",
@@ -1881,15 +1897,15 @@
   <section class="hero">
     <div>
       <div class="badge">
-        <span class="mono">NO 2D UNROLLING</span>
+        <span class="mono">4-AXIS TUBE &amp; 2D PLATE CAM</span>
         <span>•</span>
-        <span class="mono">100% OFFLINE</span>
+        <span class="mono">~80% ESICUP NESTING</span>
         <span>•</span>
-        <span class="mono" style="color: var(--plasma-amber);">4-AXIS TUBE &amp; 2D PLATE CAM</span>
+        <span class="mono" style="color: var(--plasma-amber);">100% OFFLINE</span>
       </div>
       <h1>4-Axis Rotary Tube &amp; Flat Plate <span>CNC Plasma CAM.</span></h1>
       <p>
-        Drop 3D STEP tube assemblies or multi-file DXF/SVG plate kits straight in. Runs 100% offline in your shop with Matryoshka sheet nesting, common-line cuts, zero-gap saddles, and cut-ready G-code.
+        Drop 3D STEP tube assemblies or messy customer DXF/SVG plate kits straight in. Runs 100% offline with ~80% ESICUP irregular sheet nesting, automatic DXF self-healing, zero-gap tube saddles, and cut-ready G-code.
       </p>
 
       <div class="cta-group" id="download">
@@ -2040,18 +2056,22 @@
     <!-- Showcase Item: Flat-Sheet DXF & SVG Kits -->
     <div class="showcase-card">
       <div class="showcase-header">
-        <span class="badge mono" style="color: var(--cyan-arc); margin-bottom: 0.75rem;">2D FLAT-SHEET CAM • DXF / SVG / STEP • G20 / G21</span>
-        <h3>Production 2D Flat-Sheet Nesting &amp; Plate Cutting</h3>
+        <span class="badge mono" style="color: var(--cyan-arc); margin-bottom: 0.75rem;">2D FLAT-SHEET CAM • ~80% ESICUP YIELD • DXF SELF-HEALING</span>
+        <h3>Production 2D Plate Nesting &amp; Heavy-Plate Cutting</h3>
         <p>
-          Drop multi-file <code class="mono">.dxf</code>, <code class="mono">.svg</code>, <code class="mono">.zip</code>, or flat <code class="mono">.step</code> plates onto <code class="mono">48 &times; 96 in</code> sheets. Auto-splits disjoint islands, preserves <code class="mono">SCRIBE</code>/<code class="mono">MARK</code>/<code class="mono">BEND</code> layers, turns DXF <code class="mono">TEXT</code>/<code class="mono">MTEXT</code> into single-stroke scribe paths, and snaps scale via 2-point reference.
+          Hits ~80% sheet utilization on ESICUP irregular benchmarks (on par with <code class="mono">jagua-rs</code>), far ahead of bounding-box packers. Saving 3 to 5% more steel on <code class="mono">48 &times; 96 in</code> plate pays for the $399 Pro license fast.
+        </p>
+        <p style="margin-top: 0.55rem;">
+          Automatic DXF self-healing closes micro-gaps, strips duplicate and overlapping entities, and cleans broken contours on import so you never bounce messy customer files back to AutoCAD or Fusion 360.
         </p>
         <div class="pill-list mono">
-          <span class="pill pill-cyan"><span class="pill-dot"></span>Matryoshka &amp; Common-Line Nest</span>
+          <span class="pill pill-cyan"><span class="pill-dot"></span>~80% ESICUP Irregular Nest</span>
+          <span class="pill pill-cyan"><span class="pill-dot"></span>Auto DXF Self-Healing</span>
+          <span class="pill pill-cyan"><span class="pill-dot"></span>Matryoshka &amp; Common-Line</span>
           <span class="pill pill-cyan"><span class="pill-dot"></span>Daisy-Chain &amp; Micro-Bridge</span>
           <span class="pill pill-cyan"><span class="pill-dot"></span>Guillotine Remnant Crop</span>
           <span class="pill pill-cyan"><span class="pill-dot"></span>Edge-Start &amp; Open L/R Kerf</span>
           <span class="pill pill-cyan"><span class="pill-dot"></span>Kerf-Crossing THC Lock</span>
-          <span class="pill pill-cyan"><span class="pill-dot"></span>Drag, 15&deg; Rotate, Flip &amp; Tabs</span>
         </div>
         <div style="margin-top: 1rem; display: flex; flex-wrap: wrap; gap: 0.65rem 1.25rem;">
           <a href="docs/dxf-svg-flat-sheet.html" class="mono" style="color: var(--cyan-arc); font-weight: 700; font-size: 0.86rem; text-decoration: none;">
@@ -2117,18 +2137,18 @@
       </div>
     </div>
 
-    <!-- Showcase Item 6: Built-In MCP Automation -->
+    <!-- Showcase Item 6: Built-In MCP & REST API Automation -->
     <div class="showcase-card" id="mcp" style="margin-bottom: 0;">
       <div class="showcase-header">
-        <span class="badge mono" style="color: var(--plasma-amber); margin-bottom: 0.75rem;">LOCAL AI / MCP</span>
-        <h3>Built-In MCP for Local AI Control</h3>
+        <span class="badge mono" style="color: var(--plasma-amber); margin-bottom: 0.75rem;">LOCAL REST API • MCP • LAN SERVER</span>
+        <h3>Local REST API, Job Persistence &amp; Offline MCP</h3>
         <p>
-          Inspect CAD frames, apply zero-bevel saddles, generate G-code, and launch 3D simulation straight from Claude Desktop or Cursor using the offline <code class="mono">rotarycam-mcp</code> server.
+          RotaryCAM persists every job locally for instant recall and runs on a local REST API alongside the offline <code class="mono">rotarycam-mcp</code> server. Script batch jobs, wire into shop ERP/quoting tools, or host it on a shop server for multi-client browser access over LAN.
         </p>
         <div class="pill-list mono">
-          <span class="pill"><span class="pill-dot"></span>Claude &amp; Cursor Stdio</span>
-          <span class="pill"><span class="pill-dot"></span>100% Air-Gapped</span>
-          <span class="pill"><span class="pill-dot"></span>19 Drive &amp; CAM Tools</span>
+          <span class="pill"><span class="pill-dot"></span>Local REST API</span>
+          <span class="pill"><span class="pill-dot"></span>LAN Multi-Client Ready</span>
+          <span class="pill"><span class="pill-dot"></span>19 Offline MCP Tools</span>
         </div>
         <div style="margin-top: 1rem;">
           <a href="docs/mcp-offline-workflows.html" class="mono" style="color: var(--plasma-amber); font-weight: 700; font-size: 0.88rem; text-decoration: none;">
@@ -2164,16 +2184,16 @@
         </svg>
       </div>
       <div>
-        <div class="badge mono" style="margin-bottom: 0.4rem; font-size: 0.75rem;"><span style="color: var(--plasma-amber);">SHOP-FLOOR RELIABILITY</span></div>
+        <div class="badge mono" style="margin-bottom: 0.4rem; font-size: 0.75rem;"><span style="color: var(--plasma-amber);">SHOP-FLOOR RELIABILITY &amp; ARCHITECTURE</span></div>
         <h3 style="font-size: 1.3rem; margin-bottom: 0.3rem; color: #fff;">Zero Cloud. Your Drawings Stay in Your Shop.</h3>
         <p style="color: var(--text-muted); font-size: 0.94rem; line-height: 1.45; margin: 0;">
-          Runs locally next to your plasma table with zero logins, zero internet checks, and zero file uploads.
+          Runs 100% offline with zero logins or internet checks, saving every job locally for instant recall. Backed by a local REST API and <code class="mono">rotarycam-mcp</code>, so you can script quoting/ERP workflows or share one local server across shop PCs over LAN.
         </p>
       </div>
       <div class="mono" style="font-size: 0.82rem; color: var(--cyan-arc); text-align: right; white-space: nowrap;">
-        ✓ Runs Next to Table<br>
-        ✓ Air-Gapped Ready<br>
-        ✓ Zero Model Uploads
+        ✓ 100% Offline &amp; Local Persistence<br>
+        ✓ Local REST API + MCP Server<br>
+        ✓ Multi-Client LAN Ready
       </div>
     </div>
   </section>
@@ -2311,13 +2331,14 @@
       <!-- Feature 10 -->
       <div class="card">
         <div>
-          <div class="card-num mono" style="color: var(--cyan-arc);">10 / 2D PLATE &amp; NO-CAD DESIGN</div>
-          <h3>DXF/SVG, 50-Shape Library &amp; Frames</h3>
-          <p>Drop DXF/SVG kits or build parts in the 50-shape 2D library and 3D Tube Frame Designer. Splits islands, keeps <code class="mono">SCRIBE</code>/<code class="mono">BEND</code> layers, and packs cutouts.</p>
+          <div class="card-num mono" style="color: var(--cyan-arc);">10 / 2D PLATE &amp; SELF-HEALING DXF</div>
+          <h3>~80% ESICUP Nesting &amp; Clean DXF Import</h3>
+          <p>Packs irregular parts at ~80% ESICUP yield (saving 3 to 5% steel on 48 &times; 96 sheets) with Matryoshka cutout and common-line nesting. Auto-heals micro-gaps and duplicate DXF entities on import.</p>
         </div>
         <div class="pill-list mono">
+          <span class="pill pill-cyan"><span class="pill-dot"></span>~80% ESICUP Yield</span>
+          <span class="pill pill-cyan"><span class="pill-dot"></span>Auto DXF Self-Healing</span>
           <span class="pill pill-cyan"><span class="pill-dot"></span>50-Shape 2D &amp; 3D Frames</span>
-          <span class="pill pill-cyan"><span class="pill-dot"></span>Matryoshka &amp; Common-Line</span>
         </div>
       </div>
 
@@ -3190,6 +3211,16 @@
       <div class="card" style="padding: 1.5rem;">
         <h3 style="font-size: 1.05rem; margin-bottom: 0.55rem;">What is the difference between the $199 Maker and $399 Pro Shop licenses?</h3>
         <p style="font-size: 0.9rem; color: var(--text-muted); margin: 0;">Maker ($199, 2 PCs) covers round pipe, square/rect HSS, flat-sheet cutting, Zero-Bevel copes, 2D tube wrapping, the 50-shape 2D library, and the 3D Tube Frame Designer. Pro Shop ($399, 3 PCs) adds 4-axis eccentric V-bevel weld prep, Angle/C-Channel/I-Beam cutting, recursive cutout and common-line nesting, dual scribe marking, unlimited multi-stick nesting, mandrel bender prep, headless MCP automation, and the Commercial Shop Business Suite (live quoting PDFs, CSV BOM matching, whole-BOM .zip export, and SHA-256 Shop Travelers).</p>
+      </div>
+
+      <div class="card" style="padding: 1.5rem;">
+        <h3 style="font-size: 1.05rem; margin-bottom: 0.55rem;">How efficient is RotaryCAM's 2D plate nester, and does it fix messy DXFs?</h3>
+        <p style="font-size: 0.9rem; color: var(--text-muted); margin: 0;">RotaryCAM hits ~80% utilization on ESICUP irregular nesting benchmarks (comparable to <code class="mono">jagua-rs</code>) and adds Matryoshka cutout nesting, common-line cuts, daisy-chain micro-bridges, and guillotine remnant crops. Saving 3 to 5% more steel on <code class="mono">48 &times; 96 in</code> sheets pays for the $399 Pro license fast. On import, automatic DXF self-healing closes micro-gaps, strips duplicate/overlapping entities, and cleans broken contours so you never bounce customer files back to AutoCAD or Fusion 360.</p>
+      </div>
+
+      <div class="card" style="padding: 1.5rem;">
+        <h3 style="font-size: 1.05rem; margin-bottom: 0.55rem;">Can I script RotaryCAM via REST API or run it on a local shop server?</h3>
+        <p style="font-size: 0.9rem; color: var(--text-muted); margin: 0;">Yes. RotaryCAM persists jobs locally for instant recall and exposes a local REST API alongside the offline <code class="mono">rotarycam-mcp</code> server. You can script batch nesting and quoting into shop ERP workflows, or run it on a local shop PC for multi-client browser access over your shop LAN with zero cloud dependency.</p>
       </div>
 
       <div class="card" style="padding: 1.5rem;">
