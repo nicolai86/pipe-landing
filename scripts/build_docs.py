@@ -484,49 +484,52 @@ TUTORIALS = [
         "footer_label": "Offline MCP & AI Automation",
         "breadcrumb_title": "Offline Model Context Protocol (MCP) & AI Automation",
         "meta_title": "Offline MCP Server & AI Automation | RotaryCAM Docs",
-        "meta_description": "Connect Claude Desktop, Cursor, or LM Studio to rotarycam-mcp over stdio for offline drive math, STEP inspection, zero-bevel copes, and G-code output.",
+        "meta_description": "Connect Claude Desktop, Cursor, or LM Studio to 51 offline rotarycam-mcp tools for Smart CAM, 1D/2D nesting, parametric CAD, Lua posts, and PDF quoting.",
         "hero_title_html": 'Offline Model Context Protocol (MCP) &amp; <span class="text-gradient-amber">AI Automation</span>',
-        "hero_subtitle_html": 'How to connect local AI coding assistants (Claude Desktop, Cursor, LM Studio) to RotaryCAM&rsquo;s 100% offline MCP stdio server (<code class="mono">rotarycam-mcp</code>), calculate drive kinematics with first-principles physics, inspect STEP CAD solids, apply dual-curve zero-bevel compensation, and emit shop-ready G-code without sending a single byte to the cloud.',
-        "steps_count": 8,
-        "steps_label": "8 Steps • Integration Guide",
+        "hero_subtitle_html": 'Connect local AI assistants (Claude Desktop, Cursor, VS Code, LM Studio) to all 51 offline <code class="mono">rotarycam-mcp</code> tools: compute drive math, import XML configs, review Smart CAM overrides (with live browser WebMCP parity), configure 1D/2D nesting and Sheet Indexing, build parametric parts and mandrel bend cards, edit Lua 5.4 posts and cut charts, and export Quote/Shop Traveler PDFs and whole-BOM <code class="mono">.zip</code> packets.',
+        "steps_count": 11,
+        "steps_label": "11 Steps • Integration Guide",
         "meta_pills": [
-            {"style": "cyan", "html": "<strong>100% Air-Gapped:</strong> Standard JSON-RPC 2.0 over Stdio"},
-            {"style": "", "html": "<strong>Supported Clients:</strong> Claude Desktop, Cursor, VS Code, LM Studio"},
+            {"style": "cyan", "html": "<strong>51 Offline Tools:</strong> 3 Prompts &bull; 3 References &bull; Zero Cloud"},
+            {"style": "", "html": "<strong>Supported Clients:</strong> Claude Desktop, Cursor, VS Code, LM Studio, Browser WebMCP"},
         ],
         "toc": [
             {"id": "step-1", "badge": "01", "label": "Locate Binary &amp; Activate License"},
             {"id": "step-2", "badge": "02", "label": "Configure Claude Desktop"},
             {"id": "step-3", "badge": "03", "label": "Configure Cursor &amp; VS Code"},
             {"id": "step-4", "badge": "04", "label": "Air-Gapped Setup with Open LLMs"},
-            {"id": "step-5", "badge": "05", "label": "First-Principles Drive Math"},
-            {"id": "step-6", "badge": "06", "label": "Headless STEP CAD Analysis"},
-            {"id": "step-7", "badge": "07", "label": "Dual-Curve Zero-Bevel Compensation"},
-            {"id": "step-8", "badge": "08", "label": "Generate G-Code &amp; 3D Visual Handoff"},
+            {"id": "step-5", "badge": "05", "label": "Drive Math &amp; Saved Machines"},
+            {"id": "step-6", "badge": "06", "label": "Inspect &amp; Edit CAD Jobs"},
+            {"id": "step-7", "badge": "07", "label": "Smart CAM Review &amp; WebMCP"},
+            {"id": "step-8", "badge": "08", "label": "1D/2D Nesting, Indexing &amp; G-Code"},
+            {"id": "step-9", "badge": "09", "label": "Parametric Parts, Overlays &amp; Bends"},
+            {"id": "step-10", "badge": "10", "label": "Lua Posts, XML &amp; Cut Charts"},
+            {"id": "step-11", "badge": "11", "label": "BOMs, Quotes &amp; Shop Packets"},
         ],
         "pagination_title": "Offline MCP & AI Automation",
-        "pagination_desc": "Connect local AI assistants, run drive math, analyze CAD & emit production G-code",
+        "pagination_desc": "Run 51 offline CAM, Smart CAM, nesting, Lua post, and quoting tools from your local AI assistant",
         "hub_thumb": None,
         "hub_custom_thumb_html": """<div class="docs-hub-code-preview">
               <div>
-                <div class="code-line-muted"># rotarycam-mcp stdio (JSON-RPC 2.0)</div>
-                <div class="code-line-amber">Claude Desktop / Cursor / LM Studio</div>
-                <div class="code-line-cyan">→ analyze_step(path="rollcage.step")</div>
+                <div class="code-line-muted"># rotarycam-mcp (51 offline tools)</div>
+                <div class="code-line-amber">→ analyze_step("rollcage.step")</div>
+                <div class="code-line-cyan">→ get_smart_cam_plan(mode="pack")</div>
               </div>
               <div>
-                <div class="code-line-emerald">→ apply_zero_bevel(intensity=60.0)</div>
-                <div>→ generate_gcode(mode="auto")</div>
-                <div class="code-line-amber">→ open_in_rotarycam() → WebGL 3D</div>
+                <div class="code-line-emerald">→ configure_pack(sheet_index_enabled=true)</div>
+                <div>→ generate_gcode(mode="pack")</div>
+                <div class="code-line-amber">→ export_batch_zip("job-402.zip")</div>
               </div>
             </div>""",
         "hub_title": "Offline MCP &amp; AI Automation",
-        "hub_desc": "Connect Claude Desktop, Cursor, or LM Studio to RotaryCAM's 100% offline `rotarycam-mcp` stdio server. Calculate drive kinematics from pitch and gear ratios, inspect STEP files, apply zero-bevel copes, and generate G-code air-gapped.",
+        "hub_desc": "Connect Claude Desktop, Cursor, or LM Studio to all 51 offline `rotarycam-mcp` tools. Review Smart CAM overrides (with live browser WebMCP status), run 1D/2D nesting and Sheet Indexing, build parametric parts and mandrel LRA cards, edit Lua 5.4 posts, and export Quote/Shop Traveler PDFs.",
         "hub_topics": [
-            "100% offline stdio server for macOS, Linux, and Windows",
-            "First-principles drive math (rack-and-pinion, ballscrew, rotary)",
-            "STEP CAD feature extraction &amp; dual-curve zero-bevel compensation",
-            "Headless G-code generation &amp; interactive 3D WebGL handoff",
+            "51 offline stdio tools for macOS, Linux, and Windows",
+            "Smart CAM review, raw-CAD revert, and browser WebMCP parity",
+            "1D/2D nesting, Sheet Indexing, parametric parts &amp; mandrel bender dies",
+            "Lua 5.4 posts, CSV cut charts, BOM quotes, Traveler PDFs &amp; `.zip` packets",
         ],
-        "hub_cta_right": "8-Step Technical Reference",
+        "hub_cta_right": "11-Step Technical Reference",
         "has_lightbox": False,
     },
     {

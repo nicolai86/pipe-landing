@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Offline MCP Server & AI Automation | RotaryCAM Docs</title>
-  <meta name="description" content="Connect Claude Desktop, Cursor, or LM Studio to rotarycam-mcp over stdio for offline drive math, STEP inspection, zero-bevel copes, and G-code output." />
+  <meta name="description" content="Connect Claude Desktop, Cursor, or LM Studio to 51 offline rotarycam-mcp tools for Smart CAM, 1D/2D nesting, parametric CAD, Lua posts, and PDF quoting." />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
   <link rel="canonical" href="https://rotarycam.app/docs/mcp-offline-workflows.html" />
 
@@ -13,14 +13,14 @@
   <meta property="og:url" content="https://rotarycam.app/docs/mcp-offline-workflows.html" />
   <meta property="og:site_name" content="RotaryCAM" />
   <meta property="og:title" content="Offline MCP Server & AI Automation | RotaryCAM Docs" />
-  <meta property="og:description" content="Connect Claude Desktop, Cursor, or LM Studio to rotarycam-mcp over stdio for offline drive math, STEP inspection, zero-bevel copes, and G-code output." />
+  <meta property="og:description" content="Connect Claude Desktop, Cursor, or LM Studio to 51 offline rotarycam-mcp tools for Smart CAM, 1D/2D nesting, parametric CAD, Lua posts, and PDF quoting." />
   <meta property="og:image" content="https://rotarycam.app/assets/og-cad-inspection.jpg" />
   <meta property="og:image:alt" content="RotaryCAM 3D CAD Tube Inspection and Feature Extraction" />
 
   <!-- Twitter / X -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Offline MCP Server & AI Automation | RotaryCAM Docs" />
-  <meta name="twitter:description" content="Connect Claude Desktop, Cursor, or LM Studio to rotarycam-mcp over stdio for offline drive math, STEP inspection, zero-bevel copes, and G-code output." />
+  <meta name="twitter:description" content="Connect Claude Desktop, Cursor, or LM Studio to 51 offline rotarycam-mcp tools for Smart CAM, 1D/2D nesting, parametric CAD, Lua posts, and PDF quoting." />
   <meta name="twitter:image" content="https://rotarycam.app/assets/og-cad-inspection.jpg" />
 
   <!-- Favicon -->
@@ -61,7 +61,7 @@
     "@context": "https://schema.org",
     "@type": "TechArticle",
     "headline": "Offline Model Context Protocol (MCP) \u0026 AI Automation",
-    "description": "Connect Claude Desktop, Cursor, or LM Studio to rotarycam-mcp over stdio for offline drive math, STEP inspection, zero-bevel copes, and G-code output.",
+    "description": "Connect Claude Desktop, Cursor, or LM Studio to 51 offline rotarycam-mcp tools for Smart CAM, 1D/2D nesting, parametric CAD, Lua posts, and PDF quoting.",
     "image": "https://rotarycam.app/assets/og-cad-inspection.jpg",
     "url": "https://rotarycam.app/docs/mcp-offline-workflows.html",
     "mainEntityOfPage": {
@@ -269,7 +269,7 @@
                 <span class="nav-dropdown-num">09</span>
                 <span class="nav-dropdown-content">
                   <span class="nav-dropdown-title">Offline MCP & AI Automation</span>
-                  <span class="nav-dropdown-sub">8 Steps • Integration Guide</span>
+                  <span class="nav-dropdown-sub">11 Steps • Integration Guide</span>
                 </span>
                 
                 <span class="nav-dropdown-dot" title="Current Guide"></span>
@@ -566,15 +566,15 @@
 
         <h1 class="docs-title">09. Offline Model Context Protocol (MCP) &amp; <span class="text-gradient-amber">AI Automation</span></h1>
         <p class="docs-subtitle">
-          How to connect local AI coding assistants (Claude Desktop, Cursor, LM Studio) to RotaryCAM&rsquo;s 100% offline MCP stdio server (<code class="mono">rotarycam-mcp</code>), calculate drive kinematics with first-principles physics, inspect STEP CAD solids, apply dual-curve zero-bevel compensation, and emit shop-ready G-code without sending a single byte to the cloud.
+          Connect local AI assistants (Claude Desktop, Cursor, VS Code, LM Studio) to all 51 offline <code class="mono">rotarycam-mcp</code> tools: compute drive math, import XML configs, review Smart CAM overrides (with live browser WebMCP parity), configure 1D/2D nesting and Sheet Indexing, build parametric parts and mandrel bend cards, edit Lua 5.4 posts and cut charts, and export Quote/Shop Traveler PDFs and whole-BOM <code class="mono">.zip</code> packets.
         </p>
 
         <div class="docs-meta-bar">
-          <span class="docs-meta-pill amber"><strong>TUTORIAL 09 OF 19</strong> • 8 Steps • Integration Guide</span>
+          <span class="docs-meta-pill amber"><strong>TUTORIAL 09 OF 19</strong> • 11 Steps • Integration Guide</span>
           
-          <span class="docs-meta-pill cyan"><strong>100% Air-Gapped:</strong> Standard JSON-RPC 2.0 over Stdio</span>
+          <span class="docs-meta-pill cyan"><strong>51 Offline Tools:</strong> 3 Prompts &bull; 3 References &bull; Zero Cloud</span>
           
-          <span class="docs-meta-pill"><strong>Supported Clients:</strong> Claude Desktop, Cursor, VS Code, LM Studio</span>
+          <span class="docs-meta-pill"><strong>Supported Clients:</strong> Claude Desktop, Cursor, VS Code, LM Studio, Browser WebMCP</span>
           
         </div>
       </div>
@@ -745,13 +745,19 @@
             
             <li><a href="#step-4"><span class="docs-toc-step">04</span> Air-Gapped Setup with Open LLMs</a></li>
             
-            <li><a href="#step-5"><span class="docs-toc-step">05</span> First-Principles Drive Math</a></li>
+            <li><a href="#step-5"><span class="docs-toc-step">05</span> Drive Math &amp; Saved Machines</a></li>
             
-            <li><a href="#step-6"><span class="docs-toc-step">06</span> Headless STEP CAD Analysis</a></li>
+            <li><a href="#step-6"><span class="docs-toc-step">06</span> Inspect &amp; Edit CAD Jobs</a></li>
             
-            <li><a href="#step-7"><span class="docs-toc-step">07</span> Dual-Curve Zero-Bevel Compensation</a></li>
+            <li><a href="#step-7"><span class="docs-toc-step">07</span> Smart CAM Review &amp; WebMCP</a></li>
             
-            <li><a href="#step-8"><span class="docs-toc-step">08</span> Generate G-Code &amp; 3D Visual Handoff</a></li>
+            <li><a href="#step-8"><span class="docs-toc-step">08</span> 1D/2D Nesting, Indexing &amp; G-Code</a></li>
+            
+            <li><a href="#step-9"><span class="docs-toc-step">09</span> Parametric Parts, Overlays &amp; Bends</a></li>
+            
+            <li><a href="#step-10"><span class="docs-toc-step">10</span> Lua Posts, XML &amp; Cut Charts</a></li>
+            
+            <li><a href="#step-11"><span class="docs-toc-step">11</span> BOMs, Quotes &amp; Shop Packets</a></li>
             
           </ul>
         </div>
@@ -762,26 +768,26 @@
 
         <!-- Intro Card -->
         <div class="doc-intro-card">
-          <h2>Run 4-Axis Plasma CAM Offline From Your Own AI Assistant</h2>
+          <h2>Run Full Plasma CAM &amp; Shop Quoting Offline From Your AI Assistant</h2>
           <p>
-            Keep customer STEP files and defense weldments off cloud servers, and keep cutting even when shop internet goes down.
+            Keep customer STEP files and defense weldments off cloud servers, and keep cutting when shop internet drops.
           </p>
           <p style="margin-top: 0.75rem;">
-            Hook Claude Desktop, Cursor, VS Code, or LM Studio straight to <code class="mono">rotarycam-mcp</code>, a local stdio <strong>Model Context Protocol (MCP)</strong> server on macOS, Linux, or Windows. You get 19 offline shop tools:
+            Hook Claude Desktop, Cursor, VS Code, or LM Studio straight to <code class="mono">rotarycam-mcp</code>, a local stdio <strong>Model Context Protocol (MCP)</strong> server on macOS, Linux, or Windows. You get 51 offline shop tools, 3 guided workflows, and 3 hardware/post references:
           </p>
 
           <ul class="doc-bullet-list" style="margin-top: 0.85rem;">
-            <li><strong>Drive math:</strong> Compute exact axis limits with <code class="mono">rack_pinion_travel</code>, <code class="mono">lead_screw_travel</code>, and <code class="mono">rotary_travel</code>.</li>
-            <li><strong>STEP inspection:</strong> Run <code class="mono">analyze_step</code> on round pipe, HSS, angle, and channel (<code class="mono">STARTCUT</code>, <code class="mono">ENDCUT</code>, holes, notches).</li>
-            <li><strong>Zero-bevel copes:</strong> Apply <code class="mono">apply_zero_bevel</code> for tight saddle weld fit-up.</li>
-            <li><strong>G-code &amp; stick nesting:</strong> Run <code class="mono">generate_gcode</code> for 4D velocity scaling and <code class="mono">M62/M63 P1</code> torch sync.</li>
-            <li><strong>3D preview:</strong> Call <code class="mono">open_in_rotarycam</code> to inspect your cut path in your browser before striking an arc.</li>
+            <li><strong>Drive math &amp; XML import:</strong> Compute axis limits (<code class="mono">rack_pinion_travel</code>, <code class="mono">lead_screw_travel</code>, <code class="mono">rotary_travel</code>) or import Mach3, SimCNC, and FlashCut XML configs (<code class="mono">import_machine_xml</code>).</li>
+            <li><strong>CAD inspection &amp; Smart CAM review:</strong> Analyze STEP, DXF, SVG, or ZIP files (<code class="mono">analyze_step</code>), review weld/flap-disc notes and interference alerts (<code class="mono">get_smart_cam_plan</code>), update shop inputs, or revert single features to raw CAD while keeping cut safety active.</li>
+            <li><strong>1D/2D nesting &amp; multi-stick G-code:</strong> Configure 1D sticks, 2D sheets, Sheet Indexing tiles, Remnant Guillotine Crops, Chain/Bridge, and Common-Line cuts (<code class="mono">configure_pack</code>, <code class="mono">generate_gcode</code>) with native controller extensions (<code class="mono">.ngc</code>, <code class="mono">.tap</code>, <code class="mono">.nc</code>, <code class="mono">.fgc</code>, <code class="mono">.cnc</code>, <code class="mono">.txt</code>).</li>
+            <li><strong>No-CAD parts, tube wraps &amp; mandrel bends:</strong> Build 2D shapes, 3D joints, and tube frames (<code class="mono">generate_parametric</code>), wrap DXF/SVG art onto tubes (<code class="mono">wrap_tube_overlay</code>), and manage mandrel dies and LRA/YBC bend cards (<code class="mono">configure_bend_mode</code>).</li>
+            <li><strong>Lua 5.4 posts, cut charts &amp; Shop Suite PDFs:</strong> Edit custom Lua posts (<code class="mono">validate_post_processor</code>), import/export CSV cut charts (<code class="mono">import_cut_charts_csv</code>), reconcile BOMs (<code class="mono">reconcile_bom_csv</code>), and export Quote PDFs, Vector Shop Travelers, and whole-BOM <code class="mono">.zip</code> packets.</li>
           </ul>
 
           <div class="doc-intro-grid">
             <div class="doc-intro-stat">
-              <span class="label">Transport Protocol</span>
-              <span class="value">Standard JSON-RPC 2.0 over Stdio</span>
+              <span class="label">Offline Server Scope</span>
+              <span class="value">51 Tools • 3 Workflows • 3 References</span>
             </div>
             <div class="doc-intro-stat">
               <span class="label">Cloud Dependency</span>
@@ -789,7 +795,7 @@
             </div>
             <div class="doc-intro-stat">
               <span class="label">Supported Clients</span>
-              <span class="value">Claude Desktop, Cursor, VS Code, LM Studio</span>
+              <span class="value">Claude Desktop, Cursor, VS Code, LM Studio, Browser WebMCP</span>
             </div>
           </div>
         </div>
@@ -818,7 +824,7 @@
                 </ul>
               </li>
               <li>
-                <strong>Offline License Activation:</strong> Drop your signed <code class="mono">rotarycam.lic</code> file in the <em>same folder</em> as <code class="mono">rotarycam-mcp</code>. The server checks your offline license key locally at startup and unlocks zero-bevel compensation, multi-stick nesting, and custom machine profiles with zero internet access.
+                <strong>Offline License Activation:</strong> Drop your signed <code class="mono">rotarycam.lic</code> file in the <em>same folder</em> as <code class="mono">rotarycam-mcp</code> (or call <code class="mono">get_license_info</code> to check status). Your key unlocks Pro Shop features locally with zero internet access: Smart CAM, advanced 1D/2D nesting, Open Profiles, Mandrel Bender LRA cards, and Commercial Shop Suite exports.
               </li>
             </ul>
 
@@ -870,7 +876,7 @@ $ ./rotarycam-mcp -license ./rotarycam.lic</code></pre>
             </div>
 
             <p style="margin-top: 0.75rem;">
-              Restart Claude Desktop. Check for the hammer (<span class="mono">🔨</span>) icon in the chat box to verify all 19 tools loaded.
+              Restart Claude Desktop. Check for the hammer (<span class="mono">🔨</span>) icon in the chat box to verify all 51 tools loaded.
             </p>
           </div>
         </article>
@@ -987,7 +993,7 @@ $ ./rotarycam-mcp -license ./rotarycam.lic</code></pre>
             </div>
 
             <p style="margin-top: 0.75rem;">
-              You get matching drive-math tools for ballscrews (<code class="mono">lead_screw_travel</code>), rotary chucks (<code class="mono">rotary_travel</code>), and S-curve jerk ramps (<code class="mono">axis_jerk_from_ramp</code>).
+              You get matching drive-math tools for ballscrews (<code class="mono">lead_screw_travel</code>), rotary chucks (<code class="mono">rotary_travel</code>), acceleration (<code class="mono">axis_max_acceleration</code>), and S-curve jerk ramps (<code class="mono">axis_jerk_from_ramp</code>), plus <code class="mono">list_machines</code>, <code class="mono">get_machine</code>, <code class="mono">create_machine</code>, <code class="mono">update_machine</code>, and <code class="mono">set_default_machine</code> to save your shop profile.
             </p>
           </div>
         </article>
@@ -998,19 +1004,19 @@ $ ./rotarycam-mcp -license ./rotarycam.lic</code></pre>
         <article class="doc-step-card" id="step-6">
           <div class="doc-step-header">
             <span class="doc-step-badge">Step 06</span>
-            <h2 class="doc-step-title">Inspect 3D STEP Assemblies Locally (<code class="mono">analyze_step</code>)</h2>
+            <h2 class="doc-step-title">Inspect &amp; Edit CAD Jobs Locally (<code class="mono">analyze_step</code>, <code class="mono">batch_update_features</code> &amp; <code class="mono">scale_part</code>)</h2>
           </div>
 
           <div class="doc-step-body">
             <p>
-              Point your assistant to any 3D STEP file on disk. It reads every tube body, measures wall thickness and OD, and tags each cut feature:
+              Point your assistant to any <code class="mono">.step</code>, <code class="mono">.stp</code>, <code class="mono">.dxf</code>, <code class="mono">.svg</code>, or <code class="mono">.zip</code> file on disk. It reads every tube or flat plate, measures wall thickness and OD, and tags each cut feature.
             </p>
 
             <div class="doc-code-block">
               <div class="doc-code-bar">
                 <span class="doc-code-title"><span class="dot"></span> Example: analyze_step Tool Call</span>
               </div>
-              <pre><code>// Assistant calls analyze_step:
+              <pre><code>// Assistant calls analyze_step (works on STEP, DXF, SVG, or ZIP):
 {
   "path": "/Users/operator/Desktop/rollcage-main-hoop.step"
 }
@@ -1033,9 +1039,11 @@ $ ./rotarycam-mcp -license ./rotarycam.lic</code></pre>
 }</code></pre>
             </div>
 
-            <p style="margin-top: 0.75rem;">
-              Any angled saddle joint or tube cope is flagged with <code class="mono">is_cope_or_fishmouth: true</code> so you know right away where zero-bevel prep applies.
-            </p>
+            <ul class="doc-bullet-list" style="margin-top: 0.85rem;">
+              <li><strong>Recall &amp; inspect jobs:</strong> List recent models with <code class="mono">list_recent_sessions</code> and inspect full solid/feature status with <code class="mono">get_process</code>.</li>
+              <li><strong>Edit single or batch features:</strong> Update lead-ins, holding tabs, corner loops, scribe mode, or open-path kerf across one feature (<code class="mono">update_feature</code>) or a selection (<code class="mono">batch_update_features</code>), or override detected stock profiles (<code class="mono">update_profile</code>).</li>
+              <li><strong>Fix drawing scale &amp; cut settings:</strong> Scale inch/metric DXF/SVG mix-ups (<code class="mono">scale_part</code> with <code class="mono">25.4</code> or <code class="mono">0.03937</code>), adjust kerf or tip-up avoidance (<code class="mono">update_session_settings</code>), and manage saved defaults (<code class="mono">get_user_preferences</code>, <code class="mono">update_user_preferences</code>).</li>
+            </ul>
           </div>
         </article>
 
@@ -1045,52 +1053,48 @@ $ ./rotarycam-mcp -license ./rotarycam.lic</code></pre>
         <article class="doc-step-card" id="step-7">
           <div class="doc-step-header">
             <span class="doc-step-badge">Step 07</span>
-            <h2 class="doc-step-title">Apply Zero-Bevel Saddle Compensation (<code class="mono">apply_zero_bevel</code>)</h2>
+            <h2 class="doc-step-title">Review Smart CAM Recommendations &amp; Browser WebMCP Parity</h2>
           </div>
 
           <div class="doc-step-body">
             <p>
-              When your perpendicular plasma torch cuts an angled fishmouth on round pipe, the back wall tilts inward and leaves a weld gap. Run zero-bevel compensation to shift your cut path to the inner-wall curve for tight TIG or MIG fit-up:
+              Before cutting steel, inspect Smart CAM recommendations in Preview Only (<code class="mono">advisoryOnly</code>) or Auto (<code class="mono">active</code>) mode. Check weld root gaps, flap-disc heel grind notes (<code class="mono">&gt; 0.1 mm</code>), and assembly interference alerts, then dial in your real shop inputs or revert single features to raw CAD without losing cut safety.
             </p>
 
             <div class="doc-code-block">
               <div class="doc-code-bar">
-                <span class="doc-code-title"><span class="dot"></span> Example: apply_zero_bevel Tool Call</span>
+                <span class="doc-code-title"><span class="dot"></span> Example: Smart CAM Review, Shop Inputs &amp; Raw-CAD Revert</span>
               </div>
-              <pre><code>// Assistant calls apply_zero_bevel:
-{
+              <pre><code>// 1. Update shop inputs &amp; inspect Smart CAM plan:
+update_smart_cam_settings({
   "process_id": "1B8C4779-9924-43AD-B636-7E1B4B829DEA",
-  "intensity": 60.0,
-  "fade_angle": 90.0,
-  "side_gap": 0.5
-}
+  "execution_mode": "advisoryOnly",
+  "weld_intent": "tightFusionTIGThinMIG",
+  "gas_mix": "air",
+  "measured_wall_thickness_override_mm": 3.05,
+  "erw_seam_angle_deg": 90.0,
+  "cosmetic_show_faces": [0]
+})
 
-// Tool output:
-{
+// 2. Inspect warnings, flap-disc notes &amp; joint interference alerts:
+get_smart_cam_plan({
   "process_id": "1B8C4779-9924-43AD-B636-7E1B4B829DEA",
-  "intensity": 60.0,
-  "applied_count": 1,
-  "skipped_count": 1,
-  "features": [
-    {
-      "feature_id": "feat_02",
-      "feature_type": "endCut",
-      "action": "applied",
-      "reason": "Round stock cope/fishmouth cut compensated at 60.0% intensity"
-    },
-    {
-      "feature_id": "feat_01",
-      "feature_type": "startCut",
-      "action": "skipped",
-      "reason": "Straight 90 deg cut (not a cope or saddle fishmouth)"
-    }
-  ]
-}</code></pre>
+  "mode": "pack",
+  "stick_index": 0
+})
+
+// 3. Confirm a suggestion OR revert one feature to raw CAD (keeps THC/chuck safety on):
+override_smart_cam_feature({
+  "process_id": "1B8C4779-9924-43AD-B636-7E1B4B829DEA",
+  "feature_id": "feat_02",
+  "revert_to_raw_cad": true
+})</code></pre>
             </div>
 
-            <p style="margin-top: 0.75rem;">
-              Straight 90° cuts are skipped automatically, so compensation only shifts true cope and saddle joints.
-            </p>
+            <ul class="doc-bullet-list" style="margin-top: 0.85rem;">
+              <li><strong>Manual Zero-Bevel option:</strong> For round-tube saddle joints outside Smart CAM, you can still call <code class="mono">apply_zero_bevel</code> directly with your intensity, fade angle, and root side gap.</li>
+              <li><strong>WebMCP browser status parity:</strong> When inspecting a job in Chrome with experimental WebMCP enabled, <code class="mono">rotarycam_get_session_state</code> returns a compact <code class="mono">smart_cam</code> summary right from the live page: active mode, warning and blocked counts, flip-and-rechuck flag, top shop messages, and estimated cut/rapid times.</li>
+            </ul>
           </div>
         </article>
 
@@ -1100,48 +1104,135 @@ $ ./rotarycam-mcp -license ./rotarycam.lic</code></pre>
         <article class="doc-step-card" id="step-8">
           <div class="doc-step-header">
             <span class="doc-step-badge">Step 08</span>
-            <h2 class="doc-step-title">Generate G-Code &amp; Inspect in 3D (<code class="mono">generate_gcode</code> &amp; <code class="mono">open_in_rotarycam</code>)</h2>
+            <h2 class="doc-step-title">Nest 1D Sticks &amp; 2D Sheets, Index Plate &amp; Export G-Code</h2>
           </div>
 
           <div class="doc-step-body">
             <p>
-              Once your cuts and bevel settings look right, write your <code class="mono">.nc</code> stick program to disk and pop open the 3D preview:
+              Inspect and configure full 1D tube stick or 2D flat-sheet nesting with <code class="mono">get_pack</code> and <code class="mono">configure_pack</code>, then write ready-to-cut files in your controller's native extension (<code class="mono">.ngc</code>, <code class="mono">.tap</code>, <code class="mono">.nc</code>, <code class="mono">.fgc</code>, <code class="mono">.cnc</code>, <code class="mono">.txt</code>) and open the 3D simulator.
             </p>
 
             <div class="doc-code-block">
               <div class="doc-code-bar">
-                <span class="doc-code-title"><span class="dot"></span> Generating G-Code &amp; Browser Handoff</span>
+                <span class="doc-code-title"><span class="dot"></span> Nesting, Sheet Indexing &amp; Multi-Stick G-Code Export</span>
               </div>
-              <pre><code>// 1. Assistant calls generate_gcode:
-{
+              <pre><code>// 1. Configure 2D flat-sheet pack (or oversized Sheet Indexing tiles):
+configure_pack({
   "process_id": "1B8C4779-9924-43AD-B636-7E1B4B829DEA",
-  "mode": "auto"
-}
+  "sheet_length_mm": 2438.4,
+  "sheet_width_mm": 1219.2,
+  "part_spacing": 6.0,
+  "enable_common_line_sever": true,
+  "guillotine_crop_mode": "remnant_pocket",
+  "chain_bridge_mode": "chain",
+  "sheet_index_enabled": true,
+  "sheet_index_axis": "both",
+  "sheet_index_reg_mode": "dimple"
+})
 
-// Output:
-{
-  "status": "success",
-  "files_written": [
-    {
-      "path": "/Users/operator/Desktop/pack_Profile_HSS_Round_OD44.5_stick1.nc",
-      "line_count": 1562,
-      "pieces_in_group": 2,
-      "total_sticks": 1
-    }
-  ]
-}
+// 2. Generate all sticks or sheets (auto-names controller extension):
+generate_gcode({
+  "process_id": "1B8C4779-9924-43AD-B636-7E1B4B829DEA",
+  "mode": "pack",
+  "output_path": "/Users/operator/Desktop/shop-cut-files/"
+})
 
-// 2. Assistant calls open_in_rotarycam:
-{
+// 3. Pop open the 3D simulator in your browser:
+open_in_rotarycam({
   "process_id": "1B8C4779-9924-43AD-B636-7E1B4B829DEA"
-}
-
-// Tool output:
-"Opened session 1B8C4779-9924-43AD-B636-7E1B4B829DEA in RotaryCAM viewport at: http://localhost:3000/process/1B8C4779-9924-43AD-B636-7E1B4B829DEA"</code></pre>
+})</code></pre>
             </div>
 
             <p style="margin-top: 0.75rem;">
-              Your browser opens the 3D viewport right away so you can check your kerf offset, pierce points, and 4-axis motion path. Before you strike an arc, do a quick dry run to confirm chuck clearance, torch retract height, and IHS/THC settings on your table.
+              Check <code class="mono">get_pack</code> anytime to inspect usable remnant rectangles, guillotine crop lines, chain/bridge links, and chuck keep-out warnings before running <code class="mono">generate_gcode</code>.
+            </p>
+          </div>
+        </article>
+
+        <!-- ==================================================================
+             STEP 9
+             ================================================================== -->
+        <article class="doc-step-card" id="step-9">
+          <div class="doc-step-header">
+            <span class="doc-step-badge">Step 09</span>
+            <h2 class="doc-step-title">Generate No-CAD Parts, Wrap Tube Art &amp; Prep Mandrel Bends</h2>
+          </div>
+
+          <div class="doc-step-body">
+            <p>
+              Build shop parts without opening external CAD, wrap DXF/SVG artwork or labels onto loaded tubes, and switch bent tubes to calibrated mandrel bender LRA/YBC cards.
+            </p>
+
+            <ul class="doc-bullet-list">
+              <li><strong>No-CAD Parametric Parts &amp; Tube Frames (<code class="mono">generate_parametric</code>):</strong> Generate any of the 50 built-in 2D flat-plate shapes (flanges, gussets, shock tabs, wrenches, screens), 3D parametric tube joints (miter, saddle cope, slotted end, bolt holes), or full 3D tube frames straight into a CAM session or exported <code class="mono">.dxf</code>/<code class="mono">.step</code>/<code class="mono">.zip</code> file.</li>
+              <li><strong>Tube Surface Overlays (<code class="mono">wrap_tube_overlay</code> &amp; <code class="mono">remove_tube_overlay</code>):</strong> Wrap 2D <code class="mono">.dxf</code> or <code class="mono">.svg</code> cutouts, logos, or single-stroke text onto round pipe and rectangular HSS with axial offset, rotary clock angle, 1:1 or wrap-to-circumference scaling, and Cut, Scribe, or Plasma Mark mode.</li>
+              <li><strong>Mandrel Bender Dies &amp; LRA/YBC Cards (<code class="mono">list_bender_dies</code>, <code class="mono">manage_bender_die</code>, <code class="mono">configure_bend_mode</code>):</strong> Create and calibrate rotary-draw dies (CLR, elongation factor, springback, clamp grip, mandrel/wiper/PDA tooling), suppress plasma relief notches on bent tubes, scribe <code class="mono">B1</code>/<code class="mono">B2</code> tangent witness marks, and generate LRA/YBC shop bend cards.</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- ==================================================================
+             STEP 10
+             ================================================================== -->
+        <article class="doc-step-card" id="step-10">
+          <div class="doc-step-header">
+            <span class="doc-step-badge">Step 10</span>
+            <h2 class="doc-step-title">Edit Lua 5.4 Post-Processors, Import XML &amp; Manage Cut Charts</h2>
+          </div>
+
+          <div class="doc-step-body">
+            <p>
+              Inspect or customize post-processors, pull kinematics from existing controller setups, and keep your shop's plasma cut charts in sync via CSV.
+            </p>
+
+            <ul class="doc-bullet-list">
+              <li><strong>Lua 5.4 Post-Processor Suite (<code class="mono">list_post_processors</code>, <code class="mono">get_post_processor</code>, <code class="mono">validate_post_processor</code>, <code class="mono">save_post_processor</code>, <code class="mono">delete_post_processor</code>):</strong> Inspect built-in or custom posts, run live syntax and G-code safety validation before saving, and query the <code class="mono">rotarycam://post-processors/api</code> reference for hook fields.</li>
+              <li><strong>One-Shot Controller XML Import (<code class="mono">import_machine_xml</code>):</strong> Parse ArtSoft Mach3 (<code class="mono">.xml</code>), CSLab SimCNC 3.6 (<code class="mono">config.xml</code>), or FlashCut (<code class="mono">.xml</code>) files to extract axis limits, units, and torch wiring warnings automatically.</li>
+              <li><strong>Unit-Aware Cut Charts &amp; CSV Sync (<code class="mono">list_cut_charts</code>, <code class="mono">import_cut_charts_csv</code>, <code class="mono">export_cut_charts_csv</code>):</strong> Filter the 1,025 built-in presets by torch family, material, amperage, or wall thickness, and import or export Metric or Imperial CSV tables without overwriting factory entries.</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- ==================================================================
+             STEP 11
+             ================================================================== -->
+        <article class="doc-step-card" id="step-11">
+          <div class="doc-step-header">
+            <span class="doc-step-badge">Step 11</span>
+            <h2 class="doc-step-title">Reconcile CSV BOMs, Quote Jobs &amp; Export Shop Packets Offline</h2>
+          </div>
+
+          <div class="doc-step-body">
+            <p>
+              Turn cut stats and shop CSV bills of materials into customer quotes, operator travelers, and ready-to-cut multi-profile archives right from your terminal or assistant.
+            </p>
+
+            <div class="doc-code-block">
+              <div class="doc-code-bar">
+                <span class="doc-code-title"><span class="dot"></span> Commercial Shop Suite Offline Export</span>
+              </div>
+              <pre><code>// 1. Reconcile a shop CSV BOM against loaded CAD solids &amp; apply pack quantities:
+reconcile_bom_csv({
+  "process_id": "1B8C4779-9924-43AD-B636-7E1B4B829DEA",
+  "path": "/Users/operator/Desktop/job-402-bom.csv",
+  "apply_to_pack": true
+})
+
+// 2. Price the job using saved shop rate cards (list_shop_rate_cards):
+calculate_job_quote({
+  "process_id": "1B8C4779-9924-43AD-B636-7E1B4B829DEA",
+  "customer_name": "Summit Steel Fab",
+  "credit_reusable_remnants": true
+})
+
+// 3. Export Customer Quote PDF, Vector Shop Traveler PDF &amp; Whole-BOM .zip packet:
+export_quote_pdf({ "process_id": "...", "variant": "customer", "output_path": "./quote.pdf" })
+export_shop_traveler_pdf({ "process_id": "...", "output_path": "./00_SHOP_TRAVELER.pdf" })
+export_batch_zip({ "process_id": "...", "include_traveler_pdf": true, "output_path": "./job-402.zip" })</code></pre>
+            </div>
+
+            <p style="margin-top: 0.75rem;">
+              Always inspect your 3D cut paths in the browser or do a quick dry run on the table before striking an arc to confirm chuck clearance, torch retract height, and IHS/THC settings.
             </p>
           </div>
         </article>

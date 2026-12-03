@@ -1060,11 +1060,11 @@
         </svg>
         Public Roadmap
       </a>
-      <a href="#v0.9.5" class="jump-pill">
+      <a href="#v0.9.6" class="jump-pill">
         <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
         </svg>
-        Release History (v0.9.5)
+        Release History (v0.9.6)
       </a>
     </div>
 
@@ -1329,10 +1329,10 @@
               <span class="release-date">Week of November 30, 2026</span>
               <span class="release-version-pill">v0.9.6 &bull; LATEST</span>
             </div>
-            <span class="mono" style="font-size: 0.78rem; color: var(--text-dim);">Fabrication-Aware Smart CAM &bull; Commercial Shop Suite &bull; Vector Shop Travelers &bull; CSV BOM &amp; Quoting</span>
+            <span class="mono" style="font-size: 0.78rem; color: var(--text-dim);">Fabrication-Aware Smart CAM &bull; Commercial Shop Suite &bull; Vector Shop Travelers &bull; 51-Tool Offline MCP Sync</span>
           </div>
           <p class="release-summary">
-            Dial in weld-ready cuts with Fabrication-Aware Smart CAM, tag and search recent jobs, reconcile CSV bills of materials, print vector Shop Travelers, and batch-export multi-profile assemblies into one .zip file.
+            Dial in weld-ready cuts with Fabrication-Aware Smart CAM, tag and search recent jobs, reconcile CSV bills of materials, print vector Shop Travelers, batch-export multi-profile assemblies into one .zip file, and run all 51 shop tools offline via rotarycam-mcp.
           </p>
           <ul class="change-list">
             <li class="change-item">
@@ -1357,6 +1357,19 @@
               <span class="badge-tag badge-new">NEW</span>
               <div class="change-content">
                 <strong>CSV BOM Import &amp; Customer/Internal Quote PDFs:</strong> Import shop CSV bills of materials with automatic gauge normalization and 3-tier solid matching, calculate live job costs with editable shop rate cards (<code>$/kg</code> or <code>$/lb</code>) and custom company logos, and download Customer Quote or Internal Cost PDFs.
+              </div>
+            </li>
+            <li class="change-item">
+              <span class="badge-tag badge-new">NEW</span>
+              <div class="change-content">
+                <strong>Full <code>rotarycam-mcp</code> Sync (51 Offline Tools + Browser WebMCP Parity):</strong> Run the full shop workflow offline from Claude Desktop, Cursor, VS Code, or LM Studio (<a href="docs/mcp-offline-workflows.html" style="color: var(--emerald-cut);">Read the Offline MCP &amp; AI guide &rarr;</a>):
+                <ul style="margin-top: 0.5rem; margin-left: 1.25rem; display: flex; flex-direction: column; gap: 0.35rem;">
+                  <li><strong>Smart CAM Review &amp; Overrides:</strong> Inspect weld/flap-disc notes and interference alerts, update shop inputs (weld intent, gas mix, caliper wall thickness, ERW seam angle, cosmetic show faces), confirm suggestions, or revert single features to raw CAD while keeping cut safety active (<code>get_smart_cam_plan</code>, <code>update_smart_cam_settings</code>, <code>override_smart_cam_feature</code>), with matching live Smart CAM status and warning counts in Chrome WebMCP (<code>rotarycam_get_session_state</code>).</li>
+                  <li><strong>2D Nesting, Sheet Indexing &amp; Multi-Stick G-Code:</strong> Full 1D/2D pack control (<code>get_pack</code>, <code>configure_pack</code>) including Sheet Indexing auto-split tiles, Remnant Guillotine Crop Cuts, Chain/Bridge Cutting, Common-Line Cutting, automatic controller extensions (<code>.ngc</code>, <code>.tap</code>, <code>.nc</code>, <code>.fgc</code>, <code>.cnc</code>, <code>.txt</code>), and multi-stick/multi-sheet G-code exports (<code>generate_gcode</code>, <code>get_process</code>, <code>list_recent_sessions</code>, <code>batch_update_features</code>, <code>scale_part</code>).</li>
+                  <li><strong>No-CAD Parametric Parts, Tube Wraps &amp; Mandrel Bender:</strong> Generate 50 flat-plate shapes, 3D parametric tube joints, and 3D tube frames (<code>generate_parametric</code>), wrap DXF/SVG art or text onto round and HSS tubes (<code>wrap_tube_overlay</code>, <code>remove_tube_overlay</code>), and manage calibrated mandrel bender dies and LRA/YBC bend cards (<code>list_bender_dies</code>, <code>manage_bender_die</code>, <code>configure_bend_mode</code>).</li>
+                  <li><strong>Lua 5.4 Post-Processors, XML Import &amp; Cut Charts:</strong> Inspect, validate, and edit custom Lua 5.4 posts (<code>list_post_processors</code>, <code>get_post_processor</code>, <code>validate_post_processor</code>, <code>save_post_processor</code>, <code>delete_post_processor</code>), import Mach3/SimCNC/FlashCut XML configs (<code>import_machine_xml</code>), and browse or import/export unit-aware Cut Chart CSVs (<code>list_cut_charts</code>, <code>import_cut_charts_csv</code>, <code>export_cut_charts_csv</code>).</li>
+                  <li><strong>Commercial Shop Suite Offline Export:</strong> Reconcile CSV BOMs (<code>reconcile_bom_csv</code>), price jobs (<code>list_shop_rate_cards</code>, <code>calculate_job_quote</code>), and export Customer/Internal Quote PDFs (<code>export_quote_pdf</code>), Vector Nest Map Shop Traveler PDFs (<code>export_shop_traveler_pdf</code>), and Whole-BOM <code>.zip</code> packets (<code>export_batch_zip</code>).</li>
+                </ul>
               </div>
             </li>
             <li class="change-item">

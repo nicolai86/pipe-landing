@@ -274,7 +274,7 @@
       slug: 'mcp-offline-workflows',
       title: 'Offline Model Context Protocol (MCP) & AI Automation',
       url: 'https://rotarycam.app/docs/mcp-offline-workflows.html',
-      description: 'Connect Claude Desktop, Cursor, or LM Studio to rotarycam-mcp over stdio for offline drive math, STEP inspection, zero-bevel copes, and G-code output.'
+      description: 'Connect Claude Desktop, Cursor, or LM Studio to 51 offline rotarycam-mcp tools for Smart CAM, 1D/2D nesting, parametric CAD, Lua posts, and PDF quoting.'
     },
     {
       num: 10,
