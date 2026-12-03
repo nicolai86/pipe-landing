@@ -914,6 +914,44 @@ TUTORIALS = [
         "hub_cta_right": "4 Annotated Screenshots",
         "has_lightbox": True,
     },
+    {
+        "num": 19,
+        "slug": "recent-search-and-metadata",
+        "filename": "recent-search-and-metadata.html",
+        "nav_short": "Search & Metadata",
+        "sidebar_label": "Recent Search & Metadata",
+        "footer_label": "Recent Search & Metadata",
+        "breadcrumb_title": "Recent Models Search & Job Metadata",
+        "meta_title": "Recent Models Search & Job Metadata | RotaryCAM Docs",
+        "meta_description": "Tag STEP, DXF, and SVG jobs with Customer ID, Invoice ID, and custom metadata fields, then search Recent Models by text, metadata key, or date.",
+        "hero_title_html": 'Recent Models Search &amp; <span class="text-gradient-amber">Job Metadata</span>',
+        "hero_subtitle_html": 'Tag any <code class="mono">STEP</code>, <code class="mono">DXF</code>, or <code class="mono">SVG</code> job with customer, invoice, and custom shop fields below <strong>Plasma Cut</strong>, then filter <strong>Recent Models</strong> on the home screen by free text, <code class="mono">metadata-key = value</code>, or <code class="mono">created_on = YYYY-MM-DD</code>.',
+        "steps_count": 3,
+        "steps_label": "3 Steps",
+        "meta_pills": [
+            {"style": "cyan", "html": "<strong>Applies To:</strong> All Tiers (STEP, DXF &amp; SVG Sessions)"},
+            {"style": "", "html": '<strong>Queries:</strong> Free Text &bull; <code class="mono">key = value</code> &bull; <code class="mono">created_on = YYYY-MM-DD</code>'},
+        ],
+        "toc": [
+            {"id": "step-1", "badge": "01", "label": "Tag Jobs in Metadata Sidebar"},
+            {"id": "step-2", "badge": "02", "label": "Search Recent Models"},
+            {"id": "step-3", "badge": "03", "label": "Automatic Past-Job Indexing"},
+        ],
+        "pagination_title": "Recent Models Search & Job Metadata",
+        "pagination_desc": "Tag jobs with customer, invoice, and custom fields and search Recent Models by key or date",
+        "hub_thumb": "assets/recent-search-2-partial-results.png",
+        "hub_thumb_alt": "RotaryCAM Recent Models filtered by customer-id = ACME-42 showing matching job metadata badges",
+        "hub_title": "Recent Models Search &amp; Job Metadata",
+        "hub_desc": 'Tag any STEP, DXF, or SVG job in the <strong>Metadata</strong> sidebar below <strong>Plasma Cut</strong>, then filter <strong>Recent Models</strong> by text, <code class="mono">metadata-key = value</code>, or <code class="mono">created_on = YYYY-MM-DD</code>.',
+        "hub_topics": [
+            'Built-in <code class="mono">Customer ID</code>, <code class="mono">Customer Name</code> &amp; <code class="mono">Invoice ID</code> fields',
+            'Custom shop tags via <code class="mono">+ Add</code> (e.g. <code class="mono">po-number</code>, <code class="mono">material-lot</code>)',
+            'Instant search by text, <code class="mono">key = value</code> &amp; <code class="mono">created_on = YYYY-MM-DD</code> + <code class="mono">?</code> help',
+            'Automatic first-launch indexing of existing processed jobs',
+        ],
+        "hub_cta_right": "2 Screenshots",
+        "has_lightbox": True,
+    },
 ]
 
 # Authoritative Tutorial <-> Playwright E2E Spec map (relative to monorepo root).
@@ -986,6 +1024,9 @@ TUTORIAL_E2E_MAP = {
             "pipe-web/e2e/shop-suite-batch-zip.spec.mjs",
             "pipe-web/e2e/shop-suite-traveler-pdf.spec.mjs",
         ],
+    },
+    "recent-search-and-metadata": {
+        "specs": ["pipe-web/e2e/tutorial-18-recent-search-metadata.spec.mjs"],
     },
 }
 

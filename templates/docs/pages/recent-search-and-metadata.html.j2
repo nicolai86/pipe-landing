@@ -1,0 +1,135 @@
+{% extends "tutorial_base.html.j2" %}
+
+{% block tutorial_body %}
+        <!-- Intro Card -->
+        <div class="doc-intro-card">
+          <h2>Find Any Repeat Job by Customer, PO, Invoice, or Cut Date</h2>
+          <p>
+            When a customer calls back for 20 more brackets or a fitter needs last week's frame files, digging through folders of <code class="mono">part_final_v2.step</code> wastes shop time. Tag any <code class="mono">STEP</code>, <code class="mono">DXF</code>, or <code class="mono">SVG</code> job in the sidebar and filter <strong>Recent Models</strong> on the home screen in seconds.
+          </p>
+          <p style="margin-top: 0.75rem;">
+            Every job you already processed in RotaryCAM is indexed automatically on first launch, so past files are immediately searchable by filename, profile, and creation date.
+          </p>
+          <div class="doc-intro-grid">
+            <div class="doc-intro-stat">
+              <span class="label">Built-In Tags</span>
+              <span class="value">Customer ID, Name &amp; Invoice ID</span>
+            </div>
+            <div class="doc-intro-stat">
+              <span class="label">Custom Fields</span>
+              <span class="value">+ Add (po-number, material-lot)</span>
+            </div>
+            <div class="doc-intro-stat">
+              <span class="label">Query Filters</span>
+              <span class="value">Text, key = value &amp; created_on</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================================================================
+             STEP 1
+             ================================================================== -->
+        <article class="doc-step-card" id="step-1">
+          <div class="doc-step-header">
+            <span class="doc-step-badge">Step 01</span>
+            <h2 class="doc-step-title">Tag Any Job in the <code class="mono">Metadata</code> Sidebar Below <code class="mono">Plasma Cut</code></h2>
+          </div>
+
+          <div class="doc-step-body">
+            <p>
+              Open any <code class="mono">.step</code>, <code class="mono">.dxf</code>, or <code class="mono">.svg</code> job and scroll down the left sidebar below <strong>Plasma Cut</strong> to the <strong>Metadata</strong> card.
+            </p>
+            <ul class="doc-bullet-list">
+              <li><strong>Built-In Job Fields:</strong> Enter <code class="mono">Customer ID</code> (for example <code class="mono">ACME-42</code>), <code class="mono">Customer Name</code> (<code class="mono">Apex Fabrication</code>), and <code class="mono">Invoice ID</code> (<code class="mono">INV-2026-09</code>).</li>
+              <li><strong>Add Custom Fields:</strong> Click <span class="ui-chip">+ Add</span> to attach extra shop tags such as <code class="mono">po-number</code> (<code class="mono">PO-8812</code>) or <code class="mono">material-lot</code>. Click <code class="mono">&times;</code> on any custom row to remove it.</li>
+              <li><strong>Save Metadata:</strong> Click <span class="ui-chip cyan">Save Metadata</span>. The card header switches to <code class="mono">Saved</code> and stores the tags directly on that session.</li>
+            </ul>
+          </div>
+
+          <figure class="doc-figure">
+            <div class="doc-figure-bar">
+              <span class="doc-figure-caption"><span class="dot"></span> Step 1: Tagging a STEP session with Customer ID, Customer Name, Invoice ID, and custom po-number</span>
+              <span class="doc-figure-zoom">🔍 Click image to enlarge</span>
+            </div>
+            <div class="doc-figure-img-wrap">
+              <picture>
+                <source srcset="assets/recent-search-1-metadata.webp" type="image/webp" />
+                <img src="assets/recent-search-1-metadata.png" alt="Step 1: Metadata sidebar below Plasma Cut with Customer ID, Customer Name, Invoice ID, and custom po-number saved" width="1440" height="900" loading="lazy" />
+              </picture>
+            </div>
+          </figure>
+        </article>
+
+        <!-- ==================================================================
+             STEP 2
+             ================================================================== -->
+        <article class="doc-step-card" id="step-2">
+          <div class="doc-step-header">
+            <span class="doc-step-badge">Step 02</span>
+            <h2 class="doc-step-title">Filter <code class="mono">Recent Models</code> by Text, Metadata Key, or Date</h2>
+          </div>
+
+          <div class="doc-step-body">
+            <p>
+              Return to the home screen (click <span class="ui-chip">New</span> in the top bar) to view <strong>Recent Models</strong>. Type in the search bar to filter matching jobs and metadata badges live.
+            </p>
+            <ul class="doc-bullet-list">
+              <li><strong>Free Text:</strong> Match filenames, tube profiles, or any saved metadata value (for example <code class="mono">fishmouth</code>, <code class="mono">HSS_ROUND</code>, or <code class="mono">PO-8812</code>).</li>
+              <li><strong>Metadata Key &amp; Value:</strong> Filter a specific field with <code class="mono">metadata-key = value</code>, such as <code class="mono">customer-id = ACME-42</code>. Wrap multi-word values in quotes, like <code class="mono">customer-name = "Apex Fabrication"</code>.</li>
+              <li><strong>Created Date:</strong> Pull up every job from a specific day with <code class="mono">created_on = YYYY-MM-DD</code> (or <code class="mono">created-on = YYYY-MM-DD</code>).</li>
+              <li><strong>Query Help Button:</strong> Click the <span class="ui-chip">?</span> button beside the search bar anytime for quick syntax examples.</li>
+            </ul>
+
+            <div class="doc-code-block" style="margin-top: 1.25rem;">
+              <div class="doc-code-bar">
+                <span class="doc-code-title"><span class="dot cyan"></span> Example Recent Models Search Queries</span>
+                <span class="doc-code-lang">Search Syntax</span>
+              </div>
+              <pre><code>fishmouth
+customer-id = ACME-42
+customer-name = "Apex Fabrication"
+created_on = 2026-12-02</code></pre>
+            </div>
+          </div>
+
+          <figure class="doc-figure">
+            <div class="doc-figure-bar">
+              <span class="doc-figure-caption"><span class="dot"></span> Step 2: Recent Models filtered by customer-id = ACME-42 alongside the ? query help button</span>
+              <span class="doc-figure-zoom">🔍 Click image to enlarge</span>
+            </div>
+            <div class="doc-figure-img-wrap">
+              <picture>
+                <source srcset="assets/recent-search-2-partial-results.webp" type="image/webp" />
+                <img src="assets/recent-search-2-partial-results.png" alt="Step 2: Recent Models filtered by customer-id = ACME-42 showing matching session with metadata badges and query help button" width="1440" height="900" loading="lazy" />
+              </picture>
+            </div>
+          </figure>
+        </article>
+
+        <!-- ==================================================================
+             STEP 3
+             ================================================================== -->
+        <article class="doc-step-card" id="step-3">
+          <div class="doc-step-header">
+            <span class="doc-step-badge">Step 03</span>
+            <h2 class="doc-step-title">Automatic Indexing of Existing Processed Jobs</h2>
+          </div>
+
+          <div class="doc-step-body">
+            <p>
+              You do not need to re-upload older CAD files to search your shop history.
+            </p>
+            <ul class="doc-bullet-list">
+              <li><strong>First-Launch Backfill:</strong> On first launch after updating, RotaryCAM automatically indexes every previously processed job on disk so past files are immediately searchable by filename, profile, and <code class="mono">created_on</code> date.</li>
+              <li><strong>Tag Older Jobs Anytime:</strong> Click any past model in <strong>Recent Models</strong> to reopen it, fill in its customer, invoice, or custom fields, and click <strong>Save Metadata</strong>.</li>
+            </ul>
+
+            <div class="doc-callout tip" style="margin-top: 1.15rem;">
+              <div class="doc-callout-title">✓ Tip: Keep Custom Keys Consistent Across the Shop</div>
+              <p style="margin-bottom: 0;">
+                Pick short, lowercase keys like <code class="mono">po-number</code> or <code class="mono">material-lot</code> and reuse the exact spelling across jobs so <code class="mono">key = value</code> searches never miss a part.
+              </p>
+            </div>
+          </div>
+        </article>
+{% endblock %}
