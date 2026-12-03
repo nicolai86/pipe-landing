@@ -1,0 +1,199 @@
+{% extends "tutorial_base.html.j2" %}
+
+{% block tutorial_body %}
+        <!-- Intro Card -->
+        <div class="doc-intro-card">
+          <h2>Dial In Weld Fit-Up &amp; Torch Clearance Without Silent Magic (<code class="mono">Pro Shop</code>)</h2>
+          <p>
+            Real tubing is never textbook CAD. Mill wall thickness varies, ERW seams fight pierces, and tight miters need clean weld gaps and torch clearance around opposing cuts. <strong>Fabrication-Aware Smart CAM</strong> (<code class="mono">Pro Shop</code>) adjusts fit-up recesses, lead-in clearances, and bevel caps to match your shop floor, while showing you every millimeter before you burn steel.
+          </p>
+          <p style="margin-top: 0.75rem;">
+            Nothing happens behind your back. Switch any job between <strong>Off</strong>, <strong>Preview</strong>, and <strong>Auto</strong> in the left sidebar, compare adjusted paths against raw CAD in 3D, or click <strong>Revert to Raw CAD</strong> on any cut while keeping torch height lock, chuck keep-out, and stiffness cut order active.
+          </p>
+          <div class="doc-intro-grid">
+            <div class="doc-intro-stat">
+              <span class="label">Execution Modes</span>
+              <span class="value">Off &bull; Preview &bull; Auto</span>
+            </div>
+            <div class="doc-intro-stat">
+              <span class="label">3D Verification</span>
+              <span class="value">Show Smart CAM Diff Overlay</span>
+            </div>
+            <div class="doc-intro-stat">
+              <span class="label">Per-Cut Control</span>
+              <span class="value">1-Click Revert to Raw CAD</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================================================================
+             STEP 1
+             ================================================================== -->
+        <article class="doc-step-card" id="step-1">
+          <div class="doc-step-header">
+            <span class="doc-step-badge">Step 01</span>
+            <h2 class="doc-step-title">Compare Raw CAD vs. Adjusted Cuts in <code class="mono">Preview</code> Mode</h2>
+          </div>
+
+          <div class="doc-step-body">
+            <p>
+              Load any <code class="mono">.step</code> part or assembly and look at the <strong>SMART CAM</strong> card in the left sidebar. Click <span class="ui-chip cyan">Preview</span> to inspect every proposed shop adjustment before changing a single line of G-code.
+            </p>
+            <ul class="doc-bullet-list">
+              <li><strong>Three Clear Modes (<code class="mono">Off</code> / <code class="mono">Preview</code> / <code class="mono">Auto</code>):</strong> <code class="mono">Off</code> cuts raw CAD geometry. <code class="mono">Preview</code> computes fit-up recesses, clearance shifts, and safety checks without altering your toolpath. <code class="mono">Auto</code> applies approved adjustments straight to G-code.</li>
+              <li><strong>3D Smart CAM Diff Overlay:</strong> Click <span class="ui-chip cyan">Show Smart CAM Diff</span> in the 3D toolbar above the part viewport to draw the raw CAD edge and the adjusted cut path side by side right on the tube.</li>
+              <li><strong>Feature Badges &amp; Safety Strip:</strong> Each cut row displays a <code class="mono">Preview</code> badge with its exact shift (in mm), and the <strong>Safety &amp; Fitup Warnings</strong> box flags blocked rules right away, such as auto zero-bevel blocked on square butt cuts or protruding tab-and-slot severs.</li>
+            </ul>
+          </div>
+
+          <figure class="doc-figure">
+            <div class="doc-figure-bar">
+              <span class="doc-figure-caption"><span class="dot"></span> Step 1: Preview mode with Show Smart CAM Diff active and Safety &amp; Fitup Warnings visible</span>
+              <span class="doc-figure-zoom">🔍 Click image to enlarge</span>
+            </div>
+            <div class="doc-figure-img-wrap">
+              <picture>
+                <source srcset="assets/smart-cam-preview-overlay.webp" type="image/webp" />
+                <img src="assets/smart-cam-preview-overlay.png" alt="Step 1: Smart CAM in Preview mode with Show Smart CAM Diff active over the 3D tube viewport and Safety and Fitup Warnings in the left sidebar" width="1440" height="900" loading="lazy" />
+              </picture>
+            </div>
+          </figure>
+        </article>
+
+        <!-- ==================================================================
+             STEP 2
+             ================================================================== -->
+        <article class="doc-step-card" id="step-2">
+          <div class="doc-step-header">
+            <span class="doc-step-badge">Step 02</span>
+            <h2 class="doc-step-title">Dial In <code class="mono">Material &amp; Shop Inputs</code> &amp; 1-Click <code class="mono">Revert to Raw CAD</code></h2>
+          </div>
+
+          <div class="doc-step-body">
+            <p>
+              Switch the <strong>SMART CAM</strong> toggle to <span class="ui-chip">Auto</span>, then expand <strong>Material &amp; Shop Inputs</strong> right below the safety warnings to tell Smart CAM what steel and weld process are actually on your saw horses.
+            </p>
+            <ul class="doc-bullet-list">
+              <li><strong>Real Shop Inputs:</strong> Set <strong>Weld Fitup Intent</strong> (such as <code class="mono">Production MIG</code>), <strong>Plasma Gas Mix</strong> (<code class="mono">Shop Air</code>, Nitrogen, or Oxygen), measured <strong>Caliper Wall (mm)</strong>, <strong>ERW Seam Angle (&deg;)</strong>, <strong>Max Bevel Angle (&deg;)</strong>, and <strong>Root Gap Override (mm)</strong>.</li>
+              <li><strong>Cosmetic Show Faces:</strong> Check <code class="mono">Face 0</code> through <code class="mono">Face 3</code> (<code class="mono">0&deg;</code>, <code class="mono">90&deg;</code>, <code class="mono">180&deg;</code>, <code class="mono">270&deg;</code>) to keep pierce marks off visible show surfaces on bumpers, railings, or racks.</li>
+              <li><strong>One-Click Feature Toggles:</strong> Turn <strong>Auto Zero-Bevel Fitup</strong>, <strong>Center-Spot Small Holes</strong>, and <strong>Smart IHS Skip (Keep Cut Time Low)</strong> on or off per job.</li>
+              <li><strong>Warnings &amp; Flap-Disc Heel Notes:</strong> Hover or click any cut to inspect applied recesses, sag-safe closures, and residual heel notes when your <strong>Max Bevel Angle</strong> caps a steep miter. Click any line in <strong>Safety &amp; Fitup Warnings</strong> to jump straight to that cut in the table.</li>
+              <li><strong>1-Click Revert to Raw CAD:</strong> Need one joint cut strictly to CAD? Click <span class="ui-chip">Revert to Raw CAD</span> on that cut row (or <span class="ui-chip cyan">Restore Smart CAM</span> later). Torch height lock, chuck jaw keep-out, and stiffness cut order stay active even on reverted cuts.</li>
+            </ul>
+
+            <div class="doc-callout tip" style="margin-top: 1.15rem;">
+              <div class="doc-callout-title">✓ Tip: Measure Your Actual Mill Wall With Calipers</div>
+              <p style="margin-bottom: 0;">
+                Nominal <code class="mono">0.125&Prime;</code> HSS often mics closer to <code class="mono">2.9 mm</code> or <code class="mono">3.1 mm</code>. Entering your caliper measurement in <strong>Caliper Wall (mm)</strong> tightens box-cope recesses and miter fit-ups before you tack a single joint.
+              </p>
+            </div>
+          </div>
+
+          <figure class="doc-figure">
+            <div class="doc-figure-bar">
+              <span class="doc-figure-caption"><span class="dot"></span> Step 2: Material &amp; Shop Inputs open, 3D cut callout showing applied fit-up recess, and per-cut Revert to Raw CAD</span>
+              <span class="doc-figure-zoom">🔍 Click image to enlarge</span>
+            </div>
+            <div class="doc-figure-img-wrap">
+              <picture>
+                <source srcset="assets/smart-cam-shop-inputs-and-revert.webp" type="image/webp" />
+                <img src="assets/smart-cam-shop-inputs-and-revert.png" alt="Step 2: Smart CAM Auto mode with Material and Shop Inputs drawer expanded, 3D Cut #3 tooltip, and Revert to Raw CAD buttons per feature" width="1440" height="900" loading="lazy" />
+              </picture>
+            </div>
+          </figure>
+        </article>
+
+        <!-- ==================================================================
+             STEP 3
+             ================================================================== -->
+        <article class="doc-step-card" id="step-3">
+          <div class="doc-step-header">
+            <span class="doc-step-badge">Step 03</span>
+            <h2 class="doc-step-title">Run Smart CAM Across <code class="mono">Multi-Stick Nested Packs</code></h2>
+          </div>
+
+          <div class="doc-step-body">
+            <p>
+              Open <strong>2. Stock Nesting</strong> to pack multiple parts onto 20ft, 24ft, or 6m mill sticks. Smart CAM carries straight into <strong>PACK SMART CAM</strong> at the bottom of the nesting pane and respects every flip, rotation, and shared sever cut on the stick.
+            </p>
+            <ul class="doc-bullet-list">
+              <li><strong>Flipped &amp; Rolled Parts Stay Accurate:</strong> Flip a nested part <code class="mono">180&deg;</code> end-for-end or nudge its roll angle (<code class="mono">&Delta;A</code>), and <strong>PACK SMART CAM</strong> tracks each stick and nested piece separately (tagging flipped pieces <code class="mono">180&deg; Flipped</code>).</li>
+              <li><strong>Common-Line Cut Arbitration:</strong> When <strong>Common-line cutting</strong> is checked, Smart CAM automatically evaluates shared sever cuts and blocks conflicting zero-bevel pullbacks so one part's bevel never gouges the neighbor sharing that kerf.</li>
+              <li><strong>Per-Part Revert Isolation:</strong> Reverting a cut on Piece #1 leaves Piece #2 on the same stick untouched, and you see updated pierce counts, IHS skips, cut time, and rapid time live before downloading <code class="mono">.nc</code>.</li>
+            </ul>
+
+            <div class="doc-callout warning" style="margin-top: 1.15rem;">
+              <div class="doc-callout-title">⚠ Review Post-Nest Safety Warnings Before Exporting</div>
+              <p style="margin-bottom: 0;">
+                Common-line nesting changes how adjacent tube ends share a cut. Always glance at the <strong>Safety &amp; Fitup Warnings</strong> box after turning on <strong>Common-line cutting</strong> so you know which shared severs stayed square on purpose.
+              </p>
+            </div>
+          </div>
+
+          <figure class="doc-figure">
+            <div class="doc-figure-bar">
+              <span class="doc-figure-caption"><span class="dot"></span> Step 3: 2-piece nested stick with 180&deg; end-for-end flip, Common-line cutting, and Pack Smart CAM active</span>
+              <span class="doc-figure-zoom">🔍 Click image to enlarge</span>
+            </div>
+            <div class="doc-figure-img-wrap">
+              <picture>
+                <source srcset="assets/smart-cam-pack-mode.webp" type="image/webp" />
+                <img src="assets/smart-cam-pack-mode.png" alt="Step 3: Stock Nesting Pack Mode with 2 nested HSS pieces, 180 degree flip, Common-line cutting enabled, and Pack Smart CAM safety warnings" width="1440" height="900" loading="lazy" />
+              </picture>
+            </div>
+          </figure>
+        </article>
+
+        <!-- ==================================================================
+             STEP 4
+             ================================================================== -->
+        <article class="doc-step-card" id="step-4">
+          <div class="doc-step-header">
+            <span class="doc-step-badge">Step 04</span>
+            <h2 class="doc-step-title">Set Your Shop Default in <code class="mono">Preferences</code></h2>
+          </div>
+
+          <div class="doc-step-body">
+            <p>
+              Once you trust how your shop's steel behaves, you do not have to flip the Smart CAM mode switch on every new CAD file.
+            </p>
+            <ul class="doc-bullet-list">
+              <li><strong>Pick a Shop-Wide Starting Mode:</strong> Click <span class="ui-chip">Preferences</span> in the top bar, open the <strong>Cut Process &amp; Ordering</strong> tab, and choose <strong>Off</strong>, <strong>Preview</strong>, or <strong>Auto</strong> as your default for new sessions.</li>
+              <li><strong>Safe Starting Recommendation:</strong> Start with <strong>Preview</strong> as your default for the first few jobs so every new STEP file opens with the 3D diff and safety notes ready to review, then switch to <strong>Auto</strong> once your fit-up numbers are dialed in.</li>
+            </ul>
+
+            <div style="overflow-x: auto; margin: 1rem 0 0.5rem;">
+              <table class="doc-table">
+                <thead>
+                  <tr>
+                    <th>Smart CAM Mode</th>
+                    <th>3D Diff &amp; Warnings</th>
+                    <th>G-Code Output</th>
+                    <th>Best Used When</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Off</strong></td>
+                    <td>Hidden</td>
+                    <td>Raw CAD geometry + standard THC &amp; chuck safety</td>
+                    <td>Cutting exact CAD test coupons or customer-pre-gapped files</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Preview</strong></td>
+                    <td>Visible (<code class="mono">Show Smart CAM Diff</code>)</td>
+                    <td>Raw CAD geometry (zero changes until you approve)</td>
+                    <td>Checking fit-up recesses, heel notes, and show faces on new parts</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Auto</strong></td>
+                    <td>Visible + per-cut <code class="mono">Revert to Raw CAD</code></td>
+                    <td>Applies approved shop fit-up &amp; clearance adjustments</td>
+                    <td>Production MIG/TIG tubing runs and multi-stick Pack Mode jobs</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </article>
+{% endblock %}

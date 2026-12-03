@@ -955,6 +955,45 @@ TUTORIALS = [
         "hub_cta_right": "2 Screenshots",
         "has_lightbox": True,
     },
+    {
+        "num": 20,
+        "slug": "tutorial-smart-cam",
+        "filename": "tutorial-smart-cam.html",
+        "nav_short": "Smart CAM",
+        "sidebar_label": "Fabrication-Aware Smart CAM",
+        "footer_label": "Fabrication-Aware Smart CAM",
+        "breadcrumb_title": "Fabrication-Aware Smart CAM (Pro Shop)",
+        "meta_title": "Fabrication-Aware Smart CAM (Pro Shop) | RotaryCAM Docs",
+        "meta_description": "Compare raw CAD against shop-adjusted cut paths in Preview mode, dial in caliper wall, ERW seam, and cosmetic show faces, revert individual cuts in 1 click, and run Smart CAM across multi-stick nested packs.",
+        "hero_title_html": 'Fabrication-Aware <span class="text-gradient-amber">Smart CAM</span> (<code class="mono">Pro Shop</code>)',
+        "hero_subtitle_html": 'Dial in weld fit-up recesses, caliper wall thickness, ERW weld seam clearance, and cosmetic show faces with zero silent magic. Compare adjusted cuts against raw CAD in 3D, revert any cut in one click, and carry Smart CAM straight into multi-stick Pack Mode.',
+        "steps_count": 4,
+        "steps_label": "4 Steps • Pro Shop",
+        "meta_pills": [
+            {"style": "cyan", "html": "<strong>Tier:</strong> Pro Shop Only &bull; Off / Preview / Auto"},
+            {"style": "", "html": "<strong>Controls:</strong> 3D Smart CAM Diff &bull; Material &amp; Shop Inputs &bull; 1-Click Revert &bull; Pack Mode"},
+        ],
+        "toc": [
+            {"id": "step-1", "badge": "01", "label": "Preview Mode &amp; 3D Smart CAM Diff"},
+            {"id": "step-2", "badge": "02", "label": "Material &amp; Shop Inputs + 1-Click Revert"},
+            {"id": "step-3", "badge": "03", "label": "Multi-Stick Pack Mode &amp; Common-Line"},
+            {"id": "step-4", "badge": "04", "label": "Set Shop Default in Preferences"},
+        ],
+        "pagination_title": "Fabrication-Aware Smart CAM (Pro Shop)",
+        "pagination_desc": "Preview 3D raw-vs-adjusted cut diffs, tune shop inputs, revert per cut, and run across nested sticks",
+        "hub_thumb": "assets/smart-cam-preview-overlay.png",
+        "hub_thumb_alt": "RotaryCAM Fabrication-Aware Smart CAM in Preview mode with 3D Smart CAM Diff and Safety & Fitup Warnings",
+        "hub_title": "Fabrication-Aware Smart CAM (Pro Shop)",
+        "hub_desc": 'Compare raw CAD against adjusted cut paths in <code class="mono">Preview</code> mode, dial in caliper wall, ERW seam, and cosmetic show faces, revert any cut in one click, and carry adjustments across nested sticks.',
+        "hub_topics": [
+            '<code class="mono">Off</code> / <code class="mono">Preview</code> / <code class="mono">Auto</code> modes + shop default in <strong>Preferences</strong>',
+            '<strong>Show Smart CAM Diff</strong> 3D overlay + live <strong>Safety &amp; Fitup Warnings</strong>',
+            '<strong>Material &amp; Shop Inputs</strong> + flap-disc heel notes &amp; 1-click <strong>Revert to Raw CAD</strong>',
+            'Multi-stick <strong>Pack Mode</strong> parity with <code class="mono">180&deg;</code> flips &amp; common-line arbitration',
+        ],
+        "hub_cta_right": "3 Screenshots",
+        "has_lightbox": True,
+    },
 ]
 
 # Authoritative Tutorial <-> Playwright E2E Spec map (relative to monorepo root).
@@ -1030,6 +1069,9 @@ TUTORIAL_E2E_MAP = {
     },
     "recent-search-and-metadata": {
         "specs": ["pipe-web/e2e/tutorial-18-recent-search-metadata.spec.mjs"],
+    },
+    "tutorial-smart-cam": {
+        "specs": ["pipe-web/e2e/smart-cam.spec.mjs"],
     },
 }
 
