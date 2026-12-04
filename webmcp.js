@@ -218,98 +218,98 @@
       slug: 'machine-configuration',
       title: 'Basic Machine Configuration',
       url: 'https://rotarycam.app/docs/machine-configuration.html',
-      description: 'Set up 4-axis plasma kinematics, X/Y/Z/A velocity limits, G94/G93 dialects, synchronous THC locking, and zero-bevel defaults across 19 controllers (21 profiles).'
+      description: 'Set up 4-axis plasma kinematics, X/Y/Z/A velocity limits, G94/G93 dialects, synchronous THC locking, and zero-bevel defaults across 19 controllers.'
     },
     {
       num: 2,
-      slug: 'cut-path-configuration',
-      title: 'UI Layout & STEP Cut Path Configuration',
-      url: 'https://rotarycam.app/docs/cut-path-configuration.html',
-      description: 'Inspect multi-body STEP assemblies, tune per-contour lead-ins and 80% zero-bevel saddle copes, add weld bevels or tabs, and preview in 3D simulation.'
-    },
-    {
-      num: 3,
-      slug: 'nesting',
-      title: 'Multi-Part Stick Nesting',
-      url: 'https://rotarycam.app/docs/nesting.html',
-      description: 'Load multi-body STEP weldments, filter parts by tube profile, interlock miters and copes across 6000 mm sticks at 99.8% yield, and export .nc files.'
-    },
-    {
-      num: 4,
-      slug: 'bending',
-      title: 'Bending HSS & HSS-O Sticks',
-      url: 'https://rotarycam.app/docs/bending.html',
-      description: 'Unfold 3D bent square HSS and round pipe STEP models into straight sticks with custom kerf relief cuts and spine widths, then preview and export G-code.'
-    },
-    {
-      num: 5,
-      slug: 'changelog',
-      title: 'Build Information & Changelog',
-      url: 'https://rotarycam.app/docs/changelog.html',
-      description: 'Check your RotaryCAM version and Git commit hash, locate saved machine profiles and cut charts on macOS, Windows, and Linux, and copy diagnostics.'
-    },
-    {
-      num: 6,
-      slug: 'ai-autodetection',
-      title: 'Fusion 360 & AI Profile Autodetection',
-      url: 'https://rotarycam.app/docs/ai-autodetection.html',
-      description: 'Model tube frames in Fusion 360 with the Structural Member plugin, combine bend bodies, export STEP assemblies, and auto-detect profiles in RotaryCAM.'
-    },
-    {
-      num: 7,
-      slug: 'simcnc-motion-sync',
-      title: 'SimCNC Motion-Synchronized Torch & 3D Ramp Lead-Ins',
-      url: 'https://rotarycam.app/docs/simcnc-motion-sync.html',
-      description: 'Wire SimCNC M62/M63 P0/P1 trajectory-sync outputs, direct Arc OK polling, and m3.py/m5.py macros for 3D ramp lead-ins and zero-overburn torch-out.'
-    },
-    {
-      num: 8,
       slug: 'cut-charts-and-features',
       title: 'Plasma Cut Charts & Feature Toggling',
       url: 'https://rotarycam.app/docs/cut-charts-and-features.html',
       description: 'Browse 1,025 plasma cut presets for Hypertherm SYNC, Duramax, and air plasma, import or export CSV charts, auto-match wall thickness, and omit holes.'
     },
     {
-      num: 9,
-      slug: 'mcp-offline-workflows',
-      title: 'Offline Model Context Protocol (MCP) & AI Automation',
-      url: 'https://rotarycam.app/docs/mcp-offline-workflows.html',
-      description: 'Connect Claude Desktop, Cursor, or LM Studio to 51 offline rotarycam-mcp tools for Smart CAM, 1D/2D nesting, parametric CAD, Lua posts, and PDF quoting.'
-    },
-    {
-      num: 10,
-      slug: 'dxf-svg-flat-sheet',
-      title: 'Multi-File DXF & SVG Flat-Sheet CAM, 2-Point Scaling & Imperial G20 G-Code',
-      url: 'https://rotarycam.app/docs/dxf-svg-flat-sheet.html',
-      description: 'Drop multi-file DXF, SVG, or ZIP kits, set sheet thickness, fix scale with 2-point snapping, nest parts inside cutouts, and export G20 or G21 G-code.'
-    },
-    {
-      num: 11,
+      num: 3,
       slug: 'rotary-and-sheet-feedrates',
       title: 'Understanding G94, G93 Inverse-Time & G20/G21 Feedrates',
       url: 'https://rotarycam.app/docs/rotary-and-sheet-feedrates.html',
       description: 'Learn why flat-sheet G94 F drops 25.4x in inches while rotary G93 F stays constant, plus SimCNC 4D vector scaling and G-code checks before cutting.'
     },
     {
-      num: 12,
-      slug: 'interactive-canvas-controls',
-      title: 'Interactive Canvas Controls & Nest Tweaking',
-      url: 'https://rotarycam.app/docs/interactive-canvas-controls.html',
-      description: 'Drag pierce points into scrap on 3D and 2D contours, place custom micro-joint holding tabs, rotate 2D sheet parts, and flip or roll 1D stick tubes.'
+      num: 4,
+      slug: 'simcnc-motion-sync',
+      title: 'SimCNC Motion-Synchronized Torch & 3D Ramp Lead-Ins',
+      url: 'https://rotarycam.app/docs/simcnc-motion-sync.html',
+      description: 'Wire SimCNC M62/M63 P0/P1 trajectory-sync outputs, direct Arc OK polling, and m3.py/m5.py macros for 3D ramp lead-ins and zero-overburn torch-out.'
     },
     {
-      num: 13,
+      num: 5,
+      slug: 'custom-post-processors',
+      title: 'How to Write a Custom Post-Processor (Lua)',
+      url: 'https://rotarycam.app/docs/custom-post-processors.html',
+      description: 'Write sandboxed Lua 5.4 custom post-processors for 2D flat sheet and 4-axis rotary plasma cutting with live GCodeGrammarLinter validation and HTTP API.'
+    },
+    {
+      num: 6,
+      slug: 'dxf-svg-flat-sheet',
+      title: 'Multi-File DXF & SVG Flat-Sheet CAM, 2-Point Scaling & Imperial G20 G-Code',
+      url: 'https://rotarycam.app/docs/dxf-svg-flat-sheet.html',
+      description: 'Drop multi-file DXF, SVG, or ZIP kits, set sheet thickness, fix scale with 2-point snapping, nest parts inside cutouts, and export G20 or G21 G-code.'
+    },
+    {
+      num: 7,
       slug: 'flat-plate-pro-cutting',
       title: 'Flat-Plate Pro Cutting Primitives & Torch Crash Protection',
       url: 'https://rotarycam.app/docs/flat-plate-pro-cutting.html',
       description: 'Prevent torch dives with Spatial Void THC Auto-Lock, offset open slits Left/Right/Center, pierce thick plate from the edge, crop remnants, and chain.'
     },
     {
-      num: 14,
+      num: 8,
+      slug: 'sheet-indexing-and-g68-alignment',
+      title: 'Sheet Indexing & 2-Point G68 Alignment',
+      url: 'https://rotarycam.app/docs/sheet-indexing-and-g68-alignment.html',
+      description: 'Cut oversized DXF and SVG parts on compact 2\'x2\' or 4\'x4\' plasma tables using tiled Sheet Indexing, scrap-margin marks, and 2-point G68 alignment.'
+    },
+    {
+      num: 9,
+      slug: 'interactive-canvas-controls',
+      title: 'Interactive Canvas Controls & Nest Tweaking',
+      url: 'https://rotarycam.app/docs/interactive-canvas-controls.html',
+      description: 'Drag pierce points into scrap on 3D and 2D contours, place custom micro-joint holding tabs, rotate 2D sheet parts, and flip or roll 1D stick tubes.'
+    },
+    {
+      num: 10,
+      slug: 'cut-path-configuration',
+      title: 'UI Layout & STEP Cut Path Configuration',
+      url: 'https://rotarycam.app/docs/cut-path-configuration.html',
+      description: 'Inspect multi-body STEP assemblies, tune per-contour lead-ins and 80% zero-bevel saddle copes, add weld bevels or tabs, and preview in 3D simulation.'
+    },
+    {
+      num: 11,
+      slug: 'ai-autodetection',
+      title: 'Fusion 360 & AI Profile Autodetection',
+      url: 'https://rotarycam.app/docs/ai-autodetection.html',
+      description: 'Model tube frames in Fusion 360 with the Structural Member plugin, combine bend bodies, export STEP assemblies, and auto-detect profiles in RotaryCAM.'
+    },
+    {
+      num: 12,
       slug: 'no-cad-wizard-and-tube-frames',
       title: 'No-CAD Part Design & 3D Tube Frame Designer',
       url: 'https://rotarycam.app/docs/no-cad-wizard-and-tube-frames.html',
       description: 'Design 50 flat-sheet shapes and multi-plane 3D tube frames inside RotaryCAM with length, spacing, angle, and parallel constraints, rotated sheets, and STEP export.'
+    },
+    {
+      num: 13,
+      slug: 'nesting',
+      title: 'Multi-Part Stick Nesting',
+      url: 'https://rotarycam.app/docs/nesting.html',
+      description: 'Load multi-body STEP weldments, filter parts by tube profile, interlock miters and copes across 6000 mm sticks at 99.8% yield, and export .nc files.'
+    },
+    {
+      num: 14,
+      slug: 'bending',
+      title: 'Bending HSS & HSS-O Sticks',
+      url: 'https://rotarycam.app/docs/bending.html',
+      description: 'Unfold 3D bent square HSS and round pipe STEP models into straight sticks with custom kerf relief cuts and spine widths, then preview and export G-code.'
     },
     {
       num: 15,
@@ -320,10 +320,38 @@
     },
     {
       num: 16,
-      slug: 'custom-post-processors',
-      title: 'How to Write a Custom Post-Processor (Lua)',
-      url: 'https://rotarycam.app/docs/custom-post-processors.html',
-      description: 'Write sandboxed Lua 5.4 custom post-processors for 2D flat sheet and 4-axis rotary plasma cutting with live GCodeGrammarLinter validation and HTTP API.'
+      slug: 'tutorial-smart-cam',
+      title: 'Fabrication-Aware Smart CAM (Pro Shop)',
+      url: 'https://rotarycam.app/docs/tutorial-smart-cam.html',
+      description: 'Compare raw CAD against shop-adjusted cut paths in Preview mode, dial in caliper wall, ERW seam, and cosmetic show faces, revert individual cuts in 1 click, and run Smart CAM across multi-stick nested packs.'
+    },
+    {
+      num: 17,
+      slug: 'shop-suite-quoting-and-batch',
+      title: 'Shop Suite: Quoting, CSV BOM, Batch .zip & Shop Traveler',
+      url: 'https://rotarycam.app/docs/shop-suite-quoting-and-batch.html',
+      description: 'Turn active CAD assemblies into customer PDF quotes, reconcile CSV BOMs with non-CAD hardware, batch-export whole-BOM .zip packets, and print Shop Travelers with SHA-256 hashes.'
+    },
+    {
+      num: 18,
+      slug: 'recent-search-and-metadata',
+      title: 'Recent Models Search & Job Metadata',
+      url: 'https://rotarycam.app/docs/recent-search-and-metadata.html',
+      description: 'Tag STEP, DXF, and SVG jobs with Customer ID, Invoice ID, and custom metadata fields, then search Recent Models by text, metadata key, or date.'
+    },
+    {
+      num: 19,
+      slug: 'mcp-offline-workflows',
+      title: 'Offline Model Context Protocol (MCP) & AI Automation',
+      url: 'https://rotarycam.app/docs/mcp-offline-workflows.html',
+      description: 'Connect Claude Desktop, Cursor, or LM Studio to 51 offline rotarycam-mcp tools for Smart CAM, 1D/2D nesting, parametric CAD, Lua posts, and PDF quoting.'
+    },
+    {
+      num: 20,
+      slug: 'changelog',
+      title: 'Build Information & Changelog',
+      url: 'https://rotarycam.app/docs/changelog.html',
+      description: 'Check your RotaryCAM version and Git commit hash, locate saved machine profiles and cut charts on macOS, Windows, and Linux, and copy diagnostics.'
     }
   ];
 
