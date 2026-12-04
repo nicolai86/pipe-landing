@@ -1636,7 +1636,7 @@ H1                      (THC Active only after reaching Cut Height)</code></pre>
         "meta_pills": [
             {"style": "cyan", "html": '<strong>Extension:</strong> <code class="mono">.nc</code> &bull; <code class="mono">Hardware Verified</code>'},
             {"style": "", "html": '<strong>XML Importer:</strong> <code class="mono">config.xml</code> + <a href="#import-warnings-faq" style="color: var(--cyan-400); text-decoration: underline;">Import Warnings FAQ</a>'},
-            {"style": "", "html": '<strong>Deep Dive:</strong> <a href="../../simcnc-motion-sync.html" style="color: var(--amber-400); text-decoration: underline;">Tutorial 04: SimCNC Motion-Sync</a>'},
+            {"style": "", "html": '<strong>Deep Dive:</strong> <a href="../../simcnc-motion-sync.html" style="color: var(--amber-400); text-decoration: underline;">Guide 1.4: SimCNC Motion-Sync</a>'},
         ],
         "toc": [
             {"id": "blending-g93", "badge": "01", "label": "G64 Blending, Feathering &amp; Guardrails"},
@@ -1792,7 +1792,7 @@ else:
     d.setThcState(ThcState.Off)</code></pre>
             </div>
             <p>
-              For full <code class="mono">ExtTrajSyncOut0/1</code> wiring and <code class="mono">___CONF.py</code> micro-wiggle internals, see <a href="../../simcnc-motion-sync.html" style="color: var(--cyan-400);">Tutorial 04: SimCNC Motion-Synchronized Torch &amp; 3D Ramp Lead-Ins</a> and <a href="../../rotary-and-sheet-feedrates.html" style="color: var(--amber-400);">Tutorial 03: G94, G93 &amp; G20/G21 Feedrates</a>.
+              For full <code class="mono">ExtTrajSyncOut0/1</code> wiring and <code class="mono">___CONF.py</code> micro-wiggle internals, see <a href="../../simcnc-motion-sync.html" style="color: var(--cyan-400);">SimCNC Motion-Synchronized Torch &amp; 3D Ramp Lead-Ins (1.4)</a> and <a href="../../rotary-and-sheet-feedrates.html" style="color: var(--amber-400);">G94, G93 &amp; G20/G21 Feedrates (1.3)</a>.
             </p>""",
             },
             {

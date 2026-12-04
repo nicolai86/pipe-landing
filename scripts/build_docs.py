@@ -121,10 +121,44 @@ COMPARE_PAGES = [
     },
 ]
 
+# Fixed documentation categories (per-category ordering; NEVER use one global 01..NN order
+# and NEVER rename existing tutorial URL slugs for SEO stability).
+TUTORIAL_CATEGORIES = [
+    {
+        "id": "setup",
+        "cat_num": 1,
+        "short": "SETUP",
+        "title": "Machine Setup & G-Code",
+        "desc": "Kinematics, cut charts, feedrate math, controller wiring, and custom Lua posts.",
+    },
+    {
+        "id": "flat-sheet",
+        "cat_num": 2,
+        "short": "FLAT SHEET",
+        "title": "Flat Sheet Cutting",
+        "desc": "DXF/SVG nesting, pro plate primitives, oversized sheet indexing, and canvas tweaking.",
+    },
+    {
+        "id": "rotary",
+        "cat_num": 3,
+        "short": "ROTARY",
+        "title": "Rotary & 3D Tube Cutting",
+        "desc": "3D STEP assemblies, AI autodetection, tube frames, stick nesting, bending, wrapping, and Smart CAM.",
+    },
+    {
+        "id": "business",
+        "cat_num": 4,
+        "short": "SHOP",
+        "title": "Shop Management & Automation",
+        "desc": "Quoting, CSV BOMs, batch export, job search and metadata, offline MCP, and diagnostics.",
+    },
+]
+
 # Central single-source-of-truth registry of all documentation tutorials
 TUTORIALS = [
     {
-        "num": 1,
+        "category": "setup",
+        "order": 1,
         "slug": "machine-configuration",
         "filename": "machine-configuration.html",
         "nav_short": "Machine",
@@ -168,7 +202,8 @@ TUTORIALS = [
         "has_lightbox": True,
     },
     {
-        "num": 2,
+        "category": "setup",
+        "order": 2,
         "slug": "cut-charts-and-features",
         "filename": "cut-charts-and-features.html",
         "nav_short": "Cut Charts",
@@ -210,7 +245,8 @@ TUTORIALS = [
         "has_lightbox": True,
     },
     {
-        "num": 3,
+        "category": "setup",
+        "order": 3,
         "slug": "rotary-and-sheet-feedrates",
         "filename": "rotary-and-sheet-feedrates.html",
         "nav_short": "Feedrates",
@@ -251,7 +287,8 @@ TUTORIALS = [
         "has_lightbox": False,
     },
     {
-        "num": 4,
+        "category": "setup",
+        "order": 4,
         "slug": "simcnc-motion-sync",
         "filename": "simcnc-motion-sync.html",
         "nav_short": "SimCNC",
@@ -311,7 +348,8 @@ TUTORIALS = [
         "has_lightbox": False,
     },
     {
-        "num": 5,
+        "category": "setup",
+        "order": 5,
         "slug": "custom-post-processors",
         "filename": "custom-post-processors.html",
         "nav_short": "Custom Lua Posts",
@@ -363,7 +401,8 @@ TUTORIALS = [
         "has_lightbox": False,
     },
     {
-        "num": 6,
+        "category": "flat-sheet",
+        "order": 1,
         "slug": "dxf-svg-flat-sheet",
         "filename": "dxf-svg-flat-sheet.html",
         "nav_short": "DXF / SVG",
@@ -404,7 +443,8 @@ TUTORIALS = [
         "has_lightbox": True,
     },
     {
-        "num": 7,
+        "category": "flat-sheet",
+        "order": 2,
         "slug": "flat-plate-pro-cutting",
         "filename": "flat-plate-pro-cutting.html",
         "nav_short": "Flat Pro CAM",
@@ -443,7 +483,8 @@ TUTORIALS = [
         "has_lightbox": True,
     },
     {
-        "num": 8,
+        "category": "flat-sheet",
+        "order": 3,
         "slug": "sheet-indexing-and-g68-alignment",
         "filename": "sheet-indexing-and-g68-alignment.html",
         "nav_short": "Sheet Indexing",
@@ -483,7 +524,8 @@ TUTORIALS = [
         "has_lightbox": True,
     },
     {
-        "num": 9,
+        "category": "flat-sheet",
+        "order": 4,
         "slug": "interactive-canvas-controls",
         "filename": "interactive-canvas-controls.html",
         "nav_short": "Canvas Controls",
@@ -522,7 +564,8 @@ TUTORIALS = [
         "has_lightbox": True,
     },
     {
-        "num": 10,
+        "category": "rotary",
+        "order": 1,
         "slug": "cut-path-configuration",
         "filename": "cut-path-configuration.html",
         "nav_short": "Cut Paths",
@@ -565,7 +608,8 @@ TUTORIALS = [
         "has_lightbox": True,
     },
     {
-        "num": 11,
+        "category": "rotary",
+        "order": 2,
         "slug": "ai-autodetection",
         "filename": "ai-autodetection.html",
         "nav_short": "AI CAD",
@@ -608,7 +652,8 @@ TUTORIALS = [
         "has_lightbox": True,
     },
     {
-        "num": 12,
+        "category": "rotary",
+        "order": 3,
         "slug": "no-cad-wizard-and-tube-frames",
         "filename": "no-cad-wizard-and-tube-frames.html",
         "nav_short": "No-CAD & Frames",
@@ -661,7 +706,8 @@ TUTORIALS = [
         "has_lightbox": False,
     },
     {
-        "num": 13,
+        "category": "rotary",
+        "order": 4,
         "slug": "nesting",
         "filename": "nesting.html",
         "nav_short": "Nesting",
@@ -702,7 +748,8 @@ TUTORIALS = [
         "has_lightbox": True,
     },
     {
-        "num": 14,
+        "category": "rotary",
+        "order": 5,
         "slug": "bending",
         "filename": "bending.html",
         "nav_short": "Bending",
@@ -742,7 +789,8 @@ TUTORIALS = [
         "has_lightbox": True,
     },
     {
-        "num": 15,
+        "category": "rotary",
+        "order": 6,
         "slug": "tube-wrap-and-open-profiles",
         "filename": "tube-wrap-and-open-profiles.html",
         "nav_short": "Wrap & Beams",
@@ -782,7 +830,8 @@ TUTORIALS = [
         "has_lightbox": True,
     },
     {
-        "num": 16,
+        "category": "rotary",
+        "order": 7,
         "slug": "tutorial-smart-cam",
         "filename": "tutorial-smart-cam.html",
         "nav_short": "Smart CAM",
@@ -821,7 +870,8 @@ TUTORIALS = [
         "has_lightbox": True,
     },
     {
-        "num": 17,
+        "category": "business",
+        "order": 1,
         "slug": "shop-suite-quoting-and-batch",
         "filename": "shop-suite-quoting-and-batch.html",
         "nav_short": "Shop Suite",
@@ -861,7 +911,8 @@ TUTORIALS = [
         "has_lightbox": True,
     },
     {
-        "num": 18,
+        "category": "business",
+        "order": 2,
         "slug": "recent-search-and-metadata",
         "filename": "recent-search-and-metadata.html",
         "nav_short": "Search & Metadata",
@@ -899,7 +950,8 @@ TUTORIALS = [
         "has_lightbox": True,
     },
     {
-        "num": 19,
+        "category": "business",
+        "order": 3,
         "slug": "mcp-offline-workflows",
         "filename": "mcp-offline-workflows.html",
         "nav_short": "MCP & AI",
@@ -956,7 +1008,8 @@ TUTORIALS = [
         "has_lightbox": False,
     },
     {
-        "num": 20,
+        "category": "business",
+        "order": 4,
         "slug": "changelog",
         "filename": "changelog.html",
         "nav_short": "Changelog",
@@ -1167,8 +1220,38 @@ def generate_sitemap(controllers):
     print(f"[build] Generated sitemap.xml ({len(entries)} URLs)")
 
 
+def enrich_tutorial_categories():
+    cat_by_id = {c["id"]: c for c in TUTORIAL_CATEGORIES}
+    grouped = {c["id"]: [] for c in TUTORIAL_CATEGORIES}
+    for t in TUTORIALS:
+        cat_id = t["category"]
+        if cat_id not in cat_by_id:
+            raise ValueError(f"Unknown category '{cat_id}' for tutorial '{t['slug']}'")
+        grouped[cat_id].append(t)
+
+    categories_out = []
+    ordered_tutorials = []
+    for c in TUTORIAL_CATEGORIES:
+        items = sorted(grouped[c["id"]], key=lambda x: x["order"])
+        seen_orders = set()
+        for t in items:
+            if t["order"] in seen_orders:
+                raise ValueError(f"Duplicate order {t['order']} in category '{c['id']}'")
+            seen_orders.add(t["order"])
+            t["cat_num"] = c["cat_num"]
+            t["cat_short"] = c["short"]
+            t["cat_title"] = c["title"]
+            t["cat_total"] = len(items)
+            t["code"] = f"{c['cat_num']}.{t['order']}"
+        categories_out.append({**c, "tutorials": items})
+        ordered_tutorials.extend(items)
+    TUTORIALS[:] = ordered_tutorials
+    return categories_out
+
+
 def build_all_docs():
     bootstrap_missing_page_templates()
+    tutorial_categories = enrich_tutorial_categories()
 
     for t in TUTORIALS:
         thumb = t.get("hub_thumb")
@@ -1200,6 +1283,7 @@ def build_all_docs():
     index_html = index_tmpl.render(
         page=index_page,
         tutorials=TUTORIALS,
+        tutorial_categories=tutorial_categories,
         compare_pages=COMPARE_PAGES,
         total_tutorials=total_tutorials,
         total_steps=total_steps,
@@ -1237,6 +1321,7 @@ def build_all_docs():
         rendered = tmpl.render(
             page=t,
             tutorials=TUTORIALS,
+            tutorial_categories=tutorial_categories,
             compare_pages=COMPARE_PAGES,
             controllers=controllers_data.CONTROLLERS,
             xml_warnings=controllers_data.XML_IMPORT_WARNINGS,
@@ -1259,7 +1344,7 @@ def build_all_docs():
         )
         out_path = DOCS_OUT_DIR / t["filename"]
         out_path.write_text(rendered, encoding="utf-8")
-        print(f"[build] Rendered docs/{t['filename']} (Tutorial {t['num']:02d} of {total_tutorials:02d})")
+        print(f"[build] Rendered docs/{t['filename']} ({t['cat_short']} {t['code']} of {t['cat_total']})")
 
     # 3. Render dedicated controller subpages under docs/machine-configuration/<Slug>/index.html
     controllers = controllers_data.CONTROLLERS
@@ -1270,7 +1355,7 @@ def build_all_docs():
         ctrl_page = {
             "slug": f"machine-configuration-{c['slug']}",
             "parent_slug": "machine-configuration",
-            "num": 1,
+            "code": "1.1",
             "meta_title": c["meta_title"],
             "meta_description": c["meta_description"],
             "has_lightbox": False,
@@ -1283,6 +1368,7 @@ def build_all_docs():
             prev_controller=prev_c,
             next_controller=next_c,
             tutorials=TUTORIALS,
+            tutorial_categories=tutorial_categories,
             compare_pages=COMPARE_PAGES,
             total_tutorials=total_tutorials,
             total_steps=total_steps,
@@ -1311,6 +1397,7 @@ def build_all_docs():
         rendered = cmp_tmpl.render(
             page=cmp_page,
             tutorials=TUTORIALS,
+            tutorial_categories=tutorial_categories,
             compare_pages=COMPARE_PAGES,
             total_tutorials=total_tutorials,
             total_steps=total_steps,

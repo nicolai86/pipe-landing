@@ -88,16 +88,26 @@ All `docs/*.html` pages (`docs/index.html` and every `docs/<slug>.html` tutorial
 - **Tutorial Shell Template:** [`templates/docs/tutorial_base.html.j2`](./templates/docs/tutorial_base.html.j2) (hero header, `TUTORIAL XX OF YY` badge, sticky left sidebar with "Tutorials & Guides" + "On This Page" TOC, and automatic prev/next `.docs-pagination`).
 - **Per-Page Content Templates:** `templates/docs/pages/<slug>.html.j2` (`index.html.j2`, `machine-configuration.html.j2`, `cut-path-configuration.html.j2`, `nesting.html.j2`, `bending.html.j2`, `changelog.html.j2`, `ai-autodetection.html.j2`, `simcnc-motion-sync.html.j2`).
 
-### Workflow when Adding or Updating a Tutorial `N`:
+### Workflow when Adding or Updating a Tutorial:
 1. Create or edit `templates/docs/pages/<slug>.html.j2` (extending `tutorial_base.html.j2` and filling `{% block tutorial_body %}...{% endblock %}`).
-2. Add or update the tutorial's metadata entry in the `TUTORIALS` list in [`scripts/build_docs.py`](./scripts/build_docs.py) (and bump `CSS_VERSION` whenever `docs/docs.css` changes).
+2. Add or update the tutorial's metadata entry in the `TUTORIALS` list in [`scripts/build_docs.py`](./scripts/build_docs.py) with its fixed `"category"` and per-category `"order"` (and bump `CSS_VERSION` whenever `docs/docs.css` changes).
 3. Run the Jinja2 builder & link verifier:
    ```bash
    python3 scripts/build_docs.py --verify
    ```
-   This automatically stamps out `docs/index.html` and all `docs/<slug>.html` pages with synchronized `.nav-links`, `.docs-nav-list`, `TUTORIAL XX OF YY` pills, `.docs-pagination`, and `.footer-links`, and verifies that every `href` and `src` across the entire site resolves on disk.
-4. Also add a card for the new tutorial to the `#documentation` section of `index.html` and add the new URL to `sitemap.xml`.
+   This automatically stamps out `docs/index.html`, all `docs/<slug>.html` pages, controller subpages, compare pages, and `sitemap.xml` with synchronized `.nav-links`, `.docs-nav-list`, category `X.Y` badges, `.docs-pagination`, and `.footer-links`, and verifies that every `href` and `src` across the entire site resolves on disk.
+4. Also add a card for the new tutorial to the matching category cluster in the `#documentation` section of `index.html` and sync `webmcp.js`.
 5. Verify with headless Chrome at `1202px` width that `.site-header` remains a single `69px` horizontal bar.
+
+### Tutorial Categories, Per-Category Ordering & SEO URL Stability (MANDATORY)
+- **Four Fixed Categories (Do Not Invent Ad-Hoc Top-Level Clusters):** Every tutorial belongs to exactly one of the four `TUTORIAL_CATEGORIES` in `scripts/build_docs.py`:
+  1. `setup` (`1.x` — **Machine Setup & G-Code**): machine profiles, cut charts, G94/G93/G20/G21 feedrate explainers, controller motion-sync/wiring, custom Lua post-processors.
+  2. `flat-sheet` (`2.x` — **Flat Sheet Cutting**): DXF/SVG flat-sheet CAM, flat-plate pro primitives, sheet indexing/G68 alignment, interactive canvas controls.
+  3. `rotary` (`3.x` — **Rotary & 3D Tube Cutting**): STEP cut path config, Fusion 360 & AI autodetection, No-CAD & 3D tube frames, multi-part stick nesting, HSS/HSS-O bending, tube wrapping & open beams, Smart CAM.
+  4. `business` (`4.x` — **Shop Management & Automation**): quoting/CSV BOM/batch export/shop travelers, recent search & metadata, offline MCP & AI automation, build info & changelog.
+- **One Order Per Category (NEVER One Global `01..NN` Order):** Number tutorials strictly within their category (`"category"` + `"order"` -> `1.1`, `2.3`, `3.4`, `4.2`). Always append new tutorials to the **end** of their category so adding a guide never shifts numbers in other categories or causes site-wide churn.
+- **Permanent SEO URLs (NEVER Rename Existing Slugs or Put Numbers in URLs):** Tutorial filenames (`docs/<slug>.html`) are permanent canonical URLs indexed by Google and Bing. NEVER embed tutorial numbers in filenames (`docs/nesting.html`, NOT `docs/13-nesting.html`), NEVER rename or move an existing tutorial URL, and NEVER do another cross-category global reorder.
+- **Title-First Cross-Links:** When linking between tutorials in prose, reference the guide by its descriptive title and permanent `<slug>.html` URL (optionally with its category code `(X.Y)`), so future additions inside a category never create stale references.
 
 ---
 

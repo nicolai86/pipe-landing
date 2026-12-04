@@ -72,61 +72,71 @@
     </section>
 
     <!-- ======================================================================
-         TUTORIAL CARDS GRID (Generated from central TUTORIALS registry)
+         TUTORIAL CARDS GRID (Grouped by fixed category, per-category ordering)
          ====================================================================== -->
     <section class="container">
-      <div class="docs-hub-grid">
-        {% for t in tutorials %}
-        <!-- Guide {{ t.num }}: {{ t.hub_title | safe }} -->
-        <a href="{{ t.filename }}" class="docs-hub-card">
-          <div class="docs-hub-thumb">
-            {% if t.hub_thumb %}
-            <picture>
-              <source srcset="{{ t.hub_thumb_webp }}" type="image/webp" />
-              <img src="{{ t.hub_thumb }}" alt="{{ t.hub_thumb_alt }}" width="{{ t.hub_thumb_width }}" height="{{ t.hub_thumb_height }}" loading="lazy" />
-            </picture>
-            {% else %}
-            {{ t.hub_custom_thumb_html | safe }}
-            {% endif %}
-            <span class="docs-hub-badge">TUTORIAL {{ "%02d"|format(t.num) }} • {{ t.steps_label | upper }}</span>
-          </div>
-          <div class="docs-hub-content">
-            <h2 class="docs-hub-title">{{ t.hub_title | safe }}</h2>
-            <p class="docs-hub-desc">
-              {{ t.hub_desc | safe }}
-            </p>
-            <ul class="docs-hub-topics">
-              {% for topic in t.hub_topics %}
-              <li>{{ topic | safe }}</li>
-              {% endfor %}
-            </ul>
-            <div class="docs-hub-footer">
-              <span>Read Tutorial {{ "%02d"|format(t.num) }}</span>
-              <span>{{ t.hub_cta_right }} →</span>
+      {% for cat in tutorial_categories %}
+      <div id="category-{{ cat.id }}" style="margin-top: 3rem;">
+        <div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.75rem; border-bottom: 1px solid var(--border-subtle); padding-bottom: 0.75rem;">
+          <h2 style="margin: 0; font-size: 1.45rem; font-family: var(--font-display); color: var(--text-primary);">
+            <span class="mono" style="color: var(--amber-400); margin-right: 0.45rem;">0{{ cat.cat_num }}</span>{{ cat.title }}
+          </h2>
+          <p style="margin: 0; font-size: 0.92rem; color: var(--text-secondary);">{{ cat.desc }}</p>
+        </div>
+        <div class="docs-hub-grid" style="margin-top: 1.5rem; margin-bottom: 2.5rem;">
+          {% for t in cat.tutorials %}
+          <!-- Guide {{ t.code }}: {{ t.hub_title | safe }} -->
+          <a href="{{ t.filename }}" class="docs-hub-card">
+            <div class="docs-hub-thumb">
+              {% if t.hub_thumb %}
+              <picture>
+                <source srcset="{{ t.hub_thumb_webp }}" type="image/webp" />
+                <img src="{{ t.hub_thumb }}" alt="{{ t.hub_thumb_alt }}" width="{{ t.hub_thumb_width }}" height="{{ t.hub_thumb_height }}" loading="lazy" />
+              </picture>
+              {% else %}
+              {{ t.hub_custom_thumb_html | safe }}
+              {% endif %}
+              <span class="docs-hub-badge">{{ t.cat_short }} {{ t.code }} • {{ t.steps_label | upper }}</span>
             </div>
-          </div>
-        </a>
-        {% endfor %}
+            <div class="docs-hub-content">
+              <h3 class="docs-hub-title">{{ t.hub_title | safe }}</h3>
+              <p class="docs-hub-desc">
+                {{ t.hub_desc | safe }}
+              </p>
+              <ul class="docs-hub-topics">
+                {% for topic in t.hub_topics %}
+                <li>{{ topic | safe }}</li>
+                {% endfor %}
+              </ul>
+              <div class="docs-hub-footer">
+                <span>Read Guide {{ t.code }}</span>
+                <span>{{ t.hub_cta_right }} →</span>
+              </div>
+            </div>
+          </a>
+          {% endfor %}
+        </div>
       </div>
+      {% endfor %}
 
       <!-- Quick Reference Callout -->
       <div class="doc-intro-card" style="margin-bottom: 5rem;">
         <h2>First-Time Setup Order</h2>
         <p>
-          New to the table? Start with <a href="machine-configuration.html" style="color: var(--amber-400);"><strong>Tutorial 01</strong></a>, then wire <a href="simcnc-motion-sync.html" style="color: var(--cyan-400);"><strong>Tutorial 04</strong></a>. Real motor limits and <code class="mono">ExtTrajSyncOut0/1</code> (<code class="mono">M62/M63 P0/P1</code>) wiring hold steady surface speed on corners, stop THC divots, and run clean 3D ramp lead-ins.
+          New to the table? Start with <a href="machine-configuration.html" style="color: var(--amber-400);"><strong>Machine Configuration (1.1)</strong></a>, then wire <a href="simcnc-motion-sync.html" style="color: var(--cyan-400);"><strong>SimCNC Motion-Sync (1.4)</strong></a>. Real motor limits and <code class="mono">ExtTrajSyncOut0/1</code> (<code class="mono">M62/M63 P0/P1</code>) wiring hold steady surface speed on corners, stop THC divots, and run clean 3D ramp lead-ins.
         </p>
         <div class="doc-intro-grid">
           <div class="doc-intro-stat">
             <span class="label">Step 1 • Configure Hardware</span>
-            <span class="value"><a href="machine-configuration.html" style="color: var(--amber-400);">01. Machine Profiles</a> &amp; <a href="simcnc-motion-sync.html" style="color: var(--amber-400);">04. SimCNC Sync →</a></span>
+            <span class="value"><a href="machine-configuration.html" style="color: var(--amber-400);">1.1 Machine Profiles</a> &amp; <a href="simcnc-motion-sync.html" style="color: var(--amber-400);">1.4 SimCNC Sync →</a></span>
           </div>
           <div class="doc-intro-stat">
             <span class="label">Step 2 • Flat Sheets &amp; Alignment</span>
-            <span class="value"><a href="dxf-svg-flat-sheet.html" style="color: var(--cyan-400);">06. DXF/SVG</a> &amp; <a href="sheet-indexing-and-g68-alignment.html" style="color: var(--cyan-400);">08. Sheet Indexing →</a></span>
+            <span class="value"><a href="dxf-svg-flat-sheet.html" style="color: var(--cyan-400);">2.1 DXF/SVG</a> &amp; <a href="sheet-indexing-and-g68-alignment.html" style="color: var(--cyan-400);">2.3 Sheet Indexing →</a></span>
           </div>
           <div class="doc-intro-stat">
             <span class="label">Step 3 • Rotary Tubes, Sticks &amp; Bends</span>
-            <span class="value"><a href="cut-path-configuration.html" style="color: var(--emerald-400);">10. Cut Paths</a>, <a href="nesting.html" style="color: var(--emerald-400);">13. Nesting</a> &amp; <a href="bending.html" style="color: var(--emerald-400);">14. Bending →</a></span>
+            <span class="value"><a href="cut-path-configuration.html" style="color: var(--emerald-400);">3.1 Cut Paths</a>, <a href="nesting.html" style="color: var(--emerald-400);">3.4 Nesting</a> &amp; <a href="bending.html" style="color: var(--emerald-400);">3.5 Bending →</a></span>
           </div>
         </div>
       </div>
