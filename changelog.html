@@ -1320,6 +1320,93 @@
   <main class="changelog-section">
     <div class="timeline-wrap">
       <!-- ================================================================
+           UPCOMING RELEASE (STAGED)
+           ================================================================ -->
+      <article class="release-entry" id="upcoming">
+        <div class="release-marker" style="border-color: #c084fc; box-shadow: 0 0 12px rgba(168, 85, 247, 0.3);"></div>
+        <div class="release-card" style="border-color: rgba(168, 85, 247, 0.35);">
+          <div class="release-meta">
+            <div class="release-date-wrap">
+              <span class="release-date">Upcoming Release</span>
+              <span class="release-version-pill" style="background: rgba(168, 85, 247, 0.14); color: #c084fc; border-color: rgba(168, 85, 247, 0.35);">UPCOMING &bull; STAGED</span>
+            </div>
+            <span class="mono" style="font-size: 0.78rem; color: var(--text-dim);">Performance Improvements &bull; Cleaner Pierces &bull; THC &amp; Hardware Safety Fixes</span>
+          </div>
+          <p class="release-summary">
+            Instant stick-nest updates when packing tubes with common-line cuts, faster toolpaths and G-code generation across rotary and flat-sheet jobs, and cleaner pierces, corner speeds, and THC behavior at the table.
+          </p>
+          <ul class="change-list">
+            <li class="change-item">
+              <span class="badge-tag badge-performance">PERFORMANCE</span>
+              <div class="change-content">
+                <strong>Instant 1D Stick Nesting with Common-Line Cuts:</strong> Packing multi-part tube jobs with shared common-line sever cuts now updates almost instantly instead of stalling your browser for seconds at a time.
+              </div>
+            </li>
+            <li class="change-item">
+              <span class="badge-tag badge-performance">PERFORMANCE</span>
+              <div class="change-content">
+                <strong>Faster Toolpaths, Kerf Offsets &amp; G-Code Generation:</strong> Toolpath planning, kerf compensation, nesting, and G-code export all run noticeably faster across both rotary tube and flat-sheet jobs, keeping large assemblies snappy from import to cut file.
+              </div>
+            </li>
+            <li class="change-item">
+              <span class="badge-tag badge-fix">FIXED</span>
+              <div class="change-content">
+                <strong>Skip Solid Threaded Hardware in STEP Assemblies:</strong> Multi-body STEP assemblies containing solid threaded rods, Acme lead screws, or turned shafts are now skipped as non-cuttable hardware instead of being misread as hollow round tube.
+              </div>
+            </li>
+            <li class="change-item">
+              <span class="badge-tag badge-fix">FIXED</span>
+              <div class="change-content">
+                <strong>Steady THC on Smooth Flat-Plate Circles:</strong> Large smooth circles on flat sheet no longer trigger false mid-circle THC lock and unlock chatter on FlashCut and third-party controllers.
+              </div>
+            </li>
+            <li class="change-item">
+              <span class="badge-tag badge-fix">FIXED</span>
+              <div class="change-content">
+                <strong>Cleaner Pierces on Rectangular HSS Faces &amp; Multi-Turn Rotary Severs:</strong> Cutouts on square and rectangular tube now keep pierces squarely on flat faces instead of drifting near rounded corners, and sever cuts pick cleaner pierce spots across multi-turn rotary jobs.
+              </div>
+            </li>
+            <li class="change-item">
+              <span class="badge-tag badge-fix">FIXED</span>
+              <div class="change-content">
+                <strong>Safer Flat-Plate Edge-Start Pierces:</strong> Edge-start pierces now stay clear of sharp corners and corner-loop tails so the torch never pierces inside your finished part or crosses a loop.
+              </div>
+            </li>
+            <li class="change-item">
+              <span class="badge-tag badge-fix">FIXED</span>
+              <div class="change-content">
+                <strong>Safe Early Torch-Off Caps on Thin Wall &amp; Sheet:</strong> Early torch-off coast overrides now stay within safe wall-thickness limits so thin tube and sheet cuts never extinguish early.
+              </div>
+            </li>
+            <li class="change-item">
+              <span class="badge-tag badge-fix">FIXED</span>
+              <div class="change-content">
+                <strong>Clean Single-Pass Narrow Rotary Notches:</strong> Rotary notches narrower than the plasma kerf now cut cleanly as a single centerline pass instead of locking THC down the entire approach.
+              </div>
+            </li>
+            <li class="change-item">
+              <span class="badge-tag badge-fix">FIXED</span>
+              <div class="change-content">
+                <strong>Shorter Daisy-Chain Bridges Between Angled Parts:</strong> Daisy-chain bridge cuts now connect nearby angled parts along their closest edge to save extra pierces.
+              </div>
+            </li>
+            <li class="change-item">
+              <span class="badge-tag badge-fix">FIXED</span>
+              <div class="change-content">
+                <strong>Accurate SVG Dimensions, 3D Frame Copes &amp; Parametric Checks:</strong> Stretched SVG drawings (non-uniform <code>viewBox</code>) now preserve exact physical vertical dimensions (<code>mm</code>/<code>in</code>), angled 3D tube-frame copes extend cleanly to the mating tube wall with per-member roll control, and parametric flanges and L-brackets catch overlapping bolt holes or bend relief collisions up front.
+              </div>
+            </li>
+            <li class="change-item">
+              <span class="badge-tag badge-fix">FIXED</span>
+              <div class="change-content">
+                <strong>Low-Amp Corner Safety &amp; Clean FlashCut Cut2D Output:</strong> Low-amperage plasma presets (under <code>25 A</code>) no longer exceed their minimum amperage floor during corner slowdowns, and FlashCut Cut2D mode no longer emits illegal Z moves on empty or skipped bodies.
+              </div>
+            </li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- ================================================================
            WEEK OF NOVEMBER 30, 2026 (v0.9.6 - v0.9.7)
            ================================================================ -->
       <article class="release-entry" id="v0.9.7">
