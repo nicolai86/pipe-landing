@@ -1179,6 +1179,7 @@ def generate_sitemap(controllers):
     entries = [
         (f"{SITE_BASE}/", ROOT_DIR / "index.html"),
         (f"{SITE_BASE}/hardware-thc.html", ROOT_DIR / "hardware-thc.html"),
+        (f"{SITE_BASE}/hardware-ohmic.html", ROOT_DIR / "hardware-ohmic.html"),
         (f"{SITE_BASE}/build-guide.html", ROOT_DIR / "build-guide.html"),
         (f"{SITE_BASE}/changelog.html", ROOT_DIR / "changelog.html"),
         (f"{SITE_BASE}/docs/", DOCS_OUT_DIR / "index.html"),
@@ -1445,6 +1446,7 @@ def verify_links_and_assets():
             ROOT_DIR / "build-guide.html",
             ROOT_DIR / "changelog.html",
             ROOT_DIR / "hardware-thc.html",
+            ROOT_DIR / "hardware-ohmic.html",
             DOCS_OUT_DIR / "index.html",
         ]
         + [DOCS_OUT_DIR / t["filename"] for t in TUTORIALS]
@@ -1483,6 +1485,7 @@ def verify_zero_em_dashes():
             ROOT_DIR / "build-guide.html",
             ROOT_DIR / "changelog.html",
             ROOT_DIR / "hardware-thc.html",
+            ROOT_DIR / "hardware-ohmic.html",
             DOCS_OUT_DIR / "index.html",
             DOCS_OUT_DIR / "docs.css",
         ]

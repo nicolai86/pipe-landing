@@ -1,0 +1,1432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Primary SEO Meta -->
+  <title>Plasma Ohmic &amp; Torch-Head Process Node (Rev 6 Industrial) | RotaryCAM</title>
+  <meta name="title" content="Plasma Ohmic & Torch-Head Process Node (Rev 6 Industrial) | RotaryCAM" />
+  <meta name="description" content="Industrial 3-port 5 kVrms isolated smart ohmic sensor, 10 kV HF pilot-arc standoff, 100 V mill-scale fritting, 2-wire Kelvin loop check, and 50:1 isolated THC front-end." />
+  <meta name="author" content="Raphael Randschau" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="https://rotarycam.app/hardware-ohmic.html" />
+  <meta name="theme-color" content="#0d0f12" />
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="product" />
+  <meta property="og:url" content="https://rotarycam.app/hardware-ohmic.html" />
+  <meta property="og:site_name" content="RotaryCAM" />
+  <meta property="og:title" content="Plasma Ohmic & Torch-Head Process Node (Rev 6 Industrial) | RotaryCAM" />
+  <meta property="og:description" content="3-port 5 kVrms isolated smart ohmic sensor, 10 kV HF pilot-arc disconnect, 100 V mill-scale fritting, and unified 50:1 isolated THC output. Gauging Batch 1 shop interest." />
+  <meta property="og:image" content="https://rotarycam.app/assets/plasma-ohmic-preview.png" />
+  <meta property="og:image:alt" content="Unreleased RotaryCAM Rev 6 Industrial Plasma Ohmic & Torch-Head Process Node PCB" />
+
+  <!-- Twitter / X -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:url" content="https://rotarycam.app/hardware-ohmic.html" />
+  <meta name="twitter:title" content="Plasma Ohmic & Torch-Head Process Node (Rev 6 Industrial) | RotaryCAM" />
+  <meta name="twitter:description" content="3-port 5 kVrms isolated smart ohmic sensor, 10 kV HF pilot-arc disconnect, 100 V mill-scale fritting, and unified 50:1 isolated THC output." />
+  <meta name="twitter:image" content="https://rotarycam.app/assets/plasma-ohmic-preview.png" />
+
+  <!-- Favicon -->
+  <link rel="icon" href="favicon.ico" sizes="any" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='14' fill='%2314171d' stroke='%23f59e0b' stroke-width='2'/><path d='M16 6v20M6 16h20' stroke='%2306b6d4' stroke-width='2' stroke-linecap='round'/><circle cx='16' cy='16' r='4' fill='%23f59e0b'/></svg>" />
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #0d0f12;
+      --surface: #14171d;
+      --surface-border: #232833;
+      --surface-hover: #1c212b;
+      --plasma-amber: #f59e0b;
+      --plasma-glow: rgba(245, 158, 11, 0.22);
+      --cyan-arc: #06b6d4;
+      --emerald-cut: #10b981;
+      --danger-red: #ef4444;
+      --text: #e2e8f0;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+      --code-bg: #090b0e;
+      --radius: 8px;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 84px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.2;
+    }
+
+    .mono {
+      font-family: 'JetBrains Mono', 'SF Mono', Menlo, Monaco, Consolas, monospace;
+    }
+
+    code.mono-inline {
+      font-family: 'JetBrains Mono', 'SF Mono', Menlo, Monaco, Consolas, monospace;
+      font-size: 0.84em;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      padding: 1px 5px;
+      border-radius: 4px;
+      color: #f8fafc;
+    }
+
+    /* Single-Line Sticky Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(13, 15, 18, 0.9);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--surface-border);
+      width: 100%;
+    }
+
+    .site-header-bar {
+      display: flex;
+      align-items: center;
+      width: 100%;
+      box-sizing: border-box;
+      padding: 0 clamp(0.85rem, 1.5vw, 1.5rem);
+      gap: clamp(0.6rem, 1vw, 1.25rem);
+    }
+
+    .nav-back-link {
+      color: var(--plasma-amber) !important;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      white-space: nowrap;
+      flex-shrink: 0;
+      text-decoration: none;
+      font-size: clamp(0.78rem, 0.8vw, 0.82rem);
+      line-height: 1.2;
+      padding: 0.35rem clamp(0.75rem, 1vw, 1.15rem) 0.35rem 0;
+      border-right: 1px solid var(--surface-border);
+      transition: color 0.15s ease;
+    }
+
+    .nav-back-link:hover {
+      color: #fff !important;
+    }
+
+    nav {
+      flex: 1;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0.85rem 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      min-width: 0;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-size: 1.18rem;
+      font-weight: 700;
+      color: #fff;
+      text-decoration: none;
+      font-family: 'Space Grotesk', sans-serif;
+      white-space: nowrap;
+      flex-shrink: 0;
+      line-height: 1.2;
+    }
+
+    .brand-tag {
+      font-size: 0.7rem;
+      background: rgba(245, 158, 11, 0.15);
+      color: var(--plasma-amber);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      padding: 2px 6px;
+      border-radius: 4px;
+      letter-spacing: 0.5px;
+      white-space: nowrap;
+      line-height: 1.2;
+      font-family: 'JetBrains Mono', 'SF Mono', Menlo, Monaco, Consolas, monospace;
+      font-weight: 600;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: clamp(0.75rem, 1.2vw, 1.45rem);
+      min-width: 0;
+    }
+
+    .nav-links a {
+      position: relative;
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.83rem;
+      line-height: 1.2;
+      white-space: nowrap;
+      transition: color 0.15s ease;
+      padding: 0.25rem 0;
+      font-weight: 500;
+    }
+
+    .nav-links a:hover {
+      color: #fff;
+    }
+
+    .nav-links a.active {
+      color: #fff;
+      font-weight: 600;
+    }
+
+    .nav-links a.active::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: var(--plasma-amber);
+      border-radius: 2px;
+      box-shadow: 0 0 8px var(--plasma-glow);
+    }
+
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: var(--plasma-amber);
+      color: #000;
+      padding: 0.46rem 1rem;
+      border-radius: var(--radius);
+      font-size: 0.82rem;
+      font-weight: 700;
+      line-height: 1.2;
+      text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: transform 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+      box-shadow: 0 0 18px var(--plasma-glow);
+    }
+
+    .nav-cta:hover {
+      background: #fbbf24;
+      transform: translateY(-1px);
+    }
+
+    /* Layout Container */
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    /* Hero Section */
+    .thc-hero {
+      padding: 3.4rem 0 2.5rem;
+      border-bottom: 1px solid var(--surface-border);
+      background:
+        radial-gradient(ellipse 60% 50% at 75% 32%, rgba(245, 158, 11, 0.08), transparent 70%),
+        radial-gradient(ellipse 50% 45% at 20% 20%, rgba(6, 182, 212, 0.06), transparent 70%);
+    }
+
+    .thc-hero-grid {
+      display: grid;
+      grid-template-columns: 1.12fr 1fr;
+      gap: 2.75rem;
+      align-items: stretch;
+    }
+
+    .eyebrow-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(245, 158, 11, 0.1);
+      border: 1px solid rgba(245, 158, 11, 0.32);
+      color: var(--plasma-amber);
+      font-size: 0.72rem;
+      padding: 5px 11px;
+      border-radius: 9999px;
+      margin-bottom: 1.15rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+    }
+
+    .eyebrow-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--plasma-amber);
+      box-shadow: 0 0 8px var(--plasma-amber);
+    }
+
+    .thc-hero h1 {
+      font-size: clamp(2.05rem, 3.35vw, 2.95rem);
+      letter-spacing: -0.022em;
+      margin-bottom: 1.1rem;
+      line-height: 1.14;
+    }
+
+    .thc-hero h1 span {
+      background: linear-gradient(135deg, #ffffff 25%, var(--plasma-amber) 95%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-lead {
+      font-size: 1.04rem;
+      color: var(--text-muted);
+      margin-bottom: 1.35rem;
+      line-height: 1.62;
+    }
+
+    .hero-lead strong {
+      color: #f8fafc;
+      font-weight: 600;
+    }
+
+    /* Target Price Callout Strip */
+    .price-strip {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem 1rem;
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.12), rgba(16, 185, 129, 0.08));
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      border-radius: 10px;
+      padding: 0.85rem 1.1rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .price-tag-big {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--plasma-amber);
+      letter-spacing: -0.02em;
+      line-height: 1;
+      display: inline-flex;
+      align-items: baseline;
+      gap: 0.35rem;
+      white-space: nowrap;
+    }
+
+    .price-tag-big small {
+      font-family: 'JetBrains Mono', 'SF Mono', Menlo, Monaco, Consolas, monospace;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: #fde68a;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .price-strip-divider {
+      width: 1px;
+      height: 22px;
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    .price-strip-points {
+      font-size: 0.84rem;
+      color: #e2e8f0;
+      font-weight: 500;
+      line-height: 1.4;
+    }
+
+    /* Interest CTA Box */
+    .notify-box {
+      background: var(--surface);
+      border: 1px solid var(--surface-border);
+      border-radius: 10px;
+      padding: 1.15rem 1.25rem;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.42);
+    }
+
+    .notify-box-label {
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: #f8fafc;
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .notify-box-sub {
+      font-size: 0.74rem;
+      color: var(--emerald-cut);
+      font-family: 'JetBrains Mono', 'SF Mono', Menlo, Monaco, Consolas, monospace;
+      font-weight: 600;
+    }
+
+    .interest-cta-row {
+      display: flex;
+      gap: 0.75rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .notify-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      background: var(--plasma-amber);
+      color: #090b0e;
+      border: none;
+      border-radius: var(--radius);
+      padding: 0.82rem 1.45rem;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.96rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+      box-shadow: 0 6px 20px rgba(245, 158, 11, 0.28);
+    }
+
+    .notify-btn:hover {
+      background: #fbbf24;
+      transform: translateY(-1px);
+      box-shadow: 0 10px 26px rgba(245, 158, 11, 0.4);
+    }
+
+    .notify-footnote {
+      margin-top: 0.7rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      font-size: 0.75rem;
+      color: var(--text-dim);
+    }
+
+    /* Right Column Ominous PCB Preview Card */
+    .hero-pcb-card {
+      background: var(--surface);
+      border: 1px solid var(--surface-border);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.65);
+    }
+
+    .pcb-viewport-box {
+      position: relative;
+      background: radial-gradient(circle at 50% 50%, #131822 0%, #07090c 100%);
+      flex: 1;
+      min-height: 390px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .pcb-preview-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: contrast(1.06) brightness(0.92);
+      transition: transform 0.5s ease;
+    }
+
+    .hero-pcb-card:hover .pcb-preview-img {
+      transform: scale(1.02);
+    }
+
+    .pcb-ominous-scrim {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 50%, transparent 32%, rgba(9, 11, 14, 0.68) 100%);
+      pointer-events: none;
+    }
+
+    .pcb-viewport-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(13, 15, 18, 0.88);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      padding: 0.32rem 0.72rem;
+      border-radius: 6px;
+      font-size: 0.71rem;
+      color: #fde68a;
+      pointer-events: none;
+      z-index: 5;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .pcb-viewport-badge .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--plasma-amber);
+      box-shadow: 0 0 8px var(--plasma-amber);
+    }
+
+    .pcb-caption-bar {
+      padding: 0.85rem 1rem;
+      background: rgba(9, 11, 14, 0.94);
+      border-top: 1px solid var(--surface-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    .pcb-caption-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      color: var(--plasma-amber);
+      font-family: 'JetBrains Mono', 'SF Mono', Menlo, Monaco, Consolas, monospace;
+      font-size: 0.7rem;
+      font-weight: 700;
+    }
+
+    /* 4-Metric Hero Telemetry Strip */
+    .telemetry-strip {
+      margin-top: 2rem;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+    }
+
+    .telemetry-metric {
+      background: var(--surface);
+      border: 1px solid var(--surface-border);
+      border-radius: 10px;
+      padding: 1rem 1.15rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .telemetry-metric::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 3px;
+      height: 100%;
+      background: var(--plasma-amber);
+    }
+
+    .telemetry-metric.cyan::before { background: var(--cyan-arc); }
+    .telemetry-metric.emerald::before { background: var(--emerald-cut); }
+
+    .telemetry-val {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.38rem;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.15;
+      margin-bottom: 0.25rem;
+    }
+
+    .telemetry-val span {
+      color: var(--plasma-amber);
+    }
+
+    .telemetry-metric.cyan .telemetry-val span { color: var(--cyan-arc); }
+    .telemetry-metric.emerald .telemetry-val span { color: var(--emerald-cut); }
+
+    .telemetry-lbl {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      line-height: 1.35;
+    }
+
+    /* Section Scaffolding */
+    .thc-section {
+      padding: 4.5rem 0;
+      border-bottom: 1px solid var(--surface-border);
+    }
+
+    .thc-section.alt-bg {
+      background: rgba(9, 11, 14, 0.6);
+    }
+
+    .section-head {
+      max-width: 820px;
+      margin-bottom: 2.5rem;
+    }
+
+    .section-kicker {
+      display: inline-block;
+      font-family: 'JetBrains Mono', 'SF Mono', Menlo, Monaco, Consolas, monospace;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--plasma-amber);
+      margin-bottom: 0.55rem;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.75rem, 2.7vw, 2.3rem);
+      margin-bottom: 0.8rem;
+      letter-spacing: -0.015em;
+    }
+
+    .section-head p {
+      color: var(--text-muted);
+      font-size: 1rem;
+      line-height: 1.65;
+    }
+
+    /* Editions Grid */
+    .editions-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .edition-card {
+      background: var(--surface);
+      border: 1px solid var(--surface-border);
+      border-radius: 12px;
+      padding: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .edition-card.featured {
+      border-color: rgba(245, 158, 11, 0.45);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.45), 0 0 28px rgba(245, 158, 11, 0.08);
+    }
+
+    .edition-badge {
+      display: inline-flex;
+      align-self: flex-start;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.71rem;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 5px;
+      background: rgba(6, 182, 212, 0.12);
+      color: var(--cyan-arc);
+      border: 1px solid rgba(6, 182, 212, 0.3);
+    }
+
+    .edition-card.featured .edition-badge {
+      background: rgba(245, 158, 11, 0.14);
+      color: var(--plasma-amber);
+      border-color: rgba(245, 158, 11, 0.35);
+    }
+
+    .edition-price {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.85rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .edition-price small {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      color: var(--text-dim);
+      font-weight: 500;
+    }
+
+    .edition-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-top: 0.35rem;
+    }
+
+    .edition-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.55rem;
+    }
+
+    .edition-list li::before {
+      content: '✓';
+      color: var(--emerald-cut);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    /* Feature Cards Grid */
+    .feature-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+    }
+
+    .feature-card {
+      background: var(--surface);
+      border: 1px solid var(--surface-border);
+      border-radius: 10px;
+      padding: 1.4rem 1.45rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .feature-card-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--cyan-arc);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .feature-card h3 {
+      font-size: 1.08rem;
+      color: #fff;
+    }
+
+    .feature-card p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    /* Spec Sheet */
+    .specs-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+    }
+
+    .spec-table-card {
+      background: var(--surface);
+      border: 1px solid var(--surface-border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .spec-table-head {
+      background: #0b0d11;
+      padding: 0.9rem 1.25rem;
+      border-bottom: 1px solid var(--surface-border);
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 0.98rem;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .spec-dl {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .spec-row {
+      display: grid;
+      grid-template-columns: 0.85fr 1.25fr;
+      gap: 1rem;
+      padding: 0.78rem 1.25rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      font-size: 0.85rem;
+    }
+
+    .spec-row:last-child {
+      border-bottom: none;
+    }
+
+    .spec-key {
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .spec-val {
+      color: #f1f5f9;
+      font-family: 'JetBrains Mono', 'SF Mono', Menlo, Monaco, Consolas, monospace;
+      font-size: 0.79rem;
+      line-height: 1.5;
+    }
+
+    /* Bottom Notify Banner */
+    .bottom-cta-card {
+      background: linear-gradient(145deg, rgba(20, 23, 29, 0.98), rgba(26, 31, 41, 0.98));
+      border: 1px solid rgba(245, 158, 11, 0.42);
+      border-radius: 14px;
+      padding: 2.4rem 2.5rem;
+      box-shadow: 0 24px 56px rgba(0, 0, 0, 0.55), 0 0 32px rgba(245, 158, 11, 0.09);
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 2.25rem;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .bottom-cta-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--plasma-amber), var(--cyan-arc), var(--emerald-cut));
+    }
+
+    /* Footer */
+    footer {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 3rem 2rem 3.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 2rem;
+      color: var(--text-dim);
+      font-size: 0.85rem;
+    }
+
+    .footer-left {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .footer-brand {
+      color: #f1f5f9;
+      font-weight: 600;
+    }
+
+    .footer-sub {
+      color: var(--text-dim);
+      font-size: 0.82rem;
+    }
+
+    .footer-links {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-link {
+      color: var(--text-dim);
+      text-decoration: none;
+      font-size: 0.85rem;
+      transition: color 0.15s ease;
+    }
+
+    .footer-link:hover {
+      color: var(--plasma-amber);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1080px) {
+      .telemetry-strip {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .feature-grid-3 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 960px) {
+      .nav-links {
+        display: none;
+      }
+      .thc-hero-grid,
+      .editions-grid,
+      .specs-grid-2,
+      .bottom-cta-card {
+        grid-template-columns: 1fr;
+      }
+      .pcb-viewport-box {
+        min-height: 350px;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .container {
+        padding: 0 1.25rem;
+      }
+      .telemetry-strip,
+      .feature-grid-3 {
+        grid-template-columns: 1fr;
+      }
+      .notify-btn {
+        width: 100%;
+      }
+      .price-strip-divider {
+        display: none;
+      }
+      .bottom-cta-card {
+        padding: 1.65rem 1.35rem;
+      }
+      .spec-row {
+        grid-template-columns: 1fr;
+        gap: 0.25rem;
+      }
+      footer {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+  <script src="webmcp.js" defer></script>
+</head>
+<body>
+
+  <!-- Single-Line Sticky Navigation -->
+  <header class="site-header">
+    <div class="site-header-bar">
+      <a href="./" class="nav-back-link">← Back to RotaryCAM</a>
+      <nav aria-label="Ohmic Sensor Navigation">
+        <a href="#" class="brand">
+          <span>RotaryCAM</span>
+          <span class="brand-tag">REV 6 INDUSTRIAL</span>
+        </a>
+        <div class="nav-links">
+          <a href="#why-ohmic">Why Smart Ohmic</a>
+          <a href="#editions">Editions &amp; Pricing</a>
+          <a href="#hardware">Hardware &amp; Isolation</a>
+          <a href="#firmware">Firmware Safety</a>
+          <a href="#specs">Specs</a>
+        </div>
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLSe5AQvvIUmMbFbNXVWg1-Z0O3-aNpGYYOAj5-fmIMcZRpSA6Q/viewform?usp=publish-editor" target="_blank" rel="noopener noreferrer" class="nav-cta">Register Interest ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- =====================================================================
+         HERO SPLIT + 4-METRIC TELEMETRY STRIP
+         ===================================================================== -->
+    <section class="thc-hero">
+      <div class="container">
+        <div class="thc-hero-grid">
+          <!-- Left Column: Shop-Owner Value Prop + Target Price + Google Form CTA -->
+          <div>
+            <div class="eyebrow-pill mono">
+              <span class="eyebrow-dot"></span>
+              <span>3-PORT 5 kVrms ISOLATED &bull; REV 6 INDUSTRIAL</span>
+            </div>
+
+            <h1>Stop Crashing Torches on Mill Scale and Water Tables. <span>Smart Ohmic + 50:1 THC.</span></h1>
+
+            <p class="hero-lead">
+              One board handles ohmic touch-off, <strong>7-15 kV HF pilot-arc standoff</strong>, <strong>100 V mill-scale fritting</strong>, 2-wire shield continuity checks, and a <strong>50:1 isolated arc-voltage THC front-end</strong>. Built for dry downdrafts, treated water tables, blowback Powermax cutters, and high-definition Hypertherm HPR/XPR or Kjellberg systems.
+            </p>
+
+            <!-- Target Price Callout Strip -->
+            <div class="price-strip">
+              <div class="price-tag-big">
+                $349 &ndash; $799 USD <small>Target MSRP</small>
+              </div>
+              <div class="price-strip-divider" aria-hidden="true"></div>
+              <div class="price-strip-points">
+                Blowback Standard ($349&ndash;$399) &bull; 15 kV HF-Industrial ($749&ndash;$799) &bull; Replaces $900&ndash;$1,800+ OEM Kits
+              </div>
+            </div>
+
+            <!-- Interest Form Card (#notify) -->
+            <div class="notify-box" id="notify">
+              <div class="notify-box-label">
+                <span>Help size Batch 1 production (Standard &amp; HF-Industrial)</span>
+                <span class="notify-box-sub">GAUGING INTEREST &bull; NO DEPOSIT</span>
+              </div>
+
+              <div class="interest-cta-row">
+                <a
+                  href="https://docs.google.com/forms/d/e/1FAIpQLSe5AQvvIUmMbFbNXVWg1-Z0O3-aNpGYYOAj5-fmIMcZRpSA6Q/viewform?usp=publish-editor"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="notify-btn"
+                >
+                  Fill Out Batch 1 Interest Form ↗
+                </a>
+              </div>
+
+              <div class="notify-footnote">
+                <span>Tell us your plasma source, CNC controller, and table type so we prioritize the right build.</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Ominous Unreleased PCB Preview Card -->
+          <div class="hero-pcb-card">
+            <div class="pcb-viewport-box">
+              <div class="pcb-viewport-badge mono">
+                <span class="status-dot"></span>
+                <span>UNRELEASED HARDWARE &bull; REV 6 INDUSTRIAL</span>
+              </div>
+              <img
+                src="assets/plasma-ohmic-preview.png"
+                alt="Unreleased RotaryCAM Rev 6 Industrial Plasma Ohmic & Torch-Head Process Node PCB"
+                class="pcb-preview-img"
+              />
+              <div class="pcb-ominous-scrim" aria-hidden="true"></div>
+            </div>
+            <div class="pcb-caption-bar">
+              <div style="display: flex; align-items: center; gap: 0.55rem; flex-wrap: wrap;">
+                <span class="pcb-caption-pill">● BATCH 1 INTEREST SURVEY</span>
+                <span><strong style="color:#fff;">160 &times; 105 mm</strong> 4-Layer PCB &bull; <strong style="color:#fff;">8 mm Keepout + 2 mm Milled Slot</strong></span>
+              </div>
+              <span class="mono" style="font-size: 0.72rem; color: var(--cyan-arc);">STM32G031 &bull; AMC3330 &bull; Dual 10 kV Relays</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4-Metric Hero Telemetry Strip -->
+        <div class="telemetry-strip">
+          <div class="telemetry-metric">
+            <div class="telemetry-val">5 kVrms <span>3-Port</span></div>
+            <div class="telemetry-lbl">Reinforced Isolation Across Cold CNC, Hot MCU &amp; Floating THC</div>
+          </div>
+          <div class="telemetry-metric cyan">
+            <div class="telemetry-val">10 kV <span>Dual Relays</span></div>
+            <div class="telemetry-lbl">HV Reed Standoff + 100 µH RF Chokes for 7-15 kV HF Pilot Arcs</div>
+          </div>
+          <div class="telemetry-metric emerald">
+            <div class="telemetry-val">100 V <span>Oxide Frit</span></div>
+            <div class="telemetry-lbl">Touch-Safe 50 µJ Pulse Breaks 100 k&Omega; Mill Scale &amp; Primer</div>
+          </div>
+          <div class="telemetry-metric">
+            <div class="telemetry-val">1.0 ms <span>Probe</span></div>
+            <div class="telemetry-lbl">Dry Touch Latency (2.7 ms Water/Scale, 5.0 ms Mid-Cut Collision)</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 01: WHY SMART OHMIC
+         ===================================================================== -->
+    <section id="why-ohmic" class="thc-section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">01 // Why Standard Ohmic Clips Fail</span>
+          <h2>Rusty mill scale, water mist, and HF pilot arcs wreck dumb ohmic circuits.</h2>
+          <p>
+            A basic 24 V relay on the shield cup fails the moment you cut scaly hot-rolled plate, run a treated water table, or step up to a high-definition HF-start plasma source. Rev 6 solves all three on one industrial board.
+          </p>
+        </div>
+
+        <div class="feature-grid-3">
+          <div class="feature-card">
+            <span class="feature-card-tag">Mill Scale &amp; Primer</span>
+            <h3>100 V Oxide Fritting Breaks Through Scale</h3>
+            <p>
+              24 V ohmic sensors bounce off heavy <code class="mono-inline">Fe3O4</code> mill scale and shop primer (25-100 k&Omega;). Rev 6 fires a touch-safe 100 &mu;s / 100 V / 5 mA (50 &mu;J) pulse to frit the oxide layer on first contact.
+            </p>
+          </div>
+          <div class="feature-card">
+            <span class="feature-card-tag">Water Tables</span>
+            <h3>1 kHz Lock-In Rejects Conductive Mist</h3>
+            <p>
+              Water tables create 0-1.5 V galvanic offsets and soggy shield leakage. Hardware lock-in subtracts <code class="mono-inline">V_on - V_off</code>, tracks wet-cap drift, and asserts <code class="mono-inline">OUT_WET_WARN</code> so your CNC slows IHS approach before thin-sheet jitter happens.
+            </p>
+          </div>
+          <div class="feature-card">
+            <span class="feature-card-tag">Silent Z-Crash Prevention</span>
+            <h3>2-Wire Kelvin Loop Check Every 100 ms</h3>
+            <p>
+              A blown shield fuse or broken wire on a dumb sensor looks identical to "no touch" until the torch drives through the plate. Rev 6 tests both shield leads, the 500 V fuse, PTC, and relays every 100 ms and drops <code class="mono-inline">OUT_FAULT_OK</code> LOW on any open loop.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 02: EDITIONS & TARGET PRICING
+         ===================================================================== -->
+    <section id="editions" class="thc-section alt-bg">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">02 // Two Editions, Same 5 kVrms Core</span>
+          <h2>Pick the board that matches your plasma source.</h2>
+          <p>
+            Both editions share the exact same 160 &times; 105 mm 4-layer PCB, -400 VDC 3-port isolation, 2-wire Kelvin continuity, 100 V oxide fritting, unified 50:1 THC output, and protected 24 V CNC outputs. Comparable OEM industrial ohmic + HV disconnect + arc-divider kits retail for $900-$1,800+.
+          </p>
+        </div>
+
+        <div class="editions-grid">
+          <div class="edition-card">
+            <span class="edition-badge">REV 6 STANDARD &bull; REV 6-STD</span>
+            <h3>Blowback &amp; Contact-Start Tables</h3>
+            <div class="edition-price">$349 &ndash; $399 <small>USD TARGET MSRP</small></div>
+            <p style="color: var(--text-muted); font-size: 0.9rem;">
+              Built for Powermax, Thermal Dynamics Cutmaster, Everlast blowback, and custom CNC plasma retrofits.
+            </p>
+            <ul class="edition-list">
+              <li>3-port reinforced 5 kVrms isolation (-400 VDC OCV headroom)</li>
+              <li>100 V current-limited oxide fritting + 1 kHz synchronous lock-in</li>
+              <li>2-wire Kelvin shield continuity + fail-safe <code class="mono-inline">OUT_FAULT_OK</code></li>
+              <li>Unified <code class="mono-inline">AMC3330</code> 50:1 (0-10 V) isolated THC output</li>
+              <li>4&times; <code class="mono-inline">TIOS102</code> IEC 61131-2 protected 24 V outputs</li>
+              <li>HV reed relays &amp; RF chokes unpopulated (bridged for blowback)</li>
+            </ul>
+          </div>
+
+          <div class="edition-card featured">
+            <span class="edition-badge">REV 6 HF-INDUSTRIAL &bull; REV 6-HF</span>
+            <h3>7-15 kV HF/HV Pilot-Arc Systems</h3>
+            <div class="edition-price">$749 &ndash; $799 <small>USD TARGET MSRP</small></div>
+            <p style="color: var(--text-muted); font-size: 0.9rem;">
+              Built for high-definition and industrial HF-start sources like Hypertherm HPR/XPR, Kjellberg Q/Smart Focus, and Ultra-Cut.
+            </p>
+            <ul class="edition-list">
+              <li>Everything in Rev 6 Standard, fully populated</li>
+              <li>Dual 10 kV HV reed relays (<code class="mono-inline">Sensata/Cynergy3 DAT72410</code>)</li>
+              <li>100 &mu;H HV RF chokes (<code class="mono-inline">Bourns RLB0914-101KL</code>) on both shield leads</li>
+              <li>600 V SMD GDT + 500 V ceramic fuse + 100 mA PTC front-end</li>
+              <li>HF Strict sequencing via isolated <code class="mono-inline">IN_OHMIC_EN</code> before pilot fire</li>
+              <li>5 kV isolated <code class="mono-inline">USART2</code> live diagnostics port during active cuts</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 03: HARDWARE ARCHITECTURE & ISOLATION
+         ===================================================================== -->
+    <section id="hardware" class="thc-section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">03 // 3-Port Reinforced Isolation &amp; HV Creepage</span>
+          <h2>High voltage stays on the torch side. Your CNC cabinet stays clean.</h2>
+          <p>
+            Three separate ground domains prevent plasma noise, ground loops, and 15 kV pilot bursts from ever reaching your controller, carriage switches, or diagnostic laptop.
+          </p>
+        </div>
+
+        <div class="feature-grid-3">
+          <div class="feature-card">
+            <span class="feature-card-tag">Port 1 &rarr; Port 2</span>
+            <h3>Cold CNC SELV &amp; Hot Smart MCU</h3>
+            <p>
+              Input 24 VDC passes through a <code class="mono-inline">TRACO TCK-128</code> common-mode choke and <code class="mono-inline">TRACO TRI 6-2415</code> (1000 VACrms working, 5000 VAC test) across an 8 mm copper keepout and 2 mm milled PCB slot.
+            </p>
+          </div>
+          <div class="feature-card">
+            <span class="feature-card-tag">Port 3 // Unified THC</span>
+            <h3>Floating 50:1 Arc-Voltage Divider</h3>
+            <p>
+              <code class="mono-inline">TI AMC3330DWER</code> (1200 Vrms working, 6000 Vpk) floats its own ground on <code class="mono-inline">WORK_POS</code>, measuring 0 to -497 VDC with zero fritting crosstalk and outputting 0-10 V (50:1) plus raw differential <code class="mono-inline">OUTP/OUTN</code>.
+            </p>
+          </div>
+          <div class="feature-card">
+            <span class="feature-card-tag">Carriage Safety</span>
+            <h3>Zero Optos in Your E-Stop Chain</h3>
+            <p>
+              Mechanical carriage switches (<code class="mono-inline">Z++</code>, <code class="mono-inline">Z--</code>, <code class="mono-inline">BRK</code>) stay strictly in the cold 24 V SELV domain with a direct PCB unplug-to-E-stop loop. Pull the board and E-stop trips immediately.
+            </p>
+          </div>
+          <div class="feature-card">
+            <span class="feature-card-tag">IEC 60664-1 Creepage</span>
+            <h3>Dedicated 7.62 mm HV Terminal Edge</h3>
+            <p>
+              All high-voltage torch leads (<code class="mono-inline">SHIELD_A/B</code>, <code class="mono-inline">WORK_POS</code>, <code class="mono-inline">CATHODE_NEG</code>) sit on a 7.62 mm Phoenix Contact block opposite all CNC and carriage wiring, with 2000 V series blocking diodes.
+            </p>
+          </div>
+          <div class="feature-card">
+            <span class="feature-card-tag">Bulletproof CNC Outputs</span>
+            <h3>4&times; TIOS102 Protected 24 V Drivers</h3>
+            <p>
+              <code class="mono-inline">OUT_OHMIC_PRB</code>, <code class="mono-inline">OUT_COLLISION</code>, <code class="mono-inline">OUT_FAULT_OK</code>, and <code class="mono-inline">OUT_WET_WARN</code> survive &plusmn;65 V miswiring and 150 mA shorts. Drop-in for SimCNC, LinuxCNC, MASSO, Beckhoff, Siemens, and Edge Connect.
+            </p>
+          </div>
+          <div class="feature-card">
+            <span class="feature-card-tag">Live Diagnostics</span>
+            <h3>5 kV Isolated Serial CLI</h3>
+            <p>
+              <code class="mono-inline">TI ISO7721DWVR</code> (1500 Vrms working, &plusmn;100 kV/&mu;s CMTI) lets you plug a laptop into <code class="mono-inline">J_DIAG_ISO</code> during live cutting to stream telemetry or run wet, frit, and Kelvin bench tests safely.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 04: FIRMWARE SAFETY CORE
+         ===================================================================== -->
+    <section id="firmware" class="thc-section alt-bg">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">04 // Deterministic Bare-Metal Safety Core</span>
+          <h2>16.9 KB of integer C11. Zero floats, zero heap, 500 ms watchdog.</h2>
+          <p>
+            Runs on an industrial-temp STM32G031K8T7 (-40 &deg;C to +105 &deg;C) with 2.7 V brownout audit and automatic fail-safe shutdown on consecutive ADC faults.
+          </p>
+        </div>
+
+        <div class="feature-grid-3">
+          <div class="feature-card">
+            <span class="feature-card-tag">Dual Relay Modes</span>
+            <h3>HF Strict &amp; Blowback Auto</h3>
+            <p>
+              In HF Strict mode, <code class="mono-inline">K1A/K1B</code> hold 10 kV open until <code class="mono-inline">IN_OHMIC_EN</code> goes high, run a Kelvin check, and open again before pilot fire. Blowback Auto keeps relays closed for continuous mid-cut monitoring.
+            </p>
+          </div>
+          <div class="feature-card">
+            <span class="feature-card-tag">Mid-Cut Collision</span>
+            <h3>5.0 ms Tipped-Slug Detection</h3>
+            <p>
+              Monitors shield voltage down to -400 VDC, blanks the probe output once the arc transfers (<code class="mono-inline">&lt;= -25 V</code>), and uses a 5-sample median filter to catch tipped-up slug crashes without false-triggering on dross sparks.
+            </p>
+          </div>
+          <div class="feature-card">
+            <span class="feature-card-tag">Double-Arc Monitor</span>
+            <h3>Instant Nozzle-Destroy Alert</h3>
+            <p>
+              Detects sustained shield voltage at or below -180 V during a cut, blinks the Amber fault LED at 8 Hz, and drops <code class="mono-inline">OUT_FAULT_OK</code> LOW so your CNC halts before a double-arc ruins the torch head.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 05: AT-A-GLANCE SPECS + BOTTOM CTA
+         ===================================================================== -->
+    <section id="specs" class="thc-section" style="border-bottom: none;">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">05 // At-a-Glance Specifications</span>
+          <h2>Rev 6 Industrial hardware and firmware numbers.</h2>
+          <p>
+            Target specs from the Rev 6 design. Fill out the Batch 1 interest form to tell us what machine and plasma power supply you run.
+          </p>
+        </div>
+
+        <div class="specs-grid-2">
+          <!-- Hardware Column -->
+          <div class="spec-table-card">
+            <div class="spec-table-head">
+              <span>Hardware &amp; Isolation</span>
+              <span class="mono" style="font-size: 0.72rem; color: var(--plasma-amber);">REV 6 PCB</span>
+            </div>
+            <div class="spec-dl">
+              <div class="spec-row">
+                <div class="spec-key">Plasma Compatibility</div>
+                <div class="spec-val">Blowback / contact-start &amp; 7-15 kV HF/HV pilot-arc (0 to -400 VDC OCV)</div>
+              </div>
+              <div class="spec-row">
+                <div class="spec-key">Galvanic Isolation</div>
+                <div class="spec-val">3-port reinforced 5 kVrms (TRACO TRI 6-2415, ISOM8111, AMC3330, ISO7721; 8 mm keepout + 2 mm milled slot)</div>
+              </div>
+              <div class="spec-row">
+                <div class="spec-key">HF / HV Standoff</div>
+                <div class="spec-val">Dual 10 kV HV reed relays (DAT72410) + 100 &mu;H HV RF chokes + 600 V GDT</div>
+              </div>
+              <div class="spec-row">
+                <div class="spec-key">Unified Arc THC</div>
+                <div class="spec-val">TI AMC3330DWER + OPA197 floating on WORK_POS &rarr; 50:1 (0-10 V = 0 to -500 VDC) + OUTP/OUTN</div>
+              </div>
+              <div class="spec-row">
+                <div class="spec-key">CNC I/O Outputs</div>
+                <div class="spec-val">4&times; TIOS102DRCR IEC 61131-2 Push-Pull/PNP/NPN (&plusmn;65 V miswire &amp; 150 mA short-proof)</div>
+              </div>
+              <div class="spec-row">
+                <div class="spec-key">Carriage &amp; E-Stop</div>
+                <div class="spec-val">Z++, Z--, BRK in cold CTRL_24V SELV domain + direct PCB unplug-to-E-stop loop</div>
+              </div>
+              <div class="spec-row">
+                <div class="spec-key">Input Power &amp; Size</div>
+                <div class="spec-val">24 VDC (18-36 VDC, 1.0 A fuse, TCK-128 CMC); 160 &times; 105 mm 4-layer PCB, 7.62 mm J_HV</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Firmware Column -->
+          <div class="spec-table-card">
+            <div class="spec-table-head">
+              <span>Firmware &amp; Sensing</span>
+              <span class="mono" style="font-size: 0.72rem; color: var(--cyan-arc);">STM32G031K8T7</span>
+            </div>
+            <div class="spec-dl">
+              <div class="spec-row">
+                <div class="spec-key">MCU &amp; Footprint</div>
+                <div class="spec-val">STM32G031K8T7 (-40..+105 &deg;C); 16.9 KB Flash (25.9%), 2.0 KB RAM (25.5%), zero float/heap</div>
+              </div>
+              <div class="spec-row">
+                <div class="spec-key">Fail-Safe Loop Check</div>
+                <div class="spec-val">400 &mu;s 2-wire Kelvin check every 100 ms &amp; pre-IHS; open loop drops OUT_FAULT_OK LOW</div>
+              </div>
+              <div class="spec-row">
+                <div class="spec-key">Scale &amp; Water Rejection</div>
+                <div class="spec-val">1 kHz TIM1_CH1 lock-in + 100 V / 5 mA (50 &mu;J) frit + 200 &mu;s / 55 mA RC-compensated wet pulse</div>
+              </div>
+              <div class="spec-row">
+                <div class="spec-key">Probe &amp; Crash Latency</div>
+                <div class="spec-val">1.0 ms (dry), 2.7 ms (water/heavy scale), 5.0 ms (mid-cut collision)</div>
+              </div>
+              <div class="spec-row">
+                <div class="spec-key">Wet-Mist Downshift</div>
+                <div class="spec-val">Q4 IIR baseline tracker asserts OUT_WET_WARN to slow CNC IHS on wet thin sheet</div>
+              </div>
+              <div class="spec-row">
+                <div class="spec-key">Double-Arc Monitor</div>
+                <div class="spec-val">-400 VDC linear shield monitor; blanks probe &lt;= -25 V, flags double-arc &lt;= -180 V</div>
+              </div>
+              <div class="spec-row">
+                <div class="spec-key">Watchdog &amp; CLI</div>
+                <div class="spec-val">500 ms IWDG, 2.7 V BOR audit, 115200 8N1 isolated CLI (?, t, w, f, k test modes)</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Interest Form Card -->
+        <div class="bottom-cta-card" id="interest-bottom">
+          <div>
+            <div class="eyebrow-pill mono" style="margin-bottom: 0.85rem;">
+              <span class="eyebrow-dot"></span>
+              <span>BATCH 1 INTEREST SURVEY &bull; REV 6 INDUSTRIAL</span>
+            </div>
+            <h2 style="font-size: clamp(1.55rem, 2.5vw, 2.05rem); margin-bottom: 0.65rem;">
+              Want a Rev 6 Smart Ohmic Node on your plasma table?
+            </h2>
+            <p style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.6;">
+              Fill out the quick Batch 1 interest form so we know whether shops need Standard (blowback) or HF-Industrial (7-15 kV) boards first.
+            </p>
+          </div>
+
+          <div class="notify-box" style="background: rgba(9, 11, 14, 0.88);">
+            <div class="notify-box-label">
+              <span>Batch 1 Hardware Interest Form</span>
+              <span class="notify-box-sub">NO DEPOSIT &bull; 1 MINUTE</span>
+            </div>
+
+            <div class="interest-cta-row">
+              <a
+                href="https://docs.google.com/forms/d/e/1FAIpQLSe5AQvvIUmMbFbNXVWg1-Z0O3-aNpGYYOAj5-fmIMcZRpSA6Q/viewform?usp=publish-editor"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="notify-btn"
+                style="width: 100%;"
+              >
+                Open Google Interest Form ↗
+              </a>
+            </div>
+
+            <div class="notify-footnote">
+              <span>Standard ($349&ndash;$399 USD) &bull; HF-Industrial ($749&ndash;$799 USD).</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-left">
+      <div class="footer-brand mono">rotarycam.app &copy; 2026 Raphael Randschau</div>
+      <div class="footer-sub">Rev 6 Smart Ohmic Node, 10 kHz Hardware THC &amp; 4-Axis CNC Plasma CAM</div>
+    </div>
+    <div class="footer-links">
+      <a href="./" class="footer-link">← RotaryCAM Home</a>
+      <a href="./#pricing" class="footer-link" style="color: var(--emerald-cut);">CAM Pricing &amp; Offline Keys</a>
+      <a href="docs/" class="footer-link" style="color: var(--cyan-arc);">Documentation &amp; Tutorials ↗</a>
+      <a href="hardware-thc.html" class="footer-link" style="color: var(--plasma-amber);">Hardware THC ($199 CAD) ↗</a>
+      <a href="build-guide.html" class="footer-link" style="color: var(--plasma-amber);">6-Meter Machine Build Guide ↗</a>
+      <a href="changelog.html" class="footer-link">Changelog &amp; Downloads</a>
+      <div class="footer-compare-group" style="display: flex; align-items: center; gap: 0.5rem 1.15rem; flex-wrap: wrap; flex-basis: 100%;">
+        <span class="footer-link" style="color: var(--text-muted); cursor: default;">Compare:</span>
+        <a href="compare/sheetcam/" class="footer-link">vs. SheetCAM</a>
+        <a href="compare/pronest/" class="footer-link">vs. ProNest</a>
+        <a href="compare/rotary-tube-pro/" class="footer-link">vs. Rotary Tube Pro</a>
+        <a href="compare/fusion-360/" class="footer-link">vs. Fusion 360</a>
+        <a href="compare/gc-maker/" class="footer-link">vs. GCmaker</a>
+        <a href="compare/gcnester/" class="footer-link">vs. GCnester</a>
+        <a href="compare/bend-tech-dragon/" class="footer-link">vs. Bend-Tech Dragon</a>
+        <a href="compare/sigmatube/" class="footer-link">vs. SigmaTUBE</a>
+        <a href="compare/tubest/" class="footer-link">vs. TubesT</a>
+      </div>
+      <a href="mailto:contact@rotarycam.app" class="footer-link mono">contact@rotarycam.app</a>
+    </div>
+  </footer>
+
+  <script src="version.js"></script>
+  <script>
+    (function () {
+      var v = window.ROTARYCAM_VERSION_BETA || 'v0.9.6-BETA';
+      document.querySelectorAll('.brand-tag').forEach(function (el) {
+        if (!el.textContent || el.textContent.indexOf('REV 6') === -1) {
+          el.textContent = v;
+        }
+      });
+
+      const navLinks = document.querySelectorAll('.nav-links a[href^="#"]');
+      const sections = Array.from(navLinks).map(function (link) {
+        return document.getElementById(link.getAttribute('href').slice(1));
+      }).filter(Boolean);
+
+      function updateActiveNav() {
+        const scrollPos = window.scrollY + 130;
+        let currentId = '';
+        for (let i = sections.length - 1; i >= 0; i--) {
+          if (sections[i].offsetTop <= scrollPos) {
+            currentId = sections[i].id;
+            break;
+          }
+        }
+        if ((window.innerHeight + window.scrollY) >= document.body.offsetHeight - 80 && sections.length > 0) {
+          currentId = sections[sections.length - 1].id;
+        }
+        navLinks.forEach(function (link) {
+          link.classList.toggle('active', link.getAttribute('href') === '#' + currentId);
+        });
+      }
+
+      window.addEventListener('scroll', updateActiveNav, { passive: true });
+      window.addEventListener('resize', updateActiveNav, { passive: true });
+      updateActiveNav();
+    })();
+  </script>
+</body>
+</html>
