@@ -2303,8 +2303,8 @@
             <div class="telemetry-lbl">10 kHz Servo Control Loop Driving Hardware-Timed Steps up to 500 kHz</div>
           </div>
           <div class="telemetry-metric cyan">
-            <div class="telemetry-val">2.0 ms <span>Trigger</span></div>
-            <div class="telemetry-lbl">In-Cut Ohmic Collision Trigger (Overrides Every Hold)</div>
+            <div class="telemetry-val">2.0 ms <span>MCU Input</span></div>
+            <div class="telemetry-lbl">In-Cut Collision Input Response (~7.0 ms End-to-End w/ Smart Ohmic)</div>
           </div>
           <div class="telemetry-metric emerald">
             <div class="telemetry-val">&lt; 0.002&Prime; <span>(&lt; 0.3 V)*</span></div>
@@ -2377,7 +2377,7 @@
                 <td class="row-label">Tipped-Up Part Slugs</td>
                 <td><span class="bad-pill">Blind during freezes</span>: crashes torch off breakaway on kerfs &amp; corners</td>
                 <td>Relies on mechanical breakaway after physical collision</td>
-                <td class="col-smart"><span class="good-pill">2.0 ms ohmic trigger</span>: overrides freezes, lifts torch (+1.0 mm @ 150 IPM on ClearPath 2311S*) &amp; triggers Feedhold (keep magnetic breakaway)</td>
+                <td class="col-smart"><span class="good-pill">2.0 ms collision input</span>: overrides freezes (~7.0 ms end-to-end w/ Smart Ohmic), lifts torch (+1.0 mm @ 150 IPM on ClearPath 2311S*) &amp; triggers Feedhold (keep magnetic breakaway)</td>
               </tr>
               <tr>
                 <td class="row-label">Corners, Holes &amp; Old G-Code</td>
@@ -2413,10 +2413,10 @@
         <div class="crash-grid">
           <!-- Card 1 -->
           <article class="crash-card">
-            <span class="crash-badge">2.0 ms Silicon Trigger</span>
-            <h3>Active In-Cut Ohmic Collision Escape</h3>
+            <span class="crash-badge">2.0 ms MCU Input</span>
+            <h3>Active In-Cut Collision Escape (Blowback Mode)</h3>
             <p>
-              Voltage THCs go blind during holds and kerf crossings. Tap one wire off your 24V ohmic shield (<code class="mono-inline">J3-2</code>) and the board overrides every hold, pulling the torch up in 2.0 ms and asserting Feedhold. Keep your magnetic breakaway mount installed to absorb lateral X/Y travel during your CNC&rsquo;s 15-40 ms Feedhold deceleration window.
+              Voltage THCs go blind during holds and kerf crossings. Wire <code class="mono-inline">J3-2</code> to the 24V logic output (<code class="mono-inline">OUT_COLLISION</code>) of an arc-blanked sensor like our <a href="hardware-ohmic.html" style="color: var(--cyan-arc);">Smart Ohmic Node</a>, never to a raw torch shield wire or basic 24V touch-off relay (which bypasses isolation and false-trips on plasma plume ionization). In Blowback / Contact-Start mode, the THC responds in 2.0 ms (~7.0 ms end-to-end with the sensor&rsquo;s 5.0 ms collision filter) to lift Z and assert Feedhold. Keep a magnetic breakaway mount installed for X/Y deceleration travel, and note that HF Strict mode holds 10 kV relays open during cutting.
             </p>
             <div class="crash-stat-footer">
               0.001&Prime; travel @ 30 IPM &bull; +0.500&Prime; (12.7 mm) lift cap
@@ -2766,7 +2766,7 @@
                 <rect x="12" y="268" width="237" height="124" rx="8" fill="#131720" stroke="#2d3646" stroke-width="1.4" />
                 <text x="26" y="290" fill="#ffffff" font-family="Space Grotesk, sans-serif" font-size="11.5" font-weight="700">24V CABINET &amp; TORCH I/O</text>
                 <text x="26" y="315" fill="#e2e8f0" font-family="JetBrains Mono, monospace" font-size="9.3">• 24V DC Cabinet PSU (24V / 0V)</text>
-                <text x="26" y="343" fill="#67e8f9" font-family="JetBrains Mono, monospace" font-size="9.3">• ARC OK + 24V Ohmic (J3-2 Tee)</text>
+                <text x="26" y="343" fill="#67e8f9" font-family="JetBrains Mono, monospace" font-size="9.3">• ARC OK + 24V OUT_COLLISION (J3-2)</text>
                 <text x="26" y="371" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="9.3">• Opt: THC ENA (24V Freeze)</text>
 
                 <line x1="249" y1="312" x2="278" y2="312" stroke="#f59e0b" stroke-width="1.8" marker-end="url(#arr-amber)" />
@@ -2777,7 +2777,7 @@
                 <rect x="296" y="268" width="218" height="122" rx="6" fill="#101822" stroke="rgba(6,182,212,0.4)" stroke-width="1.1" />
                 <text x="405" y="289" text-anchor="middle" fill="#22d3ee" font-family="JetBrains Mono, monospace" font-size="9.6" font-weight="700">OPTO-COUPLED 24V I/O BANK</text>
                 <text x="405" y="314" text-anchor="middle" fill="#f8fafc" font-family="JetBrains Mono, monospace" font-size="9.3">[POWER] 24V / 0V + [GND]</text>
-                <text x="405" y="342" text-anchor="middle" fill="#67e8f9" font-family="JetBrains Mono, monospace" font-size="9.3">[ARC OK] + [J3-2] 2.0 ms Ohmic</text>
+                <text x="405" y="342" text-anchor="middle" fill="#67e8f9" font-family="JetBrains Mono, monospace" font-size="9.3">[ARC OK] + [J3-2] 2.0 ms Input</text>
                 <text x="405" y="370" text-anchor="middle" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="9.2">Opt: [THC ENA] &amp; [WATCHDOG]</text>
 
                 <!-- Right Optional Watchdog E-Stop -->
@@ -2880,13 +2880,13 @@
               <span class="tier-step">Tier 2 // +3 Plugs</span>
               <span class="tier-time">Recommended</span>
             </div>
-            <h3>Adds X/Y Speed Tap &amp; 2.0 ms Ohmic Escape</h3>
+            <h3>Adds X/Y Speed Tap &amp; 2.0 ms Collision Escape</h3>
             <p style="font-size: 0.87rem; color: var(--text-muted);">
               Adds active corner &amp; small-hole tracking and mid-cut tip-up collision escape:
             </p>
             <ul class="tier-list">
               <li><span class="plug-bullet">+</span><span><strong>[INPUT X, Y] &rarr; [OUTPUT X, Y]:</strong> Pass X/Y through in ~40 ns (pure silicon) so the board tracks live 2D speed and curvature for active corner and small-hole THC.</span></li>
-              <li><span class="plug-bullet">+</span><span><strong>24V Ohmic Tee (J3-2):</strong> Tap off your 24V ohmic shield line for 2.0 ms tip-up retracts.</span></li>
+              <li><span class="plug-bullet">+</span><span><strong>24V Collision Logic (J3-2):</strong> Wire to the 24V <code class="mono-inline">OUT_COLLISION</code> output of an arc-blanked sensor (like our Smart Ohmic Node in Blowback mode, never a raw shield wire) for 2.0 ms MCU input response (~7.0 ms end-to-end).</span></li>
               <li><span class="plug-bullet">+</span><span><strong>Optional Signals:</strong> Wire <code class="mono-inline">TARGET VIN</code> for Hybrid SAV, <code class="mono-inline">THC ENA</code> only if you want manual CAM holds, and <code class="mono-inline">WATCHDOG</code> for 50 ms E-stop drop.</span></li>
             </ul>
           </div>
@@ -3018,7 +3018,7 @@
             </div>
             <h3 style="font-size: 1.28rem; margin-bottom: 0.75rem;">Measures Round Pipe, Square Tube &amp; Rectangular HSS in Seconds</h3>
             <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1.1rem;">
-              Touches off at up to 16 chuck angles (0.2 ms ohmic latch) to map your tube size and bow automatically:
+              Touches off at up to 16 chuck angles (0.2 ms MCU input latch; ~1.2 ms end-to-end w/ Smart Ohmic dry probe) to map your tube size and bow automatically:
             </p>
             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem;" class="mono">
               <div style="background: var(--surface); border: 1px solid var(--surface-border); border-radius: 8px; padding: 0.8rem;">
@@ -3235,7 +3235,7 @@ Programming &amp; readback verifying 256B chunks... <span class="t-pass">COMMITT
               </div>
               <div class="spec-row">
                 <div class="spec-key">Ohmic &amp; Anti-Dive</div>
-                <div class="spec-val">2.0 ms ohmic retract (+1.0 mm lift, 150 ms Feedhold; keep magnetic breakaway); dV/dt kerf hold; active corner &amp; curvature hole THC</div>
+                <div class="spec-val">2.0 ms MCU collision input response (~7.0 ms end-to-end w/ Smart Ohmic OUT_COLLISION, Blowback mode; +1.0 mm lift, 150 ms Feedhold; keep magnetic breakaway); dV/dt kerf hold; active corner &amp; curvature hole THC</div>
               </div>
               <div class="spec-row">
                 <div class="spec-key">Rotary Cam (XYZA)</div>
@@ -3251,7 +3251,7 @@ Programming &amp; readback verifying 256B chunks... <span class="t-pass">COMMITT
 
         <!-- Lifter & Motor Caveat Banner -->
         <div class="thc-caveat-banner" id="specs-caveat" style="margin-top: 2rem;">
-          <strong>Lifter &amp; Motor Caveat (*):</strong> The PCB runs the 10,000 Hz loop, 2.0 ms ohmic trigger, and zero-clamp step injection in silicon. Physical travel still matches your Z lifter (a 2&Prime; slide moves 2&Prime;, not 5&Prime;), and speed depends on your motors. Benchmarks (&lt; 0.002&Prime; lag, 295 IPM UP, 150 IPM retract) were measured on <strong>Teknic ClearPath (2311S)</strong> servos; steppers work out of the box up to their speed ceiling.
+          <strong>Lifter &amp; Motor Caveat (*):</strong> The PCB runs the 10,000 Hz loop, 2.0 ms MCU collision input trigger, and zero-clamp step injection in silicon. Physical travel still matches your Z lifter (a 2&Prime; slide moves 2&Prime;, not 5&Prime;), and speed depends on your motors. Benchmarks (&lt; 0.002&Prime; lag, 295 IPM UP, 150 IPM retract) were measured on <strong>Teknic ClearPath (2311S)</strong> servos; steppers work out of the box up to their speed ceiling.
         </div>
 
         <!-- Bottom Notify Banner -->
