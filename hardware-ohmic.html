@@ -695,6 +695,18 @@
       flex-shrink: 0;
     }
 
+    .edition-list.pcb1-grid-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.7rem 1.5rem;
+    }
+
+    @media (max-width: 760px) {
+      .edition-list.pcb1-grid-list {
+        grid-template-columns: 1fr;
+      }
+    }
+
     /* Feature Cards Grid */
     .feature-grid-3 {
       display: grid;
@@ -1101,12 +1113,12 @@
               Standalone gantry node for Powermax, Cutmaster, and blowback tables. <strong>Matched Blowback Kit (PCB 1 + PCB 2): $429&ndash;$479 USD.</strong>
             </p>
             <ul class="edition-list">
-              <li>Reinforced 5 kVrms isolation (no -400 VDC cathode wiring on gantry)</li>
-              <li>100 V current-limited oxide fritting + 1 kHz synchronous lock-in</li>
-              <li>2-wire Kelvin shield continuity + fail-safe <code class="mono-inline">OUT_FAULT_OK</code></li>
-              <li>Mid-cut collision (<code class="mono-inline">OUT_COLLISION</code>) &amp; double-arc monitoring</li>
-              <li>4&times; IEC 61131-2 protected 24 V outputs (&plusmn;65 V miswire proof)</li>
-              <li>HV reed relays &amp; RF chokes unpopulated (bridged for blowback)</li>
+              <li><span>Reinforced 5 kVrms isolation (no -400 VDC cathode wiring on gantry)</span></li>
+              <li><span>100 V current-limited oxide fritting + 1 kHz synchronous lock-in</span></li>
+              <li><span>2-wire Kelvin shield continuity + fail-safe <code class="mono-inline">OUT_FAULT_OK</code></span></li>
+              <li><span>Mid-cut collision (<code class="mono-inline">OUT_COLLISION</code>) &amp; double-arc monitoring</span></li>
+              <li><span>4&times; IEC 61131-2 protected 24 V outputs (&plusmn;65 V miswire proof)</span></li>
+              <li><span>HV reed relays &amp; RF chokes unpopulated (bridged for blowback)</span></li>
             </ul>
           </div>
 
@@ -1118,12 +1130,12 @@
               For retrofitting older HPR130XD/260XD, HT2000, Kjellberg, and ESAB tables. <strong>Matched HF-Industrial Kit (PCB 1 + PCB 2): $799&ndash;$869 USD.</strong>
             </p>
             <ul class="edition-list">
-              <li>Everything in Standard Edition, fully populated</li>
-              <li>Dual 10 kV HV reed relays + 100 &mu;H RF chokes + downstream 600 V GDT</li>
-              <li>HF Strict sequencing via isolated <code class="mono-inline">IN_OHMIC_EN</code> &amp; <code class="mono-inline">IN_ARC_OK</code> auto-reclose</li>
-              <li>3-position HV terminal (<code class="mono-inline">SHIELD_A</code>, <code class="mono-inline">SHIELD_B</code>, <code class="mono-inline">WORK_POS</code>) w/ 15.24 mm clearance</li>
-              <li>Drop-in 24 V I/O for LinuxCNC (<code class="mono-inline">QtPlasmaC</code>), MASSO, SimCNC &amp; PLCs</li>
-              <li>5 kV isolated diagnostic UART port for live bench/cut telemetry</li>
+              <li><span>Everything in Standard Edition, fully populated</span></li>
+              <li><span>Dual 10 kV HV reed relays + 100 &mu;H RF chokes + downstream 600 V GDT</span></li>
+              <li><span>HF Strict sequencing via isolated <code class="mono-inline">IN_OHMIC_EN</code> &amp; <code class="mono-inline">IN_ARC_OK</code> auto-reclose</span></li>
+              <li><span>3-position HV terminal (<code class="mono-inline">SHIELD_A</code>, <code class="mono-inline">SHIELD_B</code>, <code class="mono-inline">WORK_POS</code>) w/ 15.24 mm clearance</span></li>
+              <li><span>Drop-in 24 V I/O for LinuxCNC (<code class="mono-inline">QtPlasmaC</code>), MASSO, SimCNC &amp; PLCs</span></li>
+              <li><span>5 kV isolated diagnostic UART port for live bench/cut telemetry</span></li>
             </ul>
           </div>
         </div>
@@ -1140,11 +1152,11 @@
           <p style="color: var(--text-muted); font-size: 0.9rem;">
             Mounts cleanly inside the plasma cabinet so raw 300 V arc leads never enter your gantry drag chain or motion cabinet. Feeds both LinuxCNC/MASSO and our <a href="hardware-thc.html" style="color: var(--cyan-arc);">Smart Hardware THC v2</a>.
           </p>
-          <ul class="edition-list" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0.55rem 1.25rem;">
-            <li>Isolated 50:1 (<code class="mono-inline">0-10 V</code>) + differential <code class="mono-inline">OUTP/OUTN</code> for 300 V raw arc or 50:1 Powermax CPC</li>
-            <li>Hardware <code class="mono-inline">OUT_ARC_OK</code> comparator (<code class="mono-inline">52.7-212.5 V</code> window)</li>
-            <li>5 kV PhotoMOS <code class="mono-inline">PLASMA_START</code> hardware interlock + <code class="mono-inline">OUT_OHMIC_PERMIT</code></li>
-            <li>Drives <code class="mono-inline">IN_ARC_OK</code> on PCB 2 for automatic 50 ms mid-cut relay reclose</li>
+          <ul class="edition-list pcb1-grid-list">
+            <li><span>Isolated 50:1 (<code class="mono-inline">0-10 V</code>) + differential <code class="mono-inline">OUTP/OUTN</code> for 300 V raw arc or 50:1 Powermax CPC</span></li>
+            <li><span>Hardware <code class="mono-inline">OUT_ARC_OK</code> comparator (<code class="mono-inline">52.7-212.5 V</code> window)</span></li>
+            <li><span>5 kV PhotoMOS <code class="mono-inline">PLASMA_START</code> hardware interlock + <code class="mono-inline">OUT_OHMIC_PERMIT</code></span></li>
+            <li><span>Drives <code class="mono-inline">IN_ARC_OK</code> on PCB 2 for automatic 50 ms mid-cut relay reclose</span></li>
           </ul>
         </div>
       </div>
