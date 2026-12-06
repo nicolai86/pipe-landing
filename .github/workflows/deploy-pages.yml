@@ -2,6 +2,11 @@ name: Deploy Landing Page (GitHub Pages)
 
 on:
   workflow_dispatch:
+    inputs:
+      smart_thc_version:
+        description: "Optional smart-thc release tag (e.g. v0.5.0)"
+        required: false
+        default: ""
   push:
     tags:
       - "v*"
@@ -35,6 +40,8 @@ jobs:
 
       - name: Install Jinja2 and stamp version / verify docs
         shell: bash
+        env:
+          SMART_THC_VERSION: ${{ github.event.inputs.smart_thc_version || '' }}
         run: |
           set -euo pipefail
           pip install --quiet jinja2

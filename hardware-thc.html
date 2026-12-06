@@ -3114,6 +3114,17 @@
                 <li><span class="plug-bullet">▸</span><span><code class="mono-inline">smart-thc dump -ascii-plot</code>: ASCII arc waveform and 46-column timestamped CSV with protection timing.</span></li>
                 <li><span class="plug-bullet">▸</span><span><code class="mono-inline">smart-thc jog up|down &lt;dist&gt;</code>: Direct bench jogging in inches or mm with safety interlocks.</span></li>
               </ul>
+              <div style="margin-top: 1rem; padding-top: 0.9rem; border-top: 1px solid var(--surface-border); display: flex; flex-direction: column; gap: 0.55rem;">
+                <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap;">
+                  <span class="mono" style="font-size: 0.74rem; color: #f8fafc; font-weight: 700;">Download <code class="mono-inline">smart-thc</code> CLI <span class="smart-thc-ver" style="color: var(--cyan-arc);">v0.5.0</span></span>
+                  <span class="mono" style="font-size: 0.69rem; color: var(--emerald-cut);">Signed &amp; Notarized (macOS / Win / Linux)</span>
+                </div>
+                <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                  <a href="https://rotarycam.app/releases/smart-thc/v0.5.0/smart-thc-Windows-v0.5.0.zip" data-smart-thc-os="Windows" class="cross-sell-btn-secondary" style="padding: 0.48rem 0.85rem; font-size: 0.78rem;">Windows (.zip) ↓</a>
+                  <a href="https://rotarycam.app/releases/smart-thc/v0.5.0/smart-thc-macOS-v0.5.0.zip" data-smart-thc-os="macOS" class="cross-sell-btn-secondary" style="padding: 0.48rem 0.85rem; font-size: 0.78rem;">macOS Universal (.zip) ↓</a>
+                  <a href="https://rotarycam.app/releases/smart-thc/v0.5.0/smart-thc-Linux-v0.5.0.zip" data-smart-thc-os="Linux" class="cross-sell-btn-secondary" style="padding: 0.48rem 0.85rem; font-size: 0.78rem;">Linux (.zip) ↓</a>
+                </div>
+              </div>
             </div>
 
             <div class="crash-card">
@@ -3801,6 +3812,13 @@ Programming &amp; readback verifying 256B chunks... <span class="t-pass">COMMITT
     (function () {
       var v = window.ROTARYCAM_VERSION_BETA || 'v0.9.4-BETA';
       document.querySelectorAll('.brand-tag').forEach(function (el) { el.textContent = v; });
+
+      var st = window.SMART_THC_VERSION || 'v0.5.0';
+      document.querySelectorAll('.smart-thc-ver').forEach(function (el) { el.textContent = st; });
+      document.querySelectorAll('a[data-smart-thc-os]').forEach(function (a) {
+        var os = a.getAttribute('data-smart-thc-os');
+        a.href = 'https://rotarycam.app/releases/smart-thc/' + st + '/smart-thc-' + os + '-' + st + '.zip';
+      });
     })();
   </script>
 </body>
