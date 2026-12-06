@@ -2290,7 +2290,7 @@
               </div>
               <a href="assets/z-axis-thc-v2.step.gz" download rel="nofollow" class="mono" style="display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.34rem 0.72rem; border-radius: 6px; background: rgba(245, 158, 11, 0.14); border: 1px solid rgba(245, 158, 11, 0.42); color: var(--plasma-amber); font-size: 0.74rem; font-weight: 700; text-decoration: none; white-space: nowrap;">
                 <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
-                Download 3D STEP (6.2 MB GZ)
+                Download Mounting Envelope STEP
               </a>
             </div>
           </div>
@@ -2303,8 +2303,8 @@
             <div class="telemetry-lbl">10 kHz Servo Control Loop Driving Hardware-Timed Steps up to 500 kHz</div>
           </div>
           <div class="telemetry-metric cyan">
-            <div class="telemetry-val">2.0 ms <span>MCU Input</span></div>
-            <div class="telemetry-lbl">In-Cut Collision Input Response (~7.0 ms End-to-End w/ Smart Ohmic)</div>
+            <div class="telemetry-val">2.0 ms <span>Retract Response</span></div>
+            <div class="telemetry-lbl">2.0 ms Controller Reaction (7.0 ms Total w/ Smart Ohmic Arc-Filtered Slug Detection)</div>
           </div>
           <div class="telemetry-metric emerald">
             <div class="telemetry-val">&lt; 0.002&Prime; <span>(&lt; 0.3 V)*</span></div>
@@ -2377,7 +2377,7 @@
                 <td class="row-label">Tipped-Up Part Slugs</td>
                 <td><span class="bad-pill">Blind during freezes</span>: crashes torch off breakaway on kerfs &amp; corners</td>
                 <td>Relies on mechanical breakaway after physical collision</td>
-                <td class="col-smart"><span class="good-pill">2.0 ms collision input</span>: overrides freezes (~7.0 ms end-to-end w/ Smart Ohmic), lifts torch (+1.0 mm @ 150 IPM on ClearPath 2311S*) &amp; triggers Feedhold (keep magnetic breakaway)</td>
+                <td class="col-smart"><span class="good-pill">2.0 ms retract response</span>: overrides freezes (2.0 ms controller reaction; 7.0 ms total w/ Smart Ohmic), lifts torch (+1.0 mm @ 150 IPM on ClearPath 2311S*) &amp; triggers Feedhold (keep magnetic breakaway)</td>
               </tr>
               <tr>
                 <td class="row-label">Corners, Holes &amp; Old G-Code</td>
@@ -2413,10 +2413,10 @@
         <div class="crash-grid">
           <!-- Card 1 -->
           <article class="crash-card">
-            <span class="crash-badge">2.0 ms MCU Input</span>
-            <h3>Active In-Cut Collision Escape (Blowback Mode)</h3>
+            <span class="crash-badge">2.0 ms Retract Response</span>
+            <h3>Active In-Cut Collision Escape</h3>
             <p>
-              Voltage THCs go blind during holds and kerf crossings. Wire <code class="mono-inline">J3-2</code> to the 24V logic output (<code class="mono-inline">OUT_COLLISION</code>) of an arc-blanked sensor like our <a href="hardware-ohmic.html" style="color: var(--cyan-arc);">Smart Ohmic Node</a>, never to a raw torch shield wire or basic 24V touch-off relay (which bypasses isolation and false-trips on plasma plume ionization). In Blowback / Contact-Start mode, the THC responds in 2.0 ms (~7.0 ms end-to-end with the sensor&rsquo;s 5.0 ms collision filter) to lift Z and assert Feedhold. Keep a magnetic breakaway mount installed for X/Y deceleration travel, and note that HF Strict mode holds 10 kV relays open during cutting.
+              Wire a 24V arc-blanked collision output (such as <code class="mono-inline">OUT_COLLISION</code> from our <a href="hardware-ohmic.html" style="color: var(--cyan-arc);">Smart Ohmic Node</a>) to <code class="mono-inline">J3-2</code>. The board overrides every hold, initiating a Z retract within 2.0 ms of trigger assertion (7.0 ms end-to-end with Smart Ohmic) and asserting Feedhold. Never connect raw torch-shield leads or unblanked touch-off relays to <code class="mono-inline">J3-2</code>, and keep a magnetic breakaway mount installed for X/Y deceleration travel.
             </p>
             <div class="crash-stat-footer">
               0.001&Prime; travel @ 30 IPM &bull; +0.500&Prime; (12.7 mm) lift cap
@@ -2462,9 +2462,9 @@
           <!-- Card 5 -->
           <article class="crash-card">
             <span class="crash-badge cyan">0 Bus Collisions</span>
-            <h3>Passive Hypertherm Powermax SYNC Snooping</h3>
+            <h3>Zero-Collision Powermax SYNC Telemetry (Auto-Snoop / Auto-Poll)</h3>
             <p>
-              Listens passively on your Powermax SYNC&rsquo;s 2-wire RS-485 bus to log live amps, air pressure, and fault codes with zero added traffic. A hardware auto-direction transceiver prevents bus lockups on MCU reset.
+              Passively snoops live amps, air pressure, and fault codes with zero added bus traffic when a CNC Modbus master is present, or automatically polls Slave 0x01 at low rate in standalone Pure SAV cabinets.
             </p>
             <div class="crash-stat-footer">
               Auto 8E1 / 7E1 / 8N1 framing &bull; Hardware auto-direction transceiver
@@ -2476,7 +2476,7 @@
             <span class="crash-badge emerald">Opto-Coupled 24V + Isolated Arc</span>
             <h3>Dual Cross-Checked 24V Watchdog &amp; Isolation</h3>
             <p>
-              Opto-coupled 24V cabinet I/O plus upstream galvanic arc isolation (or pair with our <a href="hardware-ohmic.html" style="color: var(--cyan-arc);">Smart Ohmic Sensor</a>) keep plasma HF noise out of your drives. Dual watchdogs drop the E-stop line within 50 ms on any fault.
+              Opto-coupled 24V cabinet I/O plus upstream galvanic arc isolation (pair directly with our <a href="hardware-ohmic.html" style="color: var(--cyan-arc);">$149 Cabinet Arc-Voltage Divider &amp; Interlock PCB</a> for plug-and-play 50:1 CPC or 300V raw-arc isolation) keep plasma HF noise out of your drives. Dual watchdogs drop the E-stop line within 50 ms on any fault.
             </p>
             <div class="crash-stat-footer">
               Schottky-clamped inputs &bull; 4 onboard diagnostic LEDs
@@ -2744,9 +2744,9 @@
                 <line x1="124" y1="213" x2="142" y2="213" stroke="#10b981" stroke-width="1.8" marker-end="url(#arr-emerald)" />
 
                 <rect x="145" y="176" width="104" height="74" rx="8" fill="#0d1916" stroke="#10b981" stroke-width="1.4" />
-                <text x="197" y="198" text-anchor="middle" fill="#34d399" font-family="Space Grotesk, sans-serif" font-size="10.8" font-weight="700">GALVANIC ISO</text>
-                <text x="197" y="216" text-anchor="middle" fill="#cbd5e1" font-family="JetBrains Mono, monospace" font-size="8.8">Upstream Card</text>
-                <text x="197" y="231" text-anchor="middle" fill="#6ee7b7" font-family="JetBrains Mono, monospace" font-size="9" font-weight="600">0-10V Output</text>
+                <text x="197" y="198" text-anchor="middle" fill="#34d399" font-family="Space Grotesk, sans-serif" font-size="9.6" font-weight="700">ARC &amp; INTERLOCK</text>
+                <text x="197" y="216" text-anchor="middle" fill="#cbd5e1" font-family="JetBrains Mono, monospace" font-size="8.4">PCB 1 / Iso Card</text>
+                <text x="197" y="231" text-anchor="middle" fill="#6ee7b7" font-family="JetBrains Mono, monospace" font-size="8.6" font-weight="600">0-10V + ARC OK</text>
 
                 <line x1="249" y1="213" x2="278" y2="213" stroke="#10b981" stroke-width="2.2" marker-end="url(#arr-emerald)" />
 
@@ -2798,7 +2798,7 @@
               </div>
               <div class="z-unwind-row">
                 <span class="z-unwind-tag arcoff">ARC OFF: ARC OK = LOW</span>
-                <span>On <code class="mono-inline">ARC OFF</code>, positive upward-bow offsets unwind <strong>passively by gating host <code class="mono-inline">G0</code> retract pulses</strong> (never stepping Z down into the plate), keeping your CNC Z DRO synced to the step.</span>
+                <span>On <code class="mono-inline">ARC OFF</code>, positive (<code class="mono-inline">+&Delta;Z</code>) upward-bow offsets unwind <strong>passively by gating host <code class="mono-inline">G0</code> retract pulses</strong> (reconciling any residual offset exceeding Safe Z on the next IHS approach), while negative (<code class="mono-inline">-&Delta;Z</code>) offsets unwind upward through the S-curve speed cap so steppers never stall.</span>
               </div>
             </div>
           </div>
@@ -2870,8 +2870,8 @@
             <ul class="tier-list">
               <li><span class="plug-bullet">01</span><span><strong>[POWER]:</strong> Wire 24V DC cabinet power to <code class="mono-inline">24V</code>, <code class="mono-inline">0V</code>, and <code class="mono-inline">[GND]</code> (pre-configured for your Z steps/unit at order, or set once via the setup wizard).</span></li>
               <li><span class="plug-bullet">02</span><span><strong>[INPUT Z] &rarr; [OUTPUT Z]:</strong> Unplug your Z Step/Dir lead and snap the board inline to your Z drive.</span></li>
-              <li><span class="plug-bullet">03</span><span><strong>[ARC VIN]:</strong> Feed isolated 0-10V divided arc voltage from your 50:1 CPC port or external HV divider card.</span></li>
-              <li><span class="plug-bullet">04</span><span><strong>[ARC OK]:</strong> Connect your plasma <code class="mono-inline">ARC OK</code> signal, or run wire-free arc detection.</span></li>
+              <li><span class="plug-bullet">03</span><span><strong>[ARC VIN] &amp; [ARC OK]:</strong> Feed both isolated 0-10V arc voltage and 24V <code class="mono-inline">ARC OK</code> from our <strong>Cabinet Arc &amp; Interlock Module (PCB 1)</strong> or an existing isolated 0-10V card.</span></li>
+              <li><span class="plug-bullet">04</span><span><strong>Wire-Free Fallback:</strong> If not using PCB 1, connect your plasma <code class="mono-inline">ARC OK</code> signal or run wire-free arc detection.</span></li>
             </ul>
           </div>
 
@@ -2886,7 +2886,7 @@
             </p>
             <ul class="tier-list">
               <li><span class="plug-bullet">+</span><span><strong>[INPUT X, Y] &rarr; [OUTPUT X, Y]:</strong> Pass X/Y through in ~40 ns (pure silicon) so the board tracks live 2D speed and curvature for active corner and small-hole THC.</span></li>
-              <li><span class="plug-bullet">+</span><span><strong>24V Collision Logic (J3-2):</strong> Wire to the 24V <code class="mono-inline">OUT_COLLISION</code> output of an arc-blanked sensor (like our Smart Ohmic Node in Blowback mode, never a raw shield wire) for 2.0 ms MCU input response (~7.0 ms end-to-end).</span></li>
+              <li><span class="plug-bullet">+</span><span><strong>24V Collision Logic (J3-2):</strong> Wire a 24V arc-blanked collision output (such as <code class="mono-inline">OUT_COLLISION</code> from our Smart Ohmic Node) to <code class="mono-inline">J3-2</code> for a 2.0 ms retract response (7.0 ms end-to-end). Never connect raw torch-shield leads or unblanked touch-off relays.</span></li>
               <li><span class="plug-bullet">+</span><span><strong>Optional Signals:</strong> Wire <code class="mono-inline">TARGET VIN</code> for Hybrid SAV, <code class="mono-inline">THC ENA</code> only if you want manual CAM holds, and <code class="mono-inline">WATCHDOG</code> for 50 ms E-stop drop.</span></li>
             </ul>
           </div>
@@ -2902,7 +2902,7 @@
             </p>
             <ul class="tier-list">
               <li><span class="plug-bullet">+</span><span><strong>Live Health Audit:</strong> Inspect arc voltage, 6-axis step rates, and setpoint registers live.</span></li>
-              <li><span class="plug-bullet">+</span><span><strong>Passive SYNC Snoop:</strong> Read live amps, air pressure, and fault codes off Hypertherm Powermax SYNC.</span></li>
+              <li><span class="plug-bullet">+</span><span><strong>Zero-Collision SYNC Telemetry:</strong> Auto-snoops live amps, air pressure, and fault codes when a CNC master is active, or auto-polls Slave 0x01 in standalone mode.</span></li>
               <li><span class="plug-bullet">+</span><span><strong>20 KB Flight Recorder:</strong> Dump 46-column CSV logs and ASCII plots after any cut.</span></li>
               <li><span class="plug-bullet">+</span><span><strong>Field Updates:</strong> Flash firmware in under 2 minutes over a write-protected bootloader.</span></li>
             </ul>
@@ -2953,7 +2953,7 @@
           <article class="wiring-qa-card">
             <h3>&ldquo;Won&rsquo;t injecting Z steps throw off my CNC&rsquo;s Z DRO?&rdquo;</h3>
             <p>
-              Never. Hardware counts every <code class="mono-inline">+Z</code>/<code class="mono-inline">-Z</code> step and reconciles back to zero when <code class="mono-inline">ARC OK</code> drops. If the plate bowed upward (<code class="mono-inline">+&Delta;Z</code>), the board swallows your CNC&rsquo;s upward <code class="mono-inline">G0</code> retract pulses instead of stepping downward, so it never drives the torch into the plate.
+              Never. Hardware counts every <code class="mono-inline">+Z</code>/<code class="mono-inline">-Z</code> step and reconciles back to zero when <code class="mono-inline">ARC OK</code> drops. Positive (<code class="mono-inline">+&Delta;Z</code>) upward-bow offsets unwind passively by gating host <code class="mono-inline">G0</code> retract pulses (reconciling any residual offset exceeding Safe Z on the next IHS approach), while negative (<code class="mono-inline">-&Delta;Z</code>) offsets unwind upward through the S-curve speed cap so steppers never stall.
             </p>
           </article>
         </div>
@@ -3018,7 +3018,7 @@
             </div>
             <h3 style="font-size: 1.28rem; margin-bottom: 0.75rem;">Measures Round Pipe, Square Tube &amp; Rectangular HSS in Seconds</h3>
             <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1.1rem;">
-              Touches off at up to 16 chuck angles (0.2 ms MCU input latch; ~1.2 ms end-to-end w/ Smart Ohmic dry probe) to map your tube size and bow automatically:
+              Touches off at up to 16 chuck angles (0.2 ms step-counter latch; 1.2 ms total dry touch with Smart Ohmic) to map your tube size and bow automatically:
             </p>
             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem;" class="mono">
               <div style="background: var(--surface); border: 1px solid var(--surface-border); border-radius: 8px; padding: 0.8rem;">
@@ -3033,12 +3033,12 @@
               </div>
               <div style="background: var(--surface); border: 1px solid var(--surface-border); border-radius: 8px; padding: 0.8rem;">
                 <div style="font-size: 0.7rem; color: var(--emerald-cut);">PROFILE DETECTOR</div>
-                <div style="font-size: 0.88rem; color: #fff; font-weight: 700; margin-top: 0.2rem;">30&deg; Secant Rise (&ge; 0.25 mm)</div>
+                <div style="font-size: 0.88rem; color: #fff; font-weight: 700; margin-top: 0.2rem;">Multi-Angle Secant Fit (&ge; 0.25 mm)</div>
                 <div style="font-size: 0.72rem; color: var(--text-dim); margin-top: 0.15rem;">Tells Round, Square &amp; Rect HSS apart</div>
               </div>
               <div style="background: var(--surface); border: 1px solid var(--surface-border); border-radius: 8px; padding: 0.8rem;">
                 <div style="font-size: 0.7rem; color: #f8fafc;">MEASURED TUBE SPECS</div>
-                <div style="font-size: 0.88rem; color: #fff; font-weight: 700; margin-top: 0.2rem;">H &times; W, Z_center &amp; R_c</div>
+                <div style="font-size: 0.88rem; color: #fff; font-weight: 700; margin-top: 0.2rem;">H &times; W, Runout &amp; R_c (from one-time chuck Z_center)</div>
                 <div style="font-size: 0.72rem; color: var(--text-dim); margin-top: 0.15rem;">Includes outer corner radius</div>
               </div>
             </div>
@@ -3167,7 +3167,7 @@ Programming &amp; readback verifying 256B chunks... <span class="t-pass">COMMITT
           <span class="section-kicker">06 // Verified Hardware &amp; Firmware Specs</span>
           <h2>Every component, timing number, and isolation barrier. No black-box mystery.</h2>
           <p>
-            Built and tested on real CSMIO/IP-M, Mach3, and 20-foot rotary tables. For schematic and PCB history, <a href="build-guide.html#thc" style="color: var(--plasma-amber); text-decoration: underline;">see Section 06 of the 6-Meter Build Guide ↗</a>.
+            Built and tested on real CSMIO/IP-M, Mach3, and 20-foot rotary tables.
           </p>
         </div>
 
