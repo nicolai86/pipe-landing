@@ -968,7 +968,7 @@
             <h1>Stop Crashing Torches on Mill Scale and Water Tables. <span>Gantry Smart Ohmic + Cabinet Arc/Interlock.</span></h1>
 
             <p class="hero-lead">
-              Split into two purpose-built boards so high-voltage noise never rides down your drag chain: <strong>PCB 2 (152 &times; 98 mm)</strong> mounts in an IP65 enclosure on your gantry within 1-1.5 m of the torch for <strong>100 V mill-scale fritting</strong>, water-mist rejection, and 100 ms Kelvin loop checks, while <strong>PCB 1 (90 &times; 65 mm)</strong> DIN-mounts in your plasma cabinet for isolated 50:1 / differential arc voltage and <code class="mono-inline">PLASMA_START</code> HF interlock.
+              Split into two purpose-built boards so high-voltage noise never rides down your drag chain: <strong>PCB 2 (152 &times; 98 mm)</strong> mounts in an IP65 enclosure on your gantry 0.3-1.5 m from the torch (above the magnetic breakaway) for <strong>100 V mill-scale fritting</strong>, water-mist rejection, and 100 ms Kelvin loop checks, while <strong>PCB 1 (90 &times; 65 mm)</strong> DIN-mounts in your plasma cabinet for isolated 50:1 / differential arc voltage and <code class="mono-inline">PLASMA_START</code> HF interlock.
             </p>
 
             <!-- Target Price Callout Strip -->
@@ -1061,7 +1061,7 @@
           <span class="section-kicker">01 // Why Standard Ohmic Clips Fail</span>
           <h2>Rusty mill scale, water mist, and HF pilot arcs wreck dumb ohmic circuits.</h2>
           <p>
-            A basic 24 V relay on the shield cup fails the moment you cut scaly hot-rolled plate, run a treated water table, or step up to a high-definition HF-start plasma source. This industrial board solves all three on one DIN-mountable platform.
+            A basic 24 V relay on the shield cup fails the moment you cut scaly hot-rolled plate, run a treated water table, or step up to a high-definition HF-start plasma source. This two-zone system solves all three without putting HV in your drag chain.
           </p>
         </div>
 
@@ -1100,7 +1100,7 @@
           <span class="section-kicker">02 // Two-Board Architecture &amp; Target Pricing</span>
           <h2>Buy the Gantry Ohmic Node alone, or pair it with PCB 1 in a matched kit.</h2>
           <p>
-            <strong>PCB 2 (152 &times; 98 mm)</strong> mounts on your gantry/Z-carriage within 1-1.5 m of the torch, while <strong>PCB 1 (90 &times; 65 mm)</strong> DIN-mounts in the plasma cabinet. Comparable OEM industrial ohmic + HV disconnect + arc-divider kits retail for $900-$1,800+.
+            <strong>PCB 2 (152 &times; 98 mm)</strong> mounts on your gantry/Z-carriage 0.3-1.5 m from the torch (above the magnetic breakaway), while <strong>PCB 1 (90 &times; 65 mm)</strong> DIN-mounts in the plasma cabinet. Comparable OEM industrial ohmic + HV disconnect + arc-divider kits retail for $900-$1,800+.
           </p>
         </div>
 
@@ -1132,7 +1132,7 @@
             <ul class="edition-list">
               <li><span>Everything in Standard Edition, fully populated</span></li>
               <li><span>Dual 10 kV HV reed relays + 100 &mu;H RF chokes + downstream 600 V GDT</span></li>
-              <li><span>HF Strict sequencing via isolated <code class="mono-inline">IN_OHMIC_EN</code> &amp; <code class="mono-inline">IN_ARC_OK</code> auto-reclose</span></li>
+              <li><span>HF Strict sequencing via isolated <code class="mono-inline">IN_OHMIC_EN</code> &amp; <code class="mono-inline">IN_ARC_OK</code> auto-reclose (mid-cut HF auto-reclose requires PCB 1 hardware interlock)</span></li>
               <li><span>3-position HV terminal (<code class="mono-inline">SHIELD_A</code>, <code class="mono-inline">SHIELD_B</code>, <code class="mono-inline">WORK_POS</code>) w/ 15.24 mm clearance</span></li>
               <li><span>Drop-in 24 V I/O for LinuxCNC (<code class="mono-inline">QtPlasmaC</code>), MASSO, SimCNC &amp; PLCs</span></li>
               <li><span>5 kV isolated diagnostic UART port for live bench/cut telemetry</span></li>
@@ -1171,7 +1171,7 @@
           <span class="section-kicker">03 // Reinforced Isolation &amp; Shop-Floor Packaging</span>
           <h2>No -400 VDC cathode on the gantry. Plasma soot stays off the traces.</h2>
           <p>
-            By keeping arc-voltage division in the cabinet (PCB 1) and mounting the Ohmic Node (PCB 2) in an IP65 gantry enclosure within 1-1.5 m of the torch, 15 kV HF bursts and drag-chain capacitance never reach your motion electronics.
+            By keeping arc-voltage division in the cabinet (PCB 1) and mounting the Ohmic Node (PCB 2) in an IP65 gantry enclosure 0.3-1.5 m from the torch (above the magnetic breakaway), 15 kV HF bursts and drag-chain capacitance never reach your motion electronics.
           </p>
         </div>
 
@@ -1201,14 +1201,14 @@
             <span class="feature-card-tag">Mounting &amp; Lead Wire</span>
             <h3>IP65 Gantry Enclosure + 1.5 m Max HV Lead</h3>
             <p>
-              PCB 2 (152 &times; 98 mm, IPC-CC-830 conformal coated) mounts in an IP65 gantry/Z-carriage enclosure within 1-1.5 m of the torch using unshielded silicone/PTFE HV lead wire (40-60 pF/m) so the 50 &mu;J frit pulse discharges across the plate instead of charging drag-chain cable capacitance. PCB 1 DIN-mounts inside the cabinet.
+              PCB 2 (152 &times; 98 mm, IPC-CC-830 conformal coated) mounts in an IP65 gantry/Z-carriage enclosure 0.3-1.5 m from the torch (above the magnetic breakaway) using unshielded silicone/PTFE HV lead wire (40-60 pF/m, 1.5 m max) so the 50 &mu;J frit pulse discharges across the plate instead of charging drag-chain cable capacitance. PCB 1 DIN-mounts inside the cabinet.
             </p>
           </div>
           <div class="feature-card">
             <span class="feature-card-tag">Bulletproof CNC Outputs</span>
             <h3>4&times; Protected 24 V Drivers + Status LEDs</h3>
             <p>
-              <code class="mono-inline">OUT_OHMIC_PRB</code>, <code class="mono-inline">OUT_COLLISION</code>, <code class="mono-inline">OUT_FAULT_OK</code>, and <code class="mono-inline">OUT_WET_WARN</code> survive &plusmn;65 V miswiring and 150 mA shorts. On-board visual status LEDs let operators diagnose loop or wet faults at the cabinet without a laptop.
+              <code class="mono-inline">OUT_OHMIC_PRB</code>, <code class="mono-inline">OUT_COLLISION</code>, <code class="mono-inline">OUT_FAULT_OK</code>, and <code class="mono-inline">OUT_WET_WARN</code> survive &plusmn;65 V miswiring and 150 mA shorts. On-board visual status LEDs let operators diagnose loop or wet faults at the gantry (via clear-lid IP65 enclosure) without a laptop.
             </p>
           </div>
           <div class="feature-card">
@@ -1240,7 +1240,7 @@
             <span class="feature-card-tag">Dual Relay Modes</span>
             <h3>Zero-Macro HF Strict &amp; Blowback Auto</h3>
             <p>
-              In HF Strict mode, dual 10 kV relays hold standoff during pilot strike, then automatically reclose 50 ms after <code class="mono-inline">IN_ARC_OK</code> confirms stable arc transfer, arming mid-cut collision and -180 V double-arc protection with zero CNC macros. On cut end or mid-cut flameout, PCB 1 trips <code class="mono-inline">PLASMA_START</code> in hardware while relays snap open before any HF re-strike.
+              In HF Strict mode, dual 10 kV relays hold standoff during pilot strike, then automatically reclose 50 ms after <code class="mono-inline">IN_ARC_OK</code> confirms stable arc transfer, arming mid-cut collision and -180 V double-arc protection with zero CNC macros (mid-cut HF auto-reclose requires PCB 1 hardware interlock). On cut end or mid-cut flameout, PCB 1 trips <code class="mono-inline">PLASMA_START</code> in hardware while relays snap open before any HF re-strike.
             </p>
           </div>
           <div class="feature-card">
@@ -1308,7 +1308,7 @@
               </div>
               <div class="spec-row">
                 <div class="spec-key">Dimensions &amp; Mounting</div>
-                <div class="spec-val">PCB 2: 152 &times; 98 mm (IP65 gantry, 1.5 m max PTFE/silicone lead); PCB 1: 90 &times; 65 mm (DIN-rail cabinet)</div>
+                <div class="spec-val">PCB 2: 152 &times; 98 mm (clear-lid IP65 gantry 0.3-1.5 m above breakaway, 1.5 m max PTFE/silicone lead); PCB 1: 90 &times; 65 mm (DIN-rail cabinet)</div>
               </div>
             </div>
           </div>
