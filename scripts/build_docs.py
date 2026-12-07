@@ -870,6 +870,47 @@ TUTORIALS = [
         "has_lightbox": True,
     },
     {
+        "category": "rotary",
+        "order": 8,
+        "slug": "tab-and-slot-joinery",
+        "filename": "tab-and-slot-joinery.html",
+        "nav_short": "Tab & Slot",
+        "sidebar_label": "Auto Tab & Slot Joinery",
+        "footer_label": "Auto Tab & Slot Joinery",
+        "breadcrumb_title": "Auto Tab & Slot Weldment Joinery (Pro Shop)",
+        "meta_title": "Auto Tab & Slot Weldment Joinery (Pro Shop) | RotaryCAM Docs",
+        "meta_description": "Add self-fixturing 45-degree chamfered tabs, kerf-cleared receiving slots with T-Bone or Dog-Bone corner reliefs, and Auto Poka-Yoke offsets to multi-part STEP weldments.",
+        "hero_title_html": 'Auto <span class="text-gradient-amber">Tab &amp; Slot</span> Weldment Joinery (<code class="mono">Pro Shop</code>)',
+        "hero_subtitle_html": 'Skip layout jigs and tape-measure clamping. Turn any multi-part <code class="mono">.step</code> weldment into self-fixturing tabs and kerf-cleared receiving slots with T-Bone or Dog-Bone corner reliefs, Auto Poka-Yoke anti-reversal offsets, and zero-click Smart CAM Auto.',
+        "steps_count": 5,
+        "steps_label": "5 Steps • Pro Shop",
+        "meta_pills": [
+            {"style": "cyan", "html": "<strong>Tier:</strong> Pro Shop Only &bull; Standalone Slot Corner Relief in Maker &amp; Pro"},
+            {"style": "", "html": "<strong>Features:</strong> Auto Tab &amp; Slot &bull; Auto Poka-Yoke &bull; T-Bone / Dog-Bone Corner Relief &bull; Smart CAM Auto"},
+        ],
+        "toc": [
+            {"id": "step-1", "badge": "01", "label": "Find Seams &amp; Assembly Overview"},
+            {"id": "step-2", "badge": "02", "label": "Inspect the Tabbed End Cut"},
+            {"id": "step-3", "badge": "03", "label": "Receiving Slot &amp; Corner Relief"},
+            {"id": "step-4", "badge": "04", "label": "Auto Poka-Yoke &amp; Smart CAM Auto"},
+            {"id": "step-5", "badge": "05", "label": "3D Cut Sim, G-Code &amp; Revert"},
+        ],
+        "pagination_title": "Auto Tab & Slot Weldment Joinery (Pro Shop)",
+        "pagination_desc": "Self-fixturing tabs, corner-relieved slots, Auto Poka-Yoke offsets, and zero-click Smart CAM Auto",
+        "hub_thumb": "assets/tab-slot-3-receiver-slot-zoom.png",
+        "hub_thumb_alt": "Zoomed 3D receiving slot on tube P16 with four T-Bone corner relief lobes, tangent lead-in, and lead-out",
+        "hub_title": "Auto Tab &amp; Slot Weldment Joinery (Pro Shop)",
+        "hub_desc": 'Turn multi-part <code class="mono">.step</code> weldments into self-fixturing 45&deg;-chamfered tabs and kerf-cleared receiving slots with T-Bone or Dog-Bone corner reliefs, Auto Poka-Yoke anti-reversal offsets, and zero-click Smart CAM Auto.',
+        "hub_topics": [
+            'Part-filtered seams + movable, pop-out <strong>All Assembly Tabs &amp; Slots</strong> window',
+            '45&deg;-chamfered end tabs protected from common-line sever flattening',
+            'Receiving slots with <strong>T-Bone / Dog-Bone</strong> relief, THC lock &amp; 60% speed cap',
+            '<strong>Auto Poka-Yoke</strong> (+8.0 mm offset) + zero-click <strong>Smart CAM Auto</strong> &amp; 1-click revert',
+        ],
+        "hub_cta_right": "4 Screenshots",
+        "has_lightbox": True,
+    },
+    {
         "category": "business",
         "order": 1,
         "slug": "shop-suite-quoting-and-batch",
@@ -1125,6 +1166,9 @@ TUTORIAL_E2E_MAP = {
     },
     "tutorial-smart-cam": {
         "specs": ["pipe-web/e2e/smart-cam.spec.mjs"],
+    },
+    "tab-and-slot-joinery": {
+        "specs": ["pipe-web/e2e/tutorial-19-tab-and-slot-joinery.spec.mjs"],
     },
 }
 

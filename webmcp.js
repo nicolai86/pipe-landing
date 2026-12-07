@@ -358,6 +358,15 @@
       description: 'Compare raw CAD against shop-adjusted cut paths in Preview mode, dial in caliper wall, ERW seam, and cosmetic show faces, revert individual cuts in 1 click, and run Smart CAM across multi-stick nested packs.'
     },
     {
+      code: '3.8',
+      category: 'rotary',
+      order: 8,
+      slug: 'tab-and-slot-joinery',
+      title: 'Auto Tab & Slot Weldment Joinery (Pro Shop)',
+      url: 'https://rotarycam.app/docs/tab-and-slot-joinery.html',
+      description: 'Add self-fixturing 45-degree chamfered tabs, kerf-cleared receiving slots with T-Bone or Dog-Bone corner reliefs, and Auto Poka-Yoke anti-reversal offsets to multi-part STEP weldments.'
+    },
+    {
       code: '4.1',
       category: 'business',
       order: 1,
