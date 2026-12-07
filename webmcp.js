@@ -464,6 +464,7 @@
     name: 'RotaryCAM Smart Z-Axis Hardware THC & Motion Interceptor (Hardware v2)',
     url: 'https://rotarycam.app/hardware-thc.html',
     notifyUrl: 'https://rotarycam.app/hardware-thc.html#notify',
+    demoVideoUrl: 'https://www.youtube.com/shorts/EhLByBKs1Us',
     price: 199,
     currency: 'CAD',
     priceNote: '$199 CAD target price',
