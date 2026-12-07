@@ -1,0 +1,207 @@
+{% extends "tutorial_base.html.j2" %}
+
+{% block tutorial_body %}
+        <!-- Intro Card -->
+        <div class="doc-intro-card">
+          <h2>Turn 3D Bent Brackets into Flat Blanks &amp; Press-Brake Bend Tables (<code class="mono">Pro Shop</code>)</h2>
+          <p>
+            Drop a bent <code class="mono">.step</code> bracket or full weldment assembly onto the table and skip unfolding parts one by one in CAD. RotaryCAM detects constant-thickness bent steel, flattens every flange using your shop&rsquo;s K-factor or <code class="mono">DIN 6935</code> bend deduction, scribes bend lines right on the blank, and nests the blanks alongside flat plates and washers.
+          </p>
+          <div class="doc-intro-grid">
+            <div class="doc-intro-stat">
+              <span class="label">Bend Math</span>
+              <span class="value">Fixed K-Factor + DIN 6935 Auto</span>
+            </div>
+            <div class="doc-intro-stat">
+              <span class="label">Press-Brake Marks</span>
+              <span class="value">Edge Ticks, Inset &amp; Dashed Scribes</span>
+            </div>
+            <div class="doc-intro-stat">
+              <span class="label">Sheet Nesting</span>
+              <span class="value">Mix Unfolded Blanks + Flat Plate</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pro Shop License Callout -->
+        <div class="doc-callout tip" style="margin-top: 1.5rem; margin-bottom: 2rem;">
+          <div class="doc-callout-title">&#128273; Licensing: Free Preview on Any Tier, Full Export in <code class="mono">Pro Shop</code></div>
+          <p style="margin-bottom: 0;">
+            Any license (including the 30-day free trial and <strong>Maker</strong>) lets you load bent <code class="mono">.step</code> sheet parts, preview the flat blank, and read the Press-Brake Bend Table. Upgrading to <strong>Pro Shop</strong> unlocks live K-factor and bend-line scribe editing, <code class="mono">Up/Down</code> face flipping, sheet nesting with unfolded blanks, and flat G-code export.
+          </p>
+        </div>
+
+        <!-- ==================================================================
+             STEP 1
+             ================================================================== -->
+        <article class="doc-step-card" id="step-1">
+          <div class="doc-step-header">
+            <span class="doc-step-badge">Step 01</span>
+            <h2 class="doc-step-title">Load a Bent 3D <code class="mono">.step</code> Part or Assembly</h2>
+          </div>
+
+          <div class="doc-step-body">
+            <p>
+              Drop any bent sheet-metal <code class="mono">.step</code> file onto the workspace, or click <strong>Log Dog (Bent Sheet)</strong> under <strong>Quick CAD Fixtures</strong> to follow along. The sample assembly packs 11 parts: 2 bent Fusion 360 brackets and 9 flat washers.
+            </p>
+            <ul class="doc-bullet-list">
+              <li><strong>Automatic Bent-Sheet Detection:</strong> Constant-thickness bent parts unfold automatically into flat blanks (<code class="mono">P1</code> becomes a <code class="mono">286.9 &times; 101.6 &times; 3.17 mm</code> blank with 4 bends, 4 bolt holes, and 3 slots).</li>
+              <li><strong>Mixed Assemblies Stay Safe:</strong> Rolled Angle Iron, C-Channel, I-Beam, tube profiles, and flat washers stay untouched so nothing gets flattened by mistake.</li>
+              <li><strong>Color-Coded Bend Lines:</strong> Cyan lines mark <code class="mono">UP</code> bends and amber lines mark <code class="mono">DN</code> (down) bends directly on the 2D preview above the Press-Brake Bend Table.</li>
+            </ul>
+          </div>
+
+          <figure class="doc-figure">
+            <div class="doc-figure-bar">
+              <span class="doc-figure-caption"><span class="dot"></span> Step 1: Log Dog (Bent Sheet) fixture auto-unfolded into a 286.9 x 101.6 x 3.17 mm blank with 4 bends, 4 holes, 3 slots, and the Press-Brake Bend Table</span>
+              <span class="doc-figure-zoom">&#128269; Click image to enlarge</span>
+            </div>
+            <div class="doc-figure-img-wrap">
+              <picture>
+                <source srcset="assets/unfold-1-auto-blank.webp" type="image/webp" />
+                <img src="assets/unfold-1-auto-blank.png" alt="Step 1: Fusion 360 Log Dog bent sheet fixture automatically unfolded into a 286.9 by 101.6 by 3.17 mm flat blank with 4 cyan and amber bend lines and Press-Brake Bend Table" width="1440" height="900" loading="lazy" />
+              </picture>
+            </div>
+          </figure>
+        </article>
+
+        <!-- ==================================================================
+             STEP 2
+             ================================================================== -->
+        <article class="doc-step-card" id="step-2">
+          <div class="doc-step-header">
+            <span class="doc-step-badge">Step 02</span>
+            <h2 class="doc-step-title">Tune K-Factor, Bend-Line Scribes &amp; Press-Brake Table</h2>
+          </div>
+
+          <div class="doc-step-body">
+            <p>
+              Match the flat blank length to your press brake&rsquo;s V-die and punch before cutting steel. Every change updates the blank size, bend table, and scribe paths live.
+            </p>
+            <ul class="doc-bullet-list">
+              <li><strong>K-Factor Formula (<code class="mono">Fixed K-Factor</code> or <code class="mono">DIN 6935 Auto</code>):</strong> Pick a 1-click material preset (<strong>Mild Steel <code class="mono">0.44</code></strong>, <strong>304 SS <code class="mono">0.45</code></strong>, <strong>5052 Al <code class="mono">0.40</code></strong>, <strong>6061 Al <code class="mono">0.38</code></strong>), type a custom K-factor, or switch to <code class="mono">DIN 6935 Auto</code> (which adjusts the Log Dog blank to <code class="mono">284.6 &times; 101.6 &times; 3.17 mm</code> from material thickness and inner radius).</li>
+              <li><strong>Plasma-Safe Bend-Line Scribes:</strong> Choose <code class="mono">Edge Ticks (Plasma Safe)</code>, <code class="mono">Full Inset Line</code>, <code class="mono">Dashed (Up/Down)</code>, or <code class="mono">Off</code>, then set <strong>Scribe Tool</strong> to <code class="mono">Plate Marker</code> (air scribe / pneumatic marker) or <code class="mono">Plasma Mark</code> (low-amp dimple/scribe).</li>
+              <li><strong>Flip <code class="mono">Up/Down</code> or Revert Anytime:</strong> Click <span class="ui-chip">Flip Up/Down</span> to flip which face goes up on the slats so your press-brake operator bends with the mark side out, or click <span class="ui-chip">Revert to 3D</span> to restore the bent 3D model without reloading the file.</li>
+              <li><strong>Press-Brake Bend Table:</strong> Read every bend in order (<code class="mono">Angle</code>, <code class="mono">UP/DN</code>, <code class="mono">R_in</code>, <code class="mono">K</code>, <code class="mono">BA</code> bend allowance, <code class="mono">BD</code> bend deduction, and flange <code class="mono">Width</code>). Hover any row in the table to highlight that exact bend line on the blank.</li>
+            </ul>
+
+            <div style="overflow-x: auto; margin: 1.15rem 0 0.5rem;">
+              <table class="doc-table">
+                <thead>
+                  <tr>
+                    <th>Setting / Material</th>
+                    <th>Shop Starting Point</th>
+                    <th>When to Use on the Floor</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Mild Steel (<code class="mono">Fixed K</code>)</strong></td>
+                    <td><code class="mono">K = 0.44</code></td>
+                    <td>Standard cold-rolled or pickled &amp; oiled plate air-bent on a typical 8&times; V-die</td>
+                  </tr>
+                  <tr>
+                    <td><strong>304 Stainless (<code class="mono">Fixed K</code>)</strong></td>
+                    <td><code class="mono">K = 0.45</code></td>
+                    <td>Higher tensile 304/316 stainless sheet with wider V-die air bending</td>
+                  </tr>
+                  <tr>
+                    <td><strong>5052 / 6061 Aluminum (<code class="mono">Fixed K</code>)</strong></td>
+                    <td><code class="mono">K = 0.40</code> (5052) / <code class="mono">0.38</code> (6061)</td>
+                    <td>Softer 5052 bends vs. tighter-grain 6061-T6 where the neutral axis shifts inward</td>
+                  </tr>
+                  <tr>
+                    <td><strong><code class="mono">DIN 6935 Auto</code></strong></td>
+                    <td>Calculated from <code class="mono">R_in / T</code></td>
+                    <td>Mixed inside bend radii or thick plate where a single fixed K-factor drifts across bends</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Plasma-Safe Bend Marks</strong></td>
+                    <td><code class="mono">Edge Ticks (Plasma Safe)</code></td>
+                    <td>Nicks only the outer edges of the bend line so you never score across a cosmetic or load-bearing bend</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <figure class="doc-figure">
+            <div class="doc-figure-bar">
+              <span class="doc-figure-caption"><span class="dot"></span> Step 2: DIN 6935 Auto (284.6 x 101.6 x 3.17 mm), Dashed (Up/Down) bend lines, Flip Up/Down active, and Bend #1 hovered on the blank</span>
+              <span class="doc-figure-zoom">&#128269; Click image to enlarge</span>
+            </div>
+            <div class="doc-figure-img-wrap">
+              <picture>
+                <source srcset="assets/unfold-2-kfactor-scribe.webp" type="image/webp" />
+                <img src="assets/unfold-2-kfactor-scribe.png" alt="Step 2: Formula set to DIN 6935 Auto updating blank length to 284.6 mm, Bend Lines set to Dashed Up Down, Flip Up Down enabled, and Bend B1 hovered" width="1440" height="900" loading="lazy" />
+              </picture>
+            </div>
+          </figure>
+        </article>
+
+        <!-- ==================================================================
+             STEP 3
+             ================================================================== -->
+        <article class="doc-step-card" id="step-3">
+          <div class="doc-step-header">
+            <span class="doc-step-badge">Step 03</span>
+            <h2 class="doc-step-title">Nest Unfolded Blanks with Matching-Gauge Flat Parts</h2>
+          </div>
+
+          <div class="doc-step-body">
+            <p>
+              Open <strong>2. Stock Nesting</strong> and click <span class="ui-chip">Select Matching</span> to pack every matching-thickness part in the assembly onto one sheet.
+            </p>
+            <ul class="doc-bullet-list">
+              <li><strong>Brackets &amp; Washers on One Sheet:</strong> Both unfolded Log Dog brackets and all 9 flat washers nest together on a single <code class="mono">4 &times; 8 ft</code> (<code class="mono">2438 &times; 1219 mm</code>) sheet, using <code class="mono">102 &times; 524 mm</code> and leaving a clean <code class="mono">2337 &times; 695 mm</code> usable remnant.</li>
+              <li><strong>Scribes Before Cuts:</strong> Every bend-line scribe stroke runs before plasma contour cuts while the sheet is still flat and rigid, locking THC during marking (<code class="mono">M63 P0 ; Lock THC (Scribe)</code>).</li>
+            </ul>
+          </div>
+
+          <figure class="doc-figure">
+            <div class="doc-figure-bar">
+              <span class="doc-figure-caption"><span class="dot"></span> Step 3: Both unfolded brackets and all 9 washers nested on a 2438 x 1219 mm sheet (102 x 524 mm used, 2337 x 695 mm remnant) with scribe passes first</span>
+              <span class="doc-figure-zoom">&#128269; Click image to enlarge</span>
+            </div>
+            <div class="doc-figure-img-wrap">
+              <picture>
+                <source srcset="assets/unfold-3-flat-pack-nest.webp" type="image/webp" />
+                <img src="assets/unfold-3-flat-pack-nest.png" alt="Step 3: Stock Nesting packing both unfolded brackets and 9 flat washers onto a 2438 by 1219 mm sheet with live G-code showing scribe passes before plasma cuts" width="1440" height="900" loading="lazy" />
+              </picture>
+            </div>
+          </figure>
+        </article>
+
+        <!-- ==================================================================
+             STEP 4
+             ================================================================== -->
+        <article class="doc-step-card" id="step-4">
+          <div class="doc-step-header">
+            <span class="doc-step-badge">Step 04</span>
+            <h2 class="doc-step-title">Simulate Toolpaths &amp; Export Ready-to-Run G-Code</h2>
+          </div>
+
+          <div class="doc-step-body">
+            <p>
+              Switch to <strong>3. 3D Cut Simulation</strong> to watch the torch and marker run every bend tick, bolt hole, slot, washer, and outer perimeter before loading plate on the table.
+            </p>
+            <ul class="doc-bullet-list">
+              <li><strong>Verify Cut Order &amp; Feedrate:</strong> Scrub the timeline and watch the live <code class="mono">CNC DRO</code> (<code class="mono">X</code>, <code class="mono">Y</code>, <code class="mono">Z</code>, <code class="mono">F 5131 mm/min</code>) trace each stroke right next to your compiled G-code.</li>
+              <li><strong>One-Click Shop Export:</strong> Click <span class="ui-chip emerald">Download .nc</span> to send the verified flat-sheet program straight to your plasma controller.</li>
+            </ul>
+          </div>
+
+          <figure class="doc-figure">
+            <div class="doc-figure-bar">
+              <span class="doc-figure-caption"><span class="dot"></span> Step 4: 3D Cut Simulation at 48% cutting the unfolded blank contours with live DRO and verified SimCNC G-code</span>
+              <span class="doc-figure-zoom">&#128269; Click image to enlarge</span>
+            </div>
+            <div class="doc-figure-img-wrap">
+              <picture>
+                <source srcset="assets/unfold-4-simulate-gcode.webp" type="image/webp" />
+                <img src="assets/unfold-4-simulate-gcode.png" alt="Step 4: 3D Cut Simulation at 48 percent cutting the unfolded bracket contours with live XYZ DRO and verified SimCNC G-code" width="1440" height="900" loading="lazy" />
+              </picture>
+            </div>
+          </figure>
+        </article>
+{% endblock %}

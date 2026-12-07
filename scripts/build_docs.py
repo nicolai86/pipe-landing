@@ -564,6 +564,46 @@ TUTORIALS = [
         "has_lightbox": True,
     },
     {
+        "category": "flat-sheet",
+        "order": 5,
+        "slug": "sheet-metal-unfolding",
+        "filename": "sheet-metal-unfolding.html",
+        "nav_short": "Sheet Unfold",
+        "sidebar_label": "Sheet Metal Unfolding (Pro)",
+        "footer_label": "Sheet Metal Unfolding",
+        "breadcrumb_title": "Automatic Flat Steel Unfolding (Pro Shop)",
+        "meta_title": "Automatic Flat Steel Unfolding & Bend Tables | RotaryCAM Docs",
+        "meta_description": "Auto-unfold bent 3D STEP brackets into flat blanks with Fixed K-Factor or DIN 6935 Auto, plasma-safe bend-line scribes, Press-Brake Bend Tables, and mixed-sheet nesting.",
+        "hero_title_html": 'Automatic Flat Steel <span class="text-gradient-amber">Unfolding</span> (<code class="mono">Pro Shop</code>)',
+        "hero_subtitle_html": 'Auto-unfold bent 3D <code class="mono">.step</code> brackets and assemblies into flat blanks with <code class="mono">Fixed K-Factor</code> or <code class="mono">DIN 6935 Auto</code> bend math, plasma-safe bend-line scribes, live Press-Brake Bend Tables, and mixed-sheet nesting alongside flat plates and washers.',
+        "steps_count": 4,
+        "steps_label": "4 Steps",
+        "meta_pills": [
+            {"style": "cyan", "html": '<strong>Fixture Used:</strong> Log Dog (Bent Sheet) &bull; 2 Bent Brackets + 9 Washers'},
+            {"style": "", "html": '<strong>Licensing:</strong> Free Preview (All Tiers) &bull; Edit, Nest &amp; Export (<code class="mono">Pro Shop</code>)'},
+        ],
+        "toc": [
+            {"id": "step-1", "badge": "01", "label": "Load Bent 3D .step Assembly"},
+            {"id": "step-2", "badge": "02", "label": "Tune K-Factor, Scribes &amp; Bend Table"},
+            {"id": "step-3", "badge": "03", "label": "Nest Blanks with Matching Flat Parts"},
+            {"id": "step-4", "badge": "04", "label": "Simulate &amp; Export Flat G-Code"},
+        ],
+        "pagination_title": "Automatic Flat Steel Unfolding (Pro Shop)",
+        "pagination_desc": "Auto-unfold bent 3D STEP parts with K-factor/DIN 6935 math, bend-line scribes, and sheet nesting",
+        "hub_thumb": "assets/unfold-1-auto-blank.png",
+        "hub_thumb_alt": "RotaryCAM Automatic Flat Steel Unfolding of Log Dog bent bracket with 4 bend lines and Press-Brake Bend Table",
+        "hub_title": "Automatic Flat Steel Unfolding (<code class=\"mono\">Pro Shop</code>)",
+        "hub_desc": "Drop bent 3D <code class=\"mono\">.step</code> brackets and weldments onto the table, unfold them automatically with <code class=\"mono\">Fixed K-Factor</code> or <code class=\"mono\">DIN 6935 Auto</code>, scribe plasma-safe bend lines, and nest flat blanks alongside matching-gauge plates and washers.",
+        "hub_topics": [
+            'Auto-unfolds bent 3D sheet metal while leaving tubes, beams, and flat washers intact',
+            '<code class="mono">Fixed K-Factor</code> presets (Mild, 304 SS, 5052/6061 Al) &amp; <code class="mono">DIN 6935 Auto</code>',
+            'Plasma-safe <code class="mono">Edge Ticks</code>, <code class="mono">Full Inset</code> &amp; <code class="mono">Dashed</code> bend scribes + <code class="mono">Up/Down</code> flip',
+            'Press-Brake Bend Table (<code class="mono">Angle</code>, <code class="mono">R_in</code>, <code class="mono">K</code>, <code class="mono">BA</code>, <code class="mono">BD</code>) &amp; mixed-sheet nesting',
+        ],
+        "hub_cta_right": "4 Annotated Screenshots",
+        "has_lightbox": True,
+    },
+    {
         "category": "rotary",
         "order": 1,
         "slug": "cut-path-configuration",
@@ -1169,6 +1209,9 @@ TUTORIAL_E2E_MAP = {
     },
     "tab-and-slot-joinery": {
         "specs": ["pipe-web/e2e/tutorial-19-tab-and-slot-joinery.spec.mjs"],
+    },
+    "sheet-metal-unfolding": {
+        "specs": ["pipe-web/e2e/tutorial-20-sheet-metal-unfolding.spec.mjs"],
     },
 }
 
