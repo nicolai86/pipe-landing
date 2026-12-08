@@ -401,6 +401,47 @@ TUTORIALS = [
         "has_lightbox": False,
     },
     {
+        "category": "setup",
+        "order": 6,
+        "slug": "kerf-taper-calibration-coupon",
+        "filename": "kerf-taper-calibration-coupon.html",
+        "nav_short": "Kerf & Taper",
+        "sidebar_label": "Kerf & Taper Calibration",
+        "footer_label": "Kerf & Taper Calibration",
+        "breadcrumb_title": "Slide-Fit Kerf & Taper Calibration Coupon",
+        "meta_title": "Slide-Fit Kerf & Taper Calibration Coupon | RotaryCAM Docs",
+        "meta_description": "Dial in real plasma kerf, bottom kerf, bevel taper, SmartCAM fit-up, and Tab & Slot clearances from a 3-minute two-piece scrap coupon.",
+        "hero_title_html": 'Slide-Fit <span class="text-gradient-amber">Kerf &amp; Taper</span> Calibration Coupon',
+        "hero_subtitle_html": 'Cut one <code class="mono">236 &times; 100 mm</code> two-piece coupon from scrap, slide <code class="mono">Piece B</code> into the 8 graduated comb slots right-side-up and flipped <code class="mono">180&deg;</code>, and let RotaryCAM solve your real effective kerf, bottom kerf, bevel taper, SmartCAM fit-up, and Tab &amp; Slot slip clearances automatically.',
+        "steps_count": 5,
+        "steps_label": "5 Steps",
+        "meta_pills": [
+            {"style": "cyan", "html": '<strong>Scrap Size:</strong> <code class="mono">236 &times; 100 mm</code> &bull; 8 Slots (<code class="mono">0.30 mm</code> Step)'},
+            {"style": "", "html": '<strong>Auto Sync:</strong> Cut Charts &bull; SmartCAM Physics &bull; Auto Tab &amp; Slot'},
+        ],
+        "toc": [
+            {"id": "step-1", "badge": "01", "label": "Choose Preset &amp; Inspect Coupon"},
+            {"id": "step-2", "badge": "02", "label": "Nest &amp; Cut on Scrap in CAM"},
+            {"id": "step-3", "badge": "03", "label": "Slide-Fit &amp; 180&deg; Flip Solve"},
+            {"id": "step-4", "badge": "04", "label": "Verify Calibrated Cut Chart"},
+            {"id": "smartcam-joinery-sync", "badge": "05", "label": "SmartCAM, Joinery &amp; Troubleshooting"},
+        ],
+        "pagination_title": "Slide-Fit Kerf & Taper Calibration Coupon",
+        "pagination_desc": "Dial in real plasma kerf, bevel taper, SmartCAM fit-up, and Tab & Slot clearances from one scrap coupon",
+        "hub_thumb": "assets/calibration-coupon-1-step1-layout.png",
+        "hub_thumb_alt": "RotaryCAM Slide-Fit Kerf and Taper Calibration Coupon modal showing 8 graduated comb slots, 100 mm check, D10/D20 bolt holes, and Piece B key",
+        "hub_title": "Slide-Fit Kerf &amp; Taper Calibration Coupon",
+        "hub_desc": 'Cut one <code class="mono">236 &times; 100 mm</code> two-piece scrap coupon, slide-fit <code class="mono">Piece B</code> same-side-up and flipped <code class="mono">180&deg;</code>, and automatically update your Cut Chart kerf, SmartCAM bevel taper, and Tab &amp; Slot slip clearances.',
+        "hub_topics": [
+            '8 graduated comb slots (<code class="mono">0.30 mm</code> steps) + <code class="mono">100 mm</code> OD &amp; <code class="mono">&Oslash;10 / &Oslash;20 mm</code> holes',
+            'Same-Side-Up vs. Flipped <code class="mono">180&deg;</code> test solves kerf, bottom kerf &amp; bevel taper',
+            'Optional half-steps (<code class="mono">1.5..7.5</code>), caliper cross-check &amp; preset copy option',
+            'Persists <code class="mono">Calibrated</code> badge and feeds SmartCAM &amp; Auto Tab &amp; Slot',
+        ],
+        "hub_cta_right": "4 Annotated Screenshots",
+        "has_lightbox": True,
+    },
+    {
         "category": "flat-sheet",
         "order": 1,
         "slug": "dxf-svg-flat-sheet",
@@ -1305,6 +1346,9 @@ TUTORIAL_E2E_MAP = {
     },
     "weldment-fabrication-synthesis": {
         "specs": ["pipe-web/e2e/tutorial-22-weldment-synthesis.spec.mjs"],
+    },
+    "kerf-taper-calibration-coupon": {
+        "specs": ["pipe-web/e2e/tutorial-23-kerf-taper-calibration.spec.mjs"],
     },
 }
 

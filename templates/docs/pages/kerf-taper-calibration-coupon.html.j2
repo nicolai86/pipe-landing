@@ -1,0 +1,221 @@
+{% extends "tutorial_base.html.j2" %}
+
+{% block tutorial_body %}
+        <!-- Intro Card -->
+        <div class="doc-intro-card">
+          <h2>Dial In Real Plasma Kerf, Bevel Taper &amp; Slide-Fit Clearances in 3 Minutes</h2>
+          <p>
+            Factory cut charts are only a starting point. Nozzle wear, air pressure, and plate mill scale change how wide your torch cuts and how much bevel sits on the edge. Burn one <code class="mono">236 &times; 100 mm</code> two-piece coupon from scrap, slide <code class="mono">Piece B</code> into the 8 graduated comb slots right-side-up and flipped <code class="mono">180&deg;</code>, and tap the two tightest slots that slide smoothly.
+          </p>
+          <p style="margin-top: 0.75rem;">
+            RotaryCAM turns those two slide-fit picks into real shop numbers: effective kerf width, slot-floor bottom kerf, bevel angle, and Tab &amp; Slot slip clearances, then pushes them straight into your Cut Charts, SmartCAM physics, and weldment joinery.
+          </p>
+          <div class="doc-intro-grid">
+            <div class="doc-intro-stat">
+              <span class="label">Scrap Footprint</span>
+              <span class="value">236 &times; 100 mm (8 Comb Slots)</span>
+            </div>
+            <div class="doc-intro-stat">
+              <span class="label">Bench Checks</span>
+              <span class="value">Same-Side + 180&deg; Flip + 90&deg; Slot</span>
+            </div>
+            <div class="doc-intro-stat">
+              <span class="label">Solved Values</span>
+              <span class="value">Kerf, Bottom Kerf, Bevel &amp; Slip</span>
+            </div>
+            <div class="doc-intro-stat">
+              <span class="label">Auto Sync</span>
+              <span class="value">Cut Charts, SmartCAM &amp; Joinery</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================================================================
+             STEP 1
+             ================================================================== -->
+        <article class="doc-step-card" id="step-1">
+          <div class="doc-step-header">
+            <span class="doc-step-badge">Step 01</span>
+            <h2 class="doc-step-title">Pick Your Cut Chart Preset &amp; Inspect the 2-Piece Coupon</h2>
+          </div>
+
+          <div class="doc-step-body">
+            <p>
+              Open <span class="ui-chip amber">&#128293; Cut Charts</span> from the top header bar and click <span class="ui-chip emerald">Calibrate Kerf &amp; Taper</span>. On <strong>1 Cut Coupon</strong>, select the preset you run on the floor (such as <code class="mono">Carbon Steel 6mm</code>).
+            </p>
+            <ul class="doc-bullet-list">
+              <li><strong>Confirm Stock &amp; Chart Baseline:</strong> Check <strong>Material</strong> (<code class="mono">Mild Steel</code>), <strong>Plate Thickness</strong> (<code class="mono">6.00 mm</code>), and baseline <strong>Chart Kerf</strong> (<code class="mono">1.90 mm</code>) in the left column.</li>
+              <li><strong>8 Graduated Comb Slots:</strong> The comb lays out slots <code class="mono">#1</code> (<code class="mono">-0.60 mm</code>) through <code class="mono">#8</code> (<code class="mono">+1.50 mm</code>) in <code class="mono">0.30 mm</code> steps around center slot <code class="mono">#3</code> (<code class="mono">16.00 mm</code> nominal).</li>
+              <li><strong>Built-In Bench Checks:</strong> Piece A includes a <code class="mono">100 mm</code> outside width check, <code class="mono">&Oslash;10 / &Oslash;20 mm</code> bolt holes, and a <code class="mono">90&deg;</code> check slot, while <strong>Piece B Key</strong> carries a chamfered <code class="mono">TOP</code> corner so you never lose track of the torch-facing side.</li>
+              <li><strong>Coupon Extras &amp; DXF Option:</strong> Expand <strong>Coupon Extras: Scribe Labels + 90&deg; Check Slot</strong> to toggle etched slot numbers, or click <span class="ui-chip">Download DXF</span> if you prefer to post from an external tool.</li>
+            </ul>
+          </div>
+
+          <figure class="doc-figure">
+            <div class="doc-figure-bar">
+              <span class="doc-figure-caption"><span class="dot"></span> Step 1: Slide-Fit Kerf &amp; Taper Calibration modal showing the Carbon Steel 6mm preset, 8 graduated comb slots, 100 mm outside check, &Oslash;10 / &Oslash;20 mm bolt holes, 90&deg; check slot, and Piece B key</span>
+              <span class="doc-figure-zoom">&#128269; Click image to enlarge</span>
+            </div>
+            <div class="doc-figure-img-wrap">
+              <picture>
+                <source srcset="assets/calibration-coupon-1-step1-layout.webp" type="image/webp" />
+                <img src="assets/calibration-coupon-1-step1-layout.png" alt="Step 1: Slide-Fit Kerf and Taper Calibration modal with Carbon Steel 6mm preset and live 2-piece coupon diagram showing 8 graduated comb slots, 100 mm check, D10 and D20 bolt holes, and Piece B key" width="1440" height="900" loading="lazy" />
+              </picture>
+            </div>
+          </figure>
+        </article>
+
+        <!-- ==================================================================
+             STEP 2
+             ================================================================== -->
+        <article class="doc-step-card" id="step-2">
+          <div class="doc-step-header">
+            <span class="doc-step-badge">Step 02</span>
+            <h2 class="doc-step-title">Open in CAM, Nest on Scrap &amp; Burn with Your Production Preset</h2>
+          </div>
+
+          <div class="doc-step-body">
+            <p>
+              Click <span class="ui-chip emerald">Open Coupon in CAM to Cut</span>. Both coupon pieces load straight into RotaryCAM with your sheet thickness (<code class="mono">6.00 mm</code>) and active Cut Chart preset (<code class="mono">85 A</code>, <code class="mono">Standard Best Quality</code>) already applied.
+            </p>
+            <ul class="doc-bullet-list">
+              <li><strong>Nest on Any Scrap Drop:</strong> Switch to <strong>2. Stock Nesting</strong> and place both pieces onto a <code class="mono">236 &times; 100 mm</code> (or larger) remnant on your water table.</li>
+              <li><strong>Verify Lead-Ins &amp; Small-Hole Lock:</strong> Open <strong>3. 3D Cut Simulation</strong> to confirm <code class="mono">M63 P0 ; Lock THC (Small Hole)</code> engages on the <code class="mono">&Oslash;10 / &Oslash;20 mm</code> bolt holes and every contour clears cleanly before clicking <span class="ui-chip emerald">Download .nc</span>.</li>
+              <li><strong>Prep at the Bench:</strong> Burn the coupon with your real production consumables, knock any loose bottom dross off the underside, and keep the <code class="mono">TOP</code> torch face up for Test A.</li>
+            </ul>
+          </div>
+
+          <figure class="doc-figure">
+            <div class="doc-figure-bar">
+              <span class="doc-figure-caption"><span class="dot"></span> Step 2: 2-piece calibration coupon nested in the CAM workspace with live 3D cut simulation and compiled G-code</span>
+              <span class="doc-figure-zoom">&#128269; Click image to enlarge</span>
+            </div>
+            <div class="doc-figure-img-wrap">
+              <picture>
+                <source srcset="assets/calibration-coupon-4-cam-workspace.webp" type="image/webp" />
+                <img src="assets/calibration-coupon-4-cam-workspace.png" alt="Step 2: 2-piece calibration coupon nested in RotaryCAM with 3D Cut Simulation running at 48 percent and live G-code showing M63 P0 small-hole THC lock" width="1440" height="900" loading="lazy" />
+              </picture>
+            </div>
+          </figure>
+        </article>
+
+        <!-- ==================================================================
+             STEP 3
+             ================================================================== -->
+        <article class="doc-step-card" id="step-3">
+          <div class="doc-step-header">
+            <span class="doc-step-badge">Step 03</span>
+            <h2 class="doc-step-title">Run the Same-Side &amp; Flipped 180&deg; Slide-Fit Solve</h2>
+          </div>
+
+          <div class="doc-step-body">
+            <p>
+              Re-open <span class="ui-chip">&#128293; Cut Charts</span> &rarr; <span class="ui-chip emerald">Calibrate Kerf &amp; Taper</span> and switch to <strong>2 Measure &amp; Apply</strong>. Slide <code class="mono">Piece B</code> into the comb slots and tap your two bench results.
+            </p>
+            <ul class="doc-bullet-list">
+              <li><strong>Test A (Same-Side-Up):</strong> Keep both pieces <code class="mono">TOP</code> face up and tap the tightest slot where <code class="mono">Piece B</code> slides smoothly (here <code class="mono">SLOT #6 (+0.90 MM)</code>).</li>
+              <li><strong>Test B (Flipped 180&deg;):</strong> Flip <code class="mono">Piece B</code> upside-down (<code class="mono">TOP</code> face down) so its wider top edge fits against the slot&rsquo;s narrower bottom floor, and tap the tightest smooth slot (here <code class="mono">SLOT #3 (0.00 MM)</code>).</li>
+              <li><strong>Half-Steps &amp; Optional Caliper Check:</strong> Check <strong>Half-steps (1.5..7.5)</strong> if the best fit sits halfway between two slots, or open <strong>Optional Caliper Check</strong> to log mic&rsquo;d plate thickness, <code class="mono">100 mm</code> OD, and <code class="mono">&Oslash;10 / &Oslash;20 mm</code> bore IDs.</li>
+              <li><strong>One-Click Apply:</strong> RotaryCAM solves your real <strong>Calibrated Kerf Width</strong> (<code class="mono">1.95 mm</code>), <strong>Bottom Kerf</strong> (<code class="mono">1.50 mm</code>), <strong>Bevel / Edge Taper</strong> (<code class="mono">4.29&deg;</code>), <strong>Tab &amp; Slot Slip Fit</strong> (<code class="mono">0.38 mm</code>), and <strong>Interlocking Joint Slip</strong> (<code class="mono">0.75 mm</code>). Check <strong>Save as new preset copy</strong> to keep your baseline chart untouched, or click <span class="ui-chip emerald">Update &ldquo;Carbon Steel 6mm&rdquo;</span>.</li>
+            </ul>
+          </div>
+
+          <figure class="doc-figure">
+            <div class="doc-figure-bar">
+              <span class="doc-figure-caption"><span class="dot"></span> Step 3: Step 2 Measure &amp; Apply solving calibrated kerf (1.95 mm), bottom kerf (1.50 mm), bevel taper (4.29&deg;), and joinery slip clearances</span>
+              <span class="doc-figure-zoom">&#128269; Click image to enlarge</span>
+            </div>
+            <div class="doc-figure-img-wrap">
+              <picture>
+                <source srcset="assets/calibration-coupon-2-step2-solve.webp" type="image/webp" />
+                <img src="assets/calibration-coupon-2-step2-solve.png" alt="Step 3: Step 2 Measure and Apply showing Test A Slot 6 and Test B Slot 3 selected with live solved kerf 1.95 mm, bottom kerf 1.50 mm, bevel taper 4.29 degrees, and Update Carbon Steel 6mm button" width="1440" height="900" loading="lazy" />
+              </picture>
+            </div>
+          </figure>
+        </article>
+
+        <!-- ==================================================================
+             STEP 4
+             ================================================================== -->
+        <article class="doc-step-card" id="step-4">
+          <div class="doc-step-header">
+            <span class="doc-step-badge">Step 04</span>
+            <h2 class="doc-step-title">Verify the Persisted <code class="mono">CALIBRATED</code> Badge in Cut Charts</h2>
+          </div>
+
+          <div class="doc-step-body">
+            <p>
+              Close the calibration window and look at your updated row in <strong>Cut Charts</strong>. Your preset now carries a green <code class="mono">CALIBRATED &middot; 4.3&deg;</code> badge and your measured kerf (<code class="mono">1.95 mm</code>).
+            </p>
+            <ul class="doc-bullet-list">
+              <li><strong>Saved Across Restarts:</strong> Your calibrated kerf, bevel angle, and joinery slip values stay saved locally on disk across restarts and apply automatically whenever you load that preset on future jobs.</li>
+            </ul>
+          </div>
+
+          <figure class="doc-figure">
+            <div class="doc-figure-bar">
+              <span class="doc-figure-caption"><span class="dot"></span> Step 4: Cut Charts modal showing the green CALIBRATED &middot; 4.3&deg; badge and updated 1.95 mm kerf saved on Carbon Steel 6mm</span>
+              <span class="doc-figure-zoom">&#128269; Click image to enlarge</span>
+            </div>
+            <div class="doc-figure-img-wrap">
+              <picture>
+                <source srcset="assets/calibration-coupon-3-cut-chart-calibrated.webp" type="image/webp" />
+                <img src="assets/calibration-coupon-3-cut-chart-calibrated.png" alt="Step 4: Hypertherm Cut Charts modal displaying the green CALIBRATED 4.3 degree badge and updated 1.95 mm kerf on the Carbon Steel 6mm preset" width="1440" height="900" loading="lazy" />
+              </picture>
+            </div>
+          </figure>
+        </article>
+
+        <!-- ==================================================================
+             STEP 5: HOW COUPON AUTOMATICALLY CONFIGURES SMARTCAM & JOINERY
+             ================================================================== -->
+        <article class="doc-step-card" id="smartcam-joinery-sync">
+          <div class="doc-step-header">
+            <span class="doc-step-badge">Step 05</span>
+            <h2 class="doc-step-title">How Your Coupon Automatically Configures SmartCAM &amp; Joinery</h2>
+          </div>
+
+          <div class="doc-step-body">
+            <p>
+              Clicking <strong>Update</strong> writes your real plasma measurements straight into the cut planner so every downstream fit-up adjustment matches what actually comes off your table:
+            </p>
+            <ul class="doc-bullet-list">
+              <li><strong>Cut Chart Effective Kerf Width:</strong> Updates the preset&rsquo;s active kerf (<code class="mono">1.95 mm</code>) so part outsides and cutouts land on print size on future flat-sheet and rotary jobs.</li>
+              <li><strong>SmartCAM Bevel Taper &amp; Bottom Kerf Physics:</strong> Replaces generic lookup tables with your measured edge bevel (<code class="mono">4.29&deg;</code>) and bottom slot-floor kerf (<code class="mono">1.50 mm</code>) when sizing bolt holes, clearance slots, receiver slots, and tab bottom-flare.</li>
+              <li><strong>SmartCAM Mechanical Slip Fit:</strong> Automatically feeds your calibrated slip clearance (<code class="mono">0.38 mm</code> slip / <code class="mono">0.25 mm</code> tight tack) whenever <strong>Weld Intent</strong> is set to <strong>Mechanical Slip Fit</strong>.</li>
+              <li><strong>Auto Tab &amp; Slot &amp; Interlocking Weldment Joinery:</strong> Pre-fills your measured bevel taper and joinery slip clearance (<code class="mono">0.75 mm</code>) into <strong>Auto Tab &amp; Slot Joinery</strong> and <strong>Weldment Fab Synthesis</strong> while keeping any manual clearance overrides you typed in.</li>
+              <li><strong>Optional Caliper Cross-Check:</strong> Typing your actual mill-batch plate thickness syncs straight to SmartCAM&rsquo;s <strong>Measured Wall Thickness</strong> override, and logging <code class="mono">&Oslash;10 / &Oslash;20 mm</code> bolt-hole readings flags when undersized holes need SmartCAM&rsquo;s <code class="mono">60%</code> small-hole slowdown and THC lock engaged.</li>
+            </ul>
+
+            <h3 style="margin-top: 1.5rem; margin-bottom: 0.75rem; font-size: 1.05rem; color: #fff;">Shop Troubleshooting Guide</h3>
+            <div style="overflow-x: auto; margin: 0.5rem 0 0.25rem;">
+              <table class="doc-table">
+                <thead>
+                  <tr>
+                    <th>What Happened on the Bench</th>
+                    <th>Likely Cause</th>
+                    <th>What to Do</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Flipped slot (Test B) feels wider than Same-Side-Up (Test A)</strong></td>
+                    <td>Heavy bottom dross left on <code class="mono">Piece B</code>, or <code class="mono">Piece B</code> was not flipped <code class="mono">TOP</code>-down for Test B.</td>
+                    <td>Chip underside dross clean with a slag hammer, confirm <code class="mono">TOP</code> is up in Test A and down in Test B, and re-test.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Solved bevel taper reads above <code class="mono">4.5&deg;</code></strong></td>
+                    <td>Worn nozzle orifice or swirl ring, torch out of square to the slats, or THC riding too high.</td>
+                    <td>Inspect consumables, square the torch head to the plate, and verify cut height and arc voltage.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Tightest fit hits end slot <code class="mono">#1</code> or <code class="mono">#8</code></strong></td>
+                    <td>Starting chart kerf is far away from your actual plasma kerf.</td>
+                    <td>Apply Pass 1 to shift your preset closer, then burn one quick follow-up coupon to land near center slot <code class="mono">#3</code>.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </article>
+{% endblock %}

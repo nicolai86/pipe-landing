@@ -1,0 +1,1343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Slide-Fit Kerf & Taper Calibration Coupon | RotaryCAM Docs</title>
+  <meta name="description" content="Dial in real plasma kerf, bottom kerf, bevel taper, SmartCAM fit-up, and Tab & Slot clearances from a 3-minute two-piece scrap coupon." />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <link rel="canonical" href="https://rotarycam.app/docs/kerf-taper-calibration-coupon.html" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://rotarycam.app/docs/kerf-taper-calibration-coupon.html" />
+  <meta property="og:site_name" content="RotaryCAM" />
+  <meta property="og:title" content="Slide-Fit Kerf & Taper Calibration Coupon | RotaryCAM Docs" />
+  <meta property="og:description" content="Dial in real plasma kerf, bottom kerf, bevel taper, SmartCAM fit-up, and Tab & Slot clearances from a 3-minute two-piece scrap coupon." />
+  <meta property="og:image" content="https://rotarycam.app/docs/assets/calibration-coupon-1-step1-layout.png" />
+  <meta property="og:image:alt" content="RotaryCAM Slide-Fit Kerf and Taper Calibration Coupon modal showing 8 graduated comb slots, 100 mm check, D10/D20 bolt holes, and Piece B key" />
+
+  <!-- Twitter / X -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Slide-Fit Kerf & Taper Calibration Coupon | RotaryCAM Docs" />
+  <meta name="twitter:description" content="Dial in real plasma kerf, bottom kerf, bevel taper, SmartCAM fit-up, and Tab & Slot clearances from a 3-minute two-piece scrap coupon." />
+  <meta name="twitter:image" content="https://rotarycam.app/docs/assets/calibration-coupon-1-step1-layout.png" />
+
+  <!-- Favicon -->
+  <link rel="icon" href="../favicon.ico" sizes="any" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='14' fill='%2314171d' stroke='%23f59e0b' stroke-width='2'/><path d='M16 6v20M6 16h20' stroke='%2306b6d4' stroke-width='2' stroke-linecap='round'/><circle cx='16' cy='16' r='4' fill='%23f59e0b'/></svg>" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png" />
+
+  
+  <meta name="rotarycam:e2e-spec" content="pipe-web/e2e/tutorial-23-kerf-taper-calibration.spec.mjs" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "RotaryCAM",
+        "item": "https://rotarycam.app/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Documentation",
+        "item": "https://rotarycam.app/docs/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Slide-Fit Kerf \u0026 Taper Calibration Coupon",
+        "item": "https://rotarycam.app/docs/kerf-taper-calibration-coupon.html"
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Slide-Fit Kerf \u0026 Taper Calibration Coupon",
+    "description": "Dial in real plasma kerf, bottom kerf, bevel taper, SmartCAM fit-up, and Tab \u0026 Slot clearances from a 3-minute two-piece scrap coupon.",
+    "image": "https://rotarycam.app/docs/assets/calibration-coupon-1-step1-layout.png",
+    "url": "https://rotarycam.app/docs/kerf-taper-calibration-coupon.html",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://rotarycam.app/docs/kerf-taper-calibration-coupon.html"
+    },
+    "author": {
+      "@type": "Person",
+      "name": "Raphael Randschau"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "RotaryCAM",
+      "url": "https://rotarycam.app/"
+    }
+  }
+  </script>
+
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="docs.css?v=20261201" />
+  <style>
+    .site-header { position: sticky; top: 0; z-index: 1000; background: rgba(13, 15, 18, 0.92); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid #232833; width: 100%; box-sizing: border-box; }
+    .site-header nav { max-width: 1240px; margin: 0 auto; padding: 0.85rem 1.5rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; box-sizing: border-box; min-width: 0; }
+    
+    .site-header-left { display: flex; align-items: center; gap: 0.85rem; flex-shrink: 0; }
+    .site-header .brand { display: inline-flex; align-items: center; gap: 0.45rem; font-size: 1.15rem; font-weight: 700; color: #fff; text-decoration: none; font-family: 'Space Grotesk', sans-serif; white-space: nowrap; }
+    .site-header .brand-tag { font-size: 0.65rem; background: rgba(245, 158, 11, 0.15); color: #f59e0b; border: 1px solid rgba(245, 158, 11, 0.3); padding: 2px 6px; border-radius: 4px; letter-spacing: 0.5px; white-space: nowrap; line-height: 1.2; font-family: 'JetBrains Mono', monospace; font-weight: 600; }
+    .site-header .nav-back-link { color: #94a3b8 !important; font-size: 0.78rem; text-decoration: none; display: inline-flex; align-items: center; gap: 0.25rem; transition: color 0.15s ease; white-space: nowrap; }
+    .site-header .nav-back-link:hover { color: #f59e0b !important; }
+    .site-header .nav-divider { width: 1px; height: 16px; background: #232833; }
+
+    .site-header .nav-links { display: flex; align-items: center; gap: 1.1rem; flex-shrink: 0; }
+    .site-header .nav-links > a { position: relative; color: #94a3b8; text-decoration: none; font-size: 0.82rem; line-height: 1.2; white-space: nowrap; transition: color 0.15s ease; padding: 0.35rem 0; font-weight: 500; }
+    .site-header .nav-links > a:hover { color: #fff; }
+    .site-header .nav-links > a.active { color: #fff; font-weight: 600; }
+    .site-header .nav-links > a.active::after { content: ''; position: absolute; bottom: -4px; left: 0; width: 100%; height: 2px; background: #f59e0b; border-radius: 2px; box-shadow: 0 0 8px rgba(245, 158, 11, 0.3); }
+
+    /* Interactive Tutorials Dropdown */
+    .nav-dropdown { position: relative; display: inline-flex; align-items: center; }
+    .nav-dropdown-trigger { background: transparent; border: none; color: #94a3b8; font-size: 0.82rem; font-family: inherit; font-weight: 500; display: inline-flex; align-items: center; gap: 0.4rem; cursor: pointer; padding: 0.35rem 0; transition: color 0.15s ease; }
+    .nav-dropdown-trigger:hover, .nav-dropdown:hover .nav-dropdown-trigger, .nav-dropdown-trigger.active { color: #fff; }
+    .nav-dropdown-trigger.active { font-weight: 600; }
+    .nav-dropdown-trigger .dropdown-caret { transition: transform 0.2s ease; opacity: 0.7; }
+    .nav-dropdown:hover .dropdown-caret, .nav-dropdown:focus-within .dropdown-caret { transform: rotate(180deg); opacity: 1; color: #f59e0b; }
+    .nav-active-badge { font-family: 'JetBrains Mono', monospace; font-size: 0.65rem; background: rgba(245, 158, 11, 0.15); color: #f59e0b; border: 1px solid rgba(245, 158, 11, 0.3); padding: 1px 5px; border-radius: 4px; font-weight: 700; line-height: 1.2; }
+    .nav-count-badge { font-family: 'JetBrains Mono', monospace; font-size: 0.65rem; background: rgba(255, 255, 255, 0.05); color: #94a3b8; border: 1px solid #232833; padding: 1px 5px; border-radius: 4px; font-weight: 600; line-height: 1.2; }
+
+    .nav-dropdown-menu { position: absolute; top: calc(100% + 0.65rem); left: 50%; transform: translateX(-50%) translateY(6px); background: rgba(18, 22, 29, 0.98); border: 1px solid #232833; border-radius: 10px; box-shadow: 0 16px 36px rgba(0,0,0,0.7), 0 0 0 1px rgba(255,255,255,0.05); padding: 0.75rem; width: 560px; max-width: calc(100vw - 2rem); opacity: 0; visibility: hidden; transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s ease; z-index: 1050; backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); pointer-events: none; }
+    .nav-dropdown:hover .nav-dropdown-menu, .nav-dropdown:focus-within .nav-dropdown-menu, .nav-dropdown.open .nav-dropdown-menu { opacity: 1; visibility: visible; transform: translateX(-50%) translateY(0); pointer-events: auto; }
+    .nav-dropdown-header { display: flex; align-items: center; justify-content: space-between; padding: 0.35rem 0.55rem 0.6rem; border-bottom: 1px solid rgba(255,255,255,0.06); margin-bottom: 0.45rem; font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.08em; color: #64748b; font-weight: 700; }
+    .nav-dropdown-count { color: #f59e0b; }
+    .nav-dropdown-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.3rem 0.5rem; max-height: 380px; }
+    .nav-dropdown-item { display: flex; align-items: center; gap: 0.65rem; padding: 0.45rem 0.6rem; border-radius: 6px; text-decoration: none; color: #cbd5e1; transition: background 0.15s ease, color 0.15s ease; position: relative; }
+    .nav-dropdown-item:hover { background: rgba(255, 255, 255, 0.05); color: #fff; }
+    .nav-dropdown-item.active { background: rgba(245, 158, 11, 0.1); color: #f59e0b; font-weight: 600; border: 1px solid rgba(245, 158, 11, 0.25); }
+    .nav-dropdown-num { font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; color: #64748b; background: rgba(255,255,255,0.04); padding: 2px 5px; border-radius: 4px; font-weight: 600; flex-shrink: 0; }
+    .nav-dropdown-item.active .nav-dropdown-num { color: #f59e0b; background: rgba(245, 158, 11, 0.18); }
+    .nav-dropdown-content { display: flex; flex-direction: column; gap: 0.1rem; flex: 1; min-width: 0; }
+    .nav-dropdown-title { font-size: 0.78rem; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .nav-dropdown-sub { font-size: 0.66rem; color: #64748b; line-height: 1.2; }
+    .nav-dropdown-dot { width: 6px; height: 6px; border-radius: 50%; background: #f59e0b; box-shadow: 0 0 6px #f59e0b; flex-shrink: 0; }
+
+    /* Right Section */
+    .site-header-right { display: flex; align-items: center; gap: 0.65rem; flex-shrink: 0; }
+    .site-header .nav-cta { display: inline-flex; align-items: center; background: #14171d; border: 1px solid #232833; color: #f1f5f9; padding: 0.42rem 0.85rem; border-radius: 8px; font-size: 0.8rem; line-height: 1.2; text-decoration: none; white-space: nowrap; transition: all 0.2s ease; font-weight: 500; }
+    .site-header .nav-cta:hover { border-color: #f59e0b; color: #fff; }
+    
+    .nav-mobile-toggle { display: none; background: #14171d; border: 1px solid #232833; color: #94a3b8; border-radius: 8px; width: 36px; height: 36px; align-items: center; justify-content: center; cursor: pointer; transition: all 0.15s ease; padding: 0; }
+    .nav-mobile-toggle:hover { color: #fff; border-color: #f59e0b; }
+
+    /* Mobile Drawer */
+    .docs-mobile-drawer { display: none; position: fixed; inset: 0; top: 57px; background: rgba(10, 12, 16, 0.95); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); z-index: 999; padding: 1.5rem; overflow-y: auto; flex-direction: column; gap: 1.25rem; }
+    .docs-mobile-drawer.open { display: flex; }
+    .docs-mobile-section-title { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: #64748b; font-weight: 700; margin-bottom: 0.5rem; }
+    .docs-mobile-list { display: flex; flex-direction: column; gap: 0.35rem; }
+    .docs-mobile-link { display: flex; align-items: center; gap: 0.75rem; padding: 0.65rem 0.85rem; border-radius: 8px; text-decoration: none; color: #cbd5e1; background: rgba(255,255,255,0.02); border: 1px solid #232833; font-size: 0.88rem; }
+    .docs-mobile-link:hover, .docs-mobile-link.active { background: rgba(245, 158, 11, 0.1); border-color: rgba(245, 158, 11, 0.3); color: #f59e0b; }
+
+    @media (max-width: 960px) {
+      .site-header .nav-links { display: none; }
+      .site-header .nav-divider { display: none; }
+      .nav-mobile-toggle { display: inline-flex; }
+    }
+  </style>
+  <script src="../webmcp.js" defer></script>
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <!-- ========================================================================
+       NAVIGATION (Generated by scripts/build_docs.py)
+       ======================================================================== -->
+  <header class="site-header" id="navbar">
+    <nav aria-label="Documentation Navigation">
+      <div class="site-header-left">
+        <a href="../" class="brand" aria-label="RotaryCAM Home">
+          <span>RotaryCAM</span>
+          <span class="brand-tag">v0.9.8-BETA</span>
+        </a>
+        <div class="nav-divider" aria-hidden="true"></div>
+        <a href="../" class="nav-back-link">← rotarycam.app</a>
+      </div>
+
+      <div class="nav-links">
+        <a href="./">Overview</a>
+
+        <!-- Tutorials Dropdown -->
+        <div class="nav-dropdown">
+          <button type="button" class="nav-dropdown-trigger active" aria-expanded="false" aria-haspopup="true">
+            <span>Tutorials</span>
+            
+            <span class="nav-active-badge">1.6</span>
+            
+            <svg class="dropdown-caret" width="10" height="6" viewBox="0 0 10 6" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+
+          <div class="nav-dropdown-menu" role="menu">
+            <div class="nav-dropdown-header">
+              <span>All Workflows &amp; Tutorials</span>
+              <span class="nav-dropdown-count">25 Guides</span>
+            </div>
+            <div class="nav-dropdown-grid">
+              
+              <a href="machine-configuration.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">1.1</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Machine Configuration</span>
+                  <span class="nav-dropdown-sub">SETUP • 7 Steps</span>
+                </span>
+                
+              </a>
+              
+              <a href="cut-charts-and-features.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">1.2</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Cut Charts & Feature Toggles</span>
+                  <span class="nav-dropdown-sub">SETUP • 7 Steps • Visual Guide</span>
+                </span>
+                
+              </a>
+              
+              <a href="rotary-and-sheet-feedrates.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">1.3</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">G94, G93 & G20/G21 Feeds</span>
+                  <span class="nav-dropdown-sub">SETUP • 5 Sections</span>
+                </span>
+                
+              </a>
+              
+              <a href="simcnc-motion-sync.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">1.4</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">SimCNC Motion-Sync & 3D Ramp</span>
+                  <span class="nav-dropdown-sub">SETUP • 12 Steps • Technical Guide</span>
+                </span>
+                
+              </a>
+              
+              <a href="custom-post-processors.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">1.5</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Custom Post-Processors (Lua)</span>
+                  <span class="nav-dropdown-sub">SETUP • 6 Steps • Lua 5.4 Guide</span>
+                </span>
+                
+              </a>
+              
+              <a href="kerf-taper-calibration-coupon.html" class="nav-dropdown-item active" role="menuitem">
+                <span class="nav-dropdown-num">1.6</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Kerf & Taper Calibration</span>
+                  <span class="nav-dropdown-sub">SETUP • 5 Steps</span>
+                </span>
+                
+                <span class="nav-dropdown-dot" title="Current Guide"></span>
+                
+              </a>
+              
+              <a href="dxf-svg-flat-sheet.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">2.1</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">DXF/SVG & Imperial Units</span>
+                  <span class="nav-dropdown-sub">FLAT SHEET • 5 Steps</span>
+                </span>
+                
+              </a>
+              
+              <a href="flat-plate-pro-cutting.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">2.2</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Flat Pro Primitives</span>
+                  <span class="nav-dropdown-sub">FLAT SHEET • 4 Steps</span>
+                </span>
+                
+              </a>
+              
+              <a href="sheet-indexing-and-g68-alignment.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">2.3</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Sheet Indexing & G68 Align</span>
+                  <span class="nav-dropdown-sub">FLAT SHEET • 5 Steps</span>
+                </span>
+                
+              </a>
+              
+              <a href="interactive-canvas-controls.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">2.4</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Interactive Canvas Controls</span>
+                  <span class="nav-dropdown-sub">FLAT SHEET • 4 Steps</span>
+                </span>
+                
+              </a>
+              
+              <a href="sheet-metal-unfolding.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">2.5</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Sheet Metal Unfolding (Pro)</span>
+                  <span class="nav-dropdown-sub">FLAT SHEET • 4 Steps</span>
+                </span>
+                
+              </a>
+              
+              <a href="photo-remnant-nesting.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">2.6</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Photo-to-Remnant Nesting (Pro)</span>
+                  <span class="nav-dropdown-sub">FLAT SHEET • 4 Steps</span>
+                </span>
+                
+              </a>
+              
+              <a href="cut-path-configuration.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">3.1</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">UI & Cut Path Config</span>
+                  <span class="nav-dropdown-sub">ROTARY • 8 Steps</span>
+                </span>
+                
+              </a>
+              
+              <a href="ai-autodetection.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">3.2</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Fusion 360 & AI Autodetect</span>
+                  <span class="nav-dropdown-sub">ROTARY • 8 Steps • 11 Screenshots</span>
+                </span>
+                
+              </a>
+              
+              <a href="no-cad-wizard-and-tube-frames.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">3.3</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">No-CAD & 3D Tube Frames</span>
+                  <span class="nav-dropdown-sub">ROTARY • 7 Steps</span>
+                </span>
+                
+              </a>
+              
+              <a href="nesting.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">3.4</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Multi-Part Stick Nesting</span>
+                  <span class="nav-dropdown-sub">ROTARY • 6 Steps</span>
+                </span>
+                
+              </a>
+              
+              <a href="bending.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">3.5</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Bending HSS & HSS-O</span>
+                  <span class="nav-dropdown-sub">ROTARY • 5 Steps</span>
+                </span>
+                
+              </a>
+              
+              <a href="tube-wrap-and-open-profiles.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">3.6</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Tube Wrap & Open Beams</span>
+                  <span class="nav-dropdown-sub">ROTARY • 5 Steps</span>
+                </span>
+                
+              </a>
+              
+              <a href="tutorial-smart-cam.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">3.7</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Fabrication-Aware Smart CAM</span>
+                  <span class="nav-dropdown-sub">ROTARY • 4 Steps • Pro Shop</span>
+                </span>
+                
+              </a>
+              
+              <a href="tab-and-slot-joinery.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">3.8</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Auto Tab & Slot Joinery</span>
+                  <span class="nav-dropdown-sub">ROTARY • 5 Steps • Pro Shop</span>
+                </span>
+                
+              </a>
+              
+              <a href="weldment-fabrication-synthesis.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">3.9</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Weldment Fab Synthesis & Fit-Up</span>
+                  <span class="nav-dropdown-sub">ROTARY • 10 Steps • Pro Shop</span>
+                </span>
+                
+              </a>
+              
+              <a href="shop-suite-quoting-and-batch.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">4.1</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Shop Suite: Quote & Batch</span>
+                  <span class="nav-dropdown-sub">SHOP • 5 Steps</span>
+                </span>
+                
+              </a>
+              
+              <a href="recent-search-and-metadata.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">4.2</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Recent Search & Metadata</span>
+                  <span class="nav-dropdown-sub">SHOP • 3 Steps</span>
+                </span>
+                
+              </a>
+              
+              <a href="mcp-offline-workflows.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">4.3</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Offline MCP & AI Automation</span>
+                  <span class="nav-dropdown-sub">SHOP • 11 Steps • Integration Guide</span>
+                </span>
+                
+              </a>
+              
+              <a href="changelog.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">4.4</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Build Info & Changelog</span>
+                  <span class="nav-dropdown-sub">SHOP • 3 Steps • Diagnostics & Storage</span>
+                </span>
+                
+              </a>
+              
+            </div>
+          </div>
+        </div>
+
+        <a href="../#pricing">Pricing</a>
+        <a href="../hardware-thc.html">Hardware THC</a>
+        <a href="../hardware-ohmic.html">Ohmic Sensor</a>
+        <a href="../build-guide.html">Machine Blueprint</a>
+        <a href="../changelog.html">Changelog</a>
+      </div>
+
+      <div class="site-header-right">
+        <a href="../#download" class="nav-cta">Download Beta</a>
+        <button type="button" class="nav-mobile-toggle" id="navMobileToggle" aria-label="Toggle Mobile Menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M3 5H17M3 10H17M3 15H17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="docs-mobile-drawer" id="docsMobileDrawer" aria-label="Mobile Navigation">
+    <div class="docs-mobile-section-title">Navigation</div>
+    <div class="docs-mobile-list">
+      <a href="../" class="docs-mobile-link">← Return to RotaryCAM Home</a>
+      <a href="../#pricing" class="docs-mobile-link">Founding Pricing &amp; Offline Licenses</a>
+      <a href="./" class="docs-mobile-link">Documentation Hub Overview</a>
+      <a href="../hardware-thc.html" class="docs-mobile-link">10 kHz Hardware THC ($249&ndash;$299 USD)</a>
+      <a href="../hardware-ohmic.html" class="docs-mobile-link">Smart Ohmic Sensor</a>
+      <a href="../build-guide.html" class="docs-mobile-link">Machine Build Guide Blueprint</a>
+      <a href="../changelog.html" class="docs-mobile-link">Release Notes &amp; Downloads</a>
+    </div>
+
+    
+    <div class="docs-mobile-section-title" style="margin-top: 1rem;">1. Machine Setup & G-Code</div>
+    <div class="docs-mobile-list">
+      
+      <a href="machine-configuration.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">1.1</span>
+        <span>Machine Configuration</span>
+      </a>
+      
+      <a href="cut-charts-and-features.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">1.2</span>
+        <span>Cut Charts & Feature Toggles</span>
+      </a>
+      
+      <a href="rotary-and-sheet-feedrates.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">1.3</span>
+        <span>G94, G93 & G20/G21 Feeds</span>
+      </a>
+      
+      <a href="simcnc-motion-sync.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">1.4</span>
+        <span>SimCNC Motion-Sync & 3D Ramp</span>
+      </a>
+      
+      <a href="custom-post-processors.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">1.5</span>
+        <span>Custom Post-Processors (Lua)</span>
+      </a>
+      
+      <a href="kerf-taper-calibration-coupon.html" class="docs-mobile-link active">
+        <span class="nav-dropdown-num">1.6</span>
+        <span>Kerf & Taper Calibration</span>
+      </a>
+      
+    </div>
+    
+    <div class="docs-mobile-section-title" style="margin-top: 1rem;">2. Flat Sheet Cutting</div>
+    <div class="docs-mobile-list">
+      
+      <a href="dxf-svg-flat-sheet.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">2.1</span>
+        <span>DXF/SVG & Imperial Units</span>
+      </a>
+      
+      <a href="flat-plate-pro-cutting.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">2.2</span>
+        <span>Flat Pro Primitives</span>
+      </a>
+      
+      <a href="sheet-indexing-and-g68-alignment.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">2.3</span>
+        <span>Sheet Indexing & G68 Align</span>
+      </a>
+      
+      <a href="interactive-canvas-controls.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">2.4</span>
+        <span>Interactive Canvas Controls</span>
+      </a>
+      
+      <a href="sheet-metal-unfolding.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">2.5</span>
+        <span>Sheet Metal Unfolding (Pro)</span>
+      </a>
+      
+      <a href="photo-remnant-nesting.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">2.6</span>
+        <span>Photo-to-Remnant Nesting (Pro)</span>
+      </a>
+      
+    </div>
+    
+    <div class="docs-mobile-section-title" style="margin-top: 1rem;">3. Rotary & 3D Tube Cutting</div>
+    <div class="docs-mobile-list">
+      
+      <a href="cut-path-configuration.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">3.1</span>
+        <span>UI & Cut Path Config</span>
+      </a>
+      
+      <a href="ai-autodetection.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">3.2</span>
+        <span>Fusion 360 & AI Autodetect</span>
+      </a>
+      
+      <a href="no-cad-wizard-and-tube-frames.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">3.3</span>
+        <span>No-CAD & 3D Tube Frames</span>
+      </a>
+      
+      <a href="nesting.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">3.4</span>
+        <span>Multi-Part Stick Nesting</span>
+      </a>
+      
+      <a href="bending.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">3.5</span>
+        <span>Bending HSS & HSS-O</span>
+      </a>
+      
+      <a href="tube-wrap-and-open-profiles.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">3.6</span>
+        <span>Tube Wrap & Open Beams</span>
+      </a>
+      
+      <a href="tutorial-smart-cam.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">3.7</span>
+        <span>Fabrication-Aware Smart CAM</span>
+      </a>
+      
+      <a href="tab-and-slot-joinery.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">3.8</span>
+        <span>Auto Tab & Slot Joinery</span>
+      </a>
+      
+      <a href="weldment-fabrication-synthesis.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">3.9</span>
+        <span>Weldment Fab Synthesis & Fit-Up</span>
+      </a>
+      
+    </div>
+    
+    <div class="docs-mobile-section-title" style="margin-top: 1rem;">4. Shop Management & Automation</div>
+    <div class="docs-mobile-list">
+      
+      <a href="shop-suite-quoting-and-batch.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">4.1</span>
+        <span>Shop Suite: Quote & Batch</span>
+      </a>
+      
+      <a href="recent-search-and-metadata.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">4.2</span>
+        <span>Recent Search & Metadata</span>
+      </a>
+      
+      <a href="mcp-offline-workflows.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">4.3</span>
+        <span>Offline MCP & AI Automation</span>
+      </a>
+      
+      <a href="changelog.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">4.4</span>
+        <span>Build Info & Changelog</span>
+      </a>
+      
+    </div>
+    
+
+    <div style="margin-top: 1rem;">
+      <a href="../#download" class="primary-btn" style="width: 100%; justify-content: center; text-decoration: none;">Download Beta ↗</a>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      // Mobile drawer toggle
+      const toggle = document.getElementById('navMobileToggle');
+      const drawer = document.getElementById('docsMobileDrawer');
+      if (toggle && drawer) {
+        toggle.addEventListener('click', function () {
+          const isOpen = drawer.classList.toggle('open');
+          toggle.setAttribute('aria-expanded', isOpen);
+          document.body.style.overflow = isOpen ? 'hidden' : '';
+        });
+        drawer.addEventListener('click', function (e) {
+          if (e.target.tagName === 'A') {
+            drawer.classList.remove('open');
+            toggle.setAttribute('aria-expanded', 'false');
+            document.body.style.overflow = '';
+          }
+        });
+      }
+
+      // Desktop/tablet dropdown toggle on click
+      const ddTrigger = document.querySelector('.nav-dropdown-trigger');
+      const dd = document.querySelector('.nav-dropdown');
+      if (ddTrigger && dd) {
+        ddTrigger.addEventListener('click', function (e) {
+          e.stopPropagation();
+          const isOpen = dd.classList.toggle('open');
+          ddTrigger.setAttribute('aria-expanded', isOpen);
+        });
+        document.addEventListener('click', function (e) {
+          if (!dd.contains(e.target)) {
+            dd.classList.remove('open');
+            ddTrigger.setAttribute('aria-expanded', 'false');
+          }
+        });
+        window.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape') {
+            dd.classList.remove('open');
+            ddTrigger.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+    })();
+  </script>
+
+  <main>
+
+    <!-- ======================================================================
+         TUTORIAL HERO
+         ====================================================================== -->
+    <section class="docs-hero">
+      <div class="container">
+        <div class="docs-breadcrumb">
+          <a href="../">RotaryCAM</a>
+          <span class="sep">/</span>
+          <a href="./">Documentation</a>
+          <span class="sep">/</span>
+          <span class="current">1.6 Slide-Fit Kerf & Taper Calibration Coupon</span>
+        </div>
+
+        <h1 class="docs-title">1.6 Slide-Fit <span class="text-gradient-amber">Kerf &amp; Taper</span> Calibration Coupon</h1>
+        <p class="docs-subtitle">
+          Cut one <code class="mono">236 &times; 100 mm</code> two-piece coupon from scrap, slide <code class="mono">Piece B</code> into the 8 graduated comb slots right-side-up and flipped <code class="mono">180&deg;</code>, and let RotaryCAM solve your real effective kerf, bottom kerf, bevel taper, SmartCAM fit-up, and Tab &amp; Slot slip clearances automatically.
+        </p>
+
+        <div class="docs-meta-bar">
+          <span class="docs-meta-pill amber"><strong>SETUP 1.6</strong> • 5 Steps</span>
+          
+          <span class="docs-meta-pill cyan"><strong>Scrap Size:</strong> <code class="mono">236 &times; 100 mm</code> &bull; 8 Slots (<code class="mono">0.30 mm</code> Step)</span>
+          
+          <span class="docs-meta-pill"><strong>Auto Sync:</strong> Cut Charts &bull; SmartCAM Physics &bull; Auto Tab &amp; Slot</span>
+          
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         TWO-COLUMN DOCUMENTATION SHELL
+         ====================================================================== -->
+    <section class="container docs-shell">
+
+      <!-- Left Sticky Sidebar -->
+      <aside class="docs-sidebar" aria-label="Tutorial Navigation">
+        <div class="docs-sidebar-group">
+          <div class="docs-sidebar-heading">Tutorials &amp; Guides</div>
+          <ul class="docs-nav-list">
+            <li>
+              <a href="./">
+                <span class="docs-nav-num">HUB</span>
+                <span>Documentation Overview</span>
+              </a>
+            </li>
+          </ul>
+          
+          <div class="docs-sidebar-heading" style="margin-top: 0.9rem; font-size: 0.68rem; opacity: 0.78;">1. Machine Setup & G-Code</div>
+          <ul class="docs-nav-list">
+            
+            <li>
+              <a href="machine-configuration.html">
+                <span class="docs-nav-num">1.1</span>
+                <span>Machine Configuration</span>
+              </a>
+            </li>
+            
+            <li>
+              <a href="cut-charts-and-features.html">
+                <span class="docs-nav-num">1.2</span>
+                <span>Cut Charts & Feature Toggles</span>
+              </a>
+            </li>
+            
+            <li>
+              <a href="rotary-and-sheet-feedrates.html">
+                <span class="docs-nav-num">1.3</span>
+                <span>G94, G93 & G20/G21 Feeds</span>
+              </a>
+            </li>
+            
+            <li>
+              <a href="simcnc-motion-sync.html">
+                <span class="docs-nav-num">1.4</span>
+                <span>SimCNC Motion-Sync & 3D Ramp</span>
+              </a>
+            </li>
+            
+            <li>
+              <a href="custom-post-processors.html">
+                <span class="docs-nav-num">1.5</span>
+                <span>Custom Post-Processors (Lua)</span>
+              </a>
+            </li>
+            
+            <li>
+              <a href="kerf-taper-calibration-coupon.html" class="active">
+                <span class="docs-nav-num">1.6</span>
+                <span>Kerf & Taper Calibration</span>
+              </a>
+            </li>
+            
+          </ul>
+          
+          <div class="docs-sidebar-heading" style="margin-top: 0.9rem; font-size: 0.68rem; opacity: 0.78;">2. Flat Sheet Cutting</div>
+          <ul class="docs-nav-list">
+            
+            <li>
+              <a href="dxf-svg-flat-sheet.html">
+                <span class="docs-nav-num">2.1</span>
+                <span>DXF/SVG & Imperial Units</span>
+              </a>
+            </li>
+            
+            <li>
+              <a href="flat-plate-pro-cutting.html">
+                <span class="docs-nav-num">2.2</span>
+                <span>Flat Pro Primitives</span>
+              </a>
+            </li>
+            
+            <li>
+              <a href="sheet-indexing-and-g68-alignment.html">
+                <span class="docs-nav-num">2.3</span>
+                <span>Sheet Indexing & G68 Align</span>
+              </a>
+            </li>
+            
+            <li>
+              <a href="interactive-canvas-controls.html">
+                <span class="docs-nav-num">2.4</span>
+                <span>Interactive Canvas Controls</span>
+              </a>
+            </li>
+            
+            <li>
+              <a href="sheet-metal-unfolding.html">
+                <span class="docs-nav-num">2.5</span>
+                <span>Sheet Metal Unfolding (Pro)</span>
+              </a>
+            </li>
+            
+            <li>
+              <a href="photo-remnant-nesting.html">
+                <span class="docs-nav-num">2.6</span>
+                <span>Photo-to-Remnant Nesting (Pro)</span>
+              </a>
+            </li>
+            
+          </ul>
+          
+          <div class="docs-sidebar-heading" style="margin-top: 0.9rem; font-size: 0.68rem; opacity: 0.78;">3. Rotary & 3D Tube Cutting</div>
+          <ul class="docs-nav-list">
+            
+            <li>
+              <a href="cut-path-configuration.html">
+                <span class="docs-nav-num">3.1</span>
+                <span>UI & Cut Path Config</span>
+              </a>
+            </li>
+            
+            <li>
+              <a href="ai-autodetection.html">
+                <span class="docs-nav-num">3.2</span>
+                <span>Fusion 360 & AI Autodetect</span>
+              </a>
+            </li>
+            
+            <li>
+              <a href="no-cad-wizard-and-tube-frames.html">
+                <span class="docs-nav-num">3.3</span>
+                <span>No-CAD & 3D Tube Frames</span>
+              </a>
+            </li>
+            
+            <li>
+              <a href="nesting.html">
+                <span class="docs-nav-num">3.4</span>
+                <span>Multi-Part Stick Nesting</span>
+              </a>
+            </li>
+            
+            <li>
+              <a href="bending.html">
+                <span class="docs-nav-num">3.5</span>
+                <span>Bending HSS & HSS-O</span>
+              </a>
+            </li>
+            
+            <li>
+              <a href="tube-wrap-and-open-profiles.html">
+                <span class="docs-nav-num">3.6</span>
+                <span>Tube Wrap & Open Beams</span>
+              </a>
+            </li>
+            
+            <li>
+              <a href="tutorial-smart-cam.html">
+                <span class="docs-nav-num">3.7</span>
+                <span>Fabrication-Aware Smart CAM</span>
+              </a>
+            </li>
+            
+            <li>
+              <a href="tab-and-slot-joinery.html">
+                <span class="docs-nav-num">3.8</span>
+                <span>Auto Tab & Slot Joinery</span>
+              </a>
+            </li>
+            
+            <li>
+              <a href="weldment-fabrication-synthesis.html">
+                <span class="docs-nav-num">3.9</span>
+                <span>Weldment Fab Synthesis & Fit-Up</span>
+              </a>
+            </li>
+            
+          </ul>
+          
+          <div class="docs-sidebar-heading" style="margin-top: 0.9rem; font-size: 0.68rem; opacity: 0.78;">4. Shop Management & Automation</div>
+          <ul class="docs-nav-list">
+            
+            <li>
+              <a href="shop-suite-quoting-and-batch.html">
+                <span class="docs-nav-num">4.1</span>
+                <span>Shop Suite: Quote & Batch</span>
+              </a>
+            </li>
+            
+            <li>
+              <a href="recent-search-and-metadata.html">
+                <span class="docs-nav-num">4.2</span>
+                <span>Recent Search & Metadata</span>
+              </a>
+            </li>
+            
+            <li>
+              <a href="mcp-offline-workflows.html">
+                <span class="docs-nav-num">4.3</span>
+                <span>Offline MCP & AI Automation</span>
+              </a>
+            </li>
+            
+            <li>
+              <a href="changelog.html">
+                <span class="docs-nav-num">4.4</span>
+                <span>Build Info & Changelog</span>
+              </a>
+            </li>
+            
+          </ul>
+          
+        </div>
+
+        <div class="docs-sidebar-group">
+          <div class="docs-sidebar-heading">On This Page</div>
+          <ul class="docs-toc-list">
+            
+            <li><a href="#step-1"><span class="docs-toc-step">01</span> Choose Preset &amp; Inspect Coupon</a></li>
+            
+            <li><a href="#step-2"><span class="docs-toc-step">02</span> Nest &amp; Cut on Scrap in CAM</a></li>
+            
+            <li><a href="#step-3"><span class="docs-toc-step">03</span> Slide-Fit &amp; 180&deg; Flip Solve</a></li>
+            
+            <li><a href="#step-4"><span class="docs-toc-step">04</span> Verify Calibrated Cut Chart</a></li>
+            
+            <li><a href="#smartcam-joinery-sync"><span class="docs-toc-step">05</span> SmartCAM, Joinery &amp; Troubleshooting</a></li>
+            
+          </ul>
+        </div>
+      </aside>
+
+      <!-- Main Tutorial Column -->
+      <div class="docs-main">
+
+        <!-- Intro Card -->
+        <div class="doc-intro-card">
+          <h2>Dial In Real Plasma Kerf, Bevel Taper &amp; Slide-Fit Clearances in 3 Minutes</h2>
+          <p>
+            Factory cut charts are only a starting point. Nozzle wear, air pressure, and plate mill scale change how wide your torch cuts and how much bevel sits on the edge. Burn one <code class="mono">236 &times; 100 mm</code> two-piece coupon from scrap, slide <code class="mono">Piece B</code> into the 8 graduated comb slots right-side-up and flipped <code class="mono">180&deg;</code>, and tap the two tightest slots that slide smoothly.
+          </p>
+          <p style="margin-top: 0.75rem;">
+            RotaryCAM turns those two slide-fit picks into real shop numbers: effective kerf width, slot-floor bottom kerf, bevel angle, and Tab &amp; Slot slip clearances, then pushes them straight into your Cut Charts, SmartCAM physics, and weldment joinery.
+          </p>
+          <div class="doc-intro-grid">
+            <div class="doc-intro-stat">
+              <span class="label">Scrap Footprint</span>
+              <span class="value">236 &times; 100 mm (8 Comb Slots)</span>
+            </div>
+            <div class="doc-intro-stat">
+              <span class="label">Bench Checks</span>
+              <span class="value">Same-Side + 180&deg; Flip + 90&deg; Slot</span>
+            </div>
+            <div class="doc-intro-stat">
+              <span class="label">Solved Values</span>
+              <span class="value">Kerf, Bottom Kerf, Bevel &amp; Slip</span>
+            </div>
+            <div class="doc-intro-stat">
+              <span class="label">Auto Sync</span>
+              <span class="value">Cut Charts, SmartCAM &amp; Joinery</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================================================================
+             STEP 1
+             ================================================================== -->
+        <article class="doc-step-card" id="step-1">
+          <div class="doc-step-header">
+            <span class="doc-step-badge">Step 01</span>
+            <h2 class="doc-step-title">Pick Your Cut Chart Preset &amp; Inspect the 2-Piece Coupon</h2>
+          </div>
+
+          <div class="doc-step-body">
+            <p>
+              Open <span class="ui-chip amber">&#128293; Cut Charts</span> from the top header bar and click <span class="ui-chip emerald">Calibrate Kerf &amp; Taper</span>. On <strong>1 Cut Coupon</strong>, select the preset you run on the floor (such as <code class="mono">Carbon Steel 6mm</code>).
+            </p>
+            <ul class="doc-bullet-list">
+              <li><strong>Confirm Stock &amp; Chart Baseline:</strong> Check <strong>Material</strong> (<code class="mono">Mild Steel</code>), <strong>Plate Thickness</strong> (<code class="mono">6.00 mm</code>), and baseline <strong>Chart Kerf</strong> (<code class="mono">1.90 mm</code>) in the left column.</li>
+              <li><strong>8 Graduated Comb Slots:</strong> The comb lays out slots <code class="mono">#1</code> (<code class="mono">-0.60 mm</code>) through <code class="mono">#8</code> (<code class="mono">+1.50 mm</code>) in <code class="mono">0.30 mm</code> steps around center slot <code class="mono">#3</code> (<code class="mono">16.00 mm</code> nominal).</li>
+              <li><strong>Built-In Bench Checks:</strong> Piece A includes a <code class="mono">100 mm</code> outside width check, <code class="mono">&Oslash;10 / &Oslash;20 mm</code> bolt holes, and a <code class="mono">90&deg;</code> check slot, while <strong>Piece B Key</strong> carries a chamfered <code class="mono">TOP</code> corner so you never lose track of the torch-facing side.</li>
+              <li><strong>Coupon Extras &amp; DXF Option:</strong> Expand <strong>Coupon Extras: Scribe Labels + 90&deg; Check Slot</strong> to toggle etched slot numbers, or click <span class="ui-chip">Download DXF</span> if you prefer to post from an external tool.</li>
+            </ul>
+          </div>
+
+          <figure class="doc-figure">
+            <div class="doc-figure-bar">
+              <span class="doc-figure-caption"><span class="dot"></span> Step 1: Slide-Fit Kerf &amp; Taper Calibration modal showing the Carbon Steel 6mm preset, 8 graduated comb slots, 100 mm outside check, &Oslash;10 / &Oslash;20 mm bolt holes, 90&deg; check slot, and Piece B key</span>
+              <span class="doc-figure-zoom">&#128269; Click image to enlarge</span>
+            </div>
+            <div class="doc-figure-img-wrap">
+              <picture>
+                <source srcset="assets/calibration-coupon-1-step1-layout.webp" type="image/webp" />
+                <img src="assets/calibration-coupon-1-step1-layout.png" alt="Step 1: Slide-Fit Kerf and Taper Calibration modal with Carbon Steel 6mm preset and live 2-piece coupon diagram showing 8 graduated comb slots, 100 mm check, D10 and D20 bolt holes, and Piece B key" width="1440" height="900" loading="lazy" />
+              </picture>
+            </div>
+          </figure>
+        </article>
+
+        <!-- ==================================================================
+             STEP 2
+             ================================================================== -->
+        <article class="doc-step-card" id="step-2">
+          <div class="doc-step-header">
+            <span class="doc-step-badge">Step 02</span>
+            <h2 class="doc-step-title">Open in CAM, Nest on Scrap &amp; Burn with Your Production Preset</h2>
+          </div>
+
+          <div class="doc-step-body">
+            <p>
+              Click <span class="ui-chip emerald">Open Coupon in CAM to Cut</span>. Both coupon pieces load straight into RotaryCAM with your sheet thickness (<code class="mono">6.00 mm</code>) and active Cut Chart preset (<code class="mono">85 A</code>, <code class="mono">Standard Best Quality</code>) already applied.
+            </p>
+            <ul class="doc-bullet-list">
+              <li><strong>Nest on Any Scrap Drop:</strong> Switch to <strong>2. Stock Nesting</strong> and place both pieces onto a <code class="mono">236 &times; 100 mm</code> (or larger) remnant on your water table.</li>
+              <li><strong>Verify Lead-Ins &amp; Small-Hole Lock:</strong> Open <strong>3. 3D Cut Simulation</strong> to confirm <code class="mono">M63 P0 ; Lock THC (Small Hole)</code> engages on the <code class="mono">&Oslash;10 / &Oslash;20 mm</code> bolt holes and every contour clears cleanly before clicking <span class="ui-chip emerald">Download .nc</span>.</li>
+              <li><strong>Prep at the Bench:</strong> Burn the coupon with your real production consumables, knock any loose bottom dross off the underside, and keep the <code class="mono">TOP</code> torch face up for Test A.</li>
+            </ul>
+          </div>
+
+          <figure class="doc-figure">
+            <div class="doc-figure-bar">
+              <span class="doc-figure-caption"><span class="dot"></span> Step 2: 2-piece calibration coupon nested in the CAM workspace with live 3D cut simulation and compiled G-code</span>
+              <span class="doc-figure-zoom">&#128269; Click image to enlarge</span>
+            </div>
+            <div class="doc-figure-img-wrap">
+              <picture>
+                <source srcset="assets/calibration-coupon-4-cam-workspace.webp" type="image/webp" />
+                <img src="assets/calibration-coupon-4-cam-workspace.png" alt="Step 2: 2-piece calibration coupon nested in RotaryCAM with 3D Cut Simulation running at 48 percent and live G-code showing M63 P0 small-hole THC lock" width="1440" height="900" loading="lazy" />
+              </picture>
+            </div>
+          </figure>
+        </article>
+
+        <!-- ==================================================================
+             STEP 3
+             ================================================================== -->
+        <article class="doc-step-card" id="step-3">
+          <div class="doc-step-header">
+            <span class="doc-step-badge">Step 03</span>
+            <h2 class="doc-step-title">Run the Same-Side &amp; Flipped 180&deg; Slide-Fit Solve</h2>
+          </div>
+
+          <div class="doc-step-body">
+            <p>
+              Re-open <span class="ui-chip">&#128293; Cut Charts</span> &rarr; <span class="ui-chip emerald">Calibrate Kerf &amp; Taper</span> and switch to <strong>2 Measure &amp; Apply</strong>. Slide <code class="mono">Piece B</code> into the comb slots and tap your two bench results.
+            </p>
+            <ul class="doc-bullet-list">
+              <li><strong>Test A (Same-Side-Up):</strong> Keep both pieces <code class="mono">TOP</code> face up and tap the tightest slot where <code class="mono">Piece B</code> slides smoothly (here <code class="mono">SLOT #6 (+0.90 MM)</code>).</li>
+              <li><strong>Test B (Flipped 180&deg;):</strong> Flip <code class="mono">Piece B</code> upside-down (<code class="mono">TOP</code> face down) so its wider top edge fits against the slot&rsquo;s narrower bottom floor, and tap the tightest smooth slot (here <code class="mono">SLOT #3 (0.00 MM)</code>).</li>
+              <li><strong>Half-Steps &amp; Optional Caliper Check:</strong> Check <strong>Half-steps (1.5..7.5)</strong> if the best fit sits halfway between two slots, or open <strong>Optional Caliper Check</strong> to log mic&rsquo;d plate thickness, <code class="mono">100 mm</code> OD, and <code class="mono">&Oslash;10 / &Oslash;20 mm</code> bore IDs.</li>
+              <li><strong>One-Click Apply:</strong> RotaryCAM solves your real <strong>Calibrated Kerf Width</strong> (<code class="mono">1.95 mm</code>), <strong>Bottom Kerf</strong> (<code class="mono">1.50 mm</code>), <strong>Bevel / Edge Taper</strong> (<code class="mono">4.29&deg;</code>), <strong>Tab &amp; Slot Slip Fit</strong> (<code class="mono">0.38 mm</code>), and <strong>Interlocking Joint Slip</strong> (<code class="mono">0.75 mm</code>). Check <strong>Save as new preset copy</strong> to keep your baseline chart untouched, or click <span class="ui-chip emerald">Update &ldquo;Carbon Steel 6mm&rdquo;</span>.</li>
+            </ul>
+          </div>
+
+          <figure class="doc-figure">
+            <div class="doc-figure-bar">
+              <span class="doc-figure-caption"><span class="dot"></span> Step 3: Step 2 Measure &amp; Apply solving calibrated kerf (1.95 mm), bottom kerf (1.50 mm), bevel taper (4.29&deg;), and joinery slip clearances</span>
+              <span class="doc-figure-zoom">&#128269; Click image to enlarge</span>
+            </div>
+            <div class="doc-figure-img-wrap">
+              <picture>
+                <source srcset="assets/calibration-coupon-2-step2-solve.webp" type="image/webp" />
+                <img src="assets/calibration-coupon-2-step2-solve.png" alt="Step 3: Step 2 Measure and Apply showing Test A Slot 6 and Test B Slot 3 selected with live solved kerf 1.95 mm, bottom kerf 1.50 mm, bevel taper 4.29 degrees, and Update Carbon Steel 6mm button" width="1440" height="900" loading="lazy" />
+              </picture>
+            </div>
+          </figure>
+        </article>
+
+        <!-- ==================================================================
+             STEP 4
+             ================================================================== -->
+        <article class="doc-step-card" id="step-4">
+          <div class="doc-step-header">
+            <span class="doc-step-badge">Step 04</span>
+            <h2 class="doc-step-title">Verify the Persisted <code class="mono">CALIBRATED</code> Badge in Cut Charts</h2>
+          </div>
+
+          <div class="doc-step-body">
+            <p>
+              Close the calibration window and look at your updated row in <strong>Cut Charts</strong>. Your preset now carries a green <code class="mono">CALIBRATED &middot; 4.3&deg;</code> badge and your measured kerf (<code class="mono">1.95 mm</code>).
+            </p>
+            <ul class="doc-bullet-list">
+              <li><strong>Saved Across Restarts:</strong> Your calibrated kerf, bevel angle, and joinery slip values stay saved locally on disk across restarts and apply automatically whenever you load that preset on future jobs.</li>
+            </ul>
+          </div>
+
+          <figure class="doc-figure">
+            <div class="doc-figure-bar">
+              <span class="doc-figure-caption"><span class="dot"></span> Step 4: Cut Charts modal showing the green CALIBRATED &middot; 4.3&deg; badge and updated 1.95 mm kerf saved on Carbon Steel 6mm</span>
+              <span class="doc-figure-zoom">&#128269; Click image to enlarge</span>
+            </div>
+            <div class="doc-figure-img-wrap">
+              <picture>
+                <source srcset="assets/calibration-coupon-3-cut-chart-calibrated.webp" type="image/webp" />
+                <img src="assets/calibration-coupon-3-cut-chart-calibrated.png" alt="Step 4: Hypertherm Cut Charts modal displaying the green CALIBRATED 4.3 degree badge and updated 1.95 mm kerf on the Carbon Steel 6mm preset" width="1440" height="900" loading="lazy" />
+              </picture>
+            </div>
+          </figure>
+        </article>
+
+        <!-- ==================================================================
+             STEP 5: HOW COUPON AUTOMATICALLY CONFIGURES SMARTCAM & JOINERY
+             ================================================================== -->
+        <article class="doc-step-card" id="smartcam-joinery-sync">
+          <div class="doc-step-header">
+            <span class="doc-step-badge">Step 05</span>
+            <h2 class="doc-step-title">How Your Coupon Automatically Configures SmartCAM &amp; Joinery</h2>
+          </div>
+
+          <div class="doc-step-body">
+            <p>
+              Clicking <strong>Update</strong> writes your real plasma measurements straight into the cut planner so every downstream fit-up adjustment matches what actually comes off your table:
+            </p>
+            <ul class="doc-bullet-list">
+              <li><strong>Cut Chart Effective Kerf Width:</strong> Updates the preset&rsquo;s active kerf (<code class="mono">1.95 mm</code>) so part outsides and cutouts land on print size on future flat-sheet and rotary jobs.</li>
+              <li><strong>SmartCAM Bevel Taper &amp; Bottom Kerf Physics:</strong> Replaces generic lookup tables with your measured edge bevel (<code class="mono">4.29&deg;</code>) and bottom slot-floor kerf (<code class="mono">1.50 mm</code>) when sizing bolt holes, clearance slots, receiver slots, and tab bottom-flare.</li>
+              <li><strong>SmartCAM Mechanical Slip Fit:</strong> Automatically feeds your calibrated slip clearance (<code class="mono">0.38 mm</code> slip / <code class="mono">0.25 mm</code> tight tack) whenever <strong>Weld Intent</strong> is set to <strong>Mechanical Slip Fit</strong>.</li>
+              <li><strong>Auto Tab &amp; Slot &amp; Interlocking Weldment Joinery:</strong> Pre-fills your measured bevel taper and joinery slip clearance (<code class="mono">0.75 mm</code>) into <strong>Auto Tab &amp; Slot Joinery</strong> and <strong>Weldment Fab Synthesis</strong> while keeping any manual clearance overrides you typed in.</li>
+              <li><strong>Optional Caliper Cross-Check:</strong> Typing your actual mill-batch plate thickness syncs straight to SmartCAM&rsquo;s <strong>Measured Wall Thickness</strong> override, and logging <code class="mono">&Oslash;10 / &Oslash;20 mm</code> bolt-hole readings flags when undersized holes need SmartCAM&rsquo;s <code class="mono">60%</code> small-hole slowdown and THC lock engaged.</li>
+            </ul>
+
+            <h3 style="margin-top: 1.5rem; margin-bottom: 0.75rem; font-size: 1.05rem; color: #fff;">Shop Troubleshooting Guide</h3>
+            <div style="overflow-x: auto; margin: 0.5rem 0 0.25rem;">
+              <table class="doc-table">
+                <thead>
+                  <tr>
+                    <th>What Happened on the Bench</th>
+                    <th>Likely Cause</th>
+                    <th>What to Do</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Flipped slot (Test B) feels wider than Same-Side-Up (Test A)</strong></td>
+                    <td>Heavy bottom dross left on <code class="mono">Piece B</code>, or <code class="mono">Piece B</code> was not flipped <code class="mono">TOP</code>-down for Test B.</td>
+                    <td>Chip underside dross clean with a slag hammer, confirm <code class="mono">TOP</code> is up in Test A and down in Test B, and re-test.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Solved bevel taper reads above <code class="mono">4.5&deg;</code></strong></td>
+                    <td>Worn nozzle orifice or swirl ring, torch out of square to the slats, or THC riding too high.</td>
+                    <td>Inspect consumables, square the torch head to the plate, and verify cut height and arc voltage.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Tightest fit hits end slot <code class="mono">#1</code> or <code class="mono">#8</code></strong></td>
+                    <td>Starting chart kerf is far away from your actual plasma kerf.</td>
+                    <td>Apply Pass 1 to shift your preset closer, then burn one quick follow-up coupon to land near center slot <code class="mono">#3</code>.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </article>
+
+
+        <!-- Contextual Tutorial CTA -->
+        <div class="compare-cta-box" id="tutorial-download-cta">
+          <div class="compare-cta-copy">
+            <h2>Test This Workflow on Your Own Parts</h2>
+            <p>
+              Try RotaryCAM free for 30 days on macOS, Windows, or Linux. Export zero-bevel 4-axis XYZA or flat-plate G-code for 21 built-in machines 100% offline ($199 Maker / $399 Pro Shop).
+            </p>
+          </div>
+          <div class="compare-cta-actions">
+            <a href="../#download" class="compare-btn-primary">Download 30-Day Free Trial &rarr;</a>
+            <a href="../assets/rotarycam-sample-gcode.zip" download class="compare-btn-secondary">Download Verified Sample G-Code (.nc / .ngc / .tap)</a>
+          </div>
+        </div>
+
+        <!-- Pagination -->
+        <nav class="docs-pagination" aria-label="Tutorial Pagination">
+          
+          <a href="custom-post-processors.html" class="docs-page-link prev">
+            <span class="docs-page-dir">← Previous Guide (SETUP 1.5)</span>
+            <span class="docs-page-title">1.5 How to Write a Custom Post-Processor (Lua)</span>
+            <span class="docs-page-desc">Write, validate, and assign sandboxed Lua 5.4 posts via Machines UI or local HTTP API</span>
+          </a>
+          
+          
+          <a href="dxf-svg-flat-sheet.html" class="docs-page-link next">
+            <span class="docs-page-dir">Next Guide (FLAT SHEET 2.1) →</span>
+            <span class="docs-page-title">2.1 Multi-File DXF & SVG Flat-Sheet CAM</span>
+            <span class="docs-page-desc">Import multi-file 2D drawings, 2-point reference scale, nest plates & export G20/G21 G-code</span>
+          </a>
+          
+        </nav>
+
+      </div>
+    </section>
+
+  </main>
+
+
+  <!-- Lightbox Modal -->
+  <div class="docs-lightbox" id="docsLightbox" role="dialog" aria-modal="true" aria-label="Screenshot Preview">
+    <img class="docs-lightbox-img" id="docsLightboxImg" src="" alt="" />
+    <div class="docs-lightbox-bar">
+      <span id="docsLightboxCaption"></span>
+      <button class="docs-lightbox-close" id="docsLightboxClose" type="button">ESC / Click to Close</button>
+    </div>
+  </div>
+
+
+  <!-- ========================================================================
+       FOOTER (Generated by scripts/build_docs.py)
+       ======================================================================== -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a href="../" class="brand">
+          <span class="brand-icon">R</span>
+          <span class="brand-name">RotaryCAM</span>
+          <span class="brand-badge">XYZA</span>
+        </a>
+        <p class="footer-tagline">
+          4-Axis Rotary Tube &amp; Pipe CNC Plasma CAM System.<br />
+          From STEP assembly to shop-ready G-code in seconds.
+        </p>
+      </div>
+
+      <div class="footer-links">
+        <div class="footer-col">
+          <h4>Documentation</h4>
+          <a href="./">Documentation Overview</a>
+          
+          <a href="machine-configuration.html">1.1 Machine Configuration</a>
+          
+          <a href="cut-charts-and-features.html">1.2 Cut Charts & Feature Toggles</a>
+          
+          <a href="rotary-and-sheet-feedrates.html">1.3 Rotary & Sheet Feedrates</a>
+          
+          <a href="simcnc-motion-sync.html">1.4 SimCNC Motion-Sync & Ramp</a>
+          
+          <a href="custom-post-processors.html">1.5 Custom Post-Processors (Lua)</a>
+          
+          <a href="kerf-taper-calibration-coupon.html">1.6 Kerf & Taper Calibration</a>
+          
+          <a href="dxf-svg-flat-sheet.html">2.1 DXF/SVG Flat-Sheet CAM</a>
+          
+          <a href="flat-plate-pro-cutting.html">2.2 Flat Pro Primitives</a>
+          
+          <a href="sheet-indexing-and-g68-alignment.html">2.3 Sheet Indexing & G68 Align</a>
+          
+          <a href="interactive-canvas-controls.html">2.4 Interactive Canvas Controls</a>
+          
+          <a href="sheet-metal-unfolding.html">2.5 Sheet Metal Unfolding</a>
+          
+          <a href="photo-remnant-nesting.html">2.6 Photo-to-Remnant Nesting</a>
+          
+          <a href="cut-path-configuration.html">3.1 Cut Path Configuration</a>
+          
+          <a href="ai-autodetection.html">3.2 Fusion 360 & AI Autodetect</a>
+          
+          <a href="no-cad-wizard-and-tube-frames.html">3.3 No-CAD & 3D Tube Frames</a>
+          
+          <a href="nesting.html">3.4 Multi-Part Nesting</a>
+          
+          <a href="bending.html">3.5 Bending HSS & HSS-O</a>
+          
+          <a href="tube-wrap-and-open-profiles.html">3.6 Tube Wrap & Open Beams</a>
+          
+          <a href="tutorial-smart-cam.html">3.7 Fabrication-Aware Smart CAM</a>
+          
+          <a href="tab-and-slot-joinery.html">3.8 Auto Tab & Slot Joinery</a>
+          
+          <a href="weldment-fabrication-synthesis.html">3.9 Weldment Fab Synthesis & Fit-Up</a>
+          
+          <a href="shop-suite-quoting-and-batch.html">4.1 Shop Suite: Quote & Batch</a>
+          
+          <a href="recent-search-and-metadata.html">4.2 Recent Search & Metadata</a>
+          
+          <a href="mcp-offline-workflows.html">4.3 Offline MCP & AI Automation</a>
+          
+          <a href="changelog.html">4.4 Build Info & Changelog</a>
+          
+        </div>
+        <div class="footer-col">
+          <h4>Product</h4>
+          <a href="../#showcase">Showcase</a>
+          <a href="../#features">Capabilities</a>
+          <a href="../#kinematics">4-Axis Kinematics</a>
+          <a href="../hardware-thc.html">10 kHz Hardware THC ($249&ndash;$299 USD)</a>
+          <a href="../hardware-ohmic.html">Smart Ohmic Sensor</a>
+          <a href="../build-guide.html">Build Your Own Table</a>
+          <a href="../changelog.html">Release Changelog &amp; Downloads</a>
+        </div>
+        <div class="footer-col">
+          <h4>Compare</h4>
+          
+          <a href="../compare/sheetcam/">RotaryCAM vs. SheetCAM</a>
+          
+          <a href="../compare/pronest/">RotaryCAM vs. ProNest</a>
+          
+          <a href="../compare/rotary-tube-pro/">RotaryCAM vs. Rotary Tube Pro</a>
+          
+          <a href="../compare/fusion-360/">RotaryCAM vs. Fusion 360</a>
+          
+          <a href="../compare/gc-maker/">RotaryCAM vs. GCmaker</a>
+          
+          <a href="../compare/gcnester/">RotaryCAM vs. GCnester</a>
+          
+          <a href="../compare/bend-tech-dragon/">RotaryCAM vs. Bend-Tech Dragon</a>
+          
+          <a href="../compare/sigmatube/">RotaryCAM vs. SigmaTUBE</a>
+          
+          <a href="../compare/tubest/">RotaryCAM vs. TubesT</a>
+          
+        </div>
+        <div class="footer-col">
+          <h4>Application</h4>
+          <a href="https://rotarycam.app/#download">Download Desktop App</a>
+          <a href="https://rotarycam.app/#pricing">Maker &amp; Pro Shop Pricing</a>
+          <a href="https://rotarycam.app/docs/">Documentation Hub</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <span>&copy; 2026 RotaryCAM. Dedicated 4-axis rotary CNC plasma CAM.</span>
+      <span class="mono">G93 + G94 • G20/G21 • ZERO-BEVEL • CUT-AND-BEND • 1D STICK & 2D DXF/SVG NESTING</span>
+    </div>
+  </footer>
+
+
+  <script>
+    (function () {
+      const lightbox = document.getElementById('docsLightbox');
+      const lightboxImg = document.getElementById('docsLightboxImg');
+      const lightboxCaption = document.getElementById('docsLightboxCaption');
+      const lightboxClose = document.getElementById('docsLightboxClose');
+
+      document.querySelectorAll('.doc-figure').forEach((fig) => {
+        const img = fig.querySelector('img');
+        const cap = fig.querySelector('.doc-figure-caption');
+        const open = () => {
+          lightboxImg.src = img.currentSrc || img.src;
+          lightboxImg.alt = img.alt || '';
+          lightboxCaption.textContent = cap ? cap.textContent.trim() : (img.alt || '');
+          lightbox.classList.add('open');
+        };
+        fig.querySelector('.doc-figure-img-wrap').addEventListener('click', open);
+        const zoomBtn = fig.querySelector('.doc-figure-zoom');
+        if (zoomBtn) zoomBtn.addEventListener('click', open);
+      });
+
+      const close = () => lightbox.classList.remove('open');
+      lightbox.addEventListener('click', (e) => {
+        if (e.target !== lightboxImg) close();
+      });
+      lightboxClose.addEventListener('click', close);
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') close();
+      });
+    })();
+  </script>
+
+</body>
+</html>
