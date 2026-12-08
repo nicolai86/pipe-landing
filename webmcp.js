@@ -367,6 +367,15 @@
       description: 'Add self-fixturing 45-degree chamfered tabs, kerf-cleared receiving slots with T-Bone or Dog-Bone corner reliefs, and Auto Poka-Yoke anti-reversal offsets to multi-part STEP weldments.'
     },
     {
+      code: '3.9',
+      category: 'rotary',
+      order: 9,
+      slug: 'weldment-fabrication-synthesis',
+      title: 'Weldment Fabrication Synthesis & Shop Fit-Up Packet',
+      url: 'https://rotarycam.app/docs/weldment-fabrication-synthesis.html',
+      description: 'Prevent hot-dip galvanizing explosions with ASTM A385 vent/drain notches, add AISC mill-fillet snipes, weld-access scallops, and captive end-caps, and run interactive Shop Fit-Up Tablet views and Build Sheet PDFs.'
+    },
+    {
       code: '4.1',
       category: 'business',
       order: 1,

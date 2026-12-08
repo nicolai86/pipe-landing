@@ -991,6 +991,48 @@ TUTORIALS = [
         "has_lightbox": True,
     },
     {
+        "category": "rotary",
+        "order": 9,
+        "slug": "weldment-fabrication-synthesis",
+        "filename": "weldment-fabrication-synthesis.html",
+        "nav_short": "Fab Synthesis",
+        "sidebar_label": "Weldment Fab Synthesis & Fit-Up",
+        "footer_label": "Weldment Fab Synthesis & Fit-Up",
+        "breadcrumb_title": "Weldment Fabrication Synthesis & Shop Fit-Up Packet",
+        "meta_title": "Weldment Fabrication Synthesis & Shop Fit-Up Packet | RotaryCAM Docs",
+        "meta_description": "Prevent hot-dip galvanizing explosions with ASTM A385 vent/drain notches, add AISC snipes, weld-access scallops, and captive end-caps, and run interactive Shop Fit-Up Tablet views and Build Sheet PDFs.",
+        "hero_title_html": 'Weldment <span class="text-gradient-amber">Fab Synthesis</span> &amp; Shop Fit-Up Packet',
+        "hero_subtitle_html": 'Flag ASTM A385 galvanizing explosion traps, add zero-extra-pierce vent V-notches, AISC mill-fillet snipes, weld scallops, and hands-free captive joinery, and hand your welder an animated tablet <strong>Shop Fit-Up View</strong> plus printable <strong>Build Sheet PDF</strong>.',
+        "steps_count": 6,
+        "steps_label": "6 Steps • Pro Shop (Warnings Free)",
+        "meta_pills": [
+            {"style": "cyan", "html": "<strong>Tier:</strong> Warnings Free on All Tiers &bull; Auto Synthesis Cuts in Pro Shop"},
+            {"style": "", "html": "<strong>Outputs:</strong> ASTM A385 Vents &bull; AISC Snipes/Scallops &bull; Captive Caps &bull; Fit-Up Tablet &amp; PDF"},
+        ],
+        "toc": [
+            {"id": "step-1", "badge": "01", "label": "Finish Mode &amp; ASTM A385 Vents"},
+            {"id": "step-2", "badge": "02", "label": "Complete Color-Coding Guide"},
+            {"id": "step-3", "badge": "03", "label": "View All, Snipes, Scallops &amp; Caps"},
+            {"id": "step-4", "badge": "04", "label": "Pro Shop Smart CAM Defaults"},
+            {"id": "step-5", "badge": "05", "label": "Shop Fit-Up Tablet View"},
+            {"id": "step-6", "badge": "06", "label": "Printable Build Sheet PDF"},
+        ],
+        "pagination_title": "Weldment Fabrication Synthesis & Shop Fit-Up Packet",
+        "pagination_desc": "ASTM A385 vent/drain checks, AISC snipes & scallops, captive joinery, Shop Fit-Up tablet view, and Build Sheet PDF",
+        "hub_thumb": "assets/fab-synthesis-4-fitup-tablet.png",
+        "hub_thumb_alt": "RotaryCAM Shop Fit-Up Tablet View showing 3D assembly step motion, 37 build steps, scribe witness-mark lookup, balanced tack checklist, and MIG filler summary",
+        "hub_title": "Weldment Fab Synthesis &amp; Shop Fit-Up Packet",
+        "hub_desc": 'Catch ASTM A385 galvanizing traps, add zero-pierce vent notches, AISC snipes, scallops, and captive joinery, and hand your welder an interactive <strong>Shop Fit-Up Tablet View</strong> and printable <strong>Build Sheet PDF</strong>.',
+        "hub_topics": [
+            'Part-scoped <strong>ASTM A385</strong> galvanizing hazard checks &amp; 0-pierce Corner V-Notches',
+            'Complete 3D viewport &amp; Shop Fit-Up tablet color-coding guide',
+            '<strong>AISC</strong> mill-fillet snipes, 4-axis vs. 5-axis scallops &amp; hands-free captive end-caps',
+            'Gloved-touch <strong>Shop Fit-Up Tablet View</strong> (MIG/TIG filler + tack sheet) &amp; printable <strong>Build Sheet PDF</strong>',
+        ],
+        "hub_cta_right": "5 Screenshots + PDF",
+        "has_lightbox": True,
+    },
+    {
         "category": "business",
         "order": 1,
         "slug": "shop-suite-quoting-and-batch",
@@ -1255,6 +1297,9 @@ TUTORIAL_E2E_MAP = {
     },
     "photo-remnant-nesting": {
         "specs": ["pipe-web/e2e/tutorial-21-photo-remnant-nesting.spec.mjs"],
+    },
+    "weldment-fabrication-synthesis": {
+        "specs": ["pipe-web/e2e/tutorial-22-weldment-synthesis.spec.mjs"],
     },
 }
 

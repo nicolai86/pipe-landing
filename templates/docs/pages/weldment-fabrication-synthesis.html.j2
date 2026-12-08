@@ -1,0 +1,379 @@
+{% extends "tutorial_base.html.j2" %}
+
+{% block tutorial_body %}
+        <!-- Intro Card -->
+        <div class="doc-intro-card">
+          <h2>Turn 3D Weldments into Safe, Self-Locating Parts &amp; a Step-by-Step Build Sheet</h2>
+          <p>
+            Cutting accurate tubes is only half the job. Sealed hollow tubes can explode in a hot-dip galvanizing kettle, square gussets rock on rolled steel mill fillets, loose end-caps drop inside tubing while you tack, and welding parts in the wrong order traps crossbars or twists frames out of square.
+          </p>
+          <p style="margin-top: 0.75rem;">
+            <strong>Fab Synthesis</strong> scans your entire multi-part <code class="mono">.step</code> weldment before you cut steel. It flags ASTM A385 galvanizing hazards, adds zero-extra-pierce vent notches, AISC snipes, weld-access scallops, and hands-free captive joinery, and builds a tablet <strong>Shop Fit-Up View</strong> plus a printable <strong>Build Sheet PDF</strong> for the weld bench.
+          </p>
+          <div class="doc-intro-grid">
+            <div class="doc-intro-stat">
+              <span class="label">Galvanizing Safety</span>
+              <span class="value">ASTM A385 Vents &amp; 0-Pierce V-Notches</span>
+            </div>
+            <div class="doc-intro-stat">
+              <span class="label">Weld-Ready Reliefs</span>
+              <span class="value">AISC Snipes, Scallops &amp; Captive Caps</span>
+            </div>
+            <div class="doc-intro-stat">
+              <span class="label">Weld Bench Handoff</span>
+              <span class="value">Tablet Fit-Up View &amp; Build Sheet PDF</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================================================================
+             STEP 1
+             ================================================================== -->
+        <article class="doc-step-card" id="step-1">
+          <div class="doc-step-header">
+            <span class="doc-step-badge">Step 01</span>
+            <h2 class="doc-step-title">Assembly Finish Mode &amp; ASTM A385 Vent/Drain (Selected-Part Scoping)</h2>
+          </div>
+
+          <div class="doc-step-body">
+            <div class="doc-callout danger">
+              <div class="doc-callout-title">Why Should You Care? Trapped Liquid Explodes in the Kettle</div>
+              <p>
+                Sealed hollow tubes trap pickling acid and rinse water. When a weldment dips into an <strong>840 &deg;F (450 &deg;C)</strong> hot-dip galvanizing kettle, trapped liquid flashes to <strong>1,600x</strong> steam volume and can blow a welded joint apart. Even in a powder-coat oven, trapped air expands and blisters your finish. Corner V-notches vent and drain chambers with <strong>zero extra plasma pierces</strong>, while internal and external holes clear closed multi-tube pockets.
+              </p>
+            </div>
+
+            <p>
+              Load your multi-part <code class="mono">.step</code> weldment and open <strong>FAB SYNTHESIS</strong> under <strong>1. Part &amp; Cut Paths</strong>. Pick your job's finish under <strong>Assembly Finish Mode</strong>:
+            </p>
+            <ul class="doc-bullet-list">
+              <li><strong>Choose Your Finish Mode:</strong> Click <span class="ui-chip">Bare / Paint</span>, <span class="ui-chip">Powder Coat</span>, or <span class="ui-chip">Hot-Dip Galvanized</span>. Switching to <strong>Hot-Dip Galvanized</strong> immediately checks every enclosed chamber against ASTM A385 vent area (<code class="mono">40%</code> of internal bore) plus high-point air traps and low-point molten zinc pools.</li>
+              <li><strong>Selected-Part Scoping (<code class="mono">THIS PART</code>):</strong> Single Part &amp; Cut Paths filters both the crimson hazard cards and the 3D viewport markers strictly to your active tube (<code class="mono">THIS PART P2 &middot; 3 on this part &middot; 51 across assembly</code>). You only see markers for the tube in front of you instead of a floating cloud from 36 other parts.</li>
+              <li><strong>Pick Vent / Drain Strategy &amp; Dip Axis:</strong> Leave on <code class="mono">Corner V-Notch (0 extra pierces)</code> to splice drain notches straight into tube end cuts, or choose flow-through holes for sealed interior junctions. Set <strong>Dip Axis Preset</strong> (such as <code class="mono">+Z Vertical</code>) to match how your galvanizer hangs the frame, and check <strong>Add 10 mm external check hole</strong> if your coater requires an inspection hole.</li>
+              <li><strong>Preview or Apply:</strong> Keep <span class="ui-chip cyan">3D Markers: On</span> to verify locations in 3D, click <span class="ui-chip">Preview / Analyze</span> to inspect cuts before modifying paths, then click <span class="ui-chip emerald">Apply Synthesis</span> to write the relief cuts into your toolpaths.</li>
+            </ul>
+          </div>
+
+          <figure class="doc-figure">
+            <div class="doc-figure-bar">
+              <span class="doc-figure-caption"><span class="dot"></span> Step 1: Part-scoped Fab Synthesis panel on P2 in Hot-Dip Galvanized mode showing 3 ASTM A385 hazards on this part and 51 across the assembly</span>
+              <span class="doc-figure-zoom">🔍 Click image to enlarge</span>
+            </div>
+            <div class="doc-figure-img-wrap">
+              <picture>
+                <source srcset="assets/fab-synthesis-1-part-scoped.webp" type="image/webp" />
+                <img src="assets/fab-synthesis-1-part-scoped.png" alt="Step 1: Fab Synthesis panel scoped to part P2 in Hot-Dip Galvanized mode with Corner V-Notch zero extra pierces and 3 crimson ASTM A385 hazard cards" width="1440" height="900" loading="lazy" />
+              </picture>
+            </div>
+          </figure>
+        </article>
+
+        <!-- ==================================================================
+             STEP 2
+             ================================================================== -->
+        <article class="doc-step-card" id="step-2">
+          <div class="doc-step-header">
+            <span class="doc-step-badge">Step 02</span>
+            <h2 class="doc-step-title">Complete Color-Coding Guide (3D Viewport + Shop Fit-Up)</h2>
+          </div>
+
+          <div class="doc-step-body">
+            <div class="doc-callout info">
+              <div class="doc-callout-title">Why Should You Care? Read Every Cut &amp; Fit-Up Hazard at a Glance</div>
+              <p>
+                Standing beside a loud plasma table or a welding jig, you should never have to guess what a glowing dot or colored tube means. RotaryCAM locks one consistent color code across the 3D Cut Paths viewport, the Full-Assembly modal, and the Shop Fit-Up tablet screen so you spot a galvanizing hazard, relief cut, or assembly deadlock in half a second.
+              </p>
+            </div>
+
+            <p>
+              <strong>1. 3D Cut Paths Viewport &amp; Fab Synthesis Overview Markers:</strong>
+            </p>
+            <div style="overflow-x: auto; margin: 0.25rem 0 0.75rem;">
+              <table class="doc-table">
+                <thead>
+                  <tr>
+                    <th>Color</th>
+                    <th>Meaning</th>
+                    <th>What It Tells You on the Shop Floor</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td style="white-space: nowrap;"><span style="display:inline-block;width:11px;height:11px;border-radius:50%;background:#ef4444;box-shadow:0 0 8px rgba(239,68,68,0.65);vertical-align:middle;margin-right:8px;"></span><strong>Crimson</strong> <code class="mono">#ef4444</code></td>
+                    <td><strong>Galvanizing Explosion Hazard</strong></td>
+                    <td>Unvented sealed cavity per ASTM A385. Add vent/drain notches or holes before dipping.</td>
+                  </tr>
+                  <tr>
+                    <td style="white-space: nowrap;"><span style="display:inline-block;width:11px;height:11px;border-radius:50%;background:#06b6d4;box-shadow:0 0 8px rgba(6,182,212,0.65);vertical-align:middle;margin-right:8px;"></span><strong>Cyan</strong> <code class="mono">#06b6d4</code></td>
+                    <td><strong>Vent &amp; Drain Relief Cut</strong></td>
+                    <td>Corner V-notch (0 extra pierces) or flow-through hole venting trapped air, acid, and zinc.</td>
+                  </tr>
+                  <tr>
+                    <td style="white-space: nowrap;"><span style="display:inline-block;width:11px;height:11px;border-radius:50%;background:#f59e0b;box-shadow:0 0 8px rgba(245,158,11,0.65);vertical-align:middle;margin-right:8px;"></span><strong>Amber</strong> <code class="mono">#f59e0b</code></td>
+                    <td><strong>Mill-Fillet Snipe / Weld-Access Scallop</strong></td>
+                    <td>AISC corner clip clearing rolled steel inside fillets or 3-way weld intersections.</td>
+                  </tr>
+                  <tr>
+                    <td style="white-space: nowrap;"><span style="display:inline-block;width:11px;height:11px;border-radius:50%;background:#10b981;box-shadow:0 0 8px rgba(16,185,129,0.65);vertical-align:middle;margin-right:8px;"></span><strong>Emerald</strong> <code class="mono">#10b981</code></td>
+                    <td><strong>Captive End-Cap / Bayonet Hook</strong></td>
+                    <td>Self-locating shoulder ear, recessed step-tab, or gravity-lock bayonet for hands-free tacking.</td>
+                  </tr>
+                  <tr>
+                    <td style="white-space: nowrap;"><span style="display:inline-block;width:11px;height:11px;border-radius:50%;background:#f97316;box-shadow:0 0 8px rgba(249,115,22,0.65);vertical-align:middle;margin-right:8px;"></span><strong>Orange-Red</strong> <code class="mono">#f97316</code></td>
+                    <td><strong>Assembly Deadlock Warning</strong></td>
+                    <td>A part is physically trapped by surrounding steel and cannot slide into place during fit-up.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <p>
+              <strong>2. Shop Fit-Up Tablet Viewport Colors:</strong>
+            </p>
+            <div style="overflow-x: auto; margin: 0.25rem 0 0.25rem;">
+              <table class="doc-table">
+                <thead>
+                  <tr>
+                    <th>Color</th>
+                    <th>Role in Current Build Step</th>
+                    <th>What the Welder Does</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td style="white-space: nowrap;"><span style="display:inline-block;width:11px;height:11px;border-radius:50%;background:#64748b;vertical-align:middle;margin-right:8px;"></span><strong>Steel Gray</strong> <code class="mono">#64748b</code></td>
+                    <td><strong>Installed Part</strong></td>
+                    <td>Already clamped or tacked in an earlier step. Leave fixed on the table.</td>
+                  </tr>
+                  <tr>
+                    <td style="white-space: nowrap;"><span style="display:inline-block;width:11px;height:11px;border-radius:50%;background:#3b82f6;box-shadow:0 0 8px rgba(59,130,246,0.6);vertical-align:middle;margin-right:8px;"></span><strong>Slate Blue</strong> <code class="mono">#3b82f6</code></td>
+                    <td><strong>Mated Receiver Part</strong></td>
+                    <td>The existing part on the bench that your incoming piece mates against right now.</td>
+                  </tr>
+                  <tr>
+                    <td style="white-space: nowrap;"><span style="display:inline-block;width:11px;height:11px;border-radius:50%;background:#10b981;box-shadow:0 0 8px rgba(16,185,129,0.65);vertical-align:middle;margin-right:8px;"></span><strong>Emerald</strong> <code class="mono">#10b981</code></td>
+                    <td><strong>Active Incoming Part</strong></td>
+                    <td>Grab this cut part from the stack and fit it into the Slate Blue receiver.</td>
+                  </tr>
+                  <tr>
+                    <td style="white-space: nowrap;"><span style="display:inline-block;width:11px;height:11px;border-radius:50%;background:#06b6d4;box-shadow:0 0 8px rgba(6,182,212,0.65);vertical-align:middle;margin-right:8px;"></span><strong>Cyan Arrow</strong> <code class="mono">#06b6d4</code></td>
+                    <td><strong>Insertion / Drop Vector</strong></td>
+                    <td>Shows the exact slide direction or 2-phase bayonet drop path into the joint.</td>
+                  </tr>
+                  <tr>
+                    <td style="white-space: nowrap;"><span style="display:inline-block;width:11px;height:11px;border-radius:50%;background:#f97316;box-shadow:0 0 8px rgba(249,115,22,0.65);vertical-align:middle;margin-right:8px;"></span><strong>Orange-Red</strong> <code class="mono">#f97316</code></td>
+                    <td><strong>Deadlock Alert</strong></td>
+                    <td>Flags a blocked insertion so you fix part order or joint clearance before burning steel.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </article>
+
+        <!-- ==================================================================
+             STEP 3
+             ================================================================== -->
+        <article class="doc-step-card" id="step-3">
+          <div class="doc-step-header">
+            <span class="doc-step-badge">Step 03</span>
+            <h2 class="doc-step-title">Full-Assembly Overview ("View All"), Snipes/Scallops &amp; Captive Joinery</h2>
+          </div>
+
+          <div class="doc-step-body">
+            <div class="doc-callout">
+              <div class="doc-callout-title">Why Should You Care? Stop Grinding Corners &amp; Chasing Dropped End-Caps</div>
+              <p>
+                Rolled structural steel has a curved inside fillet radius; a square-cornered gusset rocks on that fillet instead of sitting flat against the web. At 3-way weld intersections, stacking three beads onto one point creates locked-in stress and toe cracks unless you cut a weld-access scallop. Meanwhile, loose end-caps fall inside hollow tubes while you reach for your TIG torch, and heavy crossbars fight your clamps until you add captive ears or gravity-lock bayonet hooks.
+              </p>
+            </div>
+
+            <p>
+              Click <span class="ui-chip cyan">View all (51)</span> at the top of the Fab Synthesis panel to open the <strong>Full-Assembly Fab Synthesis Overview</strong> across every part in the weldment.
+            </p>
+            <ul class="doc-bullet-list">
+              <li><strong>Audit Every Part at Once:</strong> Top summary cards show total <code class="mono">PARTS (37)</code>, <code class="mono">HAZARDS (47)</code>, <code class="mono">VENT / DRAIN</code>, <code class="mono">SNIPES / SCALLOPS (4)</code>, <code class="mono">CAPTIVE JOINTS</code>, and <code class="mono">DEADLOCKS (0)</code>.</li>
+              <li><strong>Click Any Row to Jump Straight In:</strong> Every row lists the part name, its exact fit-up <code class="mono">BUILD STEP</code>, and per-part counts. Click any row (such as <code class="mono">P4 ACTIVE &middot; Step #18</code>) to jump straight back to that part in <strong>1. Part &amp; Cut Paths</strong>.</li>
+              <li><strong>AISC Snipes &amp; Weld-Access Scallops:</strong> Expand <strong>Snipes &amp; Weld Scallops (AISC)</strong> to clip gusset corners clear of mill fillets and relieve 3-way weld junctions automatically.</li>
+              <li><strong>Hands-Free Captive End-Caps &amp; Bayonets:</strong> Expand <strong>Captive End-Caps &amp; Bayonets</strong> to add shoulder ears, recessed step-tabs, or gravity-lock bayonet hooks so end-caps never drop inside tubing and crossbars hang hands-free while you tack.</li>
+              <li><strong>One-Click Handoff Buttons:</strong> Launch <span class="ui-chip emerald">Open Shop Fit-Up Tablet View</span> or <span class="ui-chip">Download Build Sheet PDF</span> directly from the modal footer.</li>
+            </ul>
+
+            <div class="doc-callout danger" style="margin-top: 0.75rem;">
+              <div class="doc-callout-title">4-Axis vs. 5-Axis Machine Note: I-Beam Web Scallops</div>
+              <p>
+                Flat plate snipes cut on any 3-axis table, and tube, channel, or angle scallops cut cleanly on a 4-axis rotary. <strong>I-beam web scallops are different:</strong> a vertical 4-axis torch barrel hits the projecting I-beam flanges before it can reach the web corner. RotaryCAM keeps <strong>"Allow 5-axis I-beam web scallops"</strong> unchecked by default and warns you unless your machine has a 5-axis bevel head.
+              </p>
+            </div>
+          </div>
+
+          <figure class="doc-figure">
+            <div class="doc-figure-bar">
+              <span class="doc-figure-caption"><span class="dot"></span> Step 3: Full-Assembly Fab Synthesis Overview modal showing all 37 parts, build steps, color legend, and per-part hazard and scallop counts</span>
+              <span class="doc-figure-zoom">🔍 Click image to enlarge</span>
+            </div>
+            <div class="doc-figure-img-wrap">
+              <picture>
+                <source srcset="assets/fab-synthesis-2-view-all-modal.webp" type="image/webp" />
+                <img src="assets/fab-synthesis-2-view-all-modal.png" alt="Step 3: Full-Assembly Fab Synthesis Overview modal displaying 37 parts, 47 hazards, 4 snipes and scallops, color legend, and clickable per-part breakdown table" width="1440" height="900" loading="lazy" />
+              </picture>
+            </div>
+          </figure>
+        </article>
+
+        <!-- ==================================================================
+             STEP 4
+             ================================================================== -->
+        <article class="doc-step-card" id="step-4">
+          <div class="doc-step-header">
+            <span class="doc-step-badge">Step 04</span>
+            <h2 class="doc-step-title">Pro Shop Defaults (Zero-Click Auto Fab Synthesis)</h2>
+          </div>
+
+          <div class="doc-step-body">
+            <div class="doc-callout info">
+              <div class="doc-callout-title">Why Should You Care? Never Miss a Galvanizing Check on a Rush Job</div>
+              <p>
+                Configuring finish modes, vents, snipes, and captive caps by hand on every 37-part weldment burns bench time and makes it easy to miss one sealed cross-tube on a Friday rush order. Set your shop defaults once so every new assembly checks and synthesizes itself on upload.
+              </p>
+            </div>
+
+            <p>
+              Open <span class="ui-chip">Preferences</span> in the top bar, switch to <strong>Cut Process &amp; Ordering</strong>, and scroll to <strong>SMART CAM DEFAULTS (PRO SHOP)</strong>:
+            </p>
+            <ul class="doc-bullet-list">
+              <li><strong>Enable Auto Fab Synthesis:</strong> Check <strong>Auto Fab Synthesis (Smart CAM Auto)</strong> so RotaryCAM automatically applies Vent &amp; Drain cuts, Snipes &amp; Scallops, Captive Joinery, and Assembly Fit-Up checks whenever Smart CAM runs in <code class="mono">Auto</code> mode.</li>
+              <li><strong>Set Your Shop's Default Finish Mode:</strong> Pick your most common coating under <strong>Default Assembly Finish Mode</strong> (such as <code class="mono">Hot-Dip Galvanized</code> for trailer and structural shops) and click <span class="ui-chip emerald">Save Preferences</span>.</li>
+            </ul>
+
+            <div class="doc-callout tip">
+              <div class="doc-callout-title">✓ Safety Warnings Are Free on Every Tier</div>
+              <p>
+                Automatic Fab Synthesis cuts and zero-click Smart CAM Auto are <strong>Pro Shop Only</strong>. Sealed-cavity galvanizing explosion warnings and deadlock alerts stay enabled on every tier so no shop ever sends a sealed tube to a kettle blind.
+              </p>
+            </div>
+          </div>
+
+          <figure class="doc-figure">
+            <div class="doc-figure-bar">
+              <span class="doc-figure-caption"><span class="dot"></span> Step 4: Default CAM &amp; Pack Preferences showing Auto Fab Synthesis (Smart CAM Auto) and Default Assembly Finish Mode set to Hot-Dip Galvanized</span>
+              <span class="doc-figure-zoom">🔍 Click image to enlarge</span>
+            </div>
+            <div class="doc-figure-img-wrap">
+              <picture>
+                <source srcset="assets/fab-synthesis-3-pro-preferences.webp" type="image/webp" />
+                <img src="assets/fab-synthesis-3-pro-preferences.png" alt="Step 4: Default CAM and Pack Preferences modal under Cut Process and Ordering with Auto Fab Synthesis enabled and Default Assembly Finish Mode set to Hot-Dip Galvanized" width="1440" height="900" loading="lazy" />
+              </picture>
+            </div>
+          </figure>
+        </article>
+
+        <!-- ==================================================================
+             STEP 5
+             ================================================================== -->
+        <article class="doc-step-card" id="step-5">
+          <div class="doc-step-header">
+            <span class="doc-step-badge">Step 05</span>
+            <h2 class="doc-step-title">Interactive Shop Fit-Up Tablet View ("IKEA for Welders")</h2>
+          </div>
+
+          <div class="doc-step-body">
+            <div class="doc-callout">
+              <div class="doc-callout-title">Why Should You Care? Avoid Trapped Parts &amp; Corkscrew Weld Distortion</div>
+              <p>
+                Even dead-accurate CNC plasma parts lock themselves into a physical deadlock if you weld two uprights before dropping the crossbar between them. Worse, running all your tacks down one side of a ladder frame pulls the whole weldment into a banana or corkscrew before you finish the first pass.
+              </p>
+            </div>
+
+            <p>
+              Open <strong>Shop Fit-Up View</strong> on a shop tablet right next to the welding table. Every button is sized for welding gloves and works completely offline:
+            </p>
+            <ul class="doc-bullet-list">
+              <li><strong>Base-to-Last Build Sequence (<code class="mono">37 / 37</code> Steps):</strong> Walks your welder from <code class="mono">Step 1: P3 (Clamp Fixed)</code> through every receiver and crossbar with zero trapped parts.</li>
+              <li><strong>Animated 3D Step Motion:</strong> Watch the Emerald incoming part slide or drop along the Cyan trajectory arrow into its Slate Blue receiver (<code class="mono">Step 2: P23 &middot; Slide Forward (+Y)</code>). Tap <span class="ui-chip">Prev Step</span>, <span class="ui-chip">Pause</span>, <span class="ui-chip">Replay</span>, or <span class="ui-chip cyan">Next Step</span> anytime.</li>
+              <li><strong>Scribe &amp; Clocking Lookup:</strong> Filter etched witness marks (<code class="mono">P30-A -&gt; P23-TOP</code>) so every coped tube clocks to the right face without pulling a tape measure.</li>
+              <li><strong>Balanced Tack Checklist:</strong> Alternates opposite sides of the frame (<code class="mono">+Y Left</code> then <code class="mono">-Y Right</code>) to cancel weld shrinkage. Check off tacks as you go (<code class="mono">1 / 69 tacks complete</code>); progress stays saved in the browser even if the tablet sleeps.</li>
+              <li><strong>Live MIG / TIG Weld Filler Summary:</strong> Toggle between <span class="ui-chip emerald">MIG (92% eff.)</span> and <span class="ui-chip">TIG (98% eff.)</span> in the top bar to see total linear weld (<code class="mono">17.37 m</code>), deposited weld metal (<code class="mono">0.804 kg</code>), and exact spool or rod weight needed (<code class="mono">0.873 kg</code> for MIG) before striking an arc.</li>
+            </ul>
+          </div>
+
+          <figure class="doc-figure">
+            <div class="doc-figure-bar">
+              <span class="doc-figure-caption"><span class="dot"></span> Step 5: Shop Fit-Up Tablet View on headache-rack.step showing Step 2/37 3D slide motion, Build Sequence Steps, Scribe Lookup, Balanced Tack Checklist, and MIG Weld Filler Summary</span>
+              <span class="doc-figure-zoom">🔍 Click image to enlarge</span>
+            </div>
+            <div class="doc-figure-img-wrap">
+              <picture>
+                <source srcset="assets/fab-synthesis-4-fitup-tablet.webp" type="image/webp" />
+                <img src="assets/fab-synthesis-4-fitup-tablet.png" alt="Step 5: Interactive Shop Fit-Up Tablet View for headache-rack.step showing 3D assembly step motion, 37 build steps, scribe witness-mark lookup, balanced tack checklist, and MIG 92 percent weld filler summary" width="1440" height="900" loading="lazy" />
+              </picture>
+            </div>
+          </figure>
+        </article>
+
+        <!-- ==================================================================
+             STEP 6
+             ================================================================== -->
+        <article class="doc-step-card" id="step-6">
+          <div class="doc-step-header">
+            <span class="doc-step-badge">Step 06</span>
+            <h2 class="doc-step-title">Printable Shop Fit-Up &amp; Welding Build Sheet PDF</h2>
+          </div>
+
+          <div class="doc-step-body">
+            <div class="doc-callout tip">
+              <div class="doc-callout-title">Why Should You Care? A Grease-Proof Offline Paper Traveler on the Weld Bench</div>
+              <p>
+                Grinding sparks and weld spatter chew up tablet screens fast, and most weld bays still clip a paper traveler to the steel cart. One click turns your entire fit-up sequence, filler estimate, witness-mark lookup, and balanced tack sheet into a clean multi-page PDF ready for any shop printer.
+              </p>
+            </div>
+
+            <p>
+              Click <span class="ui-chip cyan">Print / Download Build Sheet PDF</span> in the Shop Fit-Up Tablet View (or <span class="ui-chip">Download Build Sheet PDF</span> in the Full-Assembly Overview modal) to export the complete build packet:
+            </p>
+            <ul class="doc-bullet-list">
+              <li><strong>Job Header &amp; Status Strip:</strong> Displays finish mode (<code class="mono">Hot-Dip Galvanized</code>), weld process (<code class="mono">MIG</code>), part and step counts (<code class="mono">37 parts / 37 steps</code>), joint count (<code class="mono">69</code>), and fit-up status (<code class="mono">FEASIBLE</code>).</li>
+              <li><strong>Weld Metal &amp; Filler Consumable Estimate:</strong> Prints total weld length (<code class="mono">17.37 m / 56.98 ft</code>), deposited weld mass (<code class="mono">0.80 kg / 1.77 lb</code>), and required wire or rod weight (<code class="mono">0.87 kg / 1.93 lb</code>) so your welder grabs enough filler up front.</li>
+              <li><strong>Witness-Mark Scribe Table, Build Steps &amp; Tack Sheet:</strong> Lists every etched scribe pair (<code class="mono">P30-A -&gt; P23-TOP</code>), step-by-step insertion instructions, and alternating tack checkboxes across all pages.</li>
+            </ul>
+          </div>
+
+          <figure class="doc-figure">
+            <div class="doc-figure-bar">
+              <span class="doc-figure-caption"><span class="dot"></span> Step 6: Page 1 of the printed Shop Fit-Up &amp; Welding Build Sheet PDF for headache-rack.step</span>
+              <span class="doc-figure-zoom">🔍 Click image to enlarge</span>
+            </div>
+            <div class="doc-figure-img-wrap">
+              <picture>
+                <source srcset="assets/fab-synthesis-5-build-sheet-pdf.webp" type="image/webp" />
+                <img src="assets/fab-synthesis-5-build-sheet-pdf.png" alt="Step 6: Page 1 of the Shop Fit-Up and Welding Build Sheet PDF showing Hot-Dip Galvanized finish mode, MIG weld filler estimate, and witness-mark scribe clocking lookup table" width="1275" height="1650" loading="lazy" />
+              </picture>
+            </div>
+          </figure>
+
+          <div class="doc-pdf-card" style="margin-top: 1.25rem;">
+            <div class="doc-pdf-card-header">
+              <div class="doc-pdf-card-meta">
+                <span class="doc-pdf-card-title">
+                  <span class="doc-pdf-dot" aria-hidden="true"></span>
+                  Sample Shop Fit-Up &amp; Welding Build Sheet PDF (14 Pages)
+                </span>
+                <span class="doc-pdf-card-hint">Inspect the real headache-rack.step packet or download for your shop</span>
+              </div>
+              <div class="doc-pdf-card-actions">
+                <a href="assets/fab-synthesis-sample-fitup-packet.pdf" target="_blank" rel="noopener" class="doc-pdf-action">Open in new tab &#8599;</a>
+                <a href="assets/fab-synthesis-sample-fitup-packet.pdf" download class="doc-pdf-action primary">Download Sample Build Sheet PDF &darr;</a>
+              </div>
+            </div>
+            <object data="assets/fab-synthesis-sample-fitup-packet.pdf#toolbar=1&amp;navpanes=0&amp;view=FitH" type="application/pdf" class="doc-pdf-viewer" aria-label="Interactive preview of Sample Shop Fit-Up and Welding Build Sheet PDF">
+              <div class="doc-pdf-fallback">
+                <p class="doc-pdf-fallback-note">Inline PDF preview is unavailable in this browser. View the preview image above or download the full 14-page packet below.</p>
+                <div class="doc-pdf-fallback-cta">
+                  <a href="assets/fab-synthesis-sample-fitup-packet.pdf" target="_blank" rel="noopener" class="doc-pdf-action">Open in new tab &#8599;</a>
+                  <a href="assets/fab-synthesis-sample-fitup-packet.pdf" download class="doc-pdf-action primary">Download Sample Build Sheet PDF &darr;</a>
+                </div>
+              </div>
+            </object>
+          </div>
+        </article>
+{% endblock %}

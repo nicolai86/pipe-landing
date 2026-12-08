@@ -1,0 +1,1480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Weldment Fabrication Synthesis & Shop Fit-Up Packet | RotaryCAM Docs</title>
+  <meta name="description" content="Prevent hot-dip galvanizing explosions with ASTM A385 vent/drain notches, add AISC snipes, weld-access scallops, and captive end-caps, and run interactive Shop Fit-Up Tablet views and Build Sheet PDFs." />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <link rel="canonical" href="https://rotarycam.app/docs/weldment-fabrication-synthesis.html" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://rotarycam.app/docs/weldment-fabrication-synthesis.html" />
+  <meta property="og:site_name" content="RotaryCAM" />
+  <meta property="og:title" content="Weldment Fabrication Synthesis & Shop Fit-Up Packet | RotaryCAM Docs" />
+  <meta property="og:description" content="Prevent hot-dip galvanizing explosions with ASTM A385 vent/drain notches, add AISC snipes, weld-access scallops, and captive end-caps, and run interactive Shop Fit-Up Tablet views and Build Sheet PDFs." />
+  <meta property="og:image" content="https://rotarycam.app/docs/assets/fab-synthesis-4-fitup-tablet.png" />
+  <meta property="og:image:alt" content="RotaryCAM Shop Fit-Up Tablet View showing 3D assembly step motion, 37 build steps, scribe witness-mark lookup, balanced tack checklist, and MIG filler summary" />
+
+  <!-- Twitter / X -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Weldment Fabrication Synthesis & Shop Fit-Up Packet | RotaryCAM Docs" />
+  <meta name="twitter:description" content="Prevent hot-dip galvanizing explosions with ASTM A385 vent/drain notches, add AISC snipes, weld-access scallops, and captive end-caps, and run interactive Shop Fit-Up Tablet views and Build Sheet PDFs." />
+  <meta name="twitter:image" content="https://rotarycam.app/docs/assets/fab-synthesis-4-fitup-tablet.png" />
+
+  <!-- Favicon -->
+  <link rel="icon" href="../favicon.ico" sizes="any" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='14' fill='%2314171d' stroke='%23f59e0b' stroke-width='2'/><path d='M16 6v20M6 16h20' stroke='%2306b6d4' stroke-width='2' stroke-linecap='round'/><circle cx='16' cy='16' r='4' fill='%23f59e0b'/></svg>" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png" />
+
+  
+  <meta name="rotarycam:e2e-spec" content="pipe-web/e2e/tutorial-22-weldment-synthesis.spec.mjs" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "RotaryCAM",
+        "item": "https://rotarycam.app/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Documentation",
+        "item": "https://rotarycam.app/docs/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Weldment Fabrication Synthesis \u0026 Shop Fit-Up Packet",
+        "item": "https://rotarycam.app/docs/weldment-fabrication-synthesis.html"
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Weldment Fabrication Synthesis \u0026 Shop Fit-Up Packet",
+    "description": "Prevent hot-dip galvanizing explosions with ASTM A385 vent/drain notches, add AISC snipes, weld-access scallops, and captive end-caps, and run interactive Shop Fit-Up Tablet views and Build Sheet PDFs.",
+    "image": "https://rotarycam.app/docs/assets/fab-synthesis-4-fitup-tablet.png",
+    "url": "https://rotarycam.app/docs/weldment-fabrication-synthesis.html",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://rotarycam.app/docs/weldment-fabrication-synthesis.html"
+    },
+    "author": {
+      "@type": "Person",
+      "name": "Raphael Randschau"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "RotaryCAM",
+      "url": "https://rotarycam.app/"
+    }
+  }
+  </script>
+
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="docs.css?v=20261201" />
+  <style>
+    .site-header { position: sticky; top: 0; z-index: 1000; background: rgba(13, 15, 18, 0.92); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid #232833; width: 100%; box-sizing: border-box; }
+    .site-header nav { max-width: 1240px; margin: 0 auto; padding: 0.85rem 1.5rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; box-sizing: border-box; min-width: 0; }
+    
+    .site-header-left { display: flex; align-items: center; gap: 0.85rem; flex-shrink: 0; }
+    .site-header .brand { display: inline-flex; align-items: center; gap: 0.45rem; font-size: 1.15rem; font-weight: 700; color: #fff; text-decoration: none; font-family: 'Space Grotesk', sans-serif; white-space: nowrap; }
+    .site-header .brand-tag { font-size: 0.65rem; background: rgba(245, 158, 11, 0.15); color: #f59e0b; border: 1px solid rgba(245, 158, 11, 0.3); padding: 2px 6px; border-radius: 4px; letter-spacing: 0.5px; white-space: nowrap; line-height: 1.2; font-family: 'JetBrains Mono', monospace; font-weight: 600; }
+    .site-header .nav-back-link { color: #94a3b8 !important; font-size: 0.78rem; text-decoration: none; display: inline-flex; align-items: center; gap: 0.25rem; transition: color 0.15s ease; white-space: nowrap; }
+    .site-header .nav-back-link:hover { color: #f59e0b !important; }
+    .site-header .nav-divider { width: 1px; height: 16px; background: #232833; }
+
+    .site-header .nav-links { display: flex; align-items: center; gap: 1.1rem; flex-shrink: 0; }
+    .site-header .nav-links > a { position: relative; color: #94a3b8; text-decoration: none; font-size: 0.82rem; line-height: 1.2; white-space: nowrap; transition: color 0.15s ease; padding: 0.35rem 0; font-weight: 500; }
+    .site-header .nav-links > a:hover { color: #fff; }
+    .site-header .nav-links > a.active { color: #fff; font-weight: 600; }
+    .site-header .nav-links > a.active::after { content: ''; position: absolute; bottom: -4px; left: 0; width: 100%; height: 2px; background: #f59e0b; border-radius: 2px; box-shadow: 0 0 8px rgba(245, 158, 11, 0.3); }
+
+    /* Interactive Tutorials Dropdown */
+    .nav-dropdown { position: relative; display: inline-flex; align-items: center; }
+    .nav-dropdown-trigger { background: transparent; border: none; color: #94a3b8; font-size: 0.82rem; font-family: inherit; font-weight: 500; display: inline-flex; align-items: center; gap: 0.4rem; cursor: pointer; padding: 0.35rem 0; transition: color 0.15s ease; }
+    .nav-dropdown-trigger:hover, .nav-dropdown:hover .nav-dropdown-trigger, .nav-dropdown-trigger.active { color: #fff; }
+    .nav-dropdown-trigger.active { font-weight: 600; }
+    .nav-dropdown-trigger .dropdown-caret { transition: transform 0.2s ease; opacity: 0.7; }
+    .nav-dropdown:hover .dropdown-caret, .nav-dropdown:focus-within .dropdown-caret { transform: rotate(180deg); opacity: 1; color: #f59e0b; }
+    .nav-active-badge { font-family: 'JetBrains Mono', monospace; font-size: 0.65rem; background: rgba(245, 158, 11, 0.15); color: #f59e0b; border: 1px solid rgba(245, 158, 11, 0.3); padding: 1px 5px; border-radius: 4px; font-weight: 700; line-height: 1.2; }
+    .nav-count-badge { font-family: 'JetBrains Mono', monospace; font-size: 0.65rem; background: rgba(255, 255, 255, 0.05); color: #94a3b8; border: 1px solid #232833; padding: 1px 5px; border-radius: 4px; font-weight: 600; line-height: 1.2; }
+
+    .nav-dropdown-menu { position: absolute; top: calc(100% + 0.65rem); left: 50%; transform: translateX(-50%) translateY(6px); background: rgba(18, 22, 29, 0.98); border: 1px solid #232833; border-radius: 10px; box-shadow: 0 16px 36px rgba(0,0,0,0.7), 0 0 0 1px rgba(255,255,255,0.05); padding: 0.75rem; width: 560px; max-width: calc(100vw - 2rem); opacity: 0; visibility: hidden; transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s ease; z-index: 1050; backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); pointer-events: none; }
+    .nav-dropdown:hover .nav-dropdown-menu, .nav-dropdown:focus-within .nav-dropdown-menu, .nav-dropdown.open .nav-dropdown-menu { opacity: 1; visibility: visible; transform: translateX(-50%) translateY(0); pointer-events: auto; }
+    .nav-dropdown-header { display: flex; align-items: center; justify-content: space-between; padding: 0.35rem 0.55rem 0.6rem; border-bottom: 1px solid rgba(255,255,255,0.06); margin-bottom: 0.45rem; font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.08em; color: #64748b; font-weight: 700; }
+    .nav-dropdown-count { color: #f59e0b; }
+    .nav-dropdown-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.3rem 0.5rem; max-height: 380px; }
+    .nav-dropdown-item { display: flex; align-items: center; gap: 0.65rem; padding: 0.45rem 0.6rem; border-radius: 6px; text-decoration: none; color: #cbd5e1; transition: background 0.15s ease, color 0.15s ease; position: relative; }
+    .nav-dropdown-item:hover { background: rgba(255, 255, 255, 0.05); color: #fff; }
+    .nav-dropdown-item.active { background: rgba(245, 158, 11, 0.1); color: #f59e0b; font-weight: 600; border: 1px solid rgba(245, 158, 11, 0.25); }
+    .nav-dropdown-num { font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; color: #64748b; background: rgba(255,255,255,0.04); padding: 2px 5px; border-radius: 4px; font-weight: 600; flex-shrink: 0; }
+    .nav-dropdown-item.active .nav-dropdown-num { color: #f59e0b; background: rgba(245, 158, 11, 0.18); }
+    .nav-dropdown-content { display: flex; flex-direction: column; gap: 0.1rem; flex: 1; min-width: 0; }
+    .nav-dropdown-title { font-size: 0.78rem; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .nav-dropdown-sub { font-size: 0.66rem; color: #64748b; line-height: 1.2; }
+    .nav-dropdown-dot { width: 6px; height: 6px; border-radius: 50%; background: #f59e0b; box-shadow: 0 0 6px #f59e0b; flex-shrink: 0; }
+
+    /* Right Section */
+    .site-header-right { display: flex; align-items: center; gap: 0.65rem; flex-shrink: 0; }
+    .site-header .nav-cta { display: inline-flex; align-items: center; background: #14171d; border: 1px solid #232833; color: #f1f5f9; padding: 0.42rem 0.85rem; border-radius: 8px; font-size: 0.8rem; line-height: 1.2; text-decoration: none; white-space: nowrap; transition: all 0.2s ease; font-weight: 500; }
+    .site-header .nav-cta:hover { border-color: #f59e0b; color: #fff; }
+    
+    .nav-mobile-toggle { display: none; background: #14171d; border: 1px solid #232833; color: #94a3b8; border-radius: 8px; width: 36px; height: 36px; align-items: center; justify-content: center; cursor: pointer; transition: all 0.15s ease; padding: 0; }
+    .nav-mobile-toggle:hover { color: #fff; border-color: #f59e0b; }
+
+    /* Mobile Drawer */
+    .docs-mobile-drawer { display: none; position: fixed; inset: 0; top: 57px; background: rgba(10, 12, 16, 0.95); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); z-index: 999; padding: 1.5rem; overflow-y: auto; flex-direction: column; gap: 1.25rem; }
+    .docs-mobile-drawer.open { display: flex; }
+    .docs-mobile-section-title { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: #64748b; font-weight: 700; margin-bottom: 0.5rem; }
+    .docs-mobile-list { display: flex; flex-direction: column; gap: 0.35rem; }
+    .docs-mobile-link { display: flex; align-items: center; gap: 0.75rem; padding: 0.65rem 0.85rem; border-radius: 8px; text-decoration: none; color: #cbd5e1; background: rgba(255,255,255,0.02); border: 1px solid #232833; font-size: 0.88rem; }
+    .docs-mobile-link:hover, .docs-mobile-link.active { background: rgba(245, 158, 11, 0.1); border-color: rgba(245, 158, 11, 0.3); color: #f59e0b; }
+
+    @media (max-width: 960px) {
+      .site-header .nav-links { display: none; }
+      .site-header .nav-divider { display: none; }
+      .nav-mobile-toggle { display: inline-flex; }
+    }
+  </style>
+  <script src="../webmcp.js" defer></script>
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <!-- ========================================================================
+       NAVIGATION (Generated by scripts/build_docs.py)
+       ======================================================================== -->
+  <header class="site-header" id="navbar">
+    <nav aria-label="Documentation Navigation">
+      <div class="site-header-left">
+        <a href="../" class="brand" aria-label="RotaryCAM Home">
+          <span>RotaryCAM</span>
+          <span class="brand-tag">v0.9.8-BETA</span>
+        </a>
+        <div class="nav-divider" aria-hidden="true"></div>
+        <a href="../" class="nav-back-link">← rotarycam.app</a>
+      </div>
+
+      <div class="nav-links">
+        <a href="./">Overview</a>
+
+        <!-- Tutorials Dropdown -->
+        <div class="nav-dropdown">
+          <button type="button" class="nav-dropdown-trigger active" aria-expanded="false" aria-haspopup="true">
+            <span>Tutorials</span>
+            
+            <span class="nav-active-badge">3.9</span>
+            
+            <svg class="dropdown-caret" width="10" height="6" viewBox="0 0 10 6" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+
+          <div class="nav-dropdown-menu" role="menu">
+            <div class="nav-dropdown-header">
+              <span>All Workflows &amp; Tutorials</span>
+              <span class="nav-dropdown-count">24 Guides</span>
+            </div>
+            <div class="nav-dropdown-grid">
+              
+              <a href="machine-configuration.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">1.1</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Machine Configuration</span>
+                  <span class="nav-dropdown-sub">SETUP • 7 Steps</span>
+                </span>
+                
+              </a>
+              
+              <a href="cut-charts-and-features.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">1.2</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Cut Charts & Feature Toggles</span>
+                  <span class="nav-dropdown-sub">SETUP • 7 Steps • Visual Guide</span>
+                </span>
+                
+              </a>
+              
+              <a href="rotary-and-sheet-feedrates.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">1.3</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">G94, G93 & G20/G21 Feeds</span>
+                  <span class="nav-dropdown-sub">SETUP • 5 Sections</span>
+                </span>
+                
+              </a>
+              
+              <a href="simcnc-motion-sync.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">1.4</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">SimCNC Motion-Sync & 3D Ramp</span>
+                  <span class="nav-dropdown-sub">SETUP • 12 Steps • Technical Guide</span>
+                </span>
+                
+              </a>
+              
+              <a href="custom-post-processors.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">1.5</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Custom Post-Processors (Lua)</span>
+                  <span class="nav-dropdown-sub">SETUP • 6 Steps • Lua 5.4 Guide</span>
+                </span>
+                
+              </a>
+              
+              <a href="dxf-svg-flat-sheet.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">2.1</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">DXF/SVG & Imperial Units</span>
+                  <span class="nav-dropdown-sub">FLAT SHEET • 5 Steps</span>
+                </span>
+                
+              </a>
+              
+              <a href="flat-plate-pro-cutting.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">2.2</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Flat Pro Primitives</span>
+                  <span class="nav-dropdown-sub">FLAT SHEET • 4 Steps</span>
+                </span>
+                
+              </a>
+              
+              <a href="sheet-indexing-and-g68-alignment.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">2.3</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Sheet Indexing & G68 Align</span>
+                  <span class="nav-dropdown-sub">FLAT SHEET • 5 Steps</span>
+                </span>
+                
+              </a>
+              
+              <a href="interactive-canvas-controls.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">2.4</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Interactive Canvas Controls</span>
+                  <span class="nav-dropdown-sub">FLAT SHEET • 4 Steps</span>
+                </span>
+                
+              </a>
+              
+              <a href="sheet-metal-unfolding.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">2.5</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Sheet Metal Unfolding (Pro)</span>
+                  <span class="nav-dropdown-sub">FLAT SHEET • 4 Steps</span>
+                </span>
+                
+              </a>
+              
+              <a href="photo-remnant-nesting.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">2.6</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Photo-to-Remnant Nesting (Pro)</span>
+                  <span class="nav-dropdown-sub">FLAT SHEET • 4 Steps</span>
+                </span>
+                
+              </a>
+              
+              <a href="cut-path-configuration.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">3.1</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">UI & Cut Path Config</span>
+                  <span class="nav-dropdown-sub">ROTARY • 8 Steps</span>
+                </span>
+                
+              </a>
+              
+              <a href="ai-autodetection.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">3.2</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Fusion 360 & AI Autodetect</span>
+                  <span class="nav-dropdown-sub">ROTARY • 8 Steps • 11 Screenshots</span>
+                </span>
+                
+              </a>
+              
+              <a href="no-cad-wizard-and-tube-frames.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">3.3</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">No-CAD & 3D Tube Frames</span>
+                  <span class="nav-dropdown-sub">ROTARY • 7 Steps</span>
+                </span>
+                
+              </a>
+              
+              <a href="nesting.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">3.4</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Multi-Part Stick Nesting</span>
+                  <span class="nav-dropdown-sub">ROTARY • 6 Steps</span>
+                </span>
+                
+              </a>
+              
+              <a href="bending.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">3.5</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Bending HSS & HSS-O</span>
+                  <span class="nav-dropdown-sub">ROTARY • 5 Steps</span>
+                </span>
+                
+              </a>
+              
+              <a href="tube-wrap-and-open-profiles.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">3.6</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Tube Wrap & Open Beams</span>
+                  <span class="nav-dropdown-sub">ROTARY • 5 Steps</span>
+                </span>
+                
+              </a>
+              
+              <a href="tutorial-smart-cam.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">3.7</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Fabrication-Aware Smart CAM</span>
+                  <span class="nav-dropdown-sub">ROTARY • 4 Steps • Pro Shop</span>
+                </span>
+                
+              </a>
+              
+              <a href="tab-and-slot-joinery.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">3.8</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Auto Tab & Slot Joinery</span>
+                  <span class="nav-dropdown-sub">ROTARY • 5 Steps • Pro Shop</span>
+                </span>
+                
+              </a>
+              
+              <a href="weldment-fabrication-synthesis.html" class="nav-dropdown-item active" role="menuitem">
+                <span class="nav-dropdown-num">3.9</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Weldment Fab Synthesis & Fit-Up</span>
+                  <span class="nav-dropdown-sub">ROTARY • 6 Steps • Pro Shop (Warnings Free)</span>
+                </span>
+                
+                <span class="nav-dropdown-dot" title="Current Guide"></span>
+                
+              </a>
+              
+              <a href="shop-suite-quoting-and-batch.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">4.1</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Shop Suite: Quote & Batch</span>
+                  <span class="nav-dropdown-sub">SHOP • 5 Steps</span>
+                </span>
+                
+              </a>
+              
+              <a href="recent-search-and-metadata.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">4.2</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Recent Search & Metadata</span>
+                  <span class="nav-dropdown-sub">SHOP • 3 Steps</span>
+                </span>
+                
+              </a>
+              
+              <a href="mcp-offline-workflows.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">4.3</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Offline MCP & AI Automation</span>
+                  <span class="nav-dropdown-sub">SHOP • 11 Steps • Integration Guide</span>
+                </span>
+                
+              </a>
+              
+              <a href="changelog.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">4.4</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Build Info & Changelog</span>
+                  <span class="nav-dropdown-sub">SHOP • 3 Steps • Diagnostics & Storage</span>
+                </span>
+                
+              </a>
+              
+            </div>
+          </div>
+        </div>
+
+        <a href="../#pricing">Pricing</a>
+        <a href="../hardware-thc.html">Hardware THC</a>
+        <a href="../hardware-ohmic.html">Ohmic Sensor</a>
+        <a href="../build-guide.html">Machine Blueprint</a>
+        <a href="../changelog.html">Changelog</a>
+      </div>
+
+      <div class="site-header-right">
+        <a href="../#download" class="nav-cta">Download Beta</a>
+        <button type="button" class="nav-mobile-toggle" id="navMobileToggle" aria-label="Toggle Mobile Menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M3 5H17M3 10H17M3 15H17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="docs-mobile-drawer" id="docsMobileDrawer" aria-label="Mobile Navigation">
+    <div class="docs-mobile-section-title">Navigation</div>
+    <div class="docs-mobile-list">
+      <a href="../" class="docs-mobile-link">← Return to RotaryCAM Home</a>
+      <a href="../#pricing" class="docs-mobile-link">Founding Pricing &amp; Offline Licenses</a>
+      <a href="./" class="docs-mobile-link">Documentation Hub Overview</a>
+      <a href="../hardware-thc.html" class="docs-mobile-link">10 kHz Hardware THC ($249&ndash;$299 USD)</a>
+      <a href="../hardware-ohmic.html" class="docs-mobile-link">Smart Ohmic Sensor</a>
+      <a href="../build-guide.html" class="docs-mobile-link">Machine Build Guide Blueprint</a>
+      <a href="../changelog.html" class="docs-mobile-link">Release Notes &amp; Downloads</a>
+    </div>
+
+    
+    <div class="docs-mobile-section-title" style="margin-top: 1rem;">1. Machine Setup & G-Code</div>
+    <div class="docs-mobile-list">
+      
+      <a href="machine-configuration.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">1.1</span>
+        <span>Machine Configuration</span>
+      </a>
+      
+      <a href="cut-charts-and-features.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">1.2</span>
+        <span>Cut Charts & Feature Toggles</span>
+      </a>
+      
+      <a href="rotary-and-sheet-feedrates.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">1.3</span>
+        <span>G94, G93 & G20/G21 Feeds</span>
+      </a>
+      
+      <a href="simcnc-motion-sync.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">1.4</span>
+        <span>SimCNC Motion-Sync & 3D Ramp</span>
+      </a>
+      
+      <a href="custom-post-processors.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">1.5</span>
+        <span>Custom Post-Processors (Lua)</span>
+      </a>
+      
+    </div>
+    
+    <div class="docs-mobile-section-title" style="margin-top: 1rem;">2. Flat Sheet Cutting</div>
+    <div class="docs-mobile-list">
+      
+      <a href="dxf-svg-flat-sheet.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">2.1</span>
+        <span>DXF/SVG & Imperial Units</span>
+      </a>
+      
+      <a href="flat-plate-pro-cutting.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">2.2</span>
+        <span>Flat Pro Primitives</span>
+      </a>
+      
+      <a href="sheet-indexing-and-g68-alignment.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">2.3</span>
+        <span>Sheet Indexing & G68 Align</span>
+      </a>
+      
+      <a href="interactive-canvas-controls.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">2.4</span>
+        <span>Interactive Canvas Controls</span>
+      </a>
+      
+      <a href="sheet-metal-unfolding.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">2.5</span>
+        <span>Sheet Metal Unfolding (Pro)</span>
+      </a>
+      
+      <a href="photo-remnant-nesting.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">2.6</span>
+        <span>Photo-to-Remnant Nesting (Pro)</span>
+      </a>
+      
+    </div>
+    
+    <div class="docs-mobile-section-title" style="margin-top: 1rem;">3. Rotary & 3D Tube Cutting</div>
+    <div class="docs-mobile-list">
+      
+      <a href="cut-path-configuration.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">3.1</span>
+        <span>UI & Cut Path Config</span>
+      </a>
+      
+      <a href="ai-autodetection.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">3.2</span>
+        <span>Fusion 360 & AI Autodetect</span>
+      </a>
+      
+      <a href="no-cad-wizard-and-tube-frames.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">3.3</span>
+        <span>No-CAD & 3D Tube Frames</span>
+      </a>
+      
+      <a href="nesting.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">3.4</span>
+        <span>Multi-Part Stick Nesting</span>
+      </a>
+      
+      <a href="bending.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">3.5</span>
+        <span>Bending HSS & HSS-O</span>
+      </a>
+      
+      <a href="tube-wrap-and-open-profiles.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">3.6</span>
+        <span>Tube Wrap & Open Beams</span>
+      </a>
+      
+      <a href="tutorial-smart-cam.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">3.7</span>
+        <span>Fabrication-Aware Smart CAM</span>
+      </a>
+      
+      <a href="tab-and-slot-joinery.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">3.8</span>
+        <span>Auto Tab & Slot Joinery</span>
+      </a>
+      
+      <a href="weldment-fabrication-synthesis.html" class="docs-mobile-link active">
+        <span class="nav-dropdown-num">3.9</span>
+        <span>Weldment Fab Synthesis & Fit-Up</span>
+      </a>
+      
+    </div>
+    
+    <div class="docs-mobile-section-title" style="margin-top: 1rem;">4. Shop Management & Automation</div>
+    <div class="docs-mobile-list">
+      
+      <a href="shop-suite-quoting-and-batch.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">4.1</span>
+        <span>Shop Suite: Quote & Batch</span>
+      </a>
+      
+      <a href="recent-search-and-metadata.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">4.2</span>
+        <span>Recent Search & Metadata</span>
+      </a>
+      
+      <a href="mcp-offline-workflows.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">4.3</span>
+        <span>Offline MCP & AI Automation</span>
+      </a>
+      
+      <a href="changelog.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">4.4</span>
+        <span>Build Info & Changelog</span>
+      </a>
+      
+    </div>
+    
+
+    <div style="margin-top: 1rem;">
+      <a href="../#download" class="primary-btn" style="width: 100%; justify-content: center; text-decoration: none;">Download Beta ↗</a>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      // Mobile drawer toggle
+      const toggle = document.getElementById('navMobileToggle');
+      const drawer = document.getElementById('docsMobileDrawer');
+      if (toggle && drawer) {
+        toggle.addEventListener('click', function () {
+          const isOpen = drawer.classList.toggle('open');
+          toggle.setAttribute('aria-expanded', isOpen);
+          document.body.style.overflow = isOpen ? 'hidden' : '';
+        });
+        drawer.addEventListener('click', function (e) {
+          if (e.target.tagName === 'A') {
+            drawer.classList.remove('open');
+            toggle.setAttribute('aria-expanded', 'false');
+            document.body.style.overflow = '';
+          }
+        });
+      }
+
+      // Desktop/tablet dropdown toggle on click
+      const ddTrigger = document.querySelector('.nav-dropdown-trigger');
+      const dd = document.querySelector('.nav-dropdown');
+      if (ddTrigger && dd) {
+        ddTrigger.addEventListener('click', function (e) {
+          e.stopPropagation();
+          const isOpen = dd.classList.toggle('open');
+          ddTrigger.setAttribute('aria-expanded', isOpen);
+        });
+        document.addEventListener('click', function (e) {
+          if (!dd.contains(e.target)) {
+            dd.classList.remove('open');
+            ddTrigger.setAttribute('aria-expanded', 'false');
+          }
+        });
+        window.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape') {
+            dd.classList.remove('open');
+            ddTrigger.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+    })();
+  </script>
+
+  <main>
+
+    <!-- ======================================================================
+         TUTORIAL HERO
+         ====================================================================== -->
+    <section class="docs-hero">
+      <div class="container">
+        <div class="docs-breadcrumb">
+          <a href="../">RotaryCAM</a>
+          <span class="sep">/</span>
+          <a href="./">Documentation</a>
+          <span class="sep">/</span>
+          <span class="current">3.9 Weldment Fabrication Synthesis & Shop Fit-Up Packet</span>
+        </div>
+
+        <h1 class="docs-title">3.9 Weldment <span class="text-gradient-amber">Fab Synthesis</span> &amp; Shop Fit-Up Packet</h1>
+        <p class="docs-subtitle">
+          Flag ASTM A385 galvanizing explosion traps, add zero-extra-pierce vent V-notches, AISC mill-fillet snipes, weld scallops, and hands-free captive joinery, and hand your welder an animated tablet <strong>Shop Fit-Up View</strong> plus printable <strong>Build Sheet PDF</strong>.
+        </p>
+
+        <div class="docs-meta-bar">
+          <span class="docs-meta-pill amber"><strong>ROTARY 3.9</strong> • 6 Steps • Pro Shop (Warnings Free)</span>
+          
+          <span class="docs-meta-pill cyan"><strong>Tier:</strong> Warnings Free on All Tiers &bull; Auto Synthesis Cuts in Pro Shop</span>
+          
+          <span class="docs-meta-pill"><strong>Outputs:</strong> ASTM A385 Vents &bull; AISC Snipes/Scallops &bull; Captive Caps &bull; Fit-Up Tablet &amp; PDF</span>
+          
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         TWO-COLUMN DOCUMENTATION SHELL
+         ====================================================================== -->
+    <section class="container docs-shell">
+
+      <!-- Left Sticky Sidebar -->
+      <aside class="docs-sidebar" aria-label="Tutorial Navigation">
+        <div class="docs-sidebar-group">
+          <div class="docs-sidebar-heading">Tutorials &amp; Guides</div>
+          <ul class="docs-nav-list">
+            <li>
+              <a href="./">
+                <span class="docs-nav-num">HUB</span>
+                <span>Documentation Overview</span>
+              </a>
+            </li>
+          </ul>
+          
+          <div class="docs-sidebar-heading" style="margin-top: 0.9rem; font-size: 0.68rem; opacity: 0.78;">1. Machine Setup & G-Code</div>
+          <ul class="docs-nav-list">
+            
+            <li>
+              <a href="machine-configuration.html">
+                <span class="docs-nav-num">1.1</span>
+                <span>Machine Configuration</span>
+              </a>
+            </li>
+            
+            <li>
+              <a href="cut-charts-and-features.html">
+                <span class="docs-nav-num">1.2</span>
+                <span>Cut Charts & Feature Toggles</span>
+              </a>
+            </li>
+            
+            <li>
+              <a href="rotary-and-sheet-feedrates.html">
+                <span class="docs-nav-num">1.3</span>
+                <span>G94, G93 & G20/G21 Feeds</span>
+              </a>
+            </li>
+            
+            <li>
+              <a href="simcnc-motion-sync.html">
+                <span class="docs-nav-num">1.4</span>
+                <span>SimCNC Motion-Sync & 3D Ramp</span>
+              </a>
+            </li>
+            
+            <li>
+              <a href="custom-post-processors.html">
+                <span class="docs-nav-num">1.5</span>
+                <span>Custom Post-Processors (Lua)</span>
+              </a>
+            </li>
+            
+          </ul>
+          
+          <div class="docs-sidebar-heading" style="margin-top: 0.9rem; font-size: 0.68rem; opacity: 0.78;">2. Flat Sheet Cutting</div>
+          <ul class="docs-nav-list">
+            
+            <li>
+              <a href="dxf-svg-flat-sheet.html">
+                <span class="docs-nav-num">2.1</span>
+                <span>DXF/SVG & Imperial Units</span>
+              </a>
+            </li>
+            
+            <li>
+              <a href="flat-plate-pro-cutting.html">
+                <span class="docs-nav-num">2.2</span>
+                <span>Flat Pro Primitives</span>
+              </a>
+            </li>
+            
+            <li>
+              <a href="sheet-indexing-and-g68-alignment.html">
+                <span class="docs-nav-num">2.3</span>
+                <span>Sheet Indexing & G68 Align</span>
+              </a>
+            </li>
+            
+            <li>
+              <a href="interactive-canvas-controls.html">
+                <span class="docs-nav-num">2.4</span>
+                <span>Interactive Canvas Controls</span>
+              </a>
+            </li>
+            
+            <li>
+              <a href="sheet-metal-unfolding.html">
+                <span class="docs-nav-num">2.5</span>
+                <span>Sheet Metal Unfolding (Pro)</span>
+              </a>
+            </li>
+            
+            <li>
+              <a href="photo-remnant-nesting.html">
+                <span class="docs-nav-num">2.6</span>
+                <span>Photo-to-Remnant Nesting (Pro)</span>
+              </a>
+            </li>
+            
+          </ul>
+          
+          <div class="docs-sidebar-heading" style="margin-top: 0.9rem; font-size: 0.68rem; opacity: 0.78;">3. Rotary & 3D Tube Cutting</div>
+          <ul class="docs-nav-list">
+            
+            <li>
+              <a href="cut-path-configuration.html">
+                <span class="docs-nav-num">3.1</span>
+                <span>UI & Cut Path Config</span>
+              </a>
+            </li>
+            
+            <li>
+              <a href="ai-autodetection.html">
+                <span class="docs-nav-num">3.2</span>
+                <span>Fusion 360 & AI Autodetect</span>
+              </a>
+            </li>
+            
+            <li>
+              <a href="no-cad-wizard-and-tube-frames.html">
+                <span class="docs-nav-num">3.3</span>
+                <span>No-CAD & 3D Tube Frames</span>
+              </a>
+            </li>
+            
+            <li>
+              <a href="nesting.html">
+                <span class="docs-nav-num">3.4</span>
+                <span>Multi-Part Stick Nesting</span>
+              </a>
+            </li>
+            
+            <li>
+              <a href="bending.html">
+                <span class="docs-nav-num">3.5</span>
+                <span>Bending HSS & HSS-O</span>
+              </a>
+            </li>
+            
+            <li>
+              <a href="tube-wrap-and-open-profiles.html">
+                <span class="docs-nav-num">3.6</span>
+                <span>Tube Wrap & Open Beams</span>
+              </a>
+            </li>
+            
+            <li>
+              <a href="tutorial-smart-cam.html">
+                <span class="docs-nav-num">3.7</span>
+                <span>Fabrication-Aware Smart CAM</span>
+              </a>
+            </li>
+            
+            <li>
+              <a href="tab-and-slot-joinery.html">
+                <span class="docs-nav-num">3.8</span>
+                <span>Auto Tab & Slot Joinery</span>
+              </a>
+            </li>
+            
+            <li>
+              <a href="weldment-fabrication-synthesis.html" class="active">
+                <span class="docs-nav-num">3.9</span>
+                <span>Weldment Fab Synthesis & Fit-Up</span>
+              </a>
+            </li>
+            
+          </ul>
+          
+          <div class="docs-sidebar-heading" style="margin-top: 0.9rem; font-size: 0.68rem; opacity: 0.78;">4. Shop Management & Automation</div>
+          <ul class="docs-nav-list">
+            
+            <li>
+              <a href="shop-suite-quoting-and-batch.html">
+                <span class="docs-nav-num">4.1</span>
+                <span>Shop Suite: Quote & Batch</span>
+              </a>
+            </li>
+            
+            <li>
+              <a href="recent-search-and-metadata.html">
+                <span class="docs-nav-num">4.2</span>
+                <span>Recent Search & Metadata</span>
+              </a>
+            </li>
+            
+            <li>
+              <a href="mcp-offline-workflows.html">
+                <span class="docs-nav-num">4.3</span>
+                <span>Offline MCP & AI Automation</span>
+              </a>
+            </li>
+            
+            <li>
+              <a href="changelog.html">
+                <span class="docs-nav-num">4.4</span>
+                <span>Build Info & Changelog</span>
+              </a>
+            </li>
+            
+          </ul>
+          
+        </div>
+
+        <div class="docs-sidebar-group">
+          <div class="docs-sidebar-heading">On This Page</div>
+          <ul class="docs-toc-list">
+            
+            <li><a href="#step-1"><span class="docs-toc-step">01</span> Finish Mode &amp; ASTM A385 Vents</a></li>
+            
+            <li><a href="#step-2"><span class="docs-toc-step">02</span> Complete Color-Coding Guide</a></li>
+            
+            <li><a href="#step-3"><span class="docs-toc-step">03</span> View All, Snipes, Scallops &amp; Caps</a></li>
+            
+            <li><a href="#step-4"><span class="docs-toc-step">04</span> Pro Shop Smart CAM Defaults</a></li>
+            
+            <li><a href="#step-5"><span class="docs-toc-step">05</span> Shop Fit-Up Tablet View</a></li>
+            
+            <li><a href="#step-6"><span class="docs-toc-step">06</span> Printable Build Sheet PDF</a></li>
+            
+          </ul>
+        </div>
+      </aside>
+
+      <!-- Main Tutorial Column -->
+      <div class="docs-main">
+
+        <!-- Intro Card -->
+        <div class="doc-intro-card">
+          <h2>Turn 3D Weldments into Safe, Self-Locating Parts &amp; a Step-by-Step Build Sheet</h2>
+          <p>
+            Cutting accurate tubes is only half the job. Sealed hollow tubes can explode in a hot-dip galvanizing kettle, square gussets rock on rolled steel mill fillets, loose end-caps drop inside tubing while you tack, and welding parts in the wrong order traps crossbars or twists frames out of square.
+          </p>
+          <p style="margin-top: 0.75rem;">
+            <strong>Fab Synthesis</strong> scans your entire multi-part <code class="mono">.step</code> weldment before you cut steel. It flags ASTM A385 galvanizing hazards, adds zero-extra-pierce vent notches, AISC snipes, weld-access scallops, and hands-free captive joinery, and builds a tablet <strong>Shop Fit-Up View</strong> plus a printable <strong>Build Sheet PDF</strong> for the weld bench.
+          </p>
+          <div class="doc-intro-grid">
+            <div class="doc-intro-stat">
+              <span class="label">Galvanizing Safety</span>
+              <span class="value">ASTM A385 Vents &amp; 0-Pierce V-Notches</span>
+            </div>
+            <div class="doc-intro-stat">
+              <span class="label">Weld-Ready Reliefs</span>
+              <span class="value">AISC Snipes, Scallops &amp; Captive Caps</span>
+            </div>
+            <div class="doc-intro-stat">
+              <span class="label">Weld Bench Handoff</span>
+              <span class="value">Tablet Fit-Up View &amp; Build Sheet PDF</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================================================================
+             STEP 1
+             ================================================================== -->
+        <article class="doc-step-card" id="step-1">
+          <div class="doc-step-header">
+            <span class="doc-step-badge">Step 01</span>
+            <h2 class="doc-step-title">Assembly Finish Mode &amp; ASTM A385 Vent/Drain (Selected-Part Scoping)</h2>
+          </div>
+
+          <div class="doc-step-body">
+            <div class="doc-callout danger">
+              <div class="doc-callout-title">Why Should You Care? Trapped Liquid Explodes in the Kettle</div>
+              <p>
+                Sealed hollow tubes trap pickling acid and rinse water. When a weldment dips into an <strong>840 &deg;F (450 &deg;C)</strong> hot-dip galvanizing kettle, trapped liquid flashes to <strong>1,600x</strong> steam volume and can blow a welded joint apart. Even in a powder-coat oven, trapped air expands and blisters your finish. Corner V-notches vent and drain chambers with <strong>zero extra plasma pierces</strong>, while internal and external holes clear closed multi-tube pockets.
+              </p>
+            </div>
+
+            <p>
+              Load your multi-part <code class="mono">.step</code> weldment and open <strong>FAB SYNTHESIS</strong> under <strong>1. Part &amp; Cut Paths</strong>. Pick your job's finish under <strong>Assembly Finish Mode</strong>:
+            </p>
+            <ul class="doc-bullet-list">
+              <li><strong>Choose Your Finish Mode:</strong> Click <span class="ui-chip">Bare / Paint</span>, <span class="ui-chip">Powder Coat</span>, or <span class="ui-chip">Hot-Dip Galvanized</span>. Switching to <strong>Hot-Dip Galvanized</strong> immediately checks every enclosed chamber against ASTM A385 vent area (<code class="mono">40%</code> of internal bore) plus high-point air traps and low-point molten zinc pools.</li>
+              <li><strong>Selected-Part Scoping (<code class="mono">THIS PART</code>):</strong> Single Part &amp; Cut Paths filters both the crimson hazard cards and the 3D viewport markers strictly to your active tube (<code class="mono">THIS PART P2 &middot; 3 on this part &middot; 51 across assembly</code>). You only see markers for the tube in front of you instead of a floating cloud from 36 other parts.</li>
+              <li><strong>Pick Vent / Drain Strategy &amp; Dip Axis:</strong> Leave on <code class="mono">Corner V-Notch (0 extra pierces)</code> to splice drain notches straight into tube end cuts, or choose flow-through holes for sealed interior junctions. Set <strong>Dip Axis Preset</strong> (such as <code class="mono">+Z Vertical</code>) to match how your galvanizer hangs the frame, and check <strong>Add 10 mm external check hole</strong> if your coater requires an inspection hole.</li>
+              <li><strong>Preview or Apply:</strong> Keep <span class="ui-chip cyan">3D Markers: On</span> to verify locations in 3D, click <span class="ui-chip">Preview / Analyze</span> to inspect cuts before modifying paths, then click <span class="ui-chip emerald">Apply Synthesis</span> to write the relief cuts into your toolpaths.</li>
+            </ul>
+          </div>
+
+          <figure class="doc-figure">
+            <div class="doc-figure-bar">
+              <span class="doc-figure-caption"><span class="dot"></span> Step 1: Part-scoped Fab Synthesis panel on P2 in Hot-Dip Galvanized mode showing 3 ASTM A385 hazards on this part and 51 across the assembly</span>
+              <span class="doc-figure-zoom">🔍 Click image to enlarge</span>
+            </div>
+            <div class="doc-figure-img-wrap">
+              <picture>
+                <source srcset="assets/fab-synthesis-1-part-scoped.webp" type="image/webp" />
+                <img src="assets/fab-synthesis-1-part-scoped.png" alt="Step 1: Fab Synthesis panel scoped to part P2 in Hot-Dip Galvanized mode with Corner V-Notch zero extra pierces and 3 crimson ASTM A385 hazard cards" width="1440" height="900" loading="lazy" />
+              </picture>
+            </div>
+          </figure>
+        </article>
+
+        <!-- ==================================================================
+             STEP 2
+             ================================================================== -->
+        <article class="doc-step-card" id="step-2">
+          <div class="doc-step-header">
+            <span class="doc-step-badge">Step 02</span>
+            <h2 class="doc-step-title">Complete Color-Coding Guide (3D Viewport + Shop Fit-Up)</h2>
+          </div>
+
+          <div class="doc-step-body">
+            <div class="doc-callout info">
+              <div class="doc-callout-title">Why Should You Care? Read Every Cut &amp; Fit-Up Hazard at a Glance</div>
+              <p>
+                Standing beside a loud plasma table or a welding jig, you should never have to guess what a glowing dot or colored tube means. RotaryCAM locks one consistent color code across the 3D Cut Paths viewport, the Full-Assembly modal, and the Shop Fit-Up tablet screen so you spot a galvanizing hazard, relief cut, or assembly deadlock in half a second.
+              </p>
+            </div>
+
+            <p>
+              <strong>1. 3D Cut Paths Viewport &amp; Fab Synthesis Overview Markers:</strong>
+            </p>
+            <div style="overflow-x: auto; margin: 0.25rem 0 0.75rem;">
+              <table class="doc-table">
+                <thead>
+                  <tr>
+                    <th>Color</th>
+                    <th>Meaning</th>
+                    <th>What It Tells You on the Shop Floor</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td style="white-space: nowrap;"><span style="display:inline-block;width:11px;height:11px;border-radius:50%;background:#ef4444;box-shadow:0 0 8px rgba(239,68,68,0.65);vertical-align:middle;margin-right:8px;"></span><strong>Crimson</strong> <code class="mono">#ef4444</code></td>
+                    <td><strong>Galvanizing Explosion Hazard</strong></td>
+                    <td>Unvented sealed cavity per ASTM A385. Add vent/drain notches or holes before dipping.</td>
+                  </tr>
+                  <tr>
+                    <td style="white-space: nowrap;"><span style="display:inline-block;width:11px;height:11px;border-radius:50%;background:#06b6d4;box-shadow:0 0 8px rgba(6,182,212,0.65);vertical-align:middle;margin-right:8px;"></span><strong>Cyan</strong> <code class="mono">#06b6d4</code></td>
+                    <td><strong>Vent &amp; Drain Relief Cut</strong></td>
+                    <td>Corner V-notch (0 extra pierces) or flow-through hole venting trapped air, acid, and zinc.</td>
+                  </tr>
+                  <tr>
+                    <td style="white-space: nowrap;"><span style="display:inline-block;width:11px;height:11px;border-radius:50%;background:#f59e0b;box-shadow:0 0 8px rgba(245,158,11,0.65);vertical-align:middle;margin-right:8px;"></span><strong>Amber</strong> <code class="mono">#f59e0b</code></td>
+                    <td><strong>Mill-Fillet Snipe / Weld-Access Scallop</strong></td>
+                    <td>AISC corner clip clearing rolled steel inside fillets or 3-way weld intersections.</td>
+                  </tr>
+                  <tr>
+                    <td style="white-space: nowrap;"><span style="display:inline-block;width:11px;height:11px;border-radius:50%;background:#10b981;box-shadow:0 0 8px rgba(16,185,129,0.65);vertical-align:middle;margin-right:8px;"></span><strong>Emerald</strong> <code class="mono">#10b981</code></td>
+                    <td><strong>Captive End-Cap / Bayonet Hook</strong></td>
+                    <td>Self-locating shoulder ear, recessed step-tab, or gravity-lock bayonet for hands-free tacking.</td>
+                  </tr>
+                  <tr>
+                    <td style="white-space: nowrap;"><span style="display:inline-block;width:11px;height:11px;border-radius:50%;background:#f97316;box-shadow:0 0 8px rgba(249,115,22,0.65);vertical-align:middle;margin-right:8px;"></span><strong>Orange-Red</strong> <code class="mono">#f97316</code></td>
+                    <td><strong>Assembly Deadlock Warning</strong></td>
+                    <td>A part is physically trapped by surrounding steel and cannot slide into place during fit-up.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <p>
+              <strong>2. Shop Fit-Up Tablet Viewport Colors:</strong>
+            </p>
+            <div style="overflow-x: auto; margin: 0.25rem 0 0.25rem;">
+              <table class="doc-table">
+                <thead>
+                  <tr>
+                    <th>Color</th>
+                    <th>Role in Current Build Step</th>
+                    <th>What the Welder Does</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td style="white-space: nowrap;"><span style="display:inline-block;width:11px;height:11px;border-radius:50%;background:#64748b;vertical-align:middle;margin-right:8px;"></span><strong>Steel Gray</strong> <code class="mono">#64748b</code></td>
+                    <td><strong>Installed Part</strong></td>
+                    <td>Already clamped or tacked in an earlier step. Leave fixed on the table.</td>
+                  </tr>
+                  <tr>
+                    <td style="white-space: nowrap;"><span style="display:inline-block;width:11px;height:11px;border-radius:50%;background:#3b82f6;box-shadow:0 0 8px rgba(59,130,246,0.6);vertical-align:middle;margin-right:8px;"></span><strong>Slate Blue</strong> <code class="mono">#3b82f6</code></td>
+                    <td><strong>Mated Receiver Part</strong></td>
+                    <td>The existing part on the bench that your incoming piece mates against right now.</td>
+                  </tr>
+                  <tr>
+                    <td style="white-space: nowrap;"><span style="display:inline-block;width:11px;height:11px;border-radius:50%;background:#10b981;box-shadow:0 0 8px rgba(16,185,129,0.65);vertical-align:middle;margin-right:8px;"></span><strong>Emerald</strong> <code class="mono">#10b981</code></td>
+                    <td><strong>Active Incoming Part</strong></td>
+                    <td>Grab this cut part from the stack and fit it into the Slate Blue receiver.</td>
+                  </tr>
+                  <tr>
+                    <td style="white-space: nowrap;"><span style="display:inline-block;width:11px;height:11px;border-radius:50%;background:#06b6d4;box-shadow:0 0 8px rgba(6,182,212,0.65);vertical-align:middle;margin-right:8px;"></span><strong>Cyan Arrow</strong> <code class="mono">#06b6d4</code></td>
+                    <td><strong>Insertion / Drop Vector</strong></td>
+                    <td>Shows the exact slide direction or 2-phase bayonet drop path into the joint.</td>
+                  </tr>
+                  <tr>
+                    <td style="white-space: nowrap;"><span style="display:inline-block;width:11px;height:11px;border-radius:50%;background:#f97316;box-shadow:0 0 8px rgba(249,115,22,0.65);vertical-align:middle;margin-right:8px;"></span><strong>Orange-Red</strong> <code class="mono">#f97316</code></td>
+                    <td><strong>Deadlock Alert</strong></td>
+                    <td>Flags a blocked insertion so you fix part order or joint clearance before burning steel.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </article>
+
+        <!-- ==================================================================
+             STEP 3
+             ================================================================== -->
+        <article class="doc-step-card" id="step-3">
+          <div class="doc-step-header">
+            <span class="doc-step-badge">Step 03</span>
+            <h2 class="doc-step-title">Full-Assembly Overview ("View All"), Snipes/Scallops &amp; Captive Joinery</h2>
+          </div>
+
+          <div class="doc-step-body">
+            <div class="doc-callout">
+              <div class="doc-callout-title">Why Should You Care? Stop Grinding Corners &amp; Chasing Dropped End-Caps</div>
+              <p>
+                Rolled structural steel has a curved inside fillet radius; a square-cornered gusset rocks on that fillet instead of sitting flat against the web. At 3-way weld intersections, stacking three beads onto one point creates locked-in stress and toe cracks unless you cut a weld-access scallop. Meanwhile, loose end-caps fall inside hollow tubes while you reach for your TIG torch, and heavy crossbars fight your clamps until you add captive ears or gravity-lock bayonet hooks.
+              </p>
+            </div>
+
+            <p>
+              Click <span class="ui-chip cyan">View all (51)</span> at the top of the Fab Synthesis panel to open the <strong>Full-Assembly Fab Synthesis Overview</strong> across every part in the weldment.
+            </p>
+            <ul class="doc-bullet-list">
+              <li><strong>Audit Every Part at Once:</strong> Top summary cards show total <code class="mono">PARTS (37)</code>, <code class="mono">HAZARDS (47)</code>, <code class="mono">VENT / DRAIN</code>, <code class="mono">SNIPES / SCALLOPS (4)</code>, <code class="mono">CAPTIVE JOINTS</code>, and <code class="mono">DEADLOCKS (0)</code>.</li>
+              <li><strong>Click Any Row to Jump Straight In:</strong> Every row lists the part name, its exact fit-up <code class="mono">BUILD STEP</code>, and per-part counts. Click any row (such as <code class="mono">P4 ACTIVE &middot; Step #18</code>) to jump straight back to that part in <strong>1. Part &amp; Cut Paths</strong>.</li>
+              <li><strong>AISC Snipes &amp; Weld-Access Scallops:</strong> Expand <strong>Snipes &amp; Weld Scallops (AISC)</strong> to clip gusset corners clear of mill fillets and relieve 3-way weld junctions automatically.</li>
+              <li><strong>Hands-Free Captive End-Caps &amp; Bayonets:</strong> Expand <strong>Captive End-Caps &amp; Bayonets</strong> to add shoulder ears, recessed step-tabs, or gravity-lock bayonet hooks so end-caps never drop inside tubing and crossbars hang hands-free while you tack.</li>
+              <li><strong>One-Click Handoff Buttons:</strong> Launch <span class="ui-chip emerald">Open Shop Fit-Up Tablet View</span> or <span class="ui-chip">Download Build Sheet PDF</span> directly from the modal footer.</li>
+            </ul>
+
+            <div class="doc-callout danger" style="margin-top: 0.75rem;">
+              <div class="doc-callout-title">4-Axis vs. 5-Axis Machine Note: I-Beam Web Scallops</div>
+              <p>
+                Flat plate snipes cut on any 3-axis table, and tube, channel, or angle scallops cut cleanly on a 4-axis rotary. <strong>I-beam web scallops are different:</strong> a vertical 4-axis torch barrel hits the projecting I-beam flanges before it can reach the web corner. RotaryCAM keeps <strong>"Allow 5-axis I-beam web scallops"</strong> unchecked by default and warns you unless your machine has a 5-axis bevel head.
+              </p>
+            </div>
+          </div>
+
+          <figure class="doc-figure">
+            <div class="doc-figure-bar">
+              <span class="doc-figure-caption"><span class="dot"></span> Step 3: Full-Assembly Fab Synthesis Overview modal showing all 37 parts, build steps, color legend, and per-part hazard and scallop counts</span>
+              <span class="doc-figure-zoom">🔍 Click image to enlarge</span>
+            </div>
+            <div class="doc-figure-img-wrap">
+              <picture>
+                <source srcset="assets/fab-synthesis-2-view-all-modal.webp" type="image/webp" />
+                <img src="assets/fab-synthesis-2-view-all-modal.png" alt="Step 3: Full-Assembly Fab Synthesis Overview modal displaying 37 parts, 47 hazards, 4 snipes and scallops, color legend, and clickable per-part breakdown table" width="1440" height="900" loading="lazy" />
+              </picture>
+            </div>
+          </figure>
+        </article>
+
+        <!-- ==================================================================
+             STEP 4
+             ================================================================== -->
+        <article class="doc-step-card" id="step-4">
+          <div class="doc-step-header">
+            <span class="doc-step-badge">Step 04</span>
+            <h2 class="doc-step-title">Pro Shop Defaults (Zero-Click Auto Fab Synthesis)</h2>
+          </div>
+
+          <div class="doc-step-body">
+            <div class="doc-callout info">
+              <div class="doc-callout-title">Why Should You Care? Never Miss a Galvanizing Check on a Rush Job</div>
+              <p>
+                Configuring finish modes, vents, snipes, and captive caps by hand on every 37-part weldment burns bench time and makes it easy to miss one sealed cross-tube on a Friday rush order. Set your shop defaults once so every new assembly checks and synthesizes itself on upload.
+              </p>
+            </div>
+
+            <p>
+              Open <span class="ui-chip">Preferences</span> in the top bar, switch to <strong>Cut Process &amp; Ordering</strong>, and scroll to <strong>SMART CAM DEFAULTS (PRO SHOP)</strong>:
+            </p>
+            <ul class="doc-bullet-list">
+              <li><strong>Enable Auto Fab Synthesis:</strong> Check <strong>Auto Fab Synthesis (Smart CAM Auto)</strong> so RotaryCAM automatically applies Vent &amp; Drain cuts, Snipes &amp; Scallops, Captive Joinery, and Assembly Fit-Up checks whenever Smart CAM runs in <code class="mono">Auto</code> mode.</li>
+              <li><strong>Set Your Shop's Default Finish Mode:</strong> Pick your most common coating under <strong>Default Assembly Finish Mode</strong> (such as <code class="mono">Hot-Dip Galvanized</code> for trailer and structural shops) and click <span class="ui-chip emerald">Save Preferences</span>.</li>
+            </ul>
+
+            <div class="doc-callout tip">
+              <div class="doc-callout-title">✓ Safety Warnings Are Free on Every Tier</div>
+              <p>
+                Automatic Fab Synthesis cuts and zero-click Smart CAM Auto are <strong>Pro Shop Only</strong>. Sealed-cavity galvanizing explosion warnings and deadlock alerts stay enabled on every tier so no shop ever sends a sealed tube to a kettle blind.
+              </p>
+            </div>
+          </div>
+
+          <figure class="doc-figure">
+            <div class="doc-figure-bar">
+              <span class="doc-figure-caption"><span class="dot"></span> Step 4: Default CAM &amp; Pack Preferences showing Auto Fab Synthesis (Smart CAM Auto) and Default Assembly Finish Mode set to Hot-Dip Galvanized</span>
+              <span class="doc-figure-zoom">🔍 Click image to enlarge</span>
+            </div>
+            <div class="doc-figure-img-wrap">
+              <picture>
+                <source srcset="assets/fab-synthesis-3-pro-preferences.webp" type="image/webp" />
+                <img src="assets/fab-synthesis-3-pro-preferences.png" alt="Step 4: Default CAM and Pack Preferences modal under Cut Process and Ordering with Auto Fab Synthesis enabled and Default Assembly Finish Mode set to Hot-Dip Galvanized" width="1440" height="900" loading="lazy" />
+              </picture>
+            </div>
+          </figure>
+        </article>
+
+        <!-- ==================================================================
+             STEP 5
+             ================================================================== -->
+        <article class="doc-step-card" id="step-5">
+          <div class="doc-step-header">
+            <span class="doc-step-badge">Step 05</span>
+            <h2 class="doc-step-title">Interactive Shop Fit-Up Tablet View ("IKEA for Welders")</h2>
+          </div>
+
+          <div class="doc-step-body">
+            <div class="doc-callout">
+              <div class="doc-callout-title">Why Should You Care? Avoid Trapped Parts &amp; Corkscrew Weld Distortion</div>
+              <p>
+                Even dead-accurate CNC plasma parts lock themselves into a physical deadlock if you weld two uprights before dropping the crossbar between them. Worse, running all your tacks down one side of a ladder frame pulls the whole weldment into a banana or corkscrew before you finish the first pass.
+              </p>
+            </div>
+
+            <p>
+              Open <strong>Shop Fit-Up View</strong> on a shop tablet right next to the welding table. Every button is sized for welding gloves and works completely offline:
+            </p>
+            <ul class="doc-bullet-list">
+              <li><strong>Base-to-Last Build Sequence (<code class="mono">37 / 37</code> Steps):</strong> Walks your welder from <code class="mono">Step 1: P3 (Clamp Fixed)</code> through every receiver and crossbar with zero trapped parts.</li>
+              <li><strong>Animated 3D Step Motion:</strong> Watch the Emerald incoming part slide or drop along the Cyan trajectory arrow into its Slate Blue receiver (<code class="mono">Step 2: P23 &middot; Slide Forward (+Y)</code>). Tap <span class="ui-chip">Prev Step</span>, <span class="ui-chip">Pause</span>, <span class="ui-chip">Replay</span>, or <span class="ui-chip cyan">Next Step</span> anytime.</li>
+              <li><strong>Scribe &amp; Clocking Lookup:</strong> Filter etched witness marks (<code class="mono">P30-A -&gt; P23-TOP</code>) so every coped tube clocks to the right face without pulling a tape measure.</li>
+              <li><strong>Balanced Tack Checklist:</strong> Alternates opposite sides of the frame (<code class="mono">+Y Left</code> then <code class="mono">-Y Right</code>) to cancel weld shrinkage. Check off tacks as you go (<code class="mono">1 / 69 tacks complete</code>); progress stays saved in the browser even if the tablet sleeps.</li>
+              <li><strong>Live MIG / TIG Weld Filler Summary:</strong> Toggle between <span class="ui-chip emerald">MIG (92% eff.)</span> and <span class="ui-chip">TIG (98% eff.)</span> in the top bar to see total linear weld (<code class="mono">17.37 m</code>), deposited weld metal (<code class="mono">0.804 kg</code>), and exact spool or rod weight needed (<code class="mono">0.873 kg</code> for MIG) before striking an arc.</li>
+            </ul>
+          </div>
+
+          <figure class="doc-figure">
+            <div class="doc-figure-bar">
+              <span class="doc-figure-caption"><span class="dot"></span> Step 5: Shop Fit-Up Tablet View on headache-rack.step showing Step 2/37 3D slide motion, Build Sequence Steps, Scribe Lookup, Balanced Tack Checklist, and MIG Weld Filler Summary</span>
+              <span class="doc-figure-zoom">🔍 Click image to enlarge</span>
+            </div>
+            <div class="doc-figure-img-wrap">
+              <picture>
+                <source srcset="assets/fab-synthesis-4-fitup-tablet.webp" type="image/webp" />
+                <img src="assets/fab-synthesis-4-fitup-tablet.png" alt="Step 5: Interactive Shop Fit-Up Tablet View for headache-rack.step showing 3D assembly step motion, 37 build steps, scribe witness-mark lookup, balanced tack checklist, and MIG 92 percent weld filler summary" width="1440" height="900" loading="lazy" />
+              </picture>
+            </div>
+          </figure>
+        </article>
+
+        <!-- ==================================================================
+             STEP 6
+             ================================================================== -->
+        <article class="doc-step-card" id="step-6">
+          <div class="doc-step-header">
+            <span class="doc-step-badge">Step 06</span>
+            <h2 class="doc-step-title">Printable Shop Fit-Up &amp; Welding Build Sheet PDF</h2>
+          </div>
+
+          <div class="doc-step-body">
+            <div class="doc-callout tip">
+              <div class="doc-callout-title">Why Should You Care? A Grease-Proof Offline Paper Traveler on the Weld Bench</div>
+              <p>
+                Grinding sparks and weld spatter chew up tablet screens fast, and most weld bays still clip a paper traveler to the steel cart. One click turns your entire fit-up sequence, filler estimate, witness-mark lookup, and balanced tack sheet into a clean multi-page PDF ready for any shop printer.
+              </p>
+            </div>
+
+            <p>
+              Click <span class="ui-chip cyan">Print / Download Build Sheet PDF</span> in the Shop Fit-Up Tablet View (or <span class="ui-chip">Download Build Sheet PDF</span> in the Full-Assembly Overview modal) to export the complete build packet:
+            </p>
+            <ul class="doc-bullet-list">
+              <li><strong>Job Header &amp; Status Strip:</strong> Displays finish mode (<code class="mono">Hot-Dip Galvanized</code>), weld process (<code class="mono">MIG</code>), part and step counts (<code class="mono">37 parts / 37 steps</code>), joint count (<code class="mono">69</code>), and fit-up status (<code class="mono">FEASIBLE</code>).</li>
+              <li><strong>Weld Metal &amp; Filler Consumable Estimate:</strong> Prints total weld length (<code class="mono">17.37 m / 56.98 ft</code>), deposited weld mass (<code class="mono">0.80 kg / 1.77 lb</code>), and required wire or rod weight (<code class="mono">0.87 kg / 1.93 lb</code>) so your welder grabs enough filler up front.</li>
+              <li><strong>Witness-Mark Scribe Table, Build Steps &amp; Tack Sheet:</strong> Lists every etched scribe pair (<code class="mono">P30-A -&gt; P23-TOP</code>), step-by-step insertion instructions, and alternating tack checkboxes across all pages.</li>
+            </ul>
+          </div>
+
+          <figure class="doc-figure">
+            <div class="doc-figure-bar">
+              <span class="doc-figure-caption"><span class="dot"></span> Step 6: Page 1 of the printed Shop Fit-Up &amp; Welding Build Sheet PDF for headache-rack.step</span>
+              <span class="doc-figure-zoom">🔍 Click image to enlarge</span>
+            </div>
+            <div class="doc-figure-img-wrap">
+              <picture>
+                <source srcset="assets/fab-synthesis-5-build-sheet-pdf.webp" type="image/webp" />
+                <img src="assets/fab-synthesis-5-build-sheet-pdf.png" alt="Step 6: Page 1 of the Shop Fit-Up and Welding Build Sheet PDF showing Hot-Dip Galvanized finish mode, MIG weld filler estimate, and witness-mark scribe clocking lookup table" width="1275" height="1650" loading="lazy" />
+              </picture>
+            </div>
+          </figure>
+
+          <div class="doc-pdf-card" style="margin-top: 1.25rem;">
+            <div class="doc-pdf-card-header">
+              <div class="doc-pdf-card-meta">
+                <span class="doc-pdf-card-title">
+                  <span class="doc-pdf-dot" aria-hidden="true"></span>
+                  Sample Shop Fit-Up &amp; Welding Build Sheet PDF (14 Pages)
+                </span>
+                <span class="doc-pdf-card-hint">Inspect the real headache-rack.step packet or download for your shop</span>
+              </div>
+              <div class="doc-pdf-card-actions">
+                <a href="assets/fab-synthesis-sample-fitup-packet.pdf" target="_blank" rel="noopener" class="doc-pdf-action">Open in new tab &#8599;</a>
+                <a href="assets/fab-synthesis-sample-fitup-packet.pdf" download class="doc-pdf-action primary">Download Sample Build Sheet PDF &darr;</a>
+              </div>
+            </div>
+            <object data="assets/fab-synthesis-sample-fitup-packet.pdf#toolbar=1&amp;navpanes=0&amp;view=FitH" type="application/pdf" class="doc-pdf-viewer" aria-label="Interactive preview of Sample Shop Fit-Up and Welding Build Sheet PDF">
+              <div class="doc-pdf-fallback">
+                <p class="doc-pdf-fallback-note">Inline PDF preview is unavailable in this browser. View the preview image above or download the full 14-page packet below.</p>
+                <div class="doc-pdf-fallback-cta">
+                  <a href="assets/fab-synthesis-sample-fitup-packet.pdf" target="_blank" rel="noopener" class="doc-pdf-action">Open in new tab &#8599;</a>
+                  <a href="assets/fab-synthesis-sample-fitup-packet.pdf" download class="doc-pdf-action primary">Download Sample Build Sheet PDF &darr;</a>
+                </div>
+              </div>
+            </object>
+          </div>
+        </article>
+
+
+        <!-- Contextual Tutorial CTA -->
+        <div class="compare-cta-box" id="tutorial-download-cta">
+          <div class="compare-cta-copy">
+            <h2>Test This Workflow on Your Own Parts</h2>
+            <p>
+              Try RotaryCAM free for 30 days on macOS, Windows, or Linux. Export zero-bevel 4-axis XYZA or flat-plate G-code for 21 built-in machines 100% offline ($199 Maker / $399 Pro Shop).
+            </p>
+          </div>
+          <div class="compare-cta-actions">
+            <a href="../#download" class="compare-btn-primary">Download 30-Day Free Trial &rarr;</a>
+            <a href="../assets/rotarycam-sample-gcode.zip" download class="compare-btn-secondary">Download Verified Sample G-Code (.nc / .ngc / .tap)</a>
+          </div>
+        </div>
+
+        <!-- Pagination -->
+        <nav class="docs-pagination" aria-label="Tutorial Pagination">
+          
+          <a href="tab-and-slot-joinery.html" class="docs-page-link prev">
+            <span class="docs-page-dir">← Previous Guide (ROTARY 3.8)</span>
+            <span class="docs-page-title">3.8 Auto Tab & Slot Weldment Joinery (Pro Shop)</span>
+            <span class="docs-page-desc">Self-fixturing tabs, corner-relieved slots, Auto Poka-Yoke offsets, and zero-click Smart CAM Auto</span>
+          </a>
+          
+          
+          <a href="shop-suite-quoting-and-batch.html" class="docs-page-link next">
+            <span class="docs-page-dir">Next Guide (SHOP 4.1) →</span>
+            <span class="docs-page-title">4.1 Shop Suite: Quoting, CSV BOM, Batch .zip & Shop Traveler</span>
+            <span class="docs-page-desc">Build customer PDF quotes, reconcile CSV BOMs, batch-export .zip packets, and print Shop Travelers</span>
+          </a>
+          
+        </nav>
+
+      </div>
+    </section>
+
+  </main>
+
+
+  <!-- Lightbox Modal -->
+  <div class="docs-lightbox" id="docsLightbox" role="dialog" aria-modal="true" aria-label="Screenshot Preview">
+    <img class="docs-lightbox-img" id="docsLightboxImg" src="" alt="" />
+    <div class="docs-lightbox-bar">
+      <span id="docsLightboxCaption"></span>
+      <button class="docs-lightbox-close" id="docsLightboxClose" type="button">ESC / Click to Close</button>
+    </div>
+  </div>
+
+
+  <!-- ========================================================================
+       FOOTER (Generated by scripts/build_docs.py)
+       ======================================================================== -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a href="../" class="brand">
+          <span class="brand-icon">R</span>
+          <span class="brand-name">RotaryCAM</span>
+          <span class="brand-badge">XYZA</span>
+        </a>
+        <p class="footer-tagline">
+          4-Axis Rotary Tube &amp; Pipe CNC Plasma CAM System.<br />
+          From STEP assembly to shop-ready G-code in seconds.
+        </p>
+      </div>
+
+      <div class="footer-links">
+        <div class="footer-col">
+          <h4>Documentation</h4>
+          <a href="./">Documentation Overview</a>
+          
+          <a href="machine-configuration.html">1.1 Machine Configuration</a>
+          
+          <a href="cut-charts-and-features.html">1.2 Cut Charts & Feature Toggles</a>
+          
+          <a href="rotary-and-sheet-feedrates.html">1.3 Rotary & Sheet Feedrates</a>
+          
+          <a href="simcnc-motion-sync.html">1.4 SimCNC Motion-Sync & Ramp</a>
+          
+          <a href="custom-post-processors.html">1.5 Custom Post-Processors (Lua)</a>
+          
+          <a href="dxf-svg-flat-sheet.html">2.1 DXF/SVG Flat-Sheet CAM</a>
+          
+          <a href="flat-plate-pro-cutting.html">2.2 Flat Pro Primitives</a>
+          
+          <a href="sheet-indexing-and-g68-alignment.html">2.3 Sheet Indexing & G68 Align</a>
+          
+          <a href="interactive-canvas-controls.html">2.4 Interactive Canvas Controls</a>
+          
+          <a href="sheet-metal-unfolding.html">2.5 Sheet Metal Unfolding</a>
+          
+          <a href="photo-remnant-nesting.html">2.6 Photo-to-Remnant Nesting</a>
+          
+          <a href="cut-path-configuration.html">3.1 Cut Path Configuration</a>
+          
+          <a href="ai-autodetection.html">3.2 Fusion 360 & AI Autodetect</a>
+          
+          <a href="no-cad-wizard-and-tube-frames.html">3.3 No-CAD & 3D Tube Frames</a>
+          
+          <a href="nesting.html">3.4 Multi-Part Nesting</a>
+          
+          <a href="bending.html">3.5 Bending HSS & HSS-O</a>
+          
+          <a href="tube-wrap-and-open-profiles.html">3.6 Tube Wrap & Open Beams</a>
+          
+          <a href="tutorial-smart-cam.html">3.7 Fabrication-Aware Smart CAM</a>
+          
+          <a href="tab-and-slot-joinery.html">3.8 Auto Tab & Slot Joinery</a>
+          
+          <a href="weldment-fabrication-synthesis.html">3.9 Weldment Fab Synthesis & Fit-Up</a>
+          
+          <a href="shop-suite-quoting-and-batch.html">4.1 Shop Suite: Quote & Batch</a>
+          
+          <a href="recent-search-and-metadata.html">4.2 Recent Search & Metadata</a>
+          
+          <a href="mcp-offline-workflows.html">4.3 Offline MCP & AI Automation</a>
+          
+          <a href="changelog.html">4.4 Build Info & Changelog</a>
+          
+        </div>
+        <div class="footer-col">
+          <h4>Product</h4>
+          <a href="../#showcase">Showcase</a>
+          <a href="../#features">Capabilities</a>
+          <a href="../#kinematics">4-Axis Kinematics</a>
+          <a href="../hardware-thc.html">10 kHz Hardware THC ($249&ndash;$299 USD)</a>
+          <a href="../hardware-ohmic.html">Smart Ohmic Sensor</a>
+          <a href="../build-guide.html">Build Your Own Table</a>
+          <a href="../changelog.html">Release Changelog &amp; Downloads</a>
+        </div>
+        <div class="footer-col">
+          <h4>Compare</h4>
+          
+          <a href="../compare/sheetcam/">RotaryCAM vs. SheetCAM</a>
+          
+          <a href="../compare/pronest/">RotaryCAM vs. ProNest</a>
+          
+          <a href="../compare/rotary-tube-pro/">RotaryCAM vs. Rotary Tube Pro</a>
+          
+          <a href="../compare/fusion-360/">RotaryCAM vs. Fusion 360</a>
+          
+          <a href="../compare/gc-maker/">RotaryCAM vs. GCmaker</a>
+          
+          <a href="../compare/gcnester/">RotaryCAM vs. GCnester</a>
+          
+          <a href="../compare/bend-tech-dragon/">RotaryCAM vs. Bend-Tech Dragon</a>
+          
+          <a href="../compare/sigmatube/">RotaryCAM vs. SigmaTUBE</a>
+          
+          <a href="../compare/tubest/">RotaryCAM vs. TubesT</a>
+          
+        </div>
+        <div class="footer-col">
+          <h4>Application</h4>
+          <a href="https://rotarycam.app/#download">Download Desktop App</a>
+          <a href="https://rotarycam.app/#pricing">Maker &amp; Pro Shop Pricing</a>
+          <a href="https://rotarycam.app/docs/">Documentation Hub</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <span>&copy; 2026 RotaryCAM. Dedicated 4-axis rotary CNC plasma CAM.</span>
+      <span class="mono">G93 + G94 • G20/G21 • ZERO-BEVEL • CUT-AND-BEND • 1D STICK & 2D DXF/SVG NESTING</span>
+    </div>
+  </footer>
+
+
+  <script>
+    (function () {
+      const lightbox = document.getElementById('docsLightbox');
+      const lightboxImg = document.getElementById('docsLightboxImg');
+      const lightboxCaption = document.getElementById('docsLightboxCaption');
+      const lightboxClose = document.getElementById('docsLightboxClose');
+
+      document.querySelectorAll('.doc-figure').forEach((fig) => {
+        const img = fig.querySelector('img');
+        const cap = fig.querySelector('.doc-figure-caption');
+        const open = () => {
+          lightboxImg.src = img.currentSrc || img.src;
+          lightboxImg.alt = img.alt || '';
+          lightboxCaption.textContent = cap ? cap.textContent.trim() : (img.alt || '');
+          lightbox.classList.add('open');
+        };
+        fig.querySelector('.doc-figure-img-wrap').addEventListener('click', open);
+        const zoomBtn = fig.querySelector('.doc-figure-zoom');
+        if (zoomBtn) zoomBtn.addEventListener('click', open);
+      });
+
+      const close = () => lightbox.classList.remove('open');
+      lightbox.addEventListener('click', (e) => {
+        if (e.target !== lightboxImg) close();
+      });
+      lightboxClose.addEventListener('click', close);
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') close();
+      });
+    })();
+  </script>
+
+</body>
+</html>
