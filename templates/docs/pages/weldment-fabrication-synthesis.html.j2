@@ -8,7 +8,7 @@
             Cutting accurate tubes is only half the job. Sealed hollow tubes can explode in a hot-dip galvanizing kettle, square gussets rock on rolled steel mill fillets, loose end-caps drop inside tubing while you tack, and welding parts in the wrong order traps crossbars or twists frames out of square.
           </p>
           <p style="margin-top: 0.75rem;">
-            <strong>Fab Synthesis</strong> scans your entire multi-part <code class="mono">.step</code> weldment before you cut steel. It flags ASTM A385 galvanizing hazards, adds zero-extra-pierce vent notches, AISC snipes, weld scallops, captive joinery, Auto Tube Origami fold notches, and flat-pack egg-crate welding jigs, then builds a tablet <strong>Shop Fit-Up View</strong> and printable <strong>Build Sheet PDF</strong>.
+            <strong>Fab Synthesis</strong> scans your entire multi-part <code class="mono">.step</code> weldment before you cut steel. It flags ASTM A385 galvanizing hazards, adds zero-extra-pierce vent notches, AISC snipes, weld scallops, captive joinery, Auto Tube Origami fold notches, over-length bar splices, weld-shrinkage length compensation, and flat-pack egg-crate welding jigs, then builds a tablet <strong>Shop Fit-Up View</strong> and printable <strong>Build Sheet PDF</strong>.
           </p>
           <div class="doc-intro-grid">
             <div class="doc-intro-stat">
@@ -132,6 +132,16 @@
                     <td style="white-space: nowrap;"><span style="display:inline-block;width:11px;height:11px;border-radius:50%;background:#14b8a6;box-shadow:0 0 8px rgba(20,184,166,0.65);vertical-align:middle;margin-right:8px;"></span><strong>Teal</strong> <code class="mono">#14b8a6</code></td>
                     <td><strong>Welding Jig Cradle Support</strong></td>
                     <td>Location where a flat-pack egg-crate fixture rib cradles the tube clear of weld toes.</td>
+                  </tr>
+                  <tr>
+                    <td style="white-space: nowrap;"><span style="display:inline-block;width:11px;height:11px;border-radius:50%;background:#ec4899;box-shadow:0 0 8px rgba(236,72,153,0.65);vertical-align:middle;margin-right:8px;"></span><strong>Pink</strong> <code class="mono">#ec4899</code></td>
+                    <td><strong>Over-Length Splices</strong></td>
+                    <td>Shows where a tube longer than your table or stock bar splits with a 60-degree stepped scarf (or web-puzzle) joint and an internal backing sleeve.</td>
+                  </tr>
+                  <tr>
+                    <td style="white-space: nowrap;"><span style="display:inline-block;width:11px;height:11px;border-radius:50%;background:#38bdf8;box-shadow:0 0 8px rgba(56,189,248,0.65);vertical-align:middle;margin-right:8px;"></span><strong>Sky Blue</strong> <code class="mono">#38bdf8</code></td>
+                    <td><strong>Weld Shrinkage / Length Growth</strong></td>
+                    <td>Shows members pre-grown by a millimeter or two before cutting so the finished frame pulls back to dead-on CAD dimensions after welding.</td>
                   </tr>
                 </tbody>
               </table>
@@ -414,6 +424,13 @@
               <li><strong>No Mid-Program Tube Droop or Torch Crashes:</strong> Cuts fold notches from the far (outboard) end back toward the chuck so the tube never sags into the torch head mid-program. Check <strong>Keep 2.5 mm snap-off top bridge</strong> if you want extra rigidity on long overhang runs.</li>
               <li><strong>Accurate Filler Wire Accounting:</strong> Every folded 3-wall seam still counts toward your <strong>Shop Fit-Up Packet</strong> linear weld and MIG/TIG filler weight estimate.</li>
             </ul>
+
+            <div class="doc-callout tip" style="margin-top: 0.75rem;">
+              <div class="doc-callout-title">&#10003; Shop-Floor Tip: Pick Exact Joints with the Manual Per-Joint Fold Picker</div>
+              <p>
+                Do not want every corner folded into one heavy stick? Use the <strong>Manual Per-Joint Fold Picker</strong> checkboxes (plus <span class="ui-chip">Select All</span> / <span class="ui-chip">Clear All</span>) to choose <em>exactly</em> which adjacent mitered tubes fold from one stick and which stay separate for easier bench handling.
+              </p>
+            </div>
           </div>
 
           <figure class="doc-figure">
@@ -468,6 +485,78 @@
               <picture>
                 <source srcset="assets/fab-synthesis-7-jig-flat-nest.webp" type="image/webp" />
                 <img src="assets/fab-synthesis-7-jig-flat-nest.png" alt="Step 8: Stock Nesting tab displaying all 11 flat-pack egg-crate welding jig plates nested on a 4 by 8 foot sheet of 4.76 mm steel plate with compiled flat-sheet plasma G-code" width="1440" height="900" loading="lazy" />
+              </picture>
+            </div>
+          </figure>
+        </article>
+
+        <!-- ==================================================================
+             STEP 9
+             ================================================================== -->
+        <article class="doc-step-card" id="step-9">
+          <div class="doc-step-header">
+            <span class="doc-step-badge">Step 09</span>
+            <h2 class="doc-step-title">Split Over-Length Bars Safely (Over-Length Splices)</h2>
+          </div>
+
+          <div class="doc-step-body">
+            <div class="doc-callout">
+              <div class="doc-callout-title">Why should I care? Split Long Rails Away from Peak Bending &amp; Never Jam a Backing Sleeve</div>
+              <p>
+                A 24 ft trailer rail or frame stringer will not fit on a 10 ft rotary chuck bed or out of a single 20 ft mill stick. Hacking a butt joint dead in the middle puts your splice right at peak mid-span bending, and a snug square backing sleeve jams hard against the raised internal ERW weld seam inside ASTM A500 tubing. RotaryCAM splits over-length bars in low-stress zones, dodges holes and crossbars, and cuts flash-safe backing sleeves so the splice slips together at the bench.
+              </p>
+            </div>
+
+            <p>
+              Expand <strong>Over-Length Splice Synthesis</strong> (marked in Pink <code class="mono">#ec4899</code>) inside <strong>FAB SYNTHESIS</strong> and check <strong>Split bars longer than stock or chuck bed</strong>:
+            </p>
+            <ul class="doc-bullet-list">
+              <li><strong>Set Your Real Bed or Stick Limit:</strong> Enter your table or mill stick length under <strong>Max Stock / Bed Length (mm)</strong> (for example <code class="mono">6000 mm</code> for a 20 ft stick, or <code class="mono">1000 mm</code> on a compact chuck bed). Every longer member is flagged in the summary pill (<code class="mono">6 Over-Length Splices</code>).</li>
+              <li><strong>Avoids Peak Stress, Bolt Holes &amp; Joints:</strong> Places each splice away from peak mid-span bending and automatically steers clear of bolt holes, cutouts, and intersecting tube joints.</li>
+              <li><strong>60-Degree Stepped Scarf or Web-Puzzle Joint:</strong> Choose <code class="mono">60 deg Stepped Scarf (Default)</code> (or web-puzzle) under <strong>Splice Cut Style</strong> so the mating tube halves self-align and carry longer weld shear length than a straight square cut.</li>
+              <li><strong>ERW Flash-Safe Internal Backing Sleeves:</strong> Keep <strong>Internal Backing Sleeve</strong> on <code class="mono">4-Piece ERW Flash-Safe Box (Default)</code> to cut four backing pieces with an explicit <strong>4+ mm internal ERW weld-flash gap</strong>, so the sleeve clears the inside weld bead of ASTM A500 tubing instead of binding mid-fit-up.</li>
+              <li><strong>Protect Auto Tube Origami Corners:</strong> Leave <strong>Bias splice splits to keep fold-miter bars intact</strong> checked so splices stay clear of miter corners and shorter sub-bars can still fold cleanly as one piece (<code class="mono">6 scarf cuts | 12 backing sleeves | 2 origami-safe splits</code>).</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- ==================================================================
+             STEP 10
+             ================================================================== -->
+        <article class="doc-step-card" id="step-10">
+          <div class="doc-step-header">
+            <span class="doc-step-badge">Step 10</span>
+            <h2 class="doc-step-title">Pre-Grow Members for Weld Shrinkage (Global Frame Tolerance)</h2>
+          </div>
+
+          <div class="doc-step-body">
+            <div class="doc-callout info">
+              <div class="doc-callout-title">Why should I care? Stop Welded Ladder Frames from Pulling Short or Binding in the Jig</div>
+              <p>
+                Heavy MIG and TIG fillets shrink as they cool. On a long ladder frame or rack with 10 cross-rungs, every transverse weld pulls the rails tighter until the finished frame ends up a few millimeters short or bowed. Pre-growing cut lengths slightly before cutting lets the whole frame pull back to dead-on CAD dimensions once cool, while keeping parallel rungs easy to fit up cold without wide air gaps.
+              </p>
+            </div>
+
+            <p>
+              Expand <strong>Global Frame Tolerance &amp; Weld Shrinkage</strong> (marked in Sky Blue <code class="mono">#38bdf8</code>) inside <strong>FAB SYNTHESIS</strong> and check <strong>Pre-grow cut lengths to counter weld shrinkage</strong>:
+            </p>
+            <ul class="doc-bullet-list">
+              <li><strong>Match Your Shop Welder &amp; Guard Fit-Up Gaps:</strong> Pick your <strong>Weld Process</strong> (<code class="mono">MIG (Standard)</code> or TIG), set <strong>Max Cut-Length Growth Clamp (mm)</strong> (default <code class="mono">3</code>) to cap how much any bar grows, and set <strong>Max Cold Fit-Up Gap Warning (mm)</strong> (default <code class="mono">1</code>) so parallel rungs never show an awkward root gap when tacked cold.</li>
+              <li><strong>Fine-Tune to Your Shop Steel:</strong> Adjust <strong>Shrinkage Calibration Scale</strong> (default <code class="mono">1</code>) if your heavy-wall fixtures or welding heat input pull slightly more or less than standard shop steel.</li>
+              <li><strong>Verify Before Cutting:</strong> Check the live readout for exact growth and cold gap limits (<code class="mono">24 compensated members | Max &Delta;L: +1.61 mm | Max cold gap: 0.84 mm | Post-weld residual: 0.64 mm</code>).</li>
+              <li><strong>Synced Straight into Your Flat-Pack Welding Jig:</strong> RotaryCAM feeds both the cold pre-weld and cooled post-weld member positions straight into your egg-crate fixture (<code class="mono">Dual-pose jig handoff: Cold-pose cradles synced</code>), so oversized cold tubes drop into the jig cleanly and the shrunk finished frame lifts straight out after welding.</li>
+            </ul>
+          </div>
+
+          <figure class="doc-figure">
+            <div class="doc-figure-bar">
+              <span class="doc-figure-caption"><span class="dot"></span> Step 10: Over-Length Splice Synthesis (6 members split, 12 ERW flash-safe sleeves) and Global Frame Tolerance &amp; Weld Shrinkage (24 compensated members, +1.61 mm max growth, cold-pose jig cradles synced)</span>
+              <span class="doc-figure-zoom">🔍 Click image to enlarge</span>
+            </div>
+            <div class="doc-figure-img-wrap">
+              <picture>
+                <source srcset="assets/fab-synthesis-8-wave4-splice-tolerance.webp" type="image/webp" />
+                <img src="assets/fab-synthesis-8-wave4-splice-tolerance.png" alt="Step 10: Fab Synthesis panel displaying Over-Length Splice Synthesis with 60-degree stepped scarf cuts and ERW flash-safe backing sleeves alongside Global Frame Tolerance and Weld Shrinkage compensating 24 members with dual-pose jig handoff" width="1440" height="900" loading="lazy" />
               </picture>
             </div>
           </figure>
