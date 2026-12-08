@@ -373,7 +373,7 @@
       slug: 'weldment-fabrication-synthesis',
       title: 'Weldment Fabrication Synthesis & Shop Fit-Up Packet',
       url: 'https://rotarycam.app/docs/weldment-fabrication-synthesis.html',
-      description: 'Prevent hot-dip galvanizing explosions with ASTM A385 vent/drain notches, add AISC mill-fillet snipes, weld-access scallops, and captive end-caps, and run interactive Shop Fit-Up Tablet views and Build Sheet PDFs.'
+      description: 'Flag ASTM A385 galvanizing traps, add AISC snipes, scallops, captive caps, Auto Tube Origami fold notches, and one-click flat-pack egg-crate welding jigs with Shop Fit-Up Tablet views and Build Sheet PDFs.'
     },
     {
       code: '4.1',

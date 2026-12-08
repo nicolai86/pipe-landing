@@ -8,7 +8,7 @@
             Cutting accurate tubes is only half the job. Sealed hollow tubes can explode in a hot-dip galvanizing kettle, square gussets rock on rolled steel mill fillets, loose end-caps drop inside tubing while you tack, and welding parts in the wrong order traps crossbars or twists frames out of square.
           </p>
           <p style="margin-top: 0.75rem;">
-            <strong>Fab Synthesis</strong> scans your entire multi-part <code class="mono">.step</code> weldment before you cut steel. It flags ASTM A385 galvanizing hazards, adds zero-extra-pierce vent notches, AISC snipes, weld-access scallops, and hands-free captive joinery, and builds a tablet <strong>Shop Fit-Up View</strong> plus a printable <strong>Build Sheet PDF</strong> for the weld bench.
+            <strong>Fab Synthesis</strong> scans your entire multi-part <code class="mono">.step</code> weldment before you cut steel. It flags ASTM A385 galvanizing hazards, adds zero-extra-pierce vent notches, AISC snipes, weld scallops, captive joinery, Auto Tube Origami fold notches, and flat-pack egg-crate welding jigs, then builds a tablet <strong>Shop Fit-Up View</strong> and printable <strong>Build Sheet PDF</strong>.
           </p>
           <div class="doc-intro-grid">
             <div class="doc-intro-stat">
@@ -16,12 +16,12 @@
               <span class="value">ASTM A385 Vents &amp; 0-Pierce V-Notches</span>
             </div>
             <div class="doc-intro-stat">
-              <span class="label">Weld-Ready Reliefs</span>
-              <span class="value">AISC Snipes, Scallops &amp; Captive Caps</span>
+              <span class="label">Reliefs &amp; Tube Origami</span>
+              <span class="value">AISC Snipes, Captive Caps &amp; Fold Miters</span>
             </div>
             <div class="doc-intro-stat">
-              <span class="label">Weld Bench Handoff</span>
-              <span class="value">Tablet Fit-Up View &amp; Build Sheet PDF</span>
+              <span class="label">Weld Bench &amp; Jigs</span>
+              <span class="value">Fit-Up Tablet, PDF &amp; Flat-Pack Jigs</span>
             </div>
           </div>
         </div>
@@ -122,6 +122,16 @@
                     <td style="white-space: nowrap;"><span style="display:inline-block;width:11px;height:11px;border-radius:50%;background:#f97316;box-shadow:0 0 8px rgba(249,115,22,0.65);vertical-align:middle;margin-right:8px;"></span><strong>Orange-Red</strong> <code class="mono">#f97316</code></td>
                     <td><strong>Assembly Deadlock Warning</strong></td>
                     <td>A part is physically trapped by surrounding steel and cannot slide into place during fit-up.</td>
+                  </tr>
+                  <tr>
+                    <td style="white-space: nowrap;"><span style="display:inline-block;width:11px;height:11px;border-radius:50%;background:#a855f7;box-shadow:0 0 8px rgba(168,85,247,0.65);vertical-align:middle;margin-right:8px;"></span><strong>Violet</strong> <code class="mono">#a855f7</code></td>
+                    <td><strong>Fold-Miter Origami Notch</strong></td>
+                    <td>3-wall fold-and-weld station where one continuous tube bends square instead of welding a separate miter.</td>
+                  </tr>
+                  <tr>
+                    <td style="white-space: nowrap;"><span style="display:inline-block;width:11px;height:11px;border-radius:50%;background:#14b8a6;box-shadow:0 0 8px rgba(20,184,166,0.65);vertical-align:middle;margin-right:8px;"></span><strong>Teal</strong> <code class="mono">#14b8a6</code></td>
+                    <td><strong>Welding Jig Cradle Support</strong></td>
+                    <td>Location where a flat-pack egg-crate fixture rib cradles the tube clear of weld toes.</td>
                   </tr>
                 </tbody>
               </table>
@@ -375,5 +385,91 @@
               </div>
             </object>
           </div>
+        </article>
+
+        <!-- ==================================================================
+             STEP 7
+             ================================================================== -->
+        <article class="doc-step-card" id="step-7">
+          <div class="doc-step-header">
+            <span class="doc-step-badge">Step 07</span>
+            <h2 class="doc-step-title">Auto Tube Origami (Fold-and-Weld Conversion)</h2>
+          </div>
+
+          <div class="doc-step-body">
+            <div class="doc-callout">
+              <div class="doc-callout-title">Why Should You Care? Fold Square Corners by Hand &amp; Cut Weld Time in Half</div>
+              <p>
+                Every miter joint you cut loose forces you to clamp two separate tubes square, fight root gaps, and weld all four faces. Cutting a 3-wall fold notch leaves the outside wall as a continuous living hinge so you fold a 90&deg; corner by hand, stay dead square automatically, and cut your weld time and fit-up error in half.
+              </p>
+            </div>
+
+            <p>
+              Expand <strong>Auto Tube Origami (Fold-and-Weld)</strong> inside <strong>FAB SYNTHESIS</strong>, check <strong>Enable Auto Tube Origami (Fold-and-Weld)</strong>, and confirm your <strong>Max Bar Length (mm)</strong> (default <code class="mono">6000</code>) and <strong>Bend K-Factor</strong> (default <code class="mono">0.42</code>). RotaryCAM handles the real shop physics automatically:
+            </p>
+            <ul class="doc-bullet-list">
+              <li><strong>Fits Your Real Stick &amp; Bed Length:</strong> Automatically splits long multi-miter chains to fit your <code class="mono">Max Bar Length</code> (such as <code class="mono">6000 mm</code>) instead of aborting the whole frame.</li>
+              <li><strong>Pinch-Free Heavy-Wall Relief:</strong> Widens every notch apex to <code class="mono">1.8x</code> wall thickness with rounded strain-relief corners so heavy-wall tubing folds tight without pinching or cracking.</li>
+              <li><strong>Auto Stitch-Fold Perforations on Thick Wall:</strong> On <code class="mono">3/16&quot;</code> (<code class="mono">4.76 mm</code>) wall and thicker, automatically cuts dashed stitch-fold slots along the outside hinge wall while keeping solid corner bridges for square alignment so you can fold it by hand without a press brake.</li>
+              <li><strong>No Mid-Program Tube Droop or Torch Crashes:</strong> Cuts fold notches from the far (outboard) end back toward the chuck so the tube never sags into the torch head mid-program. Check <strong>Keep 2.5 mm snap-off top bridge</strong> if you want extra rigidity on long overhang runs.</li>
+              <li><strong>Accurate Filler Wire Accounting:</strong> Every folded 3-wall seam still counts toward your <strong>Shop Fit-Up Packet</strong> linear weld and MIG/TIG filler weight estimate.</li>
+            </ul>
+          </div>
+
+          <figure class="doc-figure">
+            <div class="doc-figure-bar">
+              <span class="doc-figure-caption"><span class="dot"></span> Step 7: Fab Synthesis panel with Auto Tube Origami (2 folded bars, 2 miter welds eliminated) and Flat-Pack Egg-Crate Welding Jig (11 plates, 4.76 mm) configured</span>
+              <span class="doc-figure-zoom">🔍 Click image to enlarge</span>
+            </div>
+            <div class="doc-figure-img-wrap">
+              <picture>
+                <source srcset="assets/fab-synthesis-6-wave3-jig-origami.webp" type="image/webp" />
+                <img src="assets/fab-synthesis-6-wave3-jig-origami.png" alt="Step 7: Fab Synthesis panel showing Auto Tube Origami Fold-and-Weld with 2 folded bars and 2 miter welds saved alongside Flat-Pack Egg-Crate Welding Jig configured for 11 plates at 4.76 mm" width="1440" height="900" loading="lazy" />
+              </picture>
+            </div>
+          </figure>
+        </article>
+
+        <!-- ==================================================================
+             STEP 8
+             ================================================================== -->
+        <article class="doc-step-card" id="step-8">
+          <div class="doc-step-header">
+            <span class="doc-step-badge">Step 08</span>
+            <h2 class="doc-step-title">One-Click Flat-Pack Egg-Crate Welding Jigs &rarr; Flat Sheet Nesting</h2>
+          </div>
+
+          <div class="doc-step-body">
+            <div class="doc-callout tip">
+              <div class="doc-callout-title">Why Should You Care? Build Custom Weld Fixtures in Minutes Without Trapping the Frame</div>
+              <p>
+                Laying out a custom welding fixture by hand eats hours of bench time, and a rigid steel jig can pinch a cooling weldment solid once weld shrinkage pulls the frame tight. RotaryCAM turns your 3D weldment into slotted flat-pack egg-crate jig plates engineered for torch clearance, fast clamping, and zero binding on lift-out.
+              </p>
+            </div>
+
+            <p>
+              Expand <strong>Flat-Pack Egg-Crate Welding Jig</strong> in <strong>FAB SYNTHESIS</strong> and check <strong>Generate Flat-Pack Egg-Crate Welding Jig</strong>. In one click, RotaryCAM builds the full fixture kit:
+            </p>
+            <ul class="doc-bullet-list">
+              <li><strong>Auto Plate Thickness Selection:</strong> Defaults to <code class="mono">3/16&quot;</code> (<code class="mono">4.76 mm</code>) scrap plate and bumps automatically to <code class="mono">1/4&quot;</code> (<code class="mono">6.35 mm</code>) whenever weldment weight exceeds <code class="mono">150 kg</code> (<code class="mono">330 lb</code>).</li>
+              <li><strong>Clear of Every Weld Toe:</strong> Positions cradle ribs <code class="mono">30 to 50 mm</code> away from weld joints (<code class="mono">Weld-Toe Keep-Out</code>, default <code class="mono">40 mm</code>) so your MIG or TIG gun reaches every seam cleanly.</li>
+              <li><strong>Shrinkage Relief &amp; Zero-Trap Lift-Out:</strong> Opens outer saddles by <code class="mono">+0.5 mm</code> for easy cold loading, adds inner weld-shrinkage relief with a <code class="mono">3 to 5&deg;</code> outward release taper (<code class="mono">Release Draft</code>), and verifies the welded frame lifts straight out (<code class="mono">+Z extraction: Clear</code>).</li>
+              <li><strong>Clamp Windows, Poka-Yoke Slots &amp; Scribing:</strong> Auto-punches <code class="mono">60 &times; 40 mm</code> F-clamp pass-through windows below saddles, offsets egg-crate slots with asymmetric <strong>Poka-Yoke</strong> spacing so ribs cannot go in backwards, and scribes part IDs (<code class="mono">JIG-R1</code>, <code class="mono">SPINE-A</code>).</li>
+              <li><strong>One-Click Flat-Sheet Nesting:</strong> Click <span class="ui-chip">Nest Jig Plates on Flat Sheet</span> to send all <code class="mono">11</code> plates (<code class="mono">9 ribs, 2 spines</code>) straight into <strong>2. Stock Nesting</strong> on a <code class="mono">4&times;8 ft</code> scrap sheet with ready-to-run flat-sheet plasma G-code.</li>
+            </ul>
+          </div>
+
+          <figure class="doc-figure">
+            <div class="doc-figure-bar">
+              <span class="doc-figure-caption"><span class="dot"></span> Step 8: All 11 flat-pack egg-crate welding jig plates (JIG-R1 through JIG-R9 and spines) nested on a 4&times;8 ft sheet of 3/16&quot; plate with live plasma G-code</span>
+              <span class="doc-figure-zoom">🔍 Click image to enlarge</span>
+            </div>
+            <div class="doc-figure-img-wrap">
+              <picture>
+                <source srcset="assets/fab-synthesis-7-jig-flat-nest.webp" type="image/webp" />
+                <img src="assets/fab-synthesis-7-jig-flat-nest.png" alt="Step 8: Stock Nesting tab displaying all 11 flat-pack egg-crate welding jig plates nested on a 4 by 8 foot sheet of 4.76 mm steel plate with compiled flat-sheet plasma G-code" width="1440" height="900" loading="lazy" />
+              </picture>
+            </div>
+          </figure>
         </article>
 {% endblock %}
