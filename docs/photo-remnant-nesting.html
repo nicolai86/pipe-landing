@@ -1,0 +1,1252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Photo-to-Remnant Nesting & Keep-Outs | RotaryCAM Docs</title>
+  <meta name="description" content="Snap a photo of any irregular steel drop, extract usable plate and pre-cut voids per sheet, drag or pull keep-out vertex points, and verify in 3D cut simulation." />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <link rel="canonical" href="https://rotarycam.app/docs/photo-remnant-nesting.html" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://rotarycam.app/docs/photo-remnant-nesting.html" />
+  <meta property="og:site_name" content="RotaryCAM" />
+  <meta property="og:title" content="Photo-to-Remnant Nesting & Keep-Outs | RotaryCAM Docs" />
+  <meta property="og:description" content="Snap a photo of any irregular steel drop, extract usable plate and pre-cut voids per sheet, drag or pull keep-out vertex points, and verify in 3D cut simulation." />
+  <meta property="og:image" content="https://rotarycam.app/docs/assets/remnant-02-sheet1-nested.png" />
+  <meta property="og:image:alt" content="RotaryCAM Photo-to-Remnant Nesting on Sheet 1 with emerald drop outline and red hatched keep-out void" />
+
+  <!-- Twitter / X -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Photo-to-Remnant Nesting & Keep-Outs | RotaryCAM Docs" />
+  <meta name="twitter:description" content="Snap a photo of any irregular steel drop, extract usable plate and pre-cut voids per sheet, drag or pull keep-out vertex points, and verify in 3D cut simulation." />
+  <meta name="twitter:image" content="https://rotarycam.app/docs/assets/remnant-02-sheet1-nested.png" />
+
+  <!-- Favicon -->
+  <link rel="icon" href="../favicon.ico" sizes="any" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='14' fill='%2314171d' stroke='%23f59e0b' stroke-width='2'/><path d='M16 6v20M6 16h20' stroke='%2306b6d4' stroke-width='2' stroke-linecap='round'/><circle cx='16' cy='16' r='4' fill='%23f59e0b'/></svg>" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png" />
+
+  
+  <meta name="rotarycam:e2e-spec" content="pipe-web/e2e/tutorial-21-photo-remnant-nesting.spec.mjs" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "RotaryCAM",
+        "item": "https://rotarycam.app/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Documentation",
+        "item": "https://rotarycam.app/docs/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Photo-to-Remnant Vision \u0026 Keep-Out Editing (Pro Shop)",
+        "item": "https://rotarycam.app/docs/photo-remnant-nesting.html"
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Photo-to-Remnant Vision \u0026 Keep-Out Editing (Pro Shop)",
+    "description": "Snap a photo of any irregular steel drop, extract usable plate and pre-cut voids per sheet, drag or pull keep-out vertex points, and verify in 3D cut simulation.",
+    "image": "https://rotarycam.app/docs/assets/remnant-02-sheet1-nested.png",
+    "url": "https://rotarycam.app/docs/photo-remnant-nesting.html",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://rotarycam.app/docs/photo-remnant-nesting.html"
+    },
+    "author": {
+      "@type": "Person",
+      "name": "Raphael Randschau"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "RotaryCAM",
+      "url": "https://rotarycam.app/"
+    }
+  }
+  </script>
+
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="docs.css?v=20261201" />
+  <style>
+    .site-header { position: sticky; top: 0; z-index: 1000; background: rgba(13, 15, 18, 0.92); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid #232833; width: 100%; box-sizing: border-box; }
+    .site-header nav { max-width: 1240px; margin: 0 auto; padding: 0.85rem 1.5rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; box-sizing: border-box; min-width: 0; }
+    
+    .site-header-left { display: flex; align-items: center; gap: 0.85rem; flex-shrink: 0; }
+    .site-header .brand { display: inline-flex; align-items: center; gap: 0.45rem; font-size: 1.15rem; font-weight: 700; color: #fff; text-decoration: none; font-family: 'Space Grotesk', sans-serif; white-space: nowrap; }
+    .site-header .brand-tag { font-size: 0.65rem; background: rgba(245, 158, 11, 0.15); color: #f59e0b; border: 1px solid rgba(245, 158, 11, 0.3); padding: 2px 6px; border-radius: 4px; letter-spacing: 0.5px; white-space: nowrap; line-height: 1.2; font-family: 'JetBrains Mono', monospace; font-weight: 600; }
+    .site-header .nav-back-link { color: #94a3b8 !important; font-size: 0.78rem; text-decoration: none; display: inline-flex; align-items: center; gap: 0.25rem; transition: color 0.15s ease; white-space: nowrap; }
+    .site-header .nav-back-link:hover { color: #f59e0b !important; }
+    .site-header .nav-divider { width: 1px; height: 16px; background: #232833; }
+
+    .site-header .nav-links { display: flex; align-items: center; gap: 1.1rem; flex-shrink: 0; }
+    .site-header .nav-links > a { position: relative; color: #94a3b8; text-decoration: none; font-size: 0.82rem; line-height: 1.2; white-space: nowrap; transition: color 0.15s ease; padding: 0.35rem 0; font-weight: 500; }
+    .site-header .nav-links > a:hover { color: #fff; }
+    .site-header .nav-links > a.active { color: #fff; font-weight: 600; }
+    .site-header .nav-links > a.active::after { content: ''; position: absolute; bottom: -4px; left: 0; width: 100%; height: 2px; background: #f59e0b; border-radius: 2px; box-shadow: 0 0 8px rgba(245, 158, 11, 0.3); }
+
+    /* Interactive Tutorials Dropdown */
+    .nav-dropdown { position: relative; display: inline-flex; align-items: center; }
+    .nav-dropdown-trigger { background: transparent; border: none; color: #94a3b8; font-size: 0.82rem; font-family: inherit; font-weight: 500; display: inline-flex; align-items: center; gap: 0.4rem; cursor: pointer; padding: 0.35rem 0; transition: color 0.15s ease; }
+    .nav-dropdown-trigger:hover, .nav-dropdown:hover .nav-dropdown-trigger, .nav-dropdown-trigger.active { color: #fff; }
+    .nav-dropdown-trigger.active { font-weight: 600; }
+    .nav-dropdown-trigger .dropdown-caret { transition: transform 0.2s ease; opacity: 0.7; }
+    .nav-dropdown:hover .dropdown-caret, .nav-dropdown:focus-within .dropdown-caret { transform: rotate(180deg); opacity: 1; color: #f59e0b; }
+    .nav-active-badge { font-family: 'JetBrains Mono', monospace; font-size: 0.65rem; background: rgba(245, 158, 11, 0.15); color: #f59e0b; border: 1px solid rgba(245, 158, 11, 0.3); padding: 1px 5px; border-radius: 4px; font-weight: 700; line-height: 1.2; }
+    .nav-count-badge { font-family: 'JetBrains Mono', monospace; font-size: 0.65rem; background: rgba(255, 255, 255, 0.05); color: #94a3b8; border: 1px solid #232833; padding: 1px 5px; border-radius: 4px; font-weight: 600; line-height: 1.2; }
+
+    .nav-dropdown-menu { position: absolute; top: calc(100% + 0.65rem); left: 50%; transform: translateX(-50%) translateY(6px); background: rgba(18, 22, 29, 0.98); border: 1px solid #232833; border-radius: 10px; box-shadow: 0 16px 36px rgba(0,0,0,0.7), 0 0 0 1px rgba(255,255,255,0.05); padding: 0.75rem; width: 560px; max-width: calc(100vw - 2rem); opacity: 0; visibility: hidden; transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s ease; z-index: 1050; backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); pointer-events: none; }
+    .nav-dropdown:hover .nav-dropdown-menu, .nav-dropdown:focus-within .nav-dropdown-menu, .nav-dropdown.open .nav-dropdown-menu { opacity: 1; visibility: visible; transform: translateX(-50%) translateY(0); pointer-events: auto; }
+    .nav-dropdown-header { display: flex; align-items: center; justify-content: space-between; padding: 0.35rem 0.55rem 0.6rem; border-bottom: 1px solid rgba(255,255,255,0.06); margin-bottom: 0.45rem; font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.08em; color: #64748b; font-weight: 700; }
+    .nav-dropdown-count { color: #f59e0b; }
+    .nav-dropdown-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.3rem 0.5rem; max-height: 380px; }
+    .nav-dropdown-item { display: flex; align-items: center; gap: 0.65rem; padding: 0.45rem 0.6rem; border-radius: 6px; text-decoration: none; color: #cbd5e1; transition: background 0.15s ease, color 0.15s ease; position: relative; }
+    .nav-dropdown-item:hover { background: rgba(255, 255, 255, 0.05); color: #fff; }
+    .nav-dropdown-item.active { background: rgba(245, 158, 11, 0.1); color: #f59e0b; font-weight: 600; border: 1px solid rgba(245, 158, 11, 0.25); }
+    .nav-dropdown-num { font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; color: #64748b; background: rgba(255,255,255,0.04); padding: 2px 5px; border-radius: 4px; font-weight: 600; flex-shrink: 0; }
+    .nav-dropdown-item.active .nav-dropdown-num { color: #f59e0b; background: rgba(245, 158, 11, 0.18); }
+    .nav-dropdown-content { display: flex; flex-direction: column; gap: 0.1rem; flex: 1; min-width: 0; }
+    .nav-dropdown-title { font-size: 0.78rem; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .nav-dropdown-sub { font-size: 0.66rem; color: #64748b; line-height: 1.2; }
+    .nav-dropdown-dot { width: 6px; height: 6px; border-radius: 50%; background: #f59e0b; box-shadow: 0 0 6px #f59e0b; flex-shrink: 0; }
+
+    /* Right Section */
+    .site-header-right { display: flex; align-items: center; gap: 0.65rem; flex-shrink: 0; }
+    .site-header .nav-cta { display: inline-flex; align-items: center; background: #14171d; border: 1px solid #232833; color: #f1f5f9; padding: 0.42rem 0.85rem; border-radius: 8px; font-size: 0.8rem; line-height: 1.2; text-decoration: none; white-space: nowrap; transition: all 0.2s ease; font-weight: 500; }
+    .site-header .nav-cta:hover { border-color: #f59e0b; color: #fff; }
+    
+    .nav-mobile-toggle { display: none; background: #14171d; border: 1px solid #232833; color: #94a3b8; border-radius: 8px; width: 36px; height: 36px; align-items: center; justify-content: center; cursor: pointer; transition: all 0.15s ease; padding: 0; }
+    .nav-mobile-toggle:hover { color: #fff; border-color: #f59e0b; }
+
+    /* Mobile Drawer */
+    .docs-mobile-drawer { display: none; position: fixed; inset: 0; top: 57px; background: rgba(10, 12, 16, 0.95); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); z-index: 999; padding: 1.5rem; overflow-y: auto; flex-direction: column; gap: 1.25rem; }
+    .docs-mobile-drawer.open { display: flex; }
+    .docs-mobile-section-title { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: #64748b; font-weight: 700; margin-bottom: 0.5rem; }
+    .docs-mobile-list { display: flex; flex-direction: column; gap: 0.35rem; }
+    .docs-mobile-link { display: flex; align-items: center; gap: 0.75rem; padding: 0.65rem 0.85rem; border-radius: 8px; text-decoration: none; color: #cbd5e1; background: rgba(255,255,255,0.02); border: 1px solid #232833; font-size: 0.88rem; }
+    .docs-mobile-link:hover, .docs-mobile-link.active { background: rgba(245, 158, 11, 0.1); border-color: rgba(245, 158, 11, 0.3); color: #f59e0b; }
+
+    @media (max-width: 960px) {
+      .site-header .nav-links { display: none; }
+      .site-header .nav-divider { display: none; }
+      .nav-mobile-toggle { display: inline-flex; }
+    }
+  </style>
+  <script src="../webmcp.js" defer></script>
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <!-- ========================================================================
+       NAVIGATION (Generated by scripts/build_docs.py)
+       ======================================================================== -->
+  <header class="site-header" id="navbar">
+    <nav aria-label="Documentation Navigation">
+      <div class="site-header-left">
+        <a href="../" class="brand" aria-label="RotaryCAM Home">
+          <span>RotaryCAM</span>
+          <span class="brand-tag">v0.9.8-BETA</span>
+        </a>
+        <div class="nav-divider" aria-hidden="true"></div>
+        <a href="../" class="nav-back-link">← rotarycam.app</a>
+      </div>
+
+      <div class="nav-links">
+        <a href="./">Overview</a>
+
+        <!-- Tutorials Dropdown -->
+        <div class="nav-dropdown">
+          <button type="button" class="nav-dropdown-trigger active" aria-expanded="false" aria-haspopup="true">
+            <span>Tutorials</span>
+            
+            <span class="nav-active-badge">2.6</span>
+            
+            <svg class="dropdown-caret" width="10" height="6" viewBox="0 0 10 6" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+
+          <div class="nav-dropdown-menu" role="menu">
+            <div class="nav-dropdown-header">
+              <span>All Workflows &amp; Tutorials</span>
+              <span class="nav-dropdown-count">23 Guides</span>
+            </div>
+            <div class="nav-dropdown-grid">
+              
+              <a href="machine-configuration.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">1.1</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Machine Configuration</span>
+                  <span class="nav-dropdown-sub">SETUP • 7 Steps</span>
+                </span>
+                
+              </a>
+              
+              <a href="cut-charts-and-features.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">1.2</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Cut Charts & Feature Toggles</span>
+                  <span class="nav-dropdown-sub">SETUP • 7 Steps • Visual Guide</span>
+                </span>
+                
+              </a>
+              
+              <a href="rotary-and-sheet-feedrates.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">1.3</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">G94, G93 & G20/G21 Feeds</span>
+                  <span class="nav-dropdown-sub">SETUP • 5 Sections</span>
+                </span>
+                
+              </a>
+              
+              <a href="simcnc-motion-sync.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">1.4</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">SimCNC Motion-Sync & 3D Ramp</span>
+                  <span class="nav-dropdown-sub">SETUP • 12 Steps • Technical Guide</span>
+                </span>
+                
+              </a>
+              
+              <a href="custom-post-processors.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">1.5</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Custom Post-Processors (Lua)</span>
+                  <span class="nav-dropdown-sub">SETUP • 6 Steps • Lua 5.4 Guide</span>
+                </span>
+                
+              </a>
+              
+              <a href="dxf-svg-flat-sheet.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">2.1</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">DXF/SVG & Imperial Units</span>
+                  <span class="nav-dropdown-sub">FLAT SHEET • 5 Steps</span>
+                </span>
+                
+              </a>
+              
+              <a href="flat-plate-pro-cutting.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">2.2</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Flat Pro Primitives</span>
+                  <span class="nav-dropdown-sub">FLAT SHEET • 4 Steps</span>
+                </span>
+                
+              </a>
+              
+              <a href="sheet-indexing-and-g68-alignment.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">2.3</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Sheet Indexing & G68 Align</span>
+                  <span class="nav-dropdown-sub">FLAT SHEET • 5 Steps</span>
+                </span>
+                
+              </a>
+              
+              <a href="interactive-canvas-controls.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">2.4</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Interactive Canvas Controls</span>
+                  <span class="nav-dropdown-sub">FLAT SHEET • 4 Steps</span>
+                </span>
+                
+              </a>
+              
+              <a href="sheet-metal-unfolding.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">2.5</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Sheet Metal Unfolding (Pro)</span>
+                  <span class="nav-dropdown-sub">FLAT SHEET • 4 Steps</span>
+                </span>
+                
+              </a>
+              
+              <a href="photo-remnant-nesting.html" class="nav-dropdown-item active" role="menuitem">
+                <span class="nav-dropdown-num">2.6</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Photo-to-Remnant Nesting (Pro)</span>
+                  <span class="nav-dropdown-sub">FLAT SHEET • 4 Steps</span>
+                </span>
+                
+                <span class="nav-dropdown-dot" title="Current Guide"></span>
+                
+              </a>
+              
+              <a href="cut-path-configuration.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">3.1</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">UI & Cut Path Config</span>
+                  <span class="nav-dropdown-sub">ROTARY • 8 Steps</span>
+                </span>
+                
+              </a>
+              
+              <a href="ai-autodetection.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">3.2</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Fusion 360 & AI Autodetect</span>
+                  <span class="nav-dropdown-sub">ROTARY • 8 Steps • 11 Screenshots</span>
+                </span>
+                
+              </a>
+              
+              <a href="no-cad-wizard-and-tube-frames.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">3.3</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">No-CAD & 3D Tube Frames</span>
+                  <span class="nav-dropdown-sub">ROTARY • 7 Steps</span>
+                </span>
+                
+              </a>
+              
+              <a href="nesting.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">3.4</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Multi-Part Stick Nesting</span>
+                  <span class="nav-dropdown-sub">ROTARY • 6 Steps</span>
+                </span>
+                
+              </a>
+              
+              <a href="bending.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">3.5</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Bending HSS & HSS-O</span>
+                  <span class="nav-dropdown-sub">ROTARY • 5 Steps</span>
+                </span>
+                
+              </a>
+              
+              <a href="tube-wrap-and-open-profiles.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">3.6</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Tube Wrap & Open Beams</span>
+                  <span class="nav-dropdown-sub">ROTARY • 5 Steps</span>
+                </span>
+                
+              </a>
+              
+              <a href="tutorial-smart-cam.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">3.7</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Fabrication-Aware Smart CAM</span>
+                  <span class="nav-dropdown-sub">ROTARY • 4 Steps • Pro Shop</span>
+                </span>
+                
+              </a>
+              
+              <a href="tab-and-slot-joinery.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">3.8</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Auto Tab & Slot Joinery</span>
+                  <span class="nav-dropdown-sub">ROTARY • 5 Steps • Pro Shop</span>
+                </span>
+                
+              </a>
+              
+              <a href="shop-suite-quoting-and-batch.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">4.1</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Shop Suite: Quote & Batch</span>
+                  <span class="nav-dropdown-sub">SHOP • 5 Steps</span>
+                </span>
+                
+              </a>
+              
+              <a href="recent-search-and-metadata.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">4.2</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Recent Search & Metadata</span>
+                  <span class="nav-dropdown-sub">SHOP • 3 Steps</span>
+                </span>
+                
+              </a>
+              
+              <a href="mcp-offline-workflows.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">4.3</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Offline MCP & AI Automation</span>
+                  <span class="nav-dropdown-sub">SHOP • 11 Steps • Integration Guide</span>
+                </span>
+                
+              </a>
+              
+              <a href="changelog.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">4.4</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Build Info & Changelog</span>
+                  <span class="nav-dropdown-sub">SHOP • 3 Steps • Diagnostics & Storage</span>
+                </span>
+                
+              </a>
+              
+            </div>
+          </div>
+        </div>
+
+        <a href="../#pricing">Pricing</a>
+        <a href="../hardware-thc.html">Hardware THC</a>
+        <a href="../hardware-ohmic.html">Ohmic Sensor</a>
+        <a href="../build-guide.html">Machine Blueprint</a>
+        <a href="../changelog.html">Changelog</a>
+      </div>
+
+      <div class="site-header-right">
+        <a href="../#download" class="nav-cta">Download Beta</a>
+        <button type="button" class="nav-mobile-toggle" id="navMobileToggle" aria-label="Toggle Mobile Menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M3 5H17M3 10H17M3 15H17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="docs-mobile-drawer" id="docsMobileDrawer" aria-label="Mobile Navigation">
+    <div class="docs-mobile-section-title">Navigation</div>
+    <div class="docs-mobile-list">
+      <a href="../" class="docs-mobile-link">← Return to RotaryCAM Home</a>
+      <a href="../#pricing" class="docs-mobile-link">Founding Pricing &amp; Offline Licenses</a>
+      <a href="./" class="docs-mobile-link">Documentation Hub Overview</a>
+      <a href="../hardware-thc.html" class="docs-mobile-link">10 kHz Hardware THC ($249&ndash;$299 USD)</a>
+      <a href="../hardware-ohmic.html" class="docs-mobile-link">Smart Ohmic Sensor</a>
+      <a href="../build-guide.html" class="docs-mobile-link">Machine Build Guide Blueprint</a>
+      <a href="../changelog.html" class="docs-mobile-link">Release Notes &amp; Downloads</a>
+    </div>
+
+    
+    <div class="docs-mobile-section-title" style="margin-top: 1rem;">1. Machine Setup & G-Code</div>
+    <div class="docs-mobile-list">
+      
+      <a href="machine-configuration.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">1.1</span>
+        <span>Machine Configuration</span>
+      </a>
+      
+      <a href="cut-charts-and-features.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">1.2</span>
+        <span>Cut Charts & Feature Toggles</span>
+      </a>
+      
+      <a href="rotary-and-sheet-feedrates.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">1.3</span>
+        <span>G94, G93 & G20/G21 Feeds</span>
+      </a>
+      
+      <a href="simcnc-motion-sync.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">1.4</span>
+        <span>SimCNC Motion-Sync & 3D Ramp</span>
+      </a>
+      
+      <a href="custom-post-processors.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">1.5</span>
+        <span>Custom Post-Processors (Lua)</span>
+      </a>
+      
+    </div>
+    
+    <div class="docs-mobile-section-title" style="margin-top: 1rem;">2. Flat Sheet Cutting</div>
+    <div class="docs-mobile-list">
+      
+      <a href="dxf-svg-flat-sheet.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">2.1</span>
+        <span>DXF/SVG & Imperial Units</span>
+      </a>
+      
+      <a href="flat-plate-pro-cutting.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">2.2</span>
+        <span>Flat Pro Primitives</span>
+      </a>
+      
+      <a href="sheet-indexing-and-g68-alignment.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">2.3</span>
+        <span>Sheet Indexing & G68 Align</span>
+      </a>
+      
+      <a href="interactive-canvas-controls.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">2.4</span>
+        <span>Interactive Canvas Controls</span>
+      </a>
+      
+      <a href="sheet-metal-unfolding.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">2.5</span>
+        <span>Sheet Metal Unfolding (Pro)</span>
+      </a>
+      
+      <a href="photo-remnant-nesting.html" class="docs-mobile-link active">
+        <span class="nav-dropdown-num">2.6</span>
+        <span>Photo-to-Remnant Nesting (Pro)</span>
+      </a>
+      
+    </div>
+    
+    <div class="docs-mobile-section-title" style="margin-top: 1rem;">3. Rotary & 3D Tube Cutting</div>
+    <div class="docs-mobile-list">
+      
+      <a href="cut-path-configuration.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">3.1</span>
+        <span>UI & Cut Path Config</span>
+      </a>
+      
+      <a href="ai-autodetection.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">3.2</span>
+        <span>Fusion 360 & AI Autodetect</span>
+      </a>
+      
+      <a href="no-cad-wizard-and-tube-frames.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">3.3</span>
+        <span>No-CAD & 3D Tube Frames</span>
+      </a>
+      
+      <a href="nesting.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">3.4</span>
+        <span>Multi-Part Stick Nesting</span>
+      </a>
+      
+      <a href="bending.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">3.5</span>
+        <span>Bending HSS & HSS-O</span>
+      </a>
+      
+      <a href="tube-wrap-and-open-profiles.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">3.6</span>
+        <span>Tube Wrap & Open Beams</span>
+      </a>
+      
+      <a href="tutorial-smart-cam.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">3.7</span>
+        <span>Fabrication-Aware Smart CAM</span>
+      </a>
+      
+      <a href="tab-and-slot-joinery.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">3.8</span>
+        <span>Auto Tab & Slot Joinery</span>
+      </a>
+      
+    </div>
+    
+    <div class="docs-mobile-section-title" style="margin-top: 1rem;">4. Shop Management & Automation</div>
+    <div class="docs-mobile-list">
+      
+      <a href="shop-suite-quoting-and-batch.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">4.1</span>
+        <span>Shop Suite: Quote & Batch</span>
+      </a>
+      
+      <a href="recent-search-and-metadata.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">4.2</span>
+        <span>Recent Search & Metadata</span>
+      </a>
+      
+      <a href="mcp-offline-workflows.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">4.3</span>
+        <span>Offline MCP & AI Automation</span>
+      </a>
+      
+      <a href="changelog.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">4.4</span>
+        <span>Build Info & Changelog</span>
+      </a>
+      
+    </div>
+    
+
+    <div style="margin-top: 1rem;">
+      <a href="../#download" class="primary-btn" style="width: 100%; justify-content: center; text-decoration: none;">Download Beta ↗</a>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      // Mobile drawer toggle
+      const toggle = document.getElementById('navMobileToggle');
+      const drawer = document.getElementById('docsMobileDrawer');
+      if (toggle && drawer) {
+        toggle.addEventListener('click', function () {
+          const isOpen = drawer.classList.toggle('open');
+          toggle.setAttribute('aria-expanded', isOpen);
+          document.body.style.overflow = isOpen ? 'hidden' : '';
+        });
+        drawer.addEventListener('click', function (e) {
+          if (e.target.tagName === 'A') {
+            drawer.classList.remove('open');
+            toggle.setAttribute('aria-expanded', 'false');
+            document.body.style.overflow = '';
+          }
+        });
+      }
+
+      // Desktop/tablet dropdown toggle on click
+      const ddTrigger = document.querySelector('.nav-dropdown-trigger');
+      const dd = document.querySelector('.nav-dropdown');
+      if (ddTrigger && dd) {
+        ddTrigger.addEventListener('click', function (e) {
+          e.stopPropagation();
+          const isOpen = dd.classList.toggle('open');
+          ddTrigger.setAttribute('aria-expanded', isOpen);
+        });
+        document.addEventListener('click', function (e) {
+          if (!dd.contains(e.target)) {
+            dd.classList.remove('open');
+            ddTrigger.setAttribute('aria-expanded', 'false');
+          }
+        });
+        window.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape') {
+            dd.classList.remove('open');
+            ddTrigger.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+    })();
+  </script>
+
+  <main>
+
+    <!-- ======================================================================
+         TUTORIAL HERO
+         ====================================================================== -->
+    <section class="docs-hero">
+      <div class="container">
+        <div class="docs-breadcrumb">
+          <a href="../">RotaryCAM</a>
+          <span class="sep">/</span>
+          <a href="./">Documentation</a>
+          <span class="sep">/</span>
+          <span class="current">2.6 Photo-to-Remnant Vision & Keep-Out Editing (Pro Shop)</span>
+        </div>
+
+        <h1 class="docs-title">2.6 Photo-to-Remnant <span class="text-gradient-amber">Vision &amp; Keep-Outs</span> (<code class="mono">Pro Shop</code>)</h1>
+        <p class="docs-subtitle">
+          Turn irregular plate drops and skeletons into cut-ready sheets. Snap a photo on the slats, align the 4 corners, nest parts per sheet around pre-cut holes and clamps, pull individual keep-out points, and verify red keep-out zones in live 3D simulation (<code class="mono">Pro Shop</code>).
+        </p>
+
+        <div class="docs-meta-bar">
+          <span class="docs-meta-pill amber"><strong>FLAT SHEET 2.6</strong> • 4 Steps</span>
+          
+          <span class="docs-meta-pill cyan"><strong>Feature:</strong> 4-Corner Photo Extraction &bull; Per-Sheet Layouts &bull; 3D Sim Overlays</span>
+          
+          <span class="docs-meta-pill"><strong>Licensing:</strong> Requires <code class="mono">Pro Shop</code> (Included in 30-Day Free Beta)</span>
+          
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         TWO-COLUMN DOCUMENTATION SHELL
+         ====================================================================== -->
+    <section class="container docs-shell">
+
+      <!-- Left Sticky Sidebar -->
+      <aside class="docs-sidebar" aria-label="Tutorial Navigation">
+        <div class="docs-sidebar-group">
+          <div class="docs-sidebar-heading">Tutorials &amp; Guides</div>
+          <ul class="docs-nav-list">
+            <li>
+              <a href="./">
+                <span class="docs-nav-num">HUB</span>
+                <span>Documentation Overview</span>
+              </a>
+            </li>
+          </ul>
+          
+          <div class="docs-sidebar-heading" style="margin-top: 0.9rem; font-size: 0.68rem; opacity: 0.78;">1. Machine Setup & G-Code</div>
+          <ul class="docs-nav-list">
+            
+            <li>
+              <a href="machine-configuration.html">
+                <span class="docs-nav-num">1.1</span>
+                <span>Machine Configuration</span>
+              </a>
+            </li>
+            
+            <li>
+              <a href="cut-charts-and-features.html">
+                <span class="docs-nav-num">1.2</span>
+                <span>Cut Charts & Feature Toggles</span>
+              </a>
+            </li>
+            
+            <li>
+              <a href="rotary-and-sheet-feedrates.html">
+                <span class="docs-nav-num">1.3</span>
+                <span>G94, G93 & G20/G21 Feeds</span>
+              </a>
+            </li>
+            
+            <li>
+              <a href="simcnc-motion-sync.html">
+                <span class="docs-nav-num">1.4</span>
+                <span>SimCNC Motion-Sync & 3D Ramp</span>
+              </a>
+            </li>
+            
+            <li>
+              <a href="custom-post-processors.html">
+                <span class="docs-nav-num">1.5</span>
+                <span>Custom Post-Processors (Lua)</span>
+              </a>
+            </li>
+            
+          </ul>
+          
+          <div class="docs-sidebar-heading" style="margin-top: 0.9rem; font-size: 0.68rem; opacity: 0.78;">2. Flat Sheet Cutting</div>
+          <ul class="docs-nav-list">
+            
+            <li>
+              <a href="dxf-svg-flat-sheet.html">
+                <span class="docs-nav-num">2.1</span>
+                <span>DXF/SVG & Imperial Units</span>
+              </a>
+            </li>
+            
+            <li>
+              <a href="flat-plate-pro-cutting.html">
+                <span class="docs-nav-num">2.2</span>
+                <span>Flat Pro Primitives</span>
+              </a>
+            </li>
+            
+            <li>
+              <a href="sheet-indexing-and-g68-alignment.html">
+                <span class="docs-nav-num">2.3</span>
+                <span>Sheet Indexing & G68 Align</span>
+              </a>
+            </li>
+            
+            <li>
+              <a href="interactive-canvas-controls.html">
+                <span class="docs-nav-num">2.4</span>
+                <span>Interactive Canvas Controls</span>
+              </a>
+            </li>
+            
+            <li>
+              <a href="sheet-metal-unfolding.html">
+                <span class="docs-nav-num">2.5</span>
+                <span>Sheet Metal Unfolding (Pro)</span>
+              </a>
+            </li>
+            
+            <li>
+              <a href="photo-remnant-nesting.html" class="active">
+                <span class="docs-nav-num">2.6</span>
+                <span>Photo-to-Remnant Nesting (Pro)</span>
+              </a>
+            </li>
+            
+          </ul>
+          
+          <div class="docs-sidebar-heading" style="margin-top: 0.9rem; font-size: 0.68rem; opacity: 0.78;">3. Rotary & 3D Tube Cutting</div>
+          <ul class="docs-nav-list">
+            
+            <li>
+              <a href="cut-path-configuration.html">
+                <span class="docs-nav-num">3.1</span>
+                <span>UI & Cut Path Config</span>
+              </a>
+            </li>
+            
+            <li>
+              <a href="ai-autodetection.html">
+                <span class="docs-nav-num">3.2</span>
+                <span>Fusion 360 & AI Autodetect</span>
+              </a>
+            </li>
+            
+            <li>
+              <a href="no-cad-wizard-and-tube-frames.html">
+                <span class="docs-nav-num">3.3</span>
+                <span>No-CAD & 3D Tube Frames</span>
+              </a>
+            </li>
+            
+            <li>
+              <a href="nesting.html">
+                <span class="docs-nav-num">3.4</span>
+                <span>Multi-Part Stick Nesting</span>
+              </a>
+            </li>
+            
+            <li>
+              <a href="bending.html">
+                <span class="docs-nav-num">3.5</span>
+                <span>Bending HSS & HSS-O</span>
+              </a>
+            </li>
+            
+            <li>
+              <a href="tube-wrap-and-open-profiles.html">
+                <span class="docs-nav-num">3.6</span>
+                <span>Tube Wrap & Open Beams</span>
+              </a>
+            </li>
+            
+            <li>
+              <a href="tutorial-smart-cam.html">
+                <span class="docs-nav-num">3.7</span>
+                <span>Fabrication-Aware Smart CAM</span>
+              </a>
+            </li>
+            
+            <li>
+              <a href="tab-and-slot-joinery.html">
+                <span class="docs-nav-num">3.8</span>
+                <span>Auto Tab & Slot Joinery</span>
+              </a>
+            </li>
+            
+          </ul>
+          
+          <div class="docs-sidebar-heading" style="margin-top: 0.9rem; font-size: 0.68rem; opacity: 0.78;">4. Shop Management & Automation</div>
+          <ul class="docs-nav-list">
+            
+            <li>
+              <a href="shop-suite-quoting-and-batch.html">
+                <span class="docs-nav-num">4.1</span>
+                <span>Shop Suite: Quote & Batch</span>
+              </a>
+            </li>
+            
+            <li>
+              <a href="recent-search-and-metadata.html">
+                <span class="docs-nav-num">4.2</span>
+                <span>Recent Search & Metadata</span>
+              </a>
+            </li>
+            
+            <li>
+              <a href="mcp-offline-workflows.html">
+                <span class="docs-nav-num">4.3</span>
+                <span>Offline MCP & AI Automation</span>
+              </a>
+            </li>
+            
+            <li>
+              <a href="changelog.html">
+                <span class="docs-nav-num">4.4</span>
+                <span>Build Info & Changelog</span>
+              </a>
+            </li>
+            
+          </ul>
+          
+        </div>
+
+        <div class="docs-sidebar-group">
+          <div class="docs-sidebar-heading">On This Page</div>
+          <ul class="docs-toc-list">
+            
+            <li><a href="#step-1"><span class="docs-toc-step">01</span> Photograph Drop &amp; Extract Steel</a></li>
+            
+            <li><a href="#step-2"><span class="docs-toc-step">02</span> Apply Per-Sheet to Sheet 1</a></li>
+            
+            <li><a href="#step-3"><span class="docs-toc-step">03</span> Drag, Scale &amp; Pull Keep-Out Points</a></li>
+            
+            <li><a href="#step-4"><span class="docs-toc-step">04</span> Verify Red Zones in 3D Sim</a></li>
+            
+          </ul>
+        </div>
+      </aside>
+
+      <!-- Main Tutorial Column -->
+      <div class="docs-main">
+
+        <!-- Intro Card -->
+        <div class="doc-intro-card">
+          <h2>Turn Scrap Drops &amp; Skeletons into Cut-Ready Sheets (<code class="mono">Pro Shop</code>)</h2>
+          <p>
+            Stop scrapping good half-sheets or wasting time measuring L-shaped drops with a tape measure. Snap a quick photo of a plate drop right on your slats, set the known width and height, and let RotaryCAM nest parts inside the usable steel while steering clear of pre-cut holes, ragged edges, and hold-down clamps (<code class="mono">Pro Shop</code>).
+          </p>
+          <div class="doc-intro-grid">
+            <div class="doc-intro-stat">
+              <span class="label">Photo Extraction</span>
+              <span class="value">4-Corner Alignment + Auto Contrast</span>
+            </div>
+            <div class="doc-intro-stat">
+              <span class="label">Keep-Out Editing</span>
+              <span class="value">Drag, Scale &amp; Pull Individual Points</span>
+            </div>
+            <div class="doc-intro-stat">
+              <span class="label">Multi-Sheet Packs</span>
+              <span class="value">Per-Sheet Drops + 3D Sim Overlays</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pro Shop License Callout -->
+        <div class="doc-callout tip" style="margin-top: 1.5rem; margin-bottom: 2rem;">
+          <div class="doc-callout-title">&#128273; Licensing: Requires <code class="mono">Pro Shop</code></div>
+          <p style="margin-bottom: 0;">
+            Photo-to-Remnant Vision, custom <code class="mono">+ Keep-Out</code> zones, vertex contour editing, and per-sheet remnant layouts require a <strong>Pro Shop</strong> license (also unlocked during the 30-day free beta evaluation).
+          </p>
+        </div>
+
+        <!-- ==================================================================
+             STEP 1
+             ================================================================== -->
+        <article class="doc-step-card" id="step-1">
+          <div class="doc-step-header">
+            <span class="doc-step-badge">Step 01</span>
+            <h2 class="doc-step-title">Photograph Your Drop &amp; Extract Usable Steel</h2>
+          </div>
+
+          <div class="doc-step-body">
+            <p>
+              Open <strong>2. Stock Nesting</strong> and click <span class="ui-chip">Photo Remnant</span>. Drop in a photo of your plate on the table slats (or click <span class="ui-chip">Pick Remnant Photo</span>), and RotaryCAM loads the image right away without freezing your screen.
+            </p>
+            <ul class="doc-bullet-list">
+              <li><strong>4-Corner Perspective Alignment:</strong> Corner markers lock onto fiducial pins automatically, or switch to <code class="mono">MANUAL QUAD (DRAG 4 PINS)</code> and drag the four pins (<code class="mono">TL</code>, <code class="mono">TR</code>, <code class="mono">BR</code>, <code class="mono">BL</code>) onto your known table corners.</li>
+              <li><strong>Set Span &amp; Polarity:</strong> Enter your real-world <strong>Span Width (X)</strong> (<code class="mono">600 mm</code>) and <strong>Span Height (Y)</strong> (<code class="mono">400 mm</code>), pick <strong>Bright steel on dark slats</strong> (or flip polarity for dark mill scale), and keep <strong>Auto contrast threshold</strong> checked.</li>
+              <li><strong>Safety Margins &amp; Usable Area:</strong> Dial in <strong>Edge Margin</strong> (<code class="mono">6 mm</code>) and <strong>Void Margin</strong> (<code class="mono">6 mm</code>) so parts never kiss a torch-cut edge or existing hole, then click <span class="ui-chip">Extract Remnant</span> to verify the green usable boundary (<code class="mono">1761.2 cm&sup2;</code>) and red pre-cut void (<code class="mono">1</code> void).</li>
+            </ul>
+          </div>
+
+          <figure class="doc-figure">
+            <div class="doc-figure-bar">
+              <span class="doc-figure-caption"><span class="dot"></span> Step 1: Photo-to-Remnant Vision modal showing the extracted L-shaped emerald usable boundary (600 x 400 mm, 1761.2 cm&sup2;) and 1 red pre-cut circular void</span>
+              <span class="doc-figure-zoom">&#128269; Click image to enlarge</span>
+            </div>
+            <div class="doc-figure-img-wrap">
+              <picture>
+                <source srcset="assets/remnant-01-extract-modal.webp" type="image/webp" />
+                <img src="assets/remnant-01-extract-modal.png" alt="Step 1: Photo-to-Remnant Vision modal showing an extracted L-shaped emerald usable steel boundary at 600 by 400 mm and 1761.2 square centimeters with 1 red circular pre-cut void" width="1440" height="900" loading="lazy" />
+              </picture>
+            </div>
+          </figure>
+        </article>
+
+        <!-- ==================================================================
+             STEP 2
+             ================================================================== -->
+        <article class="doc-step-card" id="step-2">
+          <div class="doc-step-header">
+            <span class="doc-step-badge">Step 02</span>
+            <h2 class="doc-step-title">Apply Per-Sheet to Sheet 1 Without Touching Overflow Sheets</h2>
+          </div>
+
+          <div class="doc-step-body">
+            <p>
+              Click <span class="ui-chip emerald">Apply to Flat Nest</span>. RotaryCAM places the irregular green drop boundary and red pre-cut void strictly onto your active sheet (<code class="mono">Sheet 1 of 3</code>), packing 6 parts around the hole and notch while compiling live G-code (<code class="mono">pack_stick_1.nc</code>) on the right.
+            </p>
+            <ul class="doc-bullet-list">
+              <li><strong>Clean Overflow Sheets:</strong> Extra parts that do not fit inside the drop automatically spill onto clean full-size <code class="mono">Sheet 2</code> and <code class="mono">Sheet 3</code> without carrying over Sheet 1&rsquo;s missing corner or void.</li>
+              <li><strong>Per-Sheet Independence:</strong> Use <span class="ui-chip">&blacktriangleleft; Prev Sheet</span> and <span class="ui-chip">Next Sheet &blacktriangleright;</span> anytime to give any sheet in your pack its own remnant photo or clamp keep-outs.</li>
+              <li><strong>Quick Status Chip:</strong> The green <code class="mono">Remnant Active (1 void)</code> chip shows active remnant coverage on the current sheet; click its <code class="mono">&times;</code> button to clear only that sheet back to rectangular stock.</li>
+            </ul>
+          </div>
+
+          <figure class="doc-figure">
+            <div class="doc-figure-bar">
+              <span class="doc-figure-caption"><span class="dot"></span> Step 2: Sheet 1 of 3 nested inside the emerald L-shaped drop outline and dodging the red hatched circular void, with live G-code compiled on the right</span>
+              <span class="doc-figure-zoom">&#128269; Click image to enlarge</span>
+            </div>
+            <div class="doc-figure-img-wrap">
+              <picture>
+                <source srcset="assets/remnant-02-sheet1-nested.webp" type="image/webp" />
+                <img src="assets/remnant-02-sheet1-nested.png" alt="Step 2: Sheet 1 of 3 nested inside the emerald L-shaped remnant boundary while avoiding the red circular void, with compiled pack_stick_1.nc G-code on the right" width="1440" height="900" loading="lazy" />
+              </picture>
+            </div>
+          </figure>
+        </article>
+
+        <!-- ==================================================================
+             STEP 3
+             ================================================================== -->
+        <article class="doc-step-card" id="step-3">
+          <div class="doc-step-header">
+            <span class="doc-step-badge">Step 03</span>
+            <h2 class="doc-step-title">Drag, Resize &amp; Pull Individual Keep-Out Points</h2>
+          </div>
+
+          <div class="doc-step-body">
+            <p>
+              Ragged torch cuts, slag piles, or hold-down clamps do not always sit in neat rectangles. Click any red keep-out zone right on the sheet to reshape it on the spot, and parts re-nest immediately around the updated obstacle.
+            </p>
+            <ul class="doc-bullet-list">
+              <li><strong>Move &amp; Scale:</strong> Drag inside any red keep-out zone to reposition it, or pull any of the 4 corner handles to scale it up or down.</li>
+              <li><strong>Pull Individual Vertex Points:</strong> Grab any individual point handle on a keep-out contour to stretch it around a jagged torch scarf or imperfect photo edge. Click any edge midpoint to add a new point, or <code class="mono">Alt</code>-click (or double-click) a point to remove it.</li>
+              <li><strong>Drop Clamp &amp; Slag Zones Fast:</strong> Click <span class="ui-chip">+ Keep-Out</span> to drop a quick rectangular zone (<code class="mono">Keep-Out #2</code>, <code class="mono">150 x 100 mm</code>) right where you are zoomed in. Use the yellow selection bar to <span class="ui-chip">Delete Keep-Out</span> or click <span class="ui-chip">Done</span>.</li>
+            </ul>
+          </div>
+
+          <figure class="doc-figure">
+            <div class="doc-figure-bar">
+              <span class="doc-figure-caption"><span class="dot"></span> Step 3: Sheet 1 of 4 after dragging the void, scaling a corner, pulling an individual vertex handle, and adding Keep-Out #2 (150 x 100 mm) with auto-re-nested parts</span>
+              <span class="doc-figure-zoom">&#128269; Click image to enlarge</span>
+            </div>
+            <div class="doc-figure-img-wrap">
+              <picture>
+                <source srcset="assets/remnant-03-keepout-dragged.webp" type="image/webp" />
+                <img src="assets/remnant-03-keepout-dragged.png" alt="Step 3: Sheet 1 of 4 showing the edited red keep-out contour with vertex handles, Keep-Out #2 at 150 by 100 mm, the yellow selection toolbar, and parts automatically re-nested around both red zones" width="1440" height="900" loading="lazy" />
+              </picture>
+            </div>
+          </figure>
+        </article>
+
+        <!-- ==================================================================
+             STEP 4
+             ================================================================== -->
+        <article class="doc-step-card" id="step-4">
+          <div class="doc-step-header">
+            <span class="doc-step-badge">Step 04</span>
+            <h2 class="doc-step-title">Verify Red Keep-Out Zones in 3D Cut Simulation</h2>
+          </div>
+
+          <div class="doc-step-body">
+            <p>
+              Switch to <strong>3. 3D Cut Simulation</strong> before firing the torch. Every sheet renders its emerald remnant perimeter and red hatched keep-out zones directly on top of the steel plate so your 3D view matches your 2D nest.
+            </p>
+            <ul class="doc-bullet-list">
+              <li><strong>Catch Clamp &amp; Edge Collisions Early:</strong> Scrub the timeline (<code class="mono">48%</code> on <code class="mono">Stick 1 of 4</code>) to verify that every pierce, lead-in, and rapid move stays inside the green steel boundary and clears every red keep-out zone.</li>
+              <li><strong>Switch Sheets in 3D:</strong> Step through <code class="mono">Stick 1</code>, <code class="mono">Stick 2</code>, and overflow sheets to verify each plate&rsquo;s own boundary and keep-out layout before clicking <span class="ui-chip emerald">Download ZIP</span>.</li>
+            </ul>
+          </div>
+
+          <figure class="doc-figure">
+            <div class="doc-figure-bar">
+              <span class="doc-figure-caption"><span class="dot"></span> Step 4: 3D Machine Simulation (Stick 1 of 4, 48%) showing the steel plate, emerald L-shaped remnant perimeter, both red hatched keep-out zones, and the live plasma torch</span>
+              <span class="doc-figure-zoom">&#128269; Click image to enlarge</span>
+            </div>
+            <div class="doc-figure-img-wrap">
+              <picture>
+                <source srcset="assets/remnant-04-sim-verified.webp" type="image/webp" />
+                <img src="assets/remnant-04-sim-verified.png" alt="Step 4: 3D Machine Simulation on Stick 1 of 4 at 48 percent showing the steel plate, emerald L-shaped remnant perimeter, both red diagonal-hatched keep-out zones, and live plasma torch cutting around them" width="1440" height="900" loading="lazy" />
+              </picture>
+            </div>
+          </figure>
+
+          <!-- Shop-Floor Pro Tip Callout -->
+          <div class="doc-callout tip" style="margin-top: 1.75rem; margin-bottom: 0;">
+            <div class="doc-callout-title">&#128161; Shop-Floor Pro Tips for Clean Photo Extraction</div>
+            <ul class="doc-bullet-list" style="margin-bottom: 0;">
+              <li><strong>Match Contrast &amp; Polarity:</strong> Clean cold-rolled or brushed steel over dark water-table slats works best on <strong>Bright steel on dark slats</strong>. If dark mill scale sits over bright galvanized slats or sunlit concrete, flip <strong>Steel Polarity</strong> so the drop highlights green.</li>
+              <li><strong>Leave Margin for Torch Kerf &amp; Bevel:</strong> Keep <strong>Edge Margin</strong> and <strong>Void Margin</strong> at <code class="mono">6 mm</code> (<code class="mono">1/4"</code>) or wider on warped drops so small photo tilt never puts a pierce off the plate edge.</li>
+              <li><strong>Combine Drops with Full Sheets:</strong> Put your scrap drop photo on <code class="mono">Sheet 1</code> and leave <code class="mono">Sheet 2+</code> as standard <code class="mono">4 &times; 8 ft</code> stock to burn up remnants first and finish the run on fresh plate in one <code class="mono">.zip</code> export.</li>
+            </ul>
+          </div>
+        </article>
+
+
+        <!-- Contextual Tutorial CTA -->
+        <div class="compare-cta-box" id="tutorial-download-cta">
+          <div class="compare-cta-copy">
+            <h2>Test This Workflow on Your Own Parts</h2>
+            <p>
+              Try RotaryCAM free for 30 days on macOS, Windows, or Linux. Export zero-bevel 4-axis XYZA or flat-plate G-code for 21 built-in machines 100% offline ($199 Maker / $399 Pro Shop).
+            </p>
+          </div>
+          <div class="compare-cta-actions">
+            <a href="../#download" class="compare-btn-primary">Download 30-Day Free Trial &rarr;</a>
+            <a href="../assets/rotarycam-sample-gcode.zip" download class="compare-btn-secondary">Download Verified Sample G-Code (.nc / .ngc / .tap)</a>
+          </div>
+        </div>
+
+        <!-- Pagination -->
+        <nav class="docs-pagination" aria-label="Tutorial Pagination">
+          
+          <a href="sheet-metal-unfolding.html" class="docs-page-link prev">
+            <span class="docs-page-dir">← Previous Guide (FLAT SHEET 2.5)</span>
+            <span class="docs-page-title">2.5 Automatic Flat Steel Unfolding (Pro Shop)</span>
+            <span class="docs-page-desc">Auto-unfold bent 3D STEP parts with K-factor/DIN 6935 math, bend-line scribes, and sheet nesting</span>
+          </a>
+          
+          
+          <a href="cut-path-configuration.html" class="docs-page-link next">
+            <span class="docs-page-dir">Next Guide (ROTARY 3.1) →</span>
+            <span class="docs-page-title">3.1 UI Layout & STEP Cut Path Configuration</span>
+            <span class="docs-page-desc">Inspect 3D parts, configure per-contour Zero-Bevel & run 3D simulation</span>
+          </a>
+          
+        </nav>
+
+      </div>
+    </section>
+
+  </main>
+
+
+  <!-- Lightbox Modal -->
+  <div class="docs-lightbox" id="docsLightbox" role="dialog" aria-modal="true" aria-label="Screenshot Preview">
+    <img class="docs-lightbox-img" id="docsLightboxImg" src="" alt="" />
+    <div class="docs-lightbox-bar">
+      <span id="docsLightboxCaption"></span>
+      <button class="docs-lightbox-close" id="docsLightboxClose" type="button">ESC / Click to Close</button>
+    </div>
+  </div>
+
+
+  <!-- ========================================================================
+       FOOTER (Generated by scripts/build_docs.py)
+       ======================================================================== -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a href="../" class="brand">
+          <span class="brand-icon">R</span>
+          <span class="brand-name">RotaryCAM</span>
+          <span class="brand-badge">XYZA</span>
+        </a>
+        <p class="footer-tagline">
+          4-Axis Rotary Tube &amp; Pipe CNC Plasma CAM System.<br />
+          From STEP assembly to shop-ready G-code in seconds.
+        </p>
+      </div>
+
+      <div class="footer-links">
+        <div class="footer-col">
+          <h4>Documentation</h4>
+          <a href="./">Documentation Overview</a>
+          
+          <a href="machine-configuration.html">1.1 Machine Configuration</a>
+          
+          <a href="cut-charts-and-features.html">1.2 Cut Charts & Feature Toggles</a>
+          
+          <a href="rotary-and-sheet-feedrates.html">1.3 Rotary & Sheet Feedrates</a>
+          
+          <a href="simcnc-motion-sync.html">1.4 SimCNC Motion-Sync & Ramp</a>
+          
+          <a href="custom-post-processors.html">1.5 Custom Post-Processors (Lua)</a>
+          
+          <a href="dxf-svg-flat-sheet.html">2.1 DXF/SVG Flat-Sheet CAM</a>
+          
+          <a href="flat-plate-pro-cutting.html">2.2 Flat Pro Primitives</a>
+          
+          <a href="sheet-indexing-and-g68-alignment.html">2.3 Sheet Indexing & G68 Align</a>
+          
+          <a href="interactive-canvas-controls.html">2.4 Interactive Canvas Controls</a>
+          
+          <a href="sheet-metal-unfolding.html">2.5 Sheet Metal Unfolding</a>
+          
+          <a href="photo-remnant-nesting.html">2.6 Photo-to-Remnant Nesting</a>
+          
+          <a href="cut-path-configuration.html">3.1 Cut Path Configuration</a>
+          
+          <a href="ai-autodetection.html">3.2 Fusion 360 & AI Autodetect</a>
+          
+          <a href="no-cad-wizard-and-tube-frames.html">3.3 No-CAD & 3D Tube Frames</a>
+          
+          <a href="nesting.html">3.4 Multi-Part Nesting</a>
+          
+          <a href="bending.html">3.5 Bending HSS & HSS-O</a>
+          
+          <a href="tube-wrap-and-open-profiles.html">3.6 Tube Wrap & Open Beams</a>
+          
+          <a href="tutorial-smart-cam.html">3.7 Fabrication-Aware Smart CAM</a>
+          
+          <a href="tab-and-slot-joinery.html">3.8 Auto Tab & Slot Joinery</a>
+          
+          <a href="shop-suite-quoting-and-batch.html">4.1 Shop Suite: Quote & Batch</a>
+          
+          <a href="recent-search-and-metadata.html">4.2 Recent Search & Metadata</a>
+          
+          <a href="mcp-offline-workflows.html">4.3 Offline MCP & AI Automation</a>
+          
+          <a href="changelog.html">4.4 Build Info & Changelog</a>
+          
+        </div>
+        <div class="footer-col">
+          <h4>Product</h4>
+          <a href="../#showcase">Showcase</a>
+          <a href="../#features">Capabilities</a>
+          <a href="../#kinematics">4-Axis Kinematics</a>
+          <a href="../hardware-thc.html">10 kHz Hardware THC ($249&ndash;$299 USD)</a>
+          <a href="../hardware-ohmic.html">Smart Ohmic Sensor</a>
+          <a href="../build-guide.html">Build Your Own Table</a>
+          <a href="../changelog.html">Release Changelog &amp; Downloads</a>
+        </div>
+        <div class="footer-col">
+          <h4>Compare</h4>
+          
+          <a href="../compare/sheetcam/">RotaryCAM vs. SheetCAM</a>
+          
+          <a href="../compare/pronest/">RotaryCAM vs. ProNest</a>
+          
+          <a href="../compare/rotary-tube-pro/">RotaryCAM vs. Rotary Tube Pro</a>
+          
+          <a href="../compare/fusion-360/">RotaryCAM vs. Fusion 360</a>
+          
+          <a href="../compare/gc-maker/">RotaryCAM vs. GCmaker</a>
+          
+          <a href="../compare/gcnester/">RotaryCAM vs. GCnester</a>
+          
+          <a href="../compare/bend-tech-dragon/">RotaryCAM vs. Bend-Tech Dragon</a>
+          
+          <a href="../compare/sigmatube/">RotaryCAM vs. SigmaTUBE</a>
+          
+          <a href="../compare/tubest/">RotaryCAM vs. TubesT</a>
+          
+        </div>
+        <div class="footer-col">
+          <h4>Application</h4>
+          <a href="https://rotarycam.app/#download">Download Desktop App</a>
+          <a href="https://rotarycam.app/#pricing">Maker &amp; Pro Shop Pricing</a>
+          <a href="https://rotarycam.app/docs/">Documentation Hub</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <span>&copy; 2026 RotaryCAM. Dedicated 4-axis rotary CNC plasma CAM.</span>
+      <span class="mono">G93 + G94 • G20/G21 • ZERO-BEVEL • CUT-AND-BEND • 1D STICK & 2D DXF/SVG NESTING</span>
+    </div>
+  </footer>
+
+
+  <script>
+    (function () {
+      const lightbox = document.getElementById('docsLightbox');
+      const lightboxImg = document.getElementById('docsLightboxImg');
+      const lightboxCaption = document.getElementById('docsLightboxCaption');
+      const lightboxClose = document.getElementById('docsLightboxClose');
+
+      document.querySelectorAll('.doc-figure').forEach((fig) => {
+        const img = fig.querySelector('img');
+        const cap = fig.querySelector('.doc-figure-caption');
+        const open = () => {
+          lightboxImg.src = img.currentSrc || img.src;
+          lightboxImg.alt = img.alt || '';
+          lightboxCaption.textContent = cap ? cap.textContent.trim() : (img.alt || '');
+          lightbox.classList.add('open');
+        };
+        fig.querySelector('.doc-figure-img-wrap').addEventListener('click', open);
+        const zoomBtn = fig.querySelector('.doc-figure-zoom');
+        if (zoomBtn) zoomBtn.addEventListener('click', open);
+      });
+
+      const close = () => lightbox.classList.remove('open');
+      lightbox.addEventListener('click', (e) => {
+        if (e.target !== lightboxImg) close();
+      });
+      lightboxClose.addEventListener('click', close);
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') close();
+      });
+    })();
+  </script>
+
+</body>
+</html>

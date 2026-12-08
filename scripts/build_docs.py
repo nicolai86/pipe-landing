@@ -604,6 +604,46 @@ TUTORIALS = [
         "has_lightbox": True,
     },
     {
+        "category": "flat-sheet",
+        "order": 6,
+        "slug": "photo-remnant-nesting",
+        "filename": "photo-remnant-nesting.html",
+        "nav_short": "Photo Remnant",
+        "sidebar_label": "Photo-to-Remnant Nesting (Pro)",
+        "footer_label": "Photo-to-Remnant Nesting",
+        "breadcrumb_title": "Photo-to-Remnant Vision & Keep-Out Editing (Pro Shop)",
+        "meta_title": "Photo-to-Remnant Nesting & Keep-Outs | RotaryCAM Docs",
+        "meta_description": "Snap a photo of any irregular steel drop, extract usable plate and pre-cut voids per sheet, drag or pull keep-out vertex points, and verify in 3D cut simulation.",
+        "hero_title_html": 'Photo-to-Remnant <span class="text-gradient-amber">Vision &amp; Keep-Outs</span> (<code class="mono">Pro Shop</code>)',
+        "hero_subtitle_html": 'Turn irregular plate drops and skeletons into cut-ready sheets. Snap a photo on the slats, align the 4 corners, nest parts per sheet around pre-cut holes and clamps, pull individual keep-out points, and verify red keep-out zones in live 3D simulation (<code class="mono">Pro Shop</code>).',
+        "steps_count": 4,
+        "steps_label": "4 Steps",
+        "meta_pills": [
+            {"style": "cyan", "html": '<strong>Feature:</strong> 4-Corner Photo Extraction &bull; Per-Sheet Layouts &bull; 3D Sim Overlays'},
+            {"style": "", "html": '<strong>Licensing:</strong> Requires <code class="mono">Pro Shop</code> (Included in 30-Day Free Beta)'},
+        ],
+        "toc": [
+            {"id": "step-1", "badge": "01", "label": "Photograph Drop &amp; Extract Steel"},
+            {"id": "step-2", "badge": "02", "label": "Apply Per-Sheet to Sheet 1"},
+            {"id": "step-3", "badge": "03", "label": "Drag, Scale &amp; Pull Keep-Out Points"},
+            {"id": "step-4", "badge": "04", "label": "Verify Red Zones in 3D Sim"},
+        ],
+        "pagination_title": "Photo-to-Remnant Vision & Keep-Out Editing (Pro Shop)",
+        "pagination_desc": "Extract irregular plate drops from photos, edit keep-out points per sheet, and verify in 3D simulation",
+        "hub_thumb": "assets/remnant-02-sheet1-nested.png",
+        "hub_thumb_alt": "RotaryCAM Photo-to-Remnant Nesting on Sheet 1 with emerald drop outline and red hatched keep-out void",
+        "hub_title": "Photo-to-Remnant Vision &amp; Keep-Outs (<code class=\"mono\">Pro Shop</code>)",
+        "hub_desc": "Snap a photo of any irregular plate drop on your slats, align the 4 corners, apply usable steel and red keep-out zones per sheet without touching overflow sheets, drag or pull individual keep-out points, and verify every pierce in 3D simulation.",
+        "hub_topics": [
+            '4-corner perspective alignment, auto contrast threshold &amp; edge/void safety margins',
+            'Per-sheet remnant boundaries &amp; keep-out zones without altering overflow sheets',
+            'Drag, corner-scale, add/remove &amp; pull individual keep-out vertex points (<code class="mono">+ Keep-Out</code>)',
+            'Matching emerald perimeter &amp; red hatched keep-out overlays in <code class="mono">3. 3D Cut Simulation</code>',
+        ],
+        "hub_cta_right": "4 Annotated Screenshots",
+        "has_lightbox": True,
+    },
+    {
         "category": "rotary",
         "order": 1,
         "slug": "cut-path-configuration",
@@ -1212,6 +1252,9 @@ TUTORIAL_E2E_MAP = {
     },
     "sheet-metal-unfolding": {
         "specs": ["pipe-web/e2e/tutorial-20-sheet-metal-unfolding.spec.mjs"],
+    },
+    "photo-remnant-nesting": {
+        "specs": ["pipe-web/e2e/tutorial-21-photo-remnant-nesting.spec.mjs"],
     },
 }
 
