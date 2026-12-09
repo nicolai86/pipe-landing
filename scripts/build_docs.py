@@ -119,6 +119,38 @@ COMPARE_PAGES = [
         "meta_description": "RotaryCAM vs TubesT: plasma physics (THC auto-lock, IHS, True Hole, zero-bevel) and 21 open G-code profiles vs. Bochu FSCUT fiber laser nesting.",
         "has_lightbox": False,
     },
+    {
+        "slug": "flashcut",
+        "sidebar_label": "FlashCut Pipe CAD/CAM",
+        "footer_label": "RotaryCAM vs. FlashCut",
+        "meta_title": "FlashCut Pipe CAD/CAM Alternative: RotaryCAM vs. FlashCut",
+        "meta_description": "Factual comparison of RotaryCAM and FlashCut Pipe CAD/CAM: wizard single-joint pipe cutting and hardware lock-in vs. 3D multi-body STEP assemblies, weldment synthesis, and 19 open dialects at $199/$399 perpetual.",
+        "has_lightbox": False,
+    },
+    {
+        "slug": "lantek-flex3d",
+        "sidebar_label": "Lantek Flex3d",
+        "footer_label": "RotaryCAM vs. Lantek Flex3d",
+        "meta_title": "Lantek Flex3d Alternative: RotaryCAM vs. Lantek Flex3d",
+        "meta_description": "Factual comparison of RotaryCAM and Lantek Flex3d / Lantek Expert: enterprise quote-based multi-module suite vs. automated weldment synthesis and unified flat/rotary CAM at $399 perpetual.",
+        "has_lightbox": False,
+    },
+    {
+        "slug": "fastcam",
+        "sidebar_label": "FastCAM / FastSHAPES",
+        "footer_label": "RotaryCAM vs. FastCAM",
+        "meta_title": "FastCAM & FastSHAPES Alternative: RotaryCAM vs. FastCAM",
+        "meta_description": "Factual comparison of RotaryCAM and FastCAM / FastSHAPES: ~$849/yr+ 2D profile nesting & parametric shapes vs. direct 3D multi-body STEP weldment CAM, sheet unfolding, and perpetual offline pricing.",
+        "has_lightbox": False,
+    },
+    {
+        "slug": "almacam-tube",
+        "sidebar_label": "AlmaCAM Tube",
+        "footer_label": "RotaryCAM vs. AlmaCAM Tube",
+        "meta_title": "AlmaCAM Tube Alternative: RotaryCAM vs. AlmaCAM Tube",
+        "meta_description": "Factual comparison of RotaryCAM and AlmaCAM Tube (Almacam PASS): quote-only tiered industrial subscription vs. automated weldment synthesis, jigs, origami, and $399 perpetual Pro Shop CAM.",
+        "has_lightbox": False,
+    },
 ]
 
 # Fixed documentation categories (per-category ordering; NEVER use one global 01..NN order

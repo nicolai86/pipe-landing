@@ -1,0 +1,364 @@
+{% extends "base.html.j2" %}
+
+{% block structured_data %}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "RotaryCAM",
+        "item": "https://rotarycam.app/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "RotaryCAM vs. FlashCut Pipe CAD/CAM",
+        "item": {{ canonical_url | tojson }}
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": {{ page.meta_title | tojson }},
+    "description": {{ page.meta_description | tojson }},
+    "url": {{ canonical_url | tojson }},
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "RotaryCAM",
+      "url": "https://rotarycam.app/"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Does RotaryCAM post G-code for FlashCut CNC plasma tables as well as other controllers?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. RotaryCAM includes native FlashCut Mode 1 (FabHead Cut2D) and Mode 2 (Explicit Dynamic-Z G631/G605/M50/M101/G630) post output with one-click Setup.xml import, plus {{ total_controllers }} open controller dialects ({{ total_profiles }} profiles) including SimCNC, LinuxCNC QTPlasmaC, CommandCNC, Mach3/4, MASSO G3, Acorn, FireControl, Torchmate VMD, MyPlasm, Hypertherm EIA, and WinCNC."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How is RotaryCAM's 3D STEP workflow different from FlashCut Pipe CAD/CAM's joint wizard?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "FlashCut Pipe CAD/CAM focuses on wizard-driven single-joint pipe cuts tied to FlashCut Fabrication Head tables. RotaryCAM opens complete multi-body 3D STEP/IGES weldments at once, identifies round pipe, square/rect HSS, angle iron, C-channel, I-beam, and bent brackets, and packs entire jobs across 20ft/24ft sticks and 4x8 sheets."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does RotaryCAM build tab-and-slot joints, Tube Origami folds, end caps, and welding jigs automatically?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Pro Shop automatically adds chamfered Auto Tab-and-Slot with T-Bone/Full Stadium plasma corner reliefs and Poka-Yoke spacing, converts mitered frames into Tube Origami Fold-and-Weld blanks, adds captive open-end caps, ASTM A385 galv vents, and flat-pack egg-crate welding jigs with a 3D Shop Fit-Up guide."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How does RotaryCAM handle bent brackets, dross side, and plasma kerf taper?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "RotaryCAM automatically unfolds bent 3D STEP brackets with dross kept on the inside bend face, locks mirrored left/right pairs in rotate-only nesting, and checks flanges and bolt holes with a press-brake V-die guard. A 1-click 8-slot calibration coupon dials in real top kerf, bevel angle, and bottom slip clearance in 60 seconds."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does RotaryCAM require a hardware dongle or FlashCut table purchase?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. RotaryCAM runs 100% offline on macOS, Windows, and Linux with a portable license key at $199 Maker or $399 Pro Shop perpetual, with zero hardware lock-in."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "When is FlashCut Pipe CAD/CAM the better fit?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "FlashCut Pipe CAD/CAM is a strong fit if you run an Arclight, Boss, or OEM FlashCut Fabrication Head table on Windows and want simple walk-up single-joint pipe wizards inside FlashCut's all-in-one OEM interface."
+        }
+      }
+    ]
+  }
+  </script>
+{% endblock %}
+
+{% block main %}
+    <section class="docs-hero">
+      <div class="container">
+        <div class="docs-breadcrumb">
+          <a href="{{ root_prefix }}">RotaryCAM</a>
+          <span class="sep">/</span>
+          <span>Compare</span>
+          <span class="sep">/</span>
+          <span class="current">vs. FlashCut Pipe CAD/CAM</span>
+        </div>
+
+        <h1 class="docs-title">RotaryCAM vs. <span class="text-gradient-amber">FlashCut Pipe CAD/CAM</span></h1>
+        <p class="docs-subtitle">
+          FlashCut Pipe CAD/CAM pairs wizard-driven single-joint pipe cutting with US shop-floor tables like Arclight and Boss. If you want full 3D STEP assembly CAM, automated weldment synthesis, and open 19-dialect controller support at $199/$399 perpetual, here is how both stack up.
+        </p>
+
+        <div class="docs-meta-bar">
+          <span class="docs-meta-pill amber"><strong>Comparison</strong> &bull; Multi-Body STEP Weldment CAM vs. OEM Pipe Wizard</span>
+          <span class="docs-meta-pill cyan"><strong>OS Support:</strong> macOS, Windows &amp; Linux (Offline)</span>
+          <span class="docs-meta-pill"><strong>Pricing:</strong> $199 Maker / $399 Pro Shop Perpetual</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="container docs-shell">
+      <aside class="docs-sidebar" aria-label="Comparison Navigation">
+        <div class="docs-sidebar-group">
+          <div class="docs-sidebar-heading">On This Page</div>
+          <ul class="docs-toc-list">
+            <li><a href="#matrix"><span class="docs-toc-step">01</span><span>Side-by-Side Specs</span></a></li>
+            <li><a href="#differences"><span class="docs-toc-step">02</span><span>Where They Diverge</span></a></li>
+            <li><a href="#when-to-choose"><span class="docs-toc-step">03</span><span>When to Choose Which</span></a></li>
+            <li><a href="#faq"><span class="docs-toc-step">04</span><span>Fabricator FAQ</span></a></li>
+            <li><a href="#try-offline"><span class="docs-toc-step">05</span><span>Test on Your Parts</span></a></li>
+          </ul>
+        </div>
+
+        <div class="docs-sidebar-group">
+          <div class="docs-sidebar-heading">Other Comparisons</div>
+          <ul class="docs-nav-list">
+            {% for cmp in compare_pages %}
+            <li>
+              <a href="{{ root_prefix }}compare/{{ cmp.slug }}/"{% if cmp.slug == page.slug %} class="active"{% endif %}>
+                <span class="docs-nav-num">VS</span>
+                <span>{{ cmp.sidebar_label }}</span>
+              </a>
+            </li>
+            {% endfor %}
+          </ul>
+        </div>
+      </aside>
+
+      <div class="docs-main">
+        <article class="doc-step-card" id="matrix">
+          <div class="doc-step-header">
+            <span class="doc-step-badge">01 &bull; Specs</span>
+            <h2 class="doc-step-title">Side-by-Side Comparison</h2>
+          </div>
+          <div class="doc-step-body">
+            <p>
+              Both tools post clean G-code for FlashCut Fabrication Head tables, yet one is an OEM joint wizard and the other is a full multi-body STEP weldment and sheet CAM system.
+            </p>
+            <div class="table-wrap">
+              <table class="doc-table">
+                <thead>
+                  <tr>
+                    <th>Capability</th>
+                    <th>FlashCut Pipe CAD/CAM</th>
+                    <th>RotaryCAM</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>3D Workflow</strong></td>
+                    <td>Wizard-based single-joint pipe &amp; tube setup (copes, miters, holes one stick at a time)</td>
+                    <td>Full multi-body 3D STEP/IGES assembly analysis plus built-in 3D Tube Frame Designer &amp; 50-shape plate library</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Profiles &amp; Flat Sheet</strong></td>
+                    <td>Round pipe, square/rect HSS (coupled with separate FlashCut plate/CAD workflows)</td>
+                    <td>All 6 profiles in one app: round pipe, square/rect HSS, angle iron, C-channel, I-beam (4-axis beamline), and 2D flat sheet</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Auto Tab-and-Slot &amp; Poka-Yoke</strong></td>
+                    <td>Not included; tabs and slots must be drawn manually in external CAD</td>
+                    <td>Auto tube-to-plate &amp; sheet tab-and-slot with T-Bone/Full Stadium plasma corner relief and Poka-Yoke asymmetric spacing</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Tube Origami &amp; Open-End Caps</strong></td>
+                    <td>Single-joint pipe cuts (no automated fold blanks or captive end-cap synthesis)</td>
+                    <td>Auto Tube Origami Fold-and-Weld blanks, captive open-end caps, gravity-lock bayonets, AISC snipes, and ASTM A385 galv vents</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Welding Jigs &amp; Fit-Up Guide</strong></td>
+                    <td>No automated fixture generation or welder step-by-step packet</td>
+                    <td>Flat-pack egg-crate welding jigs cut from scrap sheet plus interactive 3D Fixture Guide and printable Build Sheet PDF</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Sheet Unfolding &amp; V-Die Guard</strong></td>
+                    <td>Requires external 3D CAD to unfold bent brackets and check brake clearances</td>
+                    <td>Automatic 3D sheet unfolding, dross-side orientation inside bends, mirrored twin lock, and DIN 6935 / Trumpf press-brake V-die guard</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Kerf &amp; Taper Calibration</strong></td>
+                    <td>Manual test cuts and manual chart edits</td>
+                    <td>1-click 8-slot Calibration Coupon burned from scrap that saves real top kerf, taper angle, and slip clearance in 60 seconds</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Controller Support</strong></td>
+                    <td>Locked to FlashCut CNC hardware and Arclight/Boss-class OEM tables</td>
+                    <td>Open {{ total_controllers }} dialects ({{ total_profiles }} profiles): includes FlashCut Mode 1/2 + <code class="mono">Setup.xml</code> import, SimCNC, Mach3/4, QTPlasmaC, CommandCNC, MASSO, Acorn, FireControl, Torchmate VMD, MyPlasm, Hypertherm EIA, WinCNC, and more</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Operating Systems &amp; Pricing</strong></td>
+                    <td>Windows; OEM machine bundle or paid FlashCut CAD/CAM upgrade tiers</td>
+                    <td>Native macOS, Windows, and Linux (100% offline); $199 Maker / $399 Pro Shop perpetual key (30-day free beta)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </article>
+
+        <article class="doc-step-card" id="differences">
+          <div class="doc-step-header">
+            <span class="doc-step-badge">02 &bull; Workflow</span>
+            <h2 class="doc-step-title">Where the Two Workflows Differ</h2>
+          </div>
+          <div class="doc-step-body">
+            <div class="compare-feature-grid">
+              <div class="compare-feature-box">
+                <h3>Multi-Body STEP Assemblies, Not One Joint at a Time</h3>
+                <p>
+                  Instead of keying in one cope or miter per wizard screen, drop a full 37-part frame STEP assembly in. RotaryCAM identifies every tube, bracket, and joint automatically and packs them across 20ft sticks and 4x8 sheets.
+                </p>
+              </div>
+              <div class="compare-feature-box">
+                <h3>Auto Tab-and-Slot, Tube Origami &amp; Open-End Caps</h3>
+                <p>
+                  Build self-fixturing frames straight off the plasma table with <a href="{{ docs_prefix }}tab-and-slot-joinery.html">Poka-Yoke tab-and-slot</a>, <a href="{{ docs_prefix }}weldment-fabrication-synthesis.html">Tube Origami Fold-and-Weld blanks</a>, captive open-end caps, and zero-pierce ASTM A385 galv vents.
+                </p>
+              </div>
+              <div class="compare-feature-box">
+                <h3>Egg-Crate Welding Jigs &amp; 3D Fixture Guide</h3>
+                <p>
+                  Stop burning bench hours squaring chassis frames with tape measures. RotaryCAM cuts flat-pack egg-crate welding jigs from scrap sheet and exports a 3D Shop Fit-Up guide and Build Sheet PDF for the welder.
+                </p>
+              </div>
+              <div class="compare-feature-box">
+                <h3>Sheet Unfolding, Dross Control &amp; V-Die Guard</h3>
+                <p>
+                  <a href="{{ docs_prefix }}sheet-metal-unfolding.html">Automatic sheet unfolding</a> flattens bent STEP brackets, keeps plasma dross hidden inside bends, locks mirrored left/right pairs in nesting, and flags tight flanges with a press-brake V-die guard.
+                </p>
+              </div>
+              <div class="compare-feature-box">
+                <h3>1-Click Calibration Coupon</h3>
+                <p>
+                  Dial in real top kerf, bevel taper, and slip-fit clearance on any steel thickness in 60 seconds using the <a href="{{ docs_prefix }}kerf-taper-calibration-coupon.html">8-slot calibration coupon</a>, then push those numbers straight to your cut charts.
+                </p>
+              </div>
+              <div class="compare-feature-box">
+                <h3>Works With FlashCut Tables &amp; 18 Other Controllers</h3>
+                <p>
+                  Own a FlashCut table today and add a SimCNC, MASSO, or LinuxCNC machine tomorrow? Use the <a href="{{ docs_prefix }}machine-configuration/FlashCut/">FlashCut Setup.xml importer</a> plus {{ total_controllers }} open controller dialects with zero hardware lock-in for $199/$399 perpetual.
+                </p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="doc-step-card" id="when-to-choose">
+          <div class="doc-step-header">
+            <span class="doc-step-badge">03 &bull; Honest Fit</span>
+            <h2 class="doc-step-title">When to Choose FlashCut vs. RotaryCAM</h2>
+          </div>
+          <div class="doc-step-body">
+            <p>
+              Both tools can drive a FlashCut table cleanly. Pick the workflow that matches how your shop designs and builds parts.
+            </p>
+            <div class="compare-verdict-grid">
+              <div class="compare-card competitor">
+                <div class="compare-card-kicker">Best Fit For OEM Single-Vendor Walk-Up Cuts</div>
+                <h3>Choose FlashCut Pipe CAD/CAM if:</h3>
+                <ul class="doc-bullet-list">
+                  <li><strong>You run a FlashCut-controlled Arclight or Boss-class table</strong> and want everything inside one Windows OEM screen.</li>
+                  <li><strong>You mostly cut single-joint pipe intersections</strong> straight from a walk-up parametric wizard without importing 3D STEP assemblies.</li>
+                  <li><strong>You do not need automated tab-and-slot, Tube Origami, egg-crate jigs</strong>, or multi-controller portability.</li>
+                </ul>
+              </div>
+
+              <div class="compare-card rotarycam">
+                <div class="compare-card-kicker">Best Fit For Multi-Part Weldments &amp; Open Shops</div>
+                <h3>Choose RotaryCAM if:</h3>
+                <ul class="doc-bullet-list">
+                  <li><strong>You build multi-part frames, cages, or trailers from 3D STEP</strong> and want Auto Tab-and-Slot + Poka-Yoke, Tube Origami, captive open-end caps, and Egg-Crate Welding Jigs + 3D Fixture Guide.</li>
+                  <li><strong>You cut bent sheet brackets alongside tube</strong> and need Automatic Sheet Unfolding, Dross-Side Orientation, Press-Brake V-Die Guard, and the 1-click Calibration Coupon.</li>
+                  <li><strong>You want open {{ total_controllers }}-dialect controller support</strong> (including FlashCut <code class="mono">Setup.xml</code>) on macOS, Windows, or Linux for $199 Maker / $399 Pro Shop perpetual.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="doc-step-card" id="faq">
+          <div class="doc-step-header">
+            <span class="doc-step-badge">04 &bull; FAQ</span>
+            <h2 class="doc-step-title">Common Fabricator Questions</h2>
+          </div>
+          <div class="doc-step-body">
+            <div class="compare-faq-list">
+              <div class="compare-faq-item">
+                <h3>Can RotaryCAM import my existing FlashCut Setup.xml?</h3>
+                <p>
+                  Yes. Drop your <code class="mono">Setup.xml</code> into the Machines modal to pull in your <code class="mono">Hplasma&lt;n&gt;</code> head ID, <code class="mono">M101 I&lt;n&gt;</code> arc-transfer input, rotary orientation, and Mode 1 Cut2D vs. Mode 2 Dynamic-Z switching (<a href="{{ docs_prefix }}machine-configuration/FlashCut/">FlashCut Setup Guide</a>).
+                </p>
+              </div>
+              <div class="compare-faq-item">
+                <h3>Do I lose anything switching from a joint wizard to 3D STEP?</h3>
+                <p>
+                  No. If you still want quick parametric parts without opening Fusion or SOLIDWORKS, RotaryCAM includes a built-in 3D Tube Frame Designer and a 50-shape 2D bracket library alongside full STEP import.
+                </p>
+              </div>
+              <div class="compare-faq-item">
+                <h3>How does Dross-Side Orientation keep bent brackets consistent?</h3>
+                <p>
+                  When unfolding 3D sheet parts, RotaryCAM orients the blank so plasma dross sits on the inside bend face, and locks mirrored left/right pairs to rotate-only nesting so twin brackets never cut upside down.
+                </p>
+              </div>
+              <div class="compare-faq-item">
+                <h3>What does the 1-click Calibration Coupon measure?</h3>
+                <p>
+                  Cut one <code class="mono">236 &times; 100 mm</code> 8-slot coupon from scrap, slide the key right-side-up and flipped <code class="mono">180&deg;</code>, and click the two best-fitting slots. RotaryCAM calculates real top kerf, bevel angle, and bottom slip clearance in 60 seconds.
+                </p>
+              </div>
+              <div class="compare-faq-item">
+                <h3>Can I run RotaryCAM on another table if I upgrade or add a second machine?</h3>
+                <p>
+                  Yes. Every license includes all {{ total_profiles }} profiles across {{ total_controllers }} dialects with zero per-machine post fees.
+                </p>
+              </div>
+              <div class="compare-faq-item">
+                <h3>Are there recurring fees or cloud logins?</h3>
+                <p>
+                  No. Maker ($199) and Pro Shop ($399) are perpetual offline licenses activated by a local key file.
+                </p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <div class="compare-cta-box" id="try-offline">
+          <div class="compare-cta-copy">
+            <h2>Test Your Own STEP and DXF Parts Free for 30 Days</h2>
+            <p>
+              Download the offline desktop beta for macOS, Windows, or Linux. Drop a tube frame STEP assembly or bent bracket in and inspect the FlashCut or open-controller G-code in 3D.
+            </p>
+          </div>
+          <div class="compare-cta-actions">
+            <a href="{{ root_prefix }}#download" class="compare-btn-primary">Download 30-Day Beta &rarr;</a>
+            <a href="{{ docs_prefix or './' }}" class="compare-btn-secondary">Browse {{ total_tutorials }} Guides</a>
+          </div>
+        </div>
+
+        <p class="trademark-disclaimer">
+          <strong>Trademark &amp; Fair-Use Notice:</strong> FlashCut CNC, FlashCut Pipe CAD/CAM, Arclight Dynamics, and Boss Tables are trademarks of their respective owners. All other product names, controller names, and trademarks mentioned on this page belong to their respective owners. RotaryCAM is an independent software product and is not affiliated with, sponsored by, or endorsed by FlashCut CNC or any table builder. Feature and pricing summaries are provided for factual comparison based on publicly available product information.
+        </p>
+      </div>
+    </section>
+{% endblock %}

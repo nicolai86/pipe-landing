@@ -1,0 +1,364 @@
+{% extends "base.html.j2" %}
+
+{% block structured_data %}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "RotaryCAM",
+        "item": "https://rotarycam.app/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "RotaryCAM vs. AlmaCAM Tube",
+        "item": {{ canonical_url | tojson }}
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": {{ page.meta_title | tojson }},
+    "description": {{ page.meta_description | tojson }},
+    "url": {{ canonical_url | tojson }},
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "RotaryCAM",
+      "url": "https://rotarycam.app/"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How does RotaryCAM's pricing compare to AlmaCAM Tube / Almacam PASS?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "AlmaCAM Tube and Almacam PASS use quote-only tiered industrial subscriptions and custom OEM post contracts. RotaryCAM publishes transparent one-time perpetual offline licenses at $199 (Maker) and $399 (Pro Shop) with a free 30-day desktop beta."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What weldment fabrication features does RotaryCAM automate that AlmaCAM Tube leaves to CAD?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "RotaryCAM scans multi-part 3D STEP weldments and automatically adds plasma-relieved Auto Tab-and-Slot with Poka-Yoke spacing, Tube Origami Fold-and-Weld blanks, ASTM A385 galvanizing vent/drain notches, AISC snipes, captive end-caps, flat-pack egg-crate welding jigs, and printable 3D Shop Fit-Up packets."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does RotaryCAM also unfold bent sheet-metal brackets and check press-brake V-dies?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. RotaryCAM automatically unfolds 3D bent STEP brackets with plasma dross kept on the inside bend face, locks mirrored left/right pairs in rotate-only nesting, and runs DIN 6935 and Trumpf V-die flange and bolt-hole pull checks in the same app."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How does RotaryCAM calibrate plasma kerf and bevel taper?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Burn one 236 x 100 mm 8-slot Calibration Coupon from scrap in 60 seconds, pick the two tightest sliding slots right-side-up and flipped 180 degrees, and RotaryCAM solves real top kerf, bevel angle, and bottom slip clearance straight to your cut chart."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can RotaryCAM cut zero-gap pipe saddles without a 5-axis bevel head?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. RotaryCAM computes the inner-wall intersection curve for dual-curve zero-bevel pullback on round pipe saddles and heel pullback on rectangular HSS miters for fixed 90-degree torches, plus 4-axis eccentric V-bevel weld prep in Pro Shop."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "When is AlmaCAM Tube / Almacam PASS the better choice?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "AlmaCAM Tube and Almacam PASS are the stronger fit for industrial factories running 5-axis OEM tube lasers, robotic plasma cells, or multi-axis bevel heads requiring full workcell collision simulation and Alma ERP integration."
+        }
+      }
+    ]
+  }
+  </script>
+{% endblock %}
+
+{% block main %}
+    <section class="docs-hero">
+      <div class="container">
+        <div class="docs-breadcrumb">
+          <a href="{{ root_prefix }}">RotaryCAM</a>
+          <span class="sep">/</span>
+          <span>Compare</span>
+          <span class="sep">/</span>
+          <span class="current">vs. AlmaCAM Tube</span>
+        </div>
+
+        <h1 class="docs-title">RotaryCAM vs. <span class="text-gradient-amber">AlmaCAM Tube (Almacam PASS)</span></h1>
+        <p class="docs-subtitle">
+          AlmaCAM Tube and Almacam PASS deliver quote-only industrial multi-axis programming for OEM tube lasers and robotic cells. If you run a 4-axis rotary plasma shop and want automated weldment synthesis, jigs, origami, and transparent $399 perpetual licensing, here is how both compare.
+        </p>
+
+        <div class="docs-meta-bar">
+          <span class="docs-meta-pill amber"><strong>Comparison</strong> &bull; $399 Perpetual Weldment CAM vs. Quote-Only Industrial Tier</span>
+          <span class="docs-meta-pill cyan"><strong>OS Support:</strong> macOS, Windows &amp; Linux (Offline)</span>
+          <span class="docs-meta-pill"><strong>Pricing:</strong> $199 Maker / $399 Pro Shop Perpetual</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="container docs-shell">
+      <aside class="docs-sidebar" aria-label="Comparison Navigation">
+        <div class="docs-sidebar-group">
+          <div class="docs-sidebar-heading">On This Page</div>
+          <ul class="docs-toc-list">
+            <li><a href="#matrix"><span class="docs-toc-step">01</span><span>Side-by-Side Specs</span></a></li>
+            <li><a href="#differences"><span class="docs-toc-step">02</span><span>Where They Diverge</span></a></li>
+            <li><a href="#when-to-choose"><span class="docs-toc-step">03</span><span>When to Choose Which</span></a></li>
+            <li><a href="#faq"><span class="docs-toc-step">04</span><span>Fabricator FAQ</span></a></li>
+            <li><a href="#try-offline"><span class="docs-toc-step">05</span><span>Test on Your Parts</span></a></li>
+          </ul>
+        </div>
+
+        <div class="docs-sidebar-group">
+          <div class="docs-sidebar-heading">Other Comparisons</div>
+          <ul class="docs-nav-list">
+            {% for cmp in compare_pages %}
+            <li>
+              <a href="{{ root_prefix }}compare/{{ cmp.slug }}/"{% if cmp.slug == page.slug %} class="active"{% endif %}>
+                <span class="docs-nav-num">VS</span>
+                <span>{{ cmp.sidebar_label }}</span>
+              </a>
+            </li>
+            {% endfor %}
+          </ul>
+        </div>
+      </aside>
+
+      <div class="docs-main">
+        <article class="doc-step-card" id="matrix">
+          <div class="doc-step-header">
+            <span class="doc-step-badge">01 &bull; Specs</span>
+            <h2 class="doc-step-title">Side-by-Side Comparison</h2>
+          </div>
+          <div class="doc-step-body">
+            <p>
+              AlmaCAM Tube targets industrial 5-axis laser and robotic OEM cells through tiered quotes. RotaryCAM focuses on 4-axis plasma fabricators who need automated joinery, jigs, sheet unfolding, and predictable one-time pricing.
+            </p>
+            <div class="table-wrap">
+              <table class="doc-table">
+                <thead>
+                  <tr>
+                    <th>Capability</th>
+                    <th>AlmaCAM Tube / Almacam PASS</th>
+                    <th>RotaryCAM</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Target Machines &amp; Kinematics</strong></td>
+                    <td>Industrial 5-axis OEM tube lasers, multi-axis bevel heads, and robotic cutting cells</td>
+                    <td>4-axis rotary &amp; flat-sheet plasma tables across {{ total_controllers }} open dialects ({{ total_profiles }} profiles) with zero-bevel copes &amp; 4-axis eccentric V-bevels</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Tab &amp; Slot + Poka-Yoke</strong></td>
+                    <td>Not synthesized automatically; requires upstream CAD modeling</td>
+                    <td>Auto tube-to-plate and sheet tab-and-slot with T-Bone/Full Stadium plasma corner reliefs and Poka-Yoke asymmetric spacing</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Tube Origami &amp; Open-End Caps</strong></td>
+                    <td>Standard tube cuts and bevels (no automated fold blanks or captive end-cap synthesis)</td>
+                    <td>Auto Tube Origami Fold-and-Weld blanks, captive open-end caps, gravity-lock bayonets, AISC snipes, and stepped-scarf splices</td>
+                  </tr>
+                  <tr>
+                    <td><strong>ASTM A385 Vent/Drain &amp; Jigs</strong></td>
+                    <td>No automated galvanizing explosion audit or welding fixture synthesis</td>
+                    <td>ASTM A385 galv vent/drain audit with zero-pierce V-notches, flat-pack egg-crate welding jigs, 3D Shop Fit-Up view, and Build Sheet PDFs</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Sheet Unfolding &amp; V-Die Guard</strong></td>
+                    <td>Separate AlmaCAM flat-sheet / CAD modules</td>
+                    <td>Unified 3D STEP bracket unfolding with dross-side orientation inside bends, mirrored twin lock, and DIN 6935 / Trumpf press-brake V-die guard</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Kerf &amp; Taper Calibration</strong></td>
+                    <td>Machine/OEM cutting parameter tables</td>
+                    <td>1,025 built-in plasma presets + 1-click 8-slot Kerf &amp; Taper Calibration Coupon saving real top kerf, bevel angle, and bottom slip clearance</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Profiles &amp; Nesting</strong></td>
+                    <td>Round, square/rect, open profiles, and multi-bar industrial nesting</td>
+                    <td>All 6 profiles (pipe, HSS, angle, channel, I-beam, flat sheet) with 1D interlocking stick nesting + common-line severs and 2D Matryoshka nesting</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Operating Systems</strong></td>
+                    <td>Windows industrial workstation</td>
+                    <td>Native macOS, Windows, and Linux (100% air-gapped offline key) + local <code class="mono">rotarycam-mcp</code> server</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Pricing &amp; Licensing</strong></td>
+                    <td>Quote-only tiered subscription and enterprise maintenance contracts</td>
+                    <td>30-day free beta; transparent $199 Maker / $399 Pro Shop perpetual offline license</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </article>
+
+        <article class="doc-step-card" id="differences">
+          <div class="doc-step-header">
+            <span class="doc-step-badge">02 &bull; Workflow</span>
+            <h2 class="doc-step-title">Where the Two Workflows Differ</h2>
+          </div>
+          <div class="doc-step-body">
+            <div class="compare-feature-grid">
+              <div class="compare-feature-box">
+                <h3>Full Weldment Synthesis Out of the Box</h3>
+                <p>
+                  Skip manual CAD rework for shop floor assembly. From raw STEP weldments, RotaryCAM builds <a href="{{ docs_prefix }}weldment-fabrication-synthesis.html">ASTM A385 galv vents, Tube Origami blanks, captive end-caps, AISC snipes, and egg-crate welding jigs</a> automatically.
+                </p>
+              </div>
+              <div class="compare-feature-box">
+                <h3>Welder Fit-Up Packets &amp; Deadlock Checks</h3>
+                <p>
+                  Detect parts trapped by surrounding steel before cutting a single tube, then send a <a href="{{ docs_prefix }}weldment-fabrication-synthesis.html">3D Shop Fit-Up view and printable Build Sheet PDF</a> straight to the weld bench.
+                </p>
+              </div>
+              <div class="compare-feature-box">
+                <h3>Plasma-Native Tab &amp; Slot + Calibration Coupon</h3>
+                <p>
+                  Add <a href="{{ docs_prefix }}tab-and-slot-joinery.html">T-Bone/Full Stadium reliefs and Poka-Yoke offsets</a> tuned for wider plasma kerfs, backed by a 60-second <a href="{{ docs_prefix }}kerf-taper-calibration-coupon.html">8-slot calibration coupon</a>.
+                </p>
+              </div>
+              <div class="compare-feature-box">
+                <h3>3D Bracket Unfolding &amp; Press-Brake Guard</h3>
+                <p>
+                  <a href="{{ docs_prefix }}sheet-metal-unfolding.html">Unfold bent STEP brackets</a> alongside tubes in the same workspace, keeping dross inside bends and checking DIN 6935 / Trumpf V-die clearances automatically.
+                </p>
+              </div>
+              <div class="compare-feature-box">
+                <h3>Transparent $399 Perpetual vs. Quote-Only Tiers</h3>
+                <p>
+                  No sales discovery calls, no locked modules, and no tiered subscriptions. Download the 30-day beta today and buy a permanent $199 Maker or $399 Pro Shop offline key when ready.
+                </p>
+              </div>
+              <div class="compare-feature-box">
+                <h3>{{ total_controllers }} Open Plasma Dialects Built In</h3>
+                <p>
+                  Post hardened G93, G94, and SimCNC 4D trajectory G-code for SimCNC, QTPlasmaC, CommandCNC, Mach3/4, MASSO G3, Acorn, FireControl, Torchmate VMD, MyPlasm, Hypertherm EIA, FlashCut, WinCNC, UCCNC, and more.
+                </p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="doc-step-card" id="when-to-choose">
+          <div class="doc-step-header">
+            <span class="doc-step-badge">03 &bull; Honest Fit</span>
+            <h2 class="doc-step-title">When to Choose AlmaCAM Tube vs. RotaryCAM</h2>
+          </div>
+          <div class="doc-step-body">
+            <p>
+              Match the CAM software to your cutting cell hardware and how your shop buys tools.
+            </p>
+            <div class="compare-verdict-grid">
+              <div class="compare-card competitor">
+                <div class="compare-card-kicker">Best Fit For 5-Axis OEM Lasers &amp; Robotics</div>
+                <h3>Choose AlmaCAM Tube / PASS if:</h3>
+                <ul class="doc-bullet-list">
+                  <li><strong>You program 5-axis OEM tube lasers, robotic plasma cells</strong>, or multi-axis bevel heads requiring full robot/cell collision simulation.</li>
+                  <li><strong>Your plant runs multi-machine Alma CAM/ERP</strong> across sheet, tube, and robotic welding lines.</li>
+                  <li><strong>You have an enterprise software budget</strong> for quote-based tiered subscriptions and OEM post engineering.</li>
+                </ul>
+              </div>
+
+              <div class="compare-card rotarycam">
+                <div class="compare-card-kicker">Best Fit For 4-Axis Plasma &amp; Custom Weldment Shops</div>
+                <h3>Choose RotaryCAM if:</h3>
+                <ul class="doc-bullet-list">
+                  <li><strong>You run a 4-axis rotary &amp; flat-sheet plasma table</strong> and want zero-bevel saddles plus 4-axis eccentric V-bevels without a 5-axis head.</li>
+                  <li><strong>You want automated weldment synthesis</strong> (Auto Tab-and-Slot + Poka-Yoke, Tube Origami, ASTM A385 vent/drain, egg-crate welding jigs, Fit-Up PDFs, 3D Sheet Unfolding + V-Die Guard, and 8-slot Kerf Coupon).</li>
+                  <li><strong>You want transparent $199 Maker / $399 Pro Shop perpetual pricing</strong> offline on macOS, Windows, or Linux.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="doc-step-card" id="faq">
+          <div class="doc-step-header">
+            <span class="doc-step-badge">04 &bull; FAQ</span>
+            <h2 class="doc-step-title">Common Fabricator Questions</h2>
+          </div>
+          <div class="doc-step-body">
+            <div class="compare-faq-list">
+              <div class="compare-faq-item">
+                <h3>Does Pro Shop include all 6 profiles, nesting, and weldment synthesis for $399?</h3>
+                <p>
+                  Yes. There are no separate PASS or module paywalls. One $399 Pro Shop perpetual key unlocks all 6 profiles, 1D/2D nesting, Auto Tab-and-Slot, Fab Synthesis, 3D Sheet Unfolding, and the Shop Business Suite.
+                </p>
+              </div>
+              <div class="compare-faq-item">
+                <h3>How does ASTM A385 galv vent synthesis save plasma consumables?</h3>
+                <p>
+                  Instead of burning separate drain holes on every tube end, RotaryCAM splices ASTM A385 corner V-notches straight into the tube end cut for <strong>zero extra plasma pierces</strong>.
+                </p>
+              </div>
+              <div class="compare-faq-item">
+                <h3>Can I turn off automated tabs or synthesis features per part?</h3>
+                <p>
+                  Yes. Toggle any joint, vent, snipe, or jig on or off interactively, or click <strong>Revert to Raw CAD</strong> to strip added joinery without reloading your STEP file.
+                </p>
+              </div>
+              <div class="compare-faq-item">
+                <h3>Does RotaryCAM work offline on a shop-floor PC?</h3>
+                <p>
+                  Yes. Every build runs 100% air-gapped with a local <code class="mono">rotarycam.lic</code> file on macOS, Windows, and Linux.
+                </p>
+              </div>
+              <div class="compare-faq-item">
+                <h3>Can RotaryCAM generate customer quotes and Shop Travelers from the same job?</h3>
+                <p>
+                  Yes. Pro Shop's <a href="{{ docs_prefix }}shop-suite-quoting-and-batch.html">Shop Suite</a> exports customer PDF quotes, reconciles CSV BOMs, compiles whole-BOM <code class="mono">.zip</code> packs, and prints <code class="mono">SHA-256</code> Shop Travelers.
+                </p>
+              </div>
+              <div class="compare-faq-item">
+                <h3>Can I customize G-code output for a custom shop controller?</h3>
+                <p>
+                  Yes. Start from any of the {{ total_profiles }} built-in profiles or edit a sandboxed <a href="{{ docs_prefix }}custom-post-processors.html">Lua 5.4 post-processor</a> with zero vendor wait times.
+                </p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <div class="compare-cta-box" id="try-offline">
+          <div class="compare-cta-copy">
+            <h2>Test Your Own STEP and DXF Parts Free for 30 Days</h2>
+            <p>
+              Download the offline desktop beta for macOS, Windows, or Linux. Drop a multi-body STEP weldment in and inspect the automated tabs, jigs, fit-up packet, and G-code in 3D.
+            </p>
+          </div>
+          <div class="compare-cta-actions">
+            <a href="{{ root_prefix }}#download" class="compare-btn-primary">Download 30-Day Beta &rarr;</a>
+            <a href="{{ docs_prefix or './' }}" class="compare-btn-secondary">Browse {{ total_tutorials }} Guides</a>
+          </div>
+        </div>
+
+        <p class="trademark-disclaimer">
+          <strong>Trademark &amp; Fair-Use Notice:</strong> AlmaCAM, AlmaCAM Tube, and Almacam PASS are trademarks of Alma SAS. All other product names, controller names, and trademarks mentioned on this page belong to their respective owners. RotaryCAM is an independent software product and is not affiliated with, sponsored by, or endorsed by Alma SAS. Feature and pricing summaries are provided for factual comparison based on publicly available product information.
+        </p>
+      </div>
+    </section>
+{% endblock %}

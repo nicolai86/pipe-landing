@@ -1,0 +1,364 @@
+{% extends "base.html.j2" %}
+
+{% block structured_data %}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "RotaryCAM",
+        "item": "https://rotarycam.app/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "RotaryCAM vs. Lantek Flex3d",
+        "item": {{ canonical_url | tojson }}
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": {{ page.meta_title | tojson }},
+    "description": {{ page.meta_description | tojson }},
+    "url": {{ canonical_url | tojson }},
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "RotaryCAM",
+      "url": "https://rotarycam.app/"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Do I need separate tube and flat-sheet modules like Lantek Flex3d and Lantek Expert?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. RotaryCAM combines 4-axis rotary tube/beam cutting (round pipe, square/rect HSS, angle iron, C-channel, I-beam) and 2D flat-sheet DXF/SVG nesting plus 3D bent-bracket unfolding in a single desktop application."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How does RotaryCAM handle weldment features that require manual CAD in Lantek Flex3d?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "RotaryCAM reads multi-part 3D STEP assemblies and automatically synthesizes plasma-relieved tab-and-slot joinery with Poka-Yoke spacing, Tube Origami Fold-and-Weld blanks, ASTM A385 galvanizing vents, captive end-caps, flat-pack egg-crate welding jigs, and printable shop fit-up packets without extra CAD modeling."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Are there annual maintenance contracts (SMA) or enterprise dealer quotes?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Lantek Flex3d and Expert are sold through enterprise dealer quotes with separate modules and annual maintenance contracts. RotaryCAM is published online at $199 Maker or $399 Pro Shop as a perpetual offline key with zero mandatory annual fees."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does RotaryCAM include sheet unfolding, press-brake V-die checks, and kerf calibration?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. RotaryCAM unfolds 3D bent STEP brackets with dross hidden inside bends, checks flanges and bolt holes against DIN 6935 and Trumpf V-dies, and includes an 8-slot physical calibration coupon to dial in real kerf and bevel taper in 60 seconds."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Which operating systems and CNC controllers does RotaryCAM support?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "RotaryCAM runs offline on macOS, Windows, and Linux and outputs native G-code across {{ total_controllers }} controller dialects ({{ total_profiles }} profiles) including SimCNC, LinuxCNC QTPlasmaC, CommandCNC, Mach3/4, MASSO G3, Acorn, FireControl, Torchmate VMD, MyPlasm, Hypertherm EIA, FlashCut, WinCNC, and UCCNC."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "When is Lantek Flex3d and Lantek Expert the better choice?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Lantek Flex3d paired with Lantek Expert is the stronger fit for large multi-shift industrial plants running 5-axis OEM tube lasers, multi-head bevel tables, punch/shear combos, and factory-wide Lantek MES/ERP production scheduling."
+        }
+      }
+    ]
+  }
+  </script>
+{% endblock %}
+
+{% block main %}
+    <section class="docs-hero">
+      <div class="container">
+        <div class="docs-breadcrumb">
+          <a href="{{ root_prefix }}">RotaryCAM</a>
+          <span class="sep">/</span>
+          <span>Compare</span>
+          <span class="sep">/</span>
+          <span class="current">vs. Lantek Flex3d</span>
+        </div>
+
+        <h1 class="docs-title">RotaryCAM vs. <span class="text-gradient-amber">Lantek Flex3d (&amp; Expert)</span></h1>
+        <p class="docs-subtitle">
+          Lantek Flex3d and Lantek Expert form a modular enterprise CAD/CAM and MES suite for industrial tube lasers, structural beamlines, and plate lines. If your shop runs a 4-axis plasma table and wants automated weldment synthesis plus unified flat/rotary CAM at $399 perpetual, here is how they compare.
+        </p>
+
+        <div class="docs-meta-bar">
+          <span class="docs-meta-pill amber"><strong>Comparison</strong> &bull; Unified $399 Offline Plasma CAM vs. Enterprise Modular Suite</span>
+          <span class="docs-meta-pill cyan"><strong>OS Support:</strong> macOS, Windows &amp; Linux (Offline)</span>
+          <span class="docs-meta-pill"><strong>Pricing:</strong> Zero Annual Maintenance Contracts</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="container docs-shell">
+      <aside class="docs-sidebar" aria-label="Comparison Navigation">
+        <div class="docs-sidebar-group">
+          <div class="docs-sidebar-heading">On This Page</div>
+          <ul class="docs-toc-list">
+            <li><a href="#matrix"><span class="docs-toc-step">01</span><span>Side-by-Side Specs</span></a></li>
+            <li><a href="#differences"><span class="docs-toc-step">02</span><span>Where They Diverge</span></a></li>
+            <li><a href="#when-to-choose"><span class="docs-toc-step">03</span><span>When to Choose Which</span></a></li>
+            <li><a href="#faq"><span class="docs-toc-step">04</span><span>Fabricator FAQ</span></a></li>
+            <li><a href="#try-offline"><span class="docs-toc-step">05</span><span>Test on Your Parts</span></a></li>
+          </ul>
+        </div>
+
+        <div class="docs-sidebar-group">
+          <div class="docs-sidebar-heading">Other Comparisons</div>
+          <ul class="docs-nav-list">
+            {% for cmp in compare_pages %}
+            <li>
+              <a href="{{ root_prefix }}compare/{{ cmp.slug }}/"{% if cmp.slug == page.slug %} class="active"{% endif %}>
+                <span class="docs-nav-num">VS</span>
+                <span>{{ cmp.sidebar_label }}</span>
+              </a>
+            </li>
+            {% endfor %}
+          </ul>
+        </div>
+      </aside>
+
+      <div class="docs-main">
+        <article class="doc-step-card" id="matrix">
+          <div class="doc-step-header">
+            <span class="doc-step-badge">01 &bull; Specs</span>
+            <h2 class="doc-step-title">Side-by-Side Comparison</h2>
+          </div>
+          <div class="doc-step-body">
+            <p>
+              Lantek splits tube/beam work and flat sheet across separate enterprise modules with manual CAD prep for fabrication joinery. RotaryCAM packs full weldment synthesis and flat/rotary plasma CAM into one $399 offline seat.
+            </p>
+            <div class="table-wrap">
+              <table class="doc-table">
+                <thead>
+                  <tr>
+                    <th>Capability</th>
+                    <th>Lantek Flex3d (&amp; Lantek Expert)</th>
+                    <th>RotaryCAM</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Suite Structure</strong></td>
+                    <td>Separate quote-based modules (Flex3d for tubes/beams, Expert for 2D sheet, MES/Integros for factory ERP)</td>
+                    <td>Single unified desktop app covering all 6 profiles (round pipe, HSS, angle, channel, I-beam) plus 2D flat sheet</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Tab &amp; Slot + Poka-Yoke</strong></td>
+                    <td>Requires manual engineering in external CAD before importing into Flex3d/Expert</td>
+                    <td>Automatic tube-to-plate and sheet tab-and-slot with T-Bone/Full Stadium plasma corner reliefs and Poka-Yoke offsets</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Tube Origami &amp; Galv Vents</strong></td>
+                    <td>Must be engineered manually in CAD; no automatic galvanizing hazard audit</td>
+                    <td>Auto Tube Origami Fold-and-Weld blanks, ASTM A385 galv vent/drain audit, zero-pierce V-notches, AISC snipes, and captive end-caps</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Welding Jigs &amp; Fit-Up Packets</strong></td>
+                    <td>No automated jig synthesis or welder sequence packet</td>
+                    <td>Flat-pack egg-crate welding jigs cut from scrap sheet plus interactive 3D Fixture Guide and printable Build Sheet PDF</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Sheet Unfolding &amp; Brake Guard</strong></td>
+                    <td>Handled via separate CAD or add-on sheet tools</td>
+                    <td>Automatic 3D bent-bracket unfolding, dross-side orientation inside bends, mirrored twin parity lock, and DIN 6935 / Trumpf V-die guard</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Bevel &amp; Plasma Physics</strong></td>
+                    <td>5-axis OEM laser/plasma head simulation across industrial machine cells</td>
+                    <td>Zero-bevel saddle &amp; miter pullback for 90&deg; torches, 4-axis eccentric V-bevels, Kerf-Crossing THC Auto-Lock, and 8-slot kerf/taper coupon</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Controllers Supported</strong></td>
+                    <td>Custom OEM industrial post-processors per machine contract (tube lasers, beamlines, punch/plasma cells)</td>
+                    <td>{{ total_controllers }} open dialects ({{ total_profiles }} profiles) included out of the box (SimCNC, QTPlasmaC, CommandCNC, Mach3/4, MASSO, Acorn, FireControl, Hypertherm EIA, WinCNC, etc.)</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Operating Systems</strong></td>
+                    <td>Windows (license server / hardware dongle)</td>
+                    <td>Native macOS, Windows, and Linux (100% air-gapped offline key) + local <code class="mono">rotarycam-mcp</code> server</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Pricing &amp; Maintenance</strong></td>
+                    <td>Quote-based enterprise module pricing with recurring annual Software Maintenance Agreements (SMA)</td>
+                    <td>30-day free beta; $199 Maker / $399 Pro Shop one-time perpetual offline license with zero annual maintenance contracts</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </article>
+
+        <article class="doc-step-card" id="differences">
+          <div class="doc-step-header">
+            <span class="doc-step-badge">02 &bull; Workflow</span>
+            <h2 class="doc-step-title">Where the Two Workflows Differ</h2>
+          </div>
+          <div class="doc-step-body">
+            <div class="compare-feature-grid">
+              <div class="compare-feature-box">
+                <h3>Automated Weldment Synthesis vs. Manual CAD</h3>
+                <p>
+                  Instead of burning engineering hours modeling tabs, fold notches, and drain holes in CAD first, drop raw 3D STEP assemblies straight in. RotaryCAM generates <a href="{{ docs_prefix }}weldment-fabrication-synthesis.html">galv vents, captive end-caps, Fold-and-Weld blanks, and stepped-scarf splices</a> automatically.
+                </p>
+              </div>
+              <div class="compare-feature-box">
+                <h3>One App for Tube Sticks &amp; Flat Brackets</h3>
+                <p>
+                  Skip juggling separate Flex3d and Expert licenses. Nest interlocking 1D sticks with common-line severs and pack 2D brackets with <a href="{{ docs_prefix }}sheet-metal-unfolding.html">automatic 3D unfolding and V-die checks</a> in one workspace.
+                </p>
+              </div>
+              <div class="compare-feature-box">
+                <h3>Self-Fixturing Jigs &amp; Welder Fit-Up Packets</h3>
+                <p>
+                  Turn scrap plate into flat-pack egg-crate welding jigs and hand your welder a <a href="{{ docs_prefix }}weldment-fabrication-synthesis.html">3D Shop Fit-Up tablet view and Build Sheet PDF</a> showing exact insertion order and deadlock checks.
+                </p>
+              </div>
+              <div class="compare-feature-box">
+                <h3>Plasma-Tuned Joinery &amp; Kerf Calibration</h3>
+                <p>
+                  Add <a href="{{ docs_prefix }}tab-and-slot-joinery.html">T-Bone/Full Stadium reliefs and Poka-Yoke offsets</a> so tabbed joints slip together cleanly despite plasma bevel, backed by a 60-second <a href="{{ docs_prefix }}kerf-taper-calibration-coupon.html">8-slot calibration coupon</a>.
+                </p>
+              </div>
+              <div class="compare-feature-box">
+                <h3>Zero Annual Maintenance Contracts</h3>
+                <p>
+                  Pay $199 (Maker) or $399 (Pro Shop) once for a local <code class="mono">rotarycam.lic</code> key that works offline forever on macOS, Windows, or Linux with zero forced renewals or SMA lock-in.
+                </p>
+              </div>
+              <div class="compare-feature-box">
+                <h3>Shop Quoting, CSV BOMs &amp; Batch .zip Export</h3>
+                <p>
+                  Generate customer <a href="{{ docs_prefix }}shop-suite-quoting-and-batch.html">PDF quotes from live cut stats</a>, reconcile CSV BOMs with non-CAD hardware, and export whole-BOM <code class="mono">.zip</code> packs with <code class="mono">SHA-256</code> Shop Travelers.
+                </p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="doc-step-card" id="when-to-choose">
+          <div class="doc-step-header">
+            <span class="doc-step-badge">03 &bull; Honest Fit</span>
+            <h2 class="doc-step-title">When to Choose Lantek Flex3d vs. RotaryCAM</h2>
+          </div>
+          <div class="doc-step-body">
+            <p>
+              Enterprise multi-process factories and nimble 4-axis plasma shops have very different software needs. Match the tool to your floor.
+            </p>
+            <div class="compare-verdict-grid">
+              <div class="compare-card competitor">
+                <div class="compare-card-kicker">Best Fit For Multi-Shift Enterprise Plants</div>
+                <h3>Choose Lantek Flex3d / Expert if:</h3>
+                <ul class="doc-bullet-list">
+                  <li><strong>You operate 5-axis OEM tube lasers, punch/laser combos</strong>, or heavy automated material-handling lines needing OEM simulation.</li>
+                  <li><strong>Your facility runs Lantek MES/ERP</strong> for plant-wide inventory, multi-machine scheduling, and purchasing integration.</li>
+                  <li><strong>You have dedicated CAD engineers</strong> and an enterprise budget for modular licenses and annual SMA contracts.</li>
+                </ul>
+              </div>
+
+              <div class="compare-card rotarycam">
+                <div class="compare-card-kicker">Best Fit For 4-Axis Plasma &amp; Custom Fab Shops</div>
+                <h3>Choose RotaryCAM if:</h3>
+                <ul class="doc-bullet-list">
+                  <li><strong>You want automated weldment prep straight from 3D STEP</strong> (Auto Tab-and-Slot + Poka-Yoke, Tube Origami, ASTM A385 galv vents, Open-End Caps, Egg-Crate Jigs, and Fit-Up PDFs).</li>
+                  <li><strong>You cut both rotary structural profiles and bent sheet brackets</strong> and want 3D unfolding, Dross-Side Orientation, Press-Brake V-Die Guard, and an 8-slot Calibration Coupon in one app.</li>
+                  <li><strong>You want transparent $399 perpetual offline licensing</strong> with zero quotes, zero dongles, and zero annual maintenance contracts.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="doc-step-card" id="faq">
+          <div class="doc-step-header">
+            <span class="doc-step-badge">04 &bull; FAQ</span>
+            <h2 class="doc-step-title">Common Fabricator Questions</h2>
+          </div>
+          <div class="doc-step-body">
+            <div class="compare-faq-list">
+              <div class="compare-faq-item">
+                <h3>Do I need separate licenses for tube cutting and flat sheet nesting?</h3>
+                <p>
+                  No. Pro Shop ($399 once) includes all 6 profiles (round pipe, HSS, angle, channel, I-beam, flat sheet), 1D stick nesting, 2D Matryoshka nesting, and 3D bracket unfolding in one seat.
+                </p>
+              </div>
+              <div class="compare-faq-item">
+                <h3>What does RotaryCAM synthesize that other CAM suites leave to CAD?</h3>
+                <p>
+                  From raw STEP weldments, RotaryCAM adds <a href="{{ docs_prefix }}tab-and-slot-joinery.html">plasma-relieved tab-and-slot</a>, <a href="{{ docs_prefix }}weldment-fabrication-synthesis.html">Tube Origami fold blanks, ASTM A385 galv vents, AISC snipes, captive end-caps, stepped-scarf splices, and egg-crate welding jigs</a> without modifying your source CAD files.
+                </p>
+              </div>
+              <div class="compare-faq-item">
+                <h3>Can RotaryCAM export shop packets and customer quotes like an ERP?</h3>
+                <p>
+                  Yes. Pro Shop includes the <a href="{{ docs_prefix }}shop-suite-quoting-and-batch.html">Shop Suite</a> for live PDF customer quotes, CSV BOM matching, whole-BOM <code class="mono">.zip</code> export, and <code class="mono">SHA-256</code> Shop Travelers.
+                </p>
+              </div>
+              <div class="compare-faq-item">
+                <h3>Do I have to pay annual maintenance to keep cutting?</h3>
+                <p>
+                  Never. Your perpetual <code class="mono">rotarycam.lic</code> key keeps working offline forever. Optional updates ($59 Maker / $99 Pro Shop per year) are strictly for getting future releases.
+                </p>
+              </div>
+              <div class="compare-faq-item">
+                <h3>Can RotaryCAM automate batch jobs or connect to shop scripts?</h3>
+                <p>
+                  Yes. RotaryCAM includes a local REST API and a 51-tool offline <code class="mono">rotarycam-mcp</code> server for batch STEP analysis, nesting, quoting, and G-code export.
+                </p>
+              </div>
+              <div class="compare-faq-item">
+                <h3>How many CNC controllers work out of the box?</h3>
+                <p>
+                  All {{ total_profiles }} profiles across {{ total_controllers }} dialects are built in, plus sandboxed Lua 5.4 post customization for custom shop tables.
+                </p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <div class="compare-cta-box" id="try-offline">
+          <div class="compare-cta-copy">
+            <h2>Test Your Own STEP and DXF Parts Free for 30 Days</h2>
+            <p>
+              Download the offline desktop beta for macOS, Windows, or Linux. Drop a multi-part STEP weldment in and see automated tab-and-slot, jigs, unfolding, and G-code in 3D.
+            </p>
+          </div>
+          <div class="compare-cta-actions">
+            <a href="{{ root_prefix }}#download" class="compare-btn-primary">Download 30-Day Beta &rarr;</a>
+            <a href="{{ docs_prefix or './' }}" class="compare-btn-secondary">Browse {{ total_tutorials }} Guides</a>
+          </div>
+        </div>
+
+        <p class="trademark-disclaimer">
+          <strong>Trademark &amp; Fair-Use Notice:</strong> Lantek Flex3d and Lantek Expert are trademarks of Lantek Sheet Metal Solutions S.L. All other product names, controller names, and trademarks mentioned on this page belong to their respective owners. RotaryCAM is an independent software product and is not affiliated with, sponsored by, or endorsed by Lantek Sheet Metal Solutions S.L. Feature and pricing summaries are provided for factual comparison based on publicly available product information.
+        </p>
+      </div>
+    </section>
+{% endblock %}
