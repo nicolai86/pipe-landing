@@ -37,7 +37,7 @@
 
           <div class="doc-step-body">
             <p>
-              Load any <code class="mono">.step</code> part or assembly and look at the <strong>SMART CAM</strong> card in the left sidebar. Click <span class="ui-chip cyan">Preview</span> to inspect every proposed shop adjustment before changing a single line of G-code.
+              Load any <code class="mono">.step</code> part or assembly in <strong>1. Single Part &amp; Cut Paths</strong> and look at the <strong>SMART CAM</strong> card in the left sidebar. (On single-part files, <strong>2. Multi-Part Assembly</strong> dims out with a <code class="mono">SINGLE PART</code> badge; <strong>3. Stock Nesting</strong> and <strong>4. 3D Cut Simulation</strong> handle nesting and simulation across the 4-tab Pro Shop workspace.) Click <span class="ui-chip cyan">Preview</span> to inspect every proposed shop adjustment before changing a single line of G-code.
             </p>
             <ul class="doc-bullet-list">
               <li><strong>Three Clear Modes (<code class="mono">Off</code> / <code class="mono">Preview</code> / <code class="mono">Auto</code>):</strong> <code class="mono">Off</code> cuts raw CAD geometry. <code class="mono">Preview</code> computes fit-up recesses, clearance shifts, and safety checks without altering your toolpath. <code class="mono">Auto</code> applies approved adjustments straight to G-code.</li>
@@ -114,11 +114,11 @@
 
           <div class="doc-step-body">
             <p>
-              Open <strong>2. Stock Nesting</strong> to pack multiple parts onto 20ft, 24ft, or 6m mill sticks. Smart CAM carries straight into <strong>PACK SMART CAM</strong> at the bottom of the nesting pane and respects every flip, rotation, and shared sever cut on the stick.
+              Open <strong>3. Stock Nesting</strong> to pack multiple parts onto 20ft, 24ft, or 6m mill sticks. Smart CAM carries straight into <strong>PACK SMART CAM</strong> at the bottom of the nesting pane and respects every flip, rotation, chain cut, and shared sever cut on the stick.
             </p>
             <ul class="doc-bullet-list">
               <li><strong>Flipped &amp; Rolled Parts Stay Accurate:</strong> Flip a nested part <code class="mono">180&deg;</code> end-for-end or nudge its roll angle (<code class="mono">&Delta;A</code>), and <strong>PACK SMART CAM</strong> tracks each stick and nested piece separately (tagging flipped pieces <code class="mono">180&deg; Flipped</code>).</li>
-              <li><strong>Common-Line Cut Arbitration:</strong> When <strong>Common-line cutting</strong> is checked, Smart CAM automatically evaluates shared sever cuts and blocks conflicting zero-bevel pullbacks so one part's bevel never gouges the neighbor sharing that kerf.</li>
+              <li><strong>1D Stick Chain-Cutting &amp; Common-Line Arbitration:</strong> Enable <strong>1D Stick Chain-Cutting</strong> to link consecutive rotary tube cuts along a stick and skip redundant pierces and Z-retract rapids between parts. When <strong>Common-line cutting</strong> is checked, Smart CAM automatically evaluates shared sever cuts and blocks conflicting zero-bevel pullbacks so one part's bevel never gouges the neighbor sharing that kerf.</li>
               <li><strong>Per-Part Revert Isolation:</strong> Reverting a cut on Piece #1 leaves Piece #2 on the same stick untouched, and you see updated pierce counts, IHS skips, cut time, and rapid time live before downloading <code class="mono">.nc</code>.</li>
             </ul>
 

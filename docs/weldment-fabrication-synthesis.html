@@ -972,25 +972,25 @@
             </div>
 
             <p>
-              Load your multi-part <code class="mono">.step</code> weldment and open <strong>FAB SYNTHESIS</strong> under <strong>1. Part &amp; Cut Paths</strong>. Pick your job's finish under <strong>Assembly Finish Mode</strong>:
+              Load your multi-part <code class="mono">.step</code> weldment and open <strong>2. Multi-Part Assembly</strong> &rarr; <strong>Weldment Prep</strong>. In the 4-tab Pro Shop workspace (<strong>1. Single Part &amp; Cut Paths</strong>, <strong>2. Multi-Part Assembly</strong>, <strong>3. Stock Nesting</strong>, <strong>4. 3D Cut Simulation</strong>), Tab 2 gives the full 3D assembly viewport the left side and puts the <strong>Weldment Prep</strong> panel on the right (with <span class="ui-chip cyan">All Parts</span>, <span class="ui-chip">Ghost Others</span>, <span class="ui-chip">Isolate Pair</span>, <span class="ui-chip emerald">3D Markers</span>, <span class="ui-chip">Installed Jig</span>, and <span class="ui-chip">Fixture Window</span> controls). Pick your job&rsquo;s finish under <strong>FINISH</strong>:
             </p>
             <ul class="doc-bullet-list">
               <li><strong>Choose Your Finish Mode:</strong> Click <span class="ui-chip">Bare / Paint</span>, <span class="ui-chip">Powder Coat</span>, or <span class="ui-chip">Hot-Dip Galvanized</span>. Switching to <strong>Hot-Dip Galvanized</strong> immediately checks every enclosed chamber against ASTM A385 vent area (<code class="mono">40%</code> of internal bore) plus high-point air traps and low-point molten zinc pools.</li>
-              <li><strong>Selected-Part Scoping (<code class="mono">THIS PART</code>):</strong> Single Part &amp; Cut Paths filters both the crimson hazard cards and the 3D viewport markers strictly to your active tube (<code class="mono">THIS PART P2 &middot; 3 on this part &middot; 51 across assembly</code>). You only see markers for the tube in front of you instead of a floating cloud from 36 other parts.</li>
-              <li><strong>Pick Vent / Drain Strategy &amp; Dip Axis:</strong> Leave on <code class="mono">Corner V-Notch (0 extra pierces)</code> to splice drain notches straight into tube end cuts, or choose flow-through holes for sealed interior junctions. Set <strong>Dip Axis Preset</strong> (such as <code class="mono">+Z Vertical</code>) to match how your galvanizer hangs the frame, and check <strong>Add 10 mm external check hole</strong> if your coater requires an inspection hole.</li>
-              <li><strong>Preview or Apply:</strong> Keep <span class="ui-chip cyan">3D Markers: On</span> to verify locations in 3D, click <span class="ui-chip">Preview / Analyze</span> to inspect cuts before modifying paths, then click <span class="ui-chip emerald">Apply Synthesis</span> to write the relief cuts into your toolpaths.</li>
+              <li><strong>Selected-Part Scoping (<code class="mono">THIS PART</code>):</strong> Filters crimson hazard cards to your active tube (<code class="mono">THIS PART P1 &middot; 2 cuts, 1 alert on this part &middot; 54 across assembly</code>) so you inspect the tube in front of you without wading through 36 other parts.</li>
+              <li><strong>Pick Vent / Drain Strategy &amp; Dip Axis:</strong> Open <strong>Additional Checks &amp; Shop Add-Ons</strong> (<span class="ui-chip">Configure</span>) to keep <code class="mono">Corner V-Notch (0 extra pierces)</code> splicing drain notches straight into tube end cuts, or choose flow-through holes for sealed interior junctions. Set <strong>Dip Axis Preset</strong> (such as <code class="mono">+Z Vertical</code>) to match how your galvanizer hangs the frame.</li>
+              <li><strong>Check or Apply:</strong> Keep <span class="ui-chip cyan">3D Markers: On</span> to verify locations in 3D, click <span class="ui-chip">Re-Check</span> to refresh alerts before modifying paths, then click <span class="ui-chip emerald">Apply Weldment Prep</span> to write the relief cuts into your toolpaths.</li>
             </ul>
           </div>
 
           <figure class="doc-figure">
             <div class="doc-figure-bar">
-              <span class="doc-figure-caption"><span class="dot"></span> Step 1: Part-scoped Fab Synthesis panel on P2 in Hot-Dip Galvanized mode showing 3 ASTM A385 hazards on this part and 51 across the assembly</span>
+              <span class="doc-figure-caption"><span class="dot"></span> Step 1: 2. Multi-Part Assembly with Weldment Prep scoped to P1 in Hot-Dip Galvanized mode (1 alert on this part, 54 across assembly)</span>
               <span class="doc-figure-zoom">🔍 Click image to enlarge</span>
             </div>
             <div class="doc-figure-img-wrap">
               <picture>
                 <source srcset="assets/fab-synthesis-1-part-scoped.webp" type="image/webp" />
-                <img src="assets/fab-synthesis-1-part-scoped.png" alt="Step 1: Fab Synthesis panel scoped to part P2 in Hot-Dip Galvanized mode with Corner V-Notch zero extra pierces and 3 crimson ASTM A385 hazard cards" width="1440" height="900" loading="lazy" />
+                <img src="assets/fab-synthesis-1-part-scoped.png" alt="Step 1: 2. Multi-Part Assembly tab with Weldment Prep panel scoped to part P1 in Hot-Dip Galvanized mode showing 1 alert on this part and 54 across the assembly" width="1440" height="900" loading="lazy" />
               </picture>
             </div>
           </figure>
@@ -1137,13 +1137,13 @@
             </div>
 
             <p>
-              Click <span class="ui-chip cyan">View all (51)</span> at the top of the Fab Synthesis panel to open the <strong>Full-Assembly Fab Synthesis Overview</strong> across every part in the weldment.
+              Click <span class="ui-chip cyan">Full Summary (54)</span> at the top of the Weldment Prep panel to open the <strong>Full-Assembly Fab Synthesis Overview</strong> across every part in the weldment.
             </p>
             <ul class="doc-bullet-list">
-              <li><strong>Audit Every Part at Once:</strong> Top summary cards show total <code class="mono">PARTS (37)</code>, <code class="mono">HAZARDS (47)</code>, <code class="mono">VENT / DRAIN</code>, <code class="mono">SNIPES / SCALLOPS (4)</code>, <code class="mono">CAPTIVE JOINTS</code>, and <code class="mono">DEADLOCKS (0)</code>.</li>
-              <li><strong>Click Any Row to Jump Straight In:</strong> Every row lists the part name, its exact fit-up <code class="mono">BUILD STEP</code>, and per-part counts. Click any row (such as <code class="mono">P4 ACTIVE &middot; Step #18</code>) to jump straight back to that part in <strong>1. Part &amp; Cut Paths</strong>.</li>
-              <li><strong>AISC Snipes &amp; Weld-Access Scallops:</strong> Expand <strong>Snipes &amp; Weld Scallops (AISC)</strong> to clip gusset corners clear of mill fillets and relieve 3-way weld junctions automatically.</li>
-              <li><strong>Hands-Free Captive End-Caps &amp; Bayonets:</strong> Expand <strong>Captive End-Caps &amp; Bayonets</strong> to add shoulder ears, recessed step-tabs, or gravity-lock bayonet hooks so end-caps never drop inside tubing and crossbars hang hands-free while you tack.</li>
+              <li><strong>Audit Every Part at Once:</strong> Top summary cards show total <code class="mono">PARTS (37)</code>, <code class="mono">HAZARDS (46)</code>, <code class="mono">VENT / DRAIN (0)</code>, <code class="mono">SNIPES / SCALLOPS (4)</code>, <code class="mono">CAPTIVE JOINTS (4)</code>, and <code class="mono">DEADLOCKS (0)</code>.</li>
+              <li><strong>Click Any Row to Jump Straight In:</strong> Every row lists the part name, its exact fit-up <code class="mono">BUILD STEP</code>, and per-part counts. Click any row (such as <code class="mono">P4 ACTIVE &middot; Step #9</code>) to jump straight to that part in <strong>1. Single Part &amp; Cut Paths</strong>.</li>
+              <li><strong>AISC Snipes &amp; Weld-Access Scallops:</strong> Under <strong>Additional Checks &amp; Shop Add-Ons</strong>, expand <strong>Snipes &amp; Weld Scallops (AISC)</strong> to clip gusset corners clear of mill fillets and relieve 3-way weld junctions automatically.</li>
+              <li><strong>Hands-Free Captive End-Caps, Bayonets &amp; Open-End Tube Caps:</strong> Enable <strong>Captive End-Caps &amp; Bayonets</strong> to add shoulder ears, recessed step-tabs, or gravity-lock bayonet hooks. For open HSS tube ends without CAD caps, turn on <strong>Open-End Tube Caps</strong> and choose either <strong>Fold-Over Flap</strong> (cuts an integral bend-over flap straight on the rotary tube cutter with zero loose plates) or <strong>Separate Flat Plate</strong> (synthesizes weld-in cap plates ready for flat-sheet nesting).</li>
               <li><strong>One-Click Handoff Buttons:</strong> Launch <span class="ui-chip emerald">Open Shop Fit-Up Tablet View</span> or <span class="ui-chip">Download Build Sheet PDF</span> directly from the modal footer.</li>
             </ul>
 
@@ -1157,13 +1157,13 @@
 
           <figure class="doc-figure">
             <div class="doc-figure-bar">
-              <span class="doc-figure-caption"><span class="dot"></span> Step 3: Full-Assembly Fab Synthesis Overview modal showing all 37 parts, build steps, color legend, and per-part hazard and scallop counts</span>
+              <span class="doc-figure-caption"><span class="dot"></span> Step 3: Full-Assembly Fab Synthesis Overview modal showing 37 parts, 46 hazards, 4 snipes/scallops, 4 captive joints, color legend, and clickable per-part table</span>
               <span class="doc-figure-zoom">🔍 Click image to enlarge</span>
             </div>
             <div class="doc-figure-img-wrap">
               <picture>
                 <source srcset="assets/fab-synthesis-2-view-all-modal.webp" type="image/webp" />
-                <img src="assets/fab-synthesis-2-view-all-modal.png" alt="Step 3: Full-Assembly Fab Synthesis Overview modal displaying 37 parts, 47 hazards, 4 snipes and scallops, color legend, and clickable per-part breakdown table" width="1440" height="900" loading="lazy" />
+                <img src="assets/fab-synthesis-2-view-all-modal.png" alt="Step 3: Full-Assembly Fab Synthesis Overview modal displaying 37 parts, 46 hazards, 4 snipes and scallops, 4 captive joints, color legend, and clickable per-part breakdown table" width="1440" height="900" loading="lazy" />
               </picture>
             </div>
           </figure>
@@ -1187,11 +1187,12 @@
             </div>
 
             <p>
-              Open <span class="ui-chip">Preferences</span> in the top bar, switch to <strong>Cut Process &amp; Ordering</strong>, and scroll to <strong>SMART CAM DEFAULTS (PRO SHOP)</strong>:
+              Open <span class="ui-chip">Preferences</span> in the top bar and switch to the dedicated <strong>Multi-Part Assembly</strong> tab:
             </p>
             <ul class="doc-bullet-list">
-              <li><strong>Enable Auto Fab Synthesis:</strong> Check <strong>Auto Fab Synthesis (Smart CAM Auto)</strong> so RotaryCAM automatically applies Vent &amp; Drain cuts, Snipes &amp; Scallops, Captive Joinery, and Assembly Fit-Up checks whenever Smart CAM runs in <code class="mono">Auto</code> mode.</li>
-              <li><strong>Set Your Shop's Default Finish Mode:</strong> Pick your most common coating under <strong>Default Assembly Finish Mode</strong> (such as <code class="mono">Hot-Dip Galvanized</code> for trailer and structural shops) and click <span class="ui-chip emerald">Save Preferences</span>.</li>
+              <li><strong>Assembly Fit-Up &amp; Witness Marks:</strong> Toggle <strong>Assembly Weld Witness Marks</strong> on by default and set your shop&rsquo;s <strong>Default Weld Fitup Intent</strong> (MIG, TIG, or machine default) for root gap and fit-up clearances.</li>
+              <li><strong>Automated Joinery &amp; Fab Synthesis (Pro Shop):</strong> Check <strong>Auto Tab &amp; Slot Joinery (Smart CAM Auto)</strong> and <strong>Auto Fab Synthesis (Smart CAM Auto)</strong> so RotaryCAM synthesizes tabs, slots, Vent &amp; Drain cuts, Snipes &amp; Scallops, Captive Joinery, and Fit-Up checks whenever Smart CAM runs in <code class="mono">Auto</code> mode.</li>
+              <li><strong>Set Your Shop&rsquo;s Default Finish Mode:</strong> Pick your most common coating under <strong>Default Assembly Finish Mode</strong> (such as <code class="mono">Hot-Dip Galvanized</code> for trailer and structural shops) and click <span class="ui-chip emerald">Save Preferences</span>.</li>
             </ul>
 
             <div class="doc-callout tip">
@@ -1204,13 +1205,13 @@
 
           <figure class="doc-figure">
             <div class="doc-figure-bar">
-              <span class="doc-figure-caption"><span class="dot"></span> Step 4: Default CAM &amp; Pack Preferences showing Auto Fab Synthesis (Smart CAM Auto) and Default Assembly Finish Mode set to Hot-Dip Galvanized</span>
+              <span class="doc-figure-caption"><span class="dot"></span> Step 4: Default CAM &amp; Pack Preferences under the Multi-Part Assembly tab with witness marks, weld intent, Auto Tab &amp; Slot, Auto Fab Synthesis, and Hot-Dip Galvanized default</span>
               <span class="doc-figure-zoom">🔍 Click image to enlarge</span>
             </div>
             <div class="doc-figure-img-wrap">
               <picture>
                 <source srcset="assets/fab-synthesis-3-pro-preferences.webp" type="image/webp" />
-                <img src="assets/fab-synthesis-3-pro-preferences.png" alt="Step 4: Default CAM and Pack Preferences modal under Cut Process and Ordering with Auto Fab Synthesis enabled and Default Assembly Finish Mode set to Hot-Dip Galvanized" width="1440" height="900" loading="lazy" />
+                <img src="assets/fab-synthesis-3-pro-preferences.png" alt="Step 4: Default CAM and Pack Preferences modal on the Multi-Part Assembly tab showing Assembly Weld Witness Marks, Default Weld Fitup Intent, Auto Tab and Slot Joinery, Auto Fab Synthesis, and Default Assembly Finish Mode set to Hot-Dip Galvanized" width="1440" height="900" loading="lazy" />
               </picture>
             </div>
           </figure>
@@ -1363,13 +1364,13 @@
 
           <figure class="doc-figure">
             <div class="doc-figure-bar">
-              <span class="doc-figure-caption"><span class="dot"></span> Step 7: Fab Synthesis panel with Auto Tube Origami (2 folded bars, 2 miter welds eliminated) and Flat-Pack Egg-Crate Welding Jig (11 plates, 4.76 mm) configured</span>
+              <span class="doc-figure-caption"><span class="dot"></span> Step 7: Weldment Prep panel with Fold-and-Weld Bends (2 bars / 2 welds saved) and Welding Jig Plates (7 plates, 4.76 mm) configured</span>
               <span class="doc-figure-zoom">🔍 Click image to enlarge</span>
             </div>
             <div class="doc-figure-img-wrap">
               <picture>
                 <source srcset="assets/fab-synthesis-6-wave3-jig-origami.webp" type="image/webp" />
-                <img src="assets/fab-synthesis-6-wave3-jig-origami.png" alt="Step 7: Fab Synthesis panel showing Auto Tube Origami Fold-and-Weld with 2 folded bars and 2 miter welds saved alongside Flat-Pack Egg-Crate Welding Jig configured for 11 plates at 4.76 mm" width="1440" height="900" loading="lazy" />
+                <img src="assets/fab-synthesis-6-wave3-jig-origami.png" alt="Step 7: Weldment Prep panel showing Fold-and-Weld Bends with 2 bars and 2 welds saved alongside Welding Jig Plates configured for 7 plates at 4.76 mm" width="1440" height="900" loading="lazy" />
               </picture>
             </div>
           </figure>
@@ -1393,26 +1394,40 @@
             </div>
 
             <p>
-              Expand <strong>Flat-Pack Egg-Crate Welding Jig</strong> in <strong>FAB SYNTHESIS</strong> and check <strong>Generate Flat-Pack Egg-Crate Welding Jig</strong>. In one click, RotaryCAM builds the full fixture kit:
+              Expand <strong>Welding Jig Plates</strong> in <strong>Weldment Prep</strong> and check <strong>Generate Slot-Together Welding Jig</strong>. In one click, RotaryCAM builds the full fixture kit:
             </p>
             <ul class="doc-bullet-list">
               <li><strong>Auto Plate Thickness Selection:</strong> Defaults to <code class="mono">3/16&quot;</code> (<code class="mono">4.76 mm</code>) scrap plate and bumps automatically to <code class="mono">1/4&quot;</code> (<code class="mono">6.35 mm</code>) whenever weldment weight exceeds <code class="mono">150 kg</code> (<code class="mono">330 lb</code>).</li>
               <li><strong>Clear of Every Weld Toe:</strong> Positions cradle ribs <code class="mono">30 to 50 mm</code> away from weld joints (<code class="mono">Weld-Toe Keep-Out</code>, default <code class="mono">40 mm</code>) so your MIG or TIG gun reaches every seam cleanly.</li>
               <li><strong>Shrinkage Relief &amp; Zero-Trap Lift-Out:</strong> Opens outer saddles by <code class="mono">+0.5 mm</code> for easy cold loading, adds inner weld-shrinkage relief with a <code class="mono">3 to 5&deg;</code> outward release taper (<code class="mono">Release Draft</code>), and verifies the welded frame lifts straight out (<code class="mono">+Z extraction: Clear</code>).</li>
               <li><strong>Clamp Windows, Poka-Yoke Slots &amp; Scribing:</strong> Auto-punches <code class="mono">60 &times; 40 mm</code> F-clamp pass-through windows below saddles, offsets egg-crate slots with asymmetric <strong>Poka-Yoke</strong> spacing so ribs cannot go in backwards, and scribes part IDs (<code class="mono">JIG-R1</code>, <code class="mono">SPINE-A</code>).</li>
-              <li><strong>One-Click Flat-Sheet Nesting:</strong> Click <span class="ui-chip">Nest Jig Plates on Flat Sheet</span> to send all <code class="mono">11</code> plates (<code class="mono">9 ribs, 2 spines</code>) straight into <strong>2. Stock Nesting</strong> on a <code class="mono">4&times;8 ft</code> scrap sheet with ready-to-run flat-sheet plasma G-code.</li>
+              <li><strong>Inline Toggle &amp; Standalone 3D Egg-Crate Jig Fixture Guide Window:</strong> Toggle <span class="ui-chip emerald">Installed Jig</span> right inside <strong>2. Multi-Part Assembly</strong> to view the jig under your frame, or click <span class="ui-chip">Fixture Window</span> (<span class="ui-chip emerald">Open Fixture Guide (7)</span>) to pop open the standalone <strong>Egg-Crate Jig Fixture Guide</strong>. Scrub the <strong>Lift-Out Extraction</strong> slider (or click <span class="ui-chip">Play Lift</span>) to confirm the welded frame clears every rib, scrub <strong>Explode Egg-Crate</strong> to inspect every half-lap slot, toggle <span class="ui-chip emerald">Solid Frame</span> / <span class="ui-chip">Ghost Frame</span> / <span class="ui-chip">Jig Only</span>, and inspect each plate (<code class="mono">JIG-R1</code>&ndash;<code class="mono">R4</code>, <code class="mono">SPINE-A</code>, <code class="mono">SPINE-B</code>) on the right.</li>
+              <li><strong>One-Click Flat-Sheet Nesting:</strong> Click <span class="ui-chip">Nest Jig Plates on Flat Sheet</span> to send all <code class="mono">7</code> plates (<code class="mono">5 ribs, 2 spines</code>) straight into <strong>3. Stock Nesting</strong> on a <code class="mono">4&times;8 ft</code> scrap sheet (<code class="mono">1964 &times; 766 mm</code> used, <code class="mono">474 &times; 453 mm</code> remnant) with ready-to-run flat-sheet plasma G-code.</li>
             </ul>
           </div>
 
           <figure class="doc-figure">
             <div class="doc-figure-bar">
-              <span class="doc-figure-caption"><span class="dot"></span> Step 8: All 11 flat-pack egg-crate welding jig plates (JIG-R1 through JIG-R9 and spines) nested on a 4&times;8 ft sheet of 3/16&quot; plate with live plasma G-code</span>
+              <span class="doc-figure-caption"><span class="dot"></span> Step 8a: Standalone Egg-Crate Jig Fixture Guide window showing Lift-Out Extraction slider, Explode Egg-Crate slider, Solid/Ghost/Jig view modes, and per-plate list</span>
+              <span class="doc-figure-zoom">🔍 Click image to enlarge</span>
+            </div>
+            <div class="doc-figure-img-wrap">
+              <picture>
+                <source srcset="assets/weldment-synth-05-jig-fixture-window.webp" type="image/webp" />
+                <img src="assets/weldment-synth-05-jig-fixture-window.png" alt="Step 8a: Standalone Egg-Crate Jig Fixture Guide window showing 4 Ribs and 2 Spines, Lift-Out Extraction and Explode Egg-Crate sliders, Solid Frame toggle, and per-plate breakdown list" width="1440" height="900" loading="lazy" />
+              </picture>
+            </div>
+          </figure>
+
+          <figure class="doc-figure" style="margin-top: 1.25rem;">
+            <div class="doc-figure-bar">
+              <span class="doc-figure-caption"><span class="dot"></span> Step 8b: All 7 flat-pack egg-crate welding jig plates (5 ribs, 2 spines) nested in 3. Stock Nesting on a 4&times;8 ft sheet of 3/16&quot; plate with live plasma G-code</span>
               <span class="doc-figure-zoom">🔍 Click image to enlarge</span>
             </div>
             <div class="doc-figure-img-wrap">
               <picture>
                 <source srcset="assets/fab-synthesis-7-jig-flat-nest.webp" type="image/webp" />
-                <img src="assets/fab-synthesis-7-jig-flat-nest.png" alt="Step 8: Stock Nesting tab displaying all 11 flat-pack egg-crate welding jig plates nested on a 4 by 8 foot sheet of 4.76 mm steel plate with compiled flat-sheet plasma G-code" width="1440" height="900" loading="lazy" />
+                <img src="assets/fab-synthesis-7-jig-flat-nest.png" alt="Step 8b: 3. Stock Nesting tab displaying all 7 flat-pack egg-crate welding jig plates nested on a 4 by 8 foot sheet of 4.76 mm steel plate with compiled flat-sheet plasma G-code" width="1440" height="900" loading="lazy" />
               </picture>
             </div>
           </figure>
@@ -1478,13 +1493,13 @@
 
           <figure class="doc-figure">
             <div class="doc-figure-bar">
-              <span class="doc-figure-caption"><span class="dot"></span> Step 10: Over-Length Splice Synthesis (6 members split, 12 ERW flash-safe sleeves) and Global Frame Tolerance &amp; Weld Shrinkage (24 compensated members, +1.61 mm max growth, cold-pose jig cradles synced)</span>
+              <span class="doc-figure-caption"><span class="dot"></span> Step 10: Weldment Prep panel displaying Long-Bar Splices (6 members split, 12 ERW flash-safe sleeves) and Weld Shrinkage Growth (24 compensated members, +1.63 mm max growth, cold-pose jig cradles synced)</span>
               <span class="doc-figure-zoom">🔍 Click image to enlarge</span>
             </div>
             <div class="doc-figure-img-wrap">
               <picture>
                 <source srcset="assets/fab-synthesis-8-wave4-splice-tolerance.webp" type="image/webp" />
-                <img src="assets/fab-synthesis-8-wave4-splice-tolerance.png" alt="Step 10: Fab Synthesis panel displaying Over-Length Splice Synthesis with 60-degree stepped scarf cuts and ERW flash-safe backing sleeves alongside Global Frame Tolerance and Weld Shrinkage compensating 24 members with dual-pose jig handoff" width="1440" height="900" loading="lazy" />
+                <img src="assets/fab-synthesis-8-wave4-splice-tolerance.png" alt="Step 10: Weldment Prep panel displaying Long-Bar Splices with 60-degree stepped scarf cuts and ERW flash-safe backing sleeves alongside Weld Shrinkage Growth compensating 24 members with dual-pose jig handoff" width="1440" height="900" loading="lazy" />
               </picture>
             </div>
           </figure>
