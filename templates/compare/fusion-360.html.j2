@@ -74,6 +74,14 @@
       },
       {
         "@type": "Question",
+        "name": "Do I need to model tab-and-slot joints, galvanizing vents, welding jigs, or press-brake checks in Fusion first?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Export your clean multi-body STEP assembly from Fusion and let RotaryCAM synthesize plasma-relieved tab-and-slot joinery, ASTM A385 hot-dip galv vents, corner snipes, Fold-and-Weld tube blanks, flat-pack welding jigs, printable fit-up PDFs, and over-length stepped-scarf splices automatically. For bent sheet parts, RotaryCAM hides dross inside bends, locks mirrored left/right twin parity in nesting, and runs DIN 6935 / Trumpf V-die hole-pull and minimum-flange checks."
+        }
+      },
+      {
+        "@type": "Question",
         "name": "When is Autodesk Fusion CAM the better choice?",
         "acceptedAnswer": {
           "@type": "Answer",
@@ -188,6 +196,16 @@
                     <td>Built-in 1D interlocking stick nesting + common-line sever AND 2D Matryoshka true-shape sheet nesting + guillotine crop</td>
                   </tr>
                   <tr>
+                    <td><strong>Sheet Unfolding &amp; Brake Guard</strong></td>
+                    <td>CAD unfolding handles K-factors, but dross-side orientation, mirrored left/right nesting locks, and V-die hole-pull checks are manual</td>
+                    <td>Unfolds bent STEP parts with dross hidden inside bends, locks mirrored left/right twin parity in rotate-only nesting, and runs DIN 6935 / Trumpf V-die flange and hole-pull checks with one-click fixes</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Weldment Prep, Tab &amp; Slot &amp; Calibration</strong></td>
+                    <td>Tab-and-slot reliefs, galv vents, fold-and-weld notches, welding jigs, and kerf test coupons must be modeled feature by feature</td>
+                    <td>Auto tab-and-slot with plasma T-Bone/stadium reliefs, ASTM A385 galv vents, Fold-and-Weld blanks, flat-pack welding jigs, fit-up PDFs, stepped-scarf splices, and a 60-second 8-slot kerf/taper coupon</td>
+                  </tr>
+                  <tr>
                     <td><strong>Controller Posts</strong></td>
                     <td>Community/custom CPS JavaScript posts; 4-axis rotary plasma setups require manual post editing</td>
                     <td>{{ total_profiles }} ready-to-cut profiles across {{ total_controllers }} dialects (SimCNC 4D G94/G93, Mach3/4, QTPlasmaC, CommandCNC, MASSO G3, Acorn, FireControl, Torchmate VMD, MyPlasm, Hypertherm EIA, Starfire, WinCNC, etc.)</td>
@@ -239,6 +257,18 @@
                   Select Hypertherm SYNC, Duramax, or Generic Air Plasma presets mapped to detected wall thickness, with spatial Kerf-Crossing THC Auto-Lock and True Hole small-hole control built in.
                 </p>
               </div>
+              <div class="compare-feature-box">
+                <h3>Dross-Safe Unfolding &amp; Press-Brake V-Die Guard</h3>
+                <p>
+                  Export bent Fusion assemblies straight to STEP without flat-pattern guesswork. RotaryCAM hides dross inside bends, locks mirrored left/right twins so nesting never flips a hand, and flags short flanges or holes stretched by <a href="{{ docs_prefix }}sheet-metal-unfolding.html">DIN 6935 / Trumpf V-dies</a> with one-click fixes.
+                </p>
+              </div>
+              <div class="compare-feature-box">
+                <h3>Skip Manual CAD for Weldments, Tab &amp; Slot &amp; Kerf</h3>
+                <p>
+                  Add <a href="{{ docs_prefix }}tab-and-slot-joinery.html">plasma-relieved tab-and-slot joints</a>, <a href="{{ docs_prefix }}weldment-fabrication-synthesis.html">ASTM A385 galv vents, Fold-and-Weld notches, scrap-sheet welding jigs, and printable fit-up packets</a> right in CAM, plus a 60-second <a href="{{ docs_prefix }}kerf-taper-calibration-coupon.html">8-slot kerf/taper coupon</a>.
+                </p>
+              </div>
             </div>
           </div>
         </article>
@@ -267,9 +297,9 @@
                 <div class="compare-card-kicker">Best Fit For 4-Axis Tube, Structural &amp; Offline Plasma Shops</div>
                 <h3>Choose RotaryCAM if:</h3>
                 <ul class="doc-bullet-list">
-                  <li><strong>You design weldments in Fusion (or any CAD) and want instant STEP-to-G-code</strong> for pipe, HSS, angle, channel, I-beam, and bent sticks.</li>
-                  <li><strong>You want 2D Matryoshka nesting, zero-bevel copes, 4-axis eccentric V-bevels</strong>, THC Auto-Lock, and 1,025 presets with no paid extensions.</li>
-                  <li><strong>You want $199/$399 perpetual offline software</strong> running natively on macOS, Windows, or Linux across {{ total_controllers }} controller dialects ({{ total_profiles }} profiles).</li>
+                  <li><strong>You design weldments or bent brackets in Fusion (or any CAD)</strong> and want instant STEP-to-G-code for pipe, HSS, angle, channel, I-beam, and folded sheet metal.</li>
+                  <li><strong>You want auto tab-and-slot joinery, ASTM A385 galv vents, flat-pack welding jigs, printable fit-up packets</strong>, press-brake V-die checks, and an 8-slot kerf/taper coupon without modeling every detail in CAD.</li>
+                  <li><strong>You want 2D Matryoshka nesting, zero-bevel copes, and $199/$399 perpetual offline software</strong> on macOS, Windows, or Linux with zero paid extensions.</li>
                 </ul>
               </div>
             </div>
@@ -305,6 +335,12 @@
                 <h3>Can RotaryCAM nest 2D DXF brackets without a paid nesting extension?</h3>
                 <p>
                   Yes. True-shape Matryoshka part-in-hole nesting, common-line cutting, guillotine skeleton crops, chain/bridge cuts, and Flat-Plate Pro Cuts are all built into the base license.
+                </p>
+              </div>
+              <div class="compare-faq-item">
+                <h3>Do I need to model tab-and-slot joints, galv vents, welding jigs, or brake checks in Fusion?</h3>
+                <p>
+                  No. Export your clean multi-body STEP assembly from Fusion and let RotaryCAM generate <a href="{{ docs_prefix }}tab-and-slot-joinery.html">plasma-relieved tab-and-slot joinery</a>, <a href="{{ docs_prefix }}weldment-fabrication-synthesis.html">ASTM A385 galv vents, Fold-and-Weld blanks, flat-pack welding jigs, and printable fit-up PDFs</a> automatically. For bent sheet parts, <a href="{{ docs_prefix }}sheet-metal-unfolding.html">Press-Brake V-Die Guard</a> checks flanges and bolt holes before you cut, and the <a href="{{ docs_prefix }}kerf-taper-calibration-coupon.html">8-slot coupon</a> calibrates exact slip-fit kerf and taper in 60 seconds.
                 </p>
               </div>
               <div class="compare-faq-item">

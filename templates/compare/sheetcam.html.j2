@@ -45,7 +45,7 @@
         "name": "I already have a SheetCAM license. Why should I buy RotaryCAM?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "If you mainly cut 2D DXF plate or simple straight pipe, stick with SheetCAM. Maker ($199) is only worth adding if you model tube frames in 3D CAD and want direct multi-body STEP import, zero-bevel copes that fit up without grinding, and 3D cut simulation instead of unwrapping sticks to DXF by hand. Pro Shop ($399) is where SheetCAM owners see real payback: angle iron, C-channel, and I-beam from STEP, 4-axis V-groove pipe bevels, multi-stick tube and part-in-cutout 2D nesting, scribed part IDs and witness marks, and mandrel bender prep."
+          "text": "If you mainly cut 2D DXF plate or simple straight pipe, stick with SheetCAM. Maker ($199) pays off when you build frames or bent brackets in 3D CAD and want direct multi-body STEP import, zero-bevel copes that fit up without grinding, auto tab-and-slot joinery, and 3D cut simulation instead of unwrapping parts to DXF by hand. Pro Shop ($399) adds angle iron, C-channel, and I-beam from STEP, 3D sheet-metal unfolding with press-brake V-die checks and dross-side control, 4-axis V-groove pipe bevels, multi-stick and part-in-cutout nesting, weldment fit-up packets, flat-pack welding jigs, and mandrel bender prep."
         }
       },
       {
@@ -53,7 +53,15 @@
         "name": "Can RotaryCAM import 3D STEP files without unwrapping them to DXF first?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes. Drop multi-body .step or .stp assemblies straight into RotaryCAM. It detects round pipe, square/rectangular HSS, angle iron, C-channel, I-beam, and bent sticks directly from 3D B-Rep geometry without manual CAD unwrapping."
+          "text": "Yes. Drop multi-body .step or .stp assemblies straight into RotaryCAM. It detects round pipe, square/rectangular HSS, angle iron, C-channel, I-beam, bent tubes, and folded sheet-metal brackets directly from 3D solid models without manual CAD unwrapping."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How does RotaryCAM handle bent sheet-metal brackets, press-brake hole pull, and kerf taper?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "RotaryCAM unfolds 3D bent STEP brackets with dross hidden on the inside of bends, locks mirrored left/right twin pairs so nesting never flips a bracket upside down, and runs DIN 6935 / Trumpf V-die checks to catch short flanges and stretched bolt holes before you cut. A built-in 8-slot calibration coupon dials in your real top kerf, bevel taper, and bottom slip clearance in one 60-second cut."
         }
       },
       {
@@ -206,6 +214,16 @@
                     <td>Cut-and-bend STEP unfolding, 1D multi-stick tube nesting, and 2D cutout nesting</td>
                   </tr>
                   <tr>
+                    <td><strong>Sheet Unfolding &amp; Brake Guard</strong></td>
+                    <td>2D flat DXF input only (bent brackets must be unfolded and checked for brake distortion in CAD first)</td>
+                    <td>3D STEP bracket unfolding with dross hidden inside bends, mirrored left/right twin parity lock in rotate-only nesting, and DIN 6935 / Trumpf V-die flange and hole-pull checks</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Weldments, Tab &amp; Slot &amp; Calibration</strong></td>
+                    <td>Tab-and-slot reliefs, welding jigs, galvanizing vents, and kerf test coupons require manual CAD drawing</td>
+                    <td>Auto tab-and-slot with plasma T-Bone/stadium reliefs, ASTM A385 galv vents, Fold-and-Weld tube blanks, flat-pack welding jigs, printable fit-up packets, and a 60-second 8-slot kerf/taper coupon</td>
+                  </tr>
+                  <tr>
                     <td><strong>Operating Systems</strong></td>
                     <td>Windows and Linux native (macOS requires VM or Wine)</td>
                     <td>Native macOS, Windows, and Linux desktop apps (100% offline)</td>
@@ -237,7 +255,7 @@
               <div class="compare-feature-box">
                 <h3>Open Structural Shapes</h3>
                 <p>
-                  Angle iron, C-channel, and I-beam are tricky to wrap cleanly as flat 2D drawings. RotaryCAM extracts B-Rep faces directly and projects lead-ins safely onto open-profile tangents.
+                  Angle iron, C-channel, and I-beam are tricky to wrap cleanly as flat 2D drawings. RotaryCAM reads the 3D solid faces directly and projects lead-ins safely onto open-profile edges.
                 </p>
               </div>
               <div class="compare-feature-box">
@@ -250,6 +268,18 @@
                 <h3>1D Stick &amp; 2D Plate Nesting Included</h3>
                 <p>
                   Pro Shop nests multi-part tube assemblies across 6000 mm sticks with 180&deg; flips, A-rolls, and common-line severs, plus 2D flat-sheet nesting with part-in-cutout packing and guillotine remnant crops.
+                </p>
+              </div>
+              <div class="compare-feature-box">
+                <h3>Dross-Safe Unfolding &amp; Press-Brake Guard</h3>
+                <p>
+                  Unfold 3D bent STEP brackets with dross hidden inside the bend and mirrored left/right pairs locked so nesting never flips one backward. Built-in <a href="{{ docs_prefix }}sheet-metal-unfolding.html">V-die guard checks</a> catch short flanges and bolt holes that would stretch into eggs on the press brake, with one-click fixes like sacrificial tabs or center-pop marks.
+                </p>
+              </div>
+              <div class="compare-feature-box">
+                <h3>Auto Tab &amp; Slot, Weldment Prep &amp; Kerf Coupon</h3>
+                <p>
+                  Generate self-squaring <a href="{{ docs_prefix }}tab-and-slot-joinery.html">tab-and-slot joints</a> with plasma corner reliefs, <a href="{{ docs_prefix }}weldment-fabrication-synthesis.html">weldment prep</a> (ASTM A385 galv vents, Fold-and-Weld blanks, scrap-sheet welding jigs, and fit-up PDFs), and dial in bottom slip clearance with a 60-second <a href="{{ docs_prefix }}kerf-taper-calibration-coupon.html">8-slot calibration coupon</a>.
                 </p>
               </div>
             </div>
@@ -280,9 +310,9 @@
                 <div class="compare-card-kicker">Best Fit For 3D Tube, Structural &amp; Mixed Shops</div>
                 <h3>Choose RotaryCAM if:</h3>
                 <ul class="doc-bullet-list">
-                  <li><strong>You model frames, cages, or trailers in 3D CAD</strong> (Fusion 360, SolidWorks, Onshape) and want to cut straight from `.step` assemblies.</li>
-                  <li><strong>You cut square/rect HSS, angle iron, channel, or I-beam</strong> alongside round pipe and 2D DXF/SVG brackets.</li>
-                  <li><strong>You need zero-bevel fishmouth compensation</strong>, 3D cut simulation, SimCNC 4D feedrate scaling, or native macOS support with zero subscription fees.</li>
+                  <li><strong>You model frames, cages, or bent brackets in 3D CAD</strong> (Fusion 360, SolidWorks, Onshape) and want to cut straight from `.step` assemblies.</li>
+                  <li><strong>You cut square/rect HSS, angle iron, channel, or I-beam</strong> alongside folded brackets that need dross hidden inside bends, mirrored left/right nesting locks, and press-brake V-die checks.</li>
+                  <li><strong>You want self-squaring tab-and-slot joinery, flat-pack welding jigs, printable fit-up packets</strong>, zero-bevel copes, an 8-slot kerf/taper coupon, and native macOS support with zero subscription fees.</li>
                 </ul>
               </div>
             </div>
@@ -302,16 +332,22 @@
                   If you mainly cut 2D DXF plate or simple straight pipe, stick with SheetCAM. No reason to buy twice.
                 </p>
                 <p>
-                  <strong>Maker ($199):</strong> Only worth adding if you build tube frames in 3D CAD and hate unwrapping sticks to DXF by hand. Drop a 3D <code>.step</code> assembly in, get zero-bevel copes that fit up without grinding, and simulate the cut in 3D.
+                  <strong>Maker ($199):</strong> Worth adding if you build tube frames or brackets in 3D CAD and hate unwrapping parts to DXF by hand. Drop a 3D <code>.step</code> assembly in for zero-bevel copes, auto tab-and-slot joinery, the 8-slot kerf/taper coupon, and 3D cut simulation.
                 </p>
                 <p>
-                  <strong>Pro Shop ($399):</strong> Where SheetCAM owners see real payback: angle iron, C-channel, and I-beam straight from STEP; 4-axis V-groove pipe bevels; multi-stick tube and part-in-cutout 2D nesting; air-scribe part IDs and witness marks; plus mandrel bender prep.
+                  <strong>Pro Shop ($399):</strong> Where SheetCAM owners see real payback: angle iron, C-channel, and I-beam from STEP; 3D bent-bracket unfolding with dross-side control and press-brake V-die checks; 4-axis V-groove pipe bevels; weldment synthesis (galv vents, Fold-and-Weld blanks, flat-pack jigs, fit-up PDFs); multi-stick and part-in-cutout nesting; plus mandrel bender prep.
                 </p>
               </div>
               <div class="compare-faq-item">
                 <h3>Can RotaryCAM import 3D STEP files without unwrapping them to DXF first?</h3>
                 <p>
-                  Yes. Drop multi-body <code>.step</code> or <code>.stp</code> assemblies directly onto RotaryCAM. It detects round pipe, square/rectangular HSS, angle iron, C-channel, I-beam, and bent tubes automatically with zero manual unwrapping.
+                  Yes. Drop multi-body <code>.step</code> or <code>.stp</code> assemblies directly onto RotaryCAM. It detects round pipe, square/rectangular HSS, angle iron, C-channel, I-beam, bent tubes, and folded sheet-metal brackets automatically with zero manual unwrapping.
+                </p>
+              </div>
+              <div class="compare-faq-item">
+                <h3>How does RotaryCAM handle bent brackets, press-brake hole pull, and kerf taper?</h3>
+                <p>
+                  RotaryCAM unfolds 3D bent STEP brackets so dross stays on the inside of the bend, detects mirrored left/right twins to lock rotate-only nesting parity, and checks flanges and bolt holes against standard DIN 6935 / Trumpf V-dies before you cut (<a href="{{ docs_prefix }}sheet-metal-unfolding.html">Unfolding Guide</a>). You can also cut a 60-second <a href="{{ docs_prefix }}kerf-taper-calibration-coupon.html">8-slot calibration coupon</a> to save exact top kerf, bevel taper, and slip-fit clearance directly to your cut chart.
                 </p>
               </div>
               <div class="compare-faq-item">

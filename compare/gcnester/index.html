@@ -102,6 +102,14 @@
       },
       {
         "@type": "Question",
+        "name": "How does RotaryCAM handle bent 3D sheet-metal brackets, press-brake hole pull, and kerf taper?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "RotaryCAM unfolds 3D bent STEP brackets directly, keeps dross and kerf taper on the inside of bends, and detects mirrored left/right twin pairs to lock rotate-only nesting so brackets never get flipped upside down. Built-in DIN 6935 / Trumpf V-die checks catch short flanges, 180-degree hem conflicts, and holes inside plasma-widened pull zones with one-click fixes, while a 60-second 8-slot coupon dials in exact top kerf, bevel taper, and slip-fit clearance straight to your cut chart."
+        }
+      },
+      {
+        "@type": "Question",
         "name": "When is GCnester the better choice?",
         "acceptedAnswer": {
           "@type": "Answer",
@@ -827,6 +835,21 @@
                     <td>Open-path L/R kerf, edge pierce, guillotine skeleton crop, chain/bridge cutting, 2-point scale fix, and G20/G21 export</td>
                   </tr>
                   <tr>
+                    <td><strong>3D Sheet Unfolding &amp; Dross Control</strong></td>
+                    <td>2D flat DXF/DWG input only (parts must be unfolded in CAD; manual flips can invert dross or left/right mirror faces)</td>
+                    <td>Unfolds 3D bent STEP brackets with dross hidden inside bends, detects mirrored left/right twins, marks TOP faces, and locks nesting to rotate-only</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Press-Brake V-Die Guard</strong></td>
+                    <td>None (no bend-line or press-brake tooling checks in 2D nesting)</td>
+                    <td>Automatic DIN 6935 / Trumpf V-die selection, minimum-flange and 180&deg; hem checks, plasma-HAZ hole-pull zones, tonnage advisories, and one-click fixes (step-down V-die, sacrificial brake tab, center-pop, relief slots)</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Tab &amp; Slot &amp; Kerf Calibration</strong></td>
+                    <td>Tab-and-slot reliefs and kerf test cuts must be drawn manually in CAD</td>
+                    <td>Auto tab-and-slot joinery with plasma T-Bone/stadium reliefs and Poka-Yoke spacing, plus a 60-second 8-slot kerf &amp; bevel-taper coupon saved straight to cut charts</td>
+                  </tr>
+                  <tr>
                     <td><strong>THC &amp; Cut Charts</strong></td>
                     <td>Table-paired plasma parameters; remnant inventory &amp; quoting on Business plans</td>
                     <td>Kerf-Crossing THC Auto-Lock, True Hole small-hole rules, and 1,025 presets (Hypertherm SYNC, Duramax, Generic Air) + CSV sync</td>
@@ -883,6 +906,18 @@
                   Pay $199 Maker or $399 Pro Shop once and run offline on macOS, Windows, or Linux across any major plasma controller without OEM lock-in or monthly subscriptions.
                 </p>
               </div>
+              <div class="compare-feature-box">
+                <h3>Dross-Safe Unfolding &amp; Left/Right Mirror Lock</h3>
+                <p>
+                  Drop bent 3D STEP brackets straight in to hide dross inside bends and lock mirrored left/right pairs to rotate-only nesting (<a href="../../docs/sheet-metal-unfolding.html">Sheet Unfolding Guide</a>). Chiral TOP witness marks and funnel-entry tabs keep every pair matching on the bench.
+                </p>
+              </div>
+              <div class="compare-feature-box">
+                <h3>Press-Brake V-Die Guard, Tab &amp; Slot &amp; Kerf Coupon</h3>
+                <p>
+                  Catch short flanges and holes that would stretch on the press brake before cutting, generate <a href="../../docs/tab-and-slot-joinery.html">plasma-relieved tab-and-slot joints</a>, and save exact top kerf, taper angle, and slip clearance from a 60-second <a href="../../docs/kerf-taper-calibration-coupon.html">8-slot coupon</a>.
+                </p>
+              </div>
             </div>
           </div>
         </article>
@@ -911,9 +946,9 @@
                 <div class="compare-card-kicker">Best Fit For Multi-Controller, Tube + Plate &amp; Perpetual Shops</div>
                 <h3>Choose RotaryCAM if:</h3>
                 <ul class="doc-bullet-list">
-                  <li><strong>You want 2D Matryoshka sheet nesting AND 4-axis rotary tube CAM</strong> in one app without paying for separate tube and plate tools.</li>
-                  <li><strong>You run SimCNC, MASSO, Acorn, Mach3/4, QTPlasmaC, FireControl, FlashCut, or WinCNC</strong> instead of a bundled OEM setup.</li>
-                  <li><strong>You want a $199/$399 perpetual offline license</strong> on macOS, Windows, or Linux with THC Auto-Lock, 1,025 cut charts, and Flat-Plate Pro Cuts.</li>
+                  <li><strong>You want 2D Matryoshka sheet nesting, 3D bent-bracket unfolding, AND 4-axis rotary tube CAM</strong> in one app without buying separate tools.</li>
+                  <li><strong>You want dross hidden inside bends, mirrored left/right nesting locks, press-brake V-die hole-pull checks</strong>, auto tab-and-slot joinery, and an 8-slot kerf/taper coupon.</li>
+                  <li><strong>You run SimCNC, MASSO, Acorn, Mach3/4, QTPlasmaC, FireControl, FlashCut, or WinCNC</strong> and want a $199/$399 perpetual offline license on macOS, Windows, or Linux.</li>
                 </ul>
               </div>
             </div>
@@ -949,6 +984,12 @@
                 <h3>Can I output Imperial (G20) inches as well as Metric (G21) G-code?</h3>
                 <p>
                   Yes. Toggle between Imperial (<code class="mono">G20</code> 4-decimal inches, IPM) and Metric (<code class="mono">G21</code> mm, mm/min) for any controller profile.
+                </p>
+              </div>
+              <div class="compare-faq-item">
+                <h3>Can RotaryCAM unfold bent 3D brackets and guard against press-brake distortion?</h3>
+                <p>
+                  Yes. RotaryCAM unfolds bent STEP brackets with dross kept inside bends, locks mirrored left/right pairs so nesting never flips a bracket backward, and runs <a href="../../docs/sheet-metal-unfolding.html">DIN 6935 / Trumpf V-die checks</a> to flag short flanges and bolt holes that would pull into eggs on the brake. Pair that with <a href="../../docs/tab-and-slot-joinery.html">auto tab-and-slot joinery</a> and the 60-second <a href="../../docs/kerf-taper-calibration-coupon.html">8-slot calibration coupon</a> for tight fit-up on the first cut.
                 </p>
               </div>
               <div class="compare-faq-item">

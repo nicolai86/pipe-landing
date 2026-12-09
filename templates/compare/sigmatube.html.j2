@@ -74,6 +74,14 @@
       },
       {
         "@type": "Question",
+        "name": "How does RotaryCAM handle plasma-native tab-and-slot, Fold-and-Weld blanks, welding jigs, and kerf taper?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Laser-tight CAD slots jam when cut on plasma taper. RotaryCAM auto-generates tube-to-plate and sheet tab-and-slot joinery with Transverse T-Bone or Full Stadium corner reliefs, Poka-Yoke spacing, and an 8-slot physical calibration coupon that measures your real top kerf, bevel angle, and bottom slip clearance in 60 seconds. It also synthesizes ASTM A385 galv vents, Fold-and-Weld tube blanks, stepped-scarf splices, flat-pack welding jigs, printable fit-up PDFs, and bent-bracket unfolding with press-brake V-die checks."
+        }
+      },
+      {
+        "@type": "Question",
         "name": "When is SigmaTUBE the better choice?",
         "acceptedAnswer": {
           "@type": "Answer",
@@ -178,6 +186,21 @@
                     <td>Perpendicular-torch zero-bevel on round pipe &amp; rect HSS miters, plus 4-axis eccentric V-bevel weld prep without a 5-axis head</td>
                   </tr>
                   <tr>
+                    <td><strong>Weldment Prep &amp; Fit-Up Packets</strong></td>
+                    <td>Tube-focused CAD add-in; galv vents, welding jigs, and fit-up sequence packets require manual SOLIDWORKS modeling</td>
+                    <td>Built-in ASTM A385 galv vents, weld-access snipes, captive end-caps, bayonet joints, Fold-and-Weld blanks, stepped-scarf splices with weld shrinkage growth, scrap-sheet welding jigs, and printable fit-up PDFs</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Tab &amp; Slot &amp; Plasma Calibration</strong></td>
+                    <td>Tab-and-slot features must be modeled in SOLIDWORKS; kerf tables are laser-centric</td>
+                    <td>Auto sheet and tube-to-plate tab-and-slot with plasma T-Bone/stadium corner relief, Poka-Yoke spacing, and a 60-second 8-slot plasma kerf &amp; bevel-taper calibration coupon</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Sheet Unfolding &amp; Brake Guard</strong></td>
+                    <td>Handled by separate SOLIDWORKS sheet-metal tools and SigmaNEST seats</td>
+                    <td>Native 3D bent-bracket unfolding with dross hidden inside bends, mirrored left/right twin parity lock in nesting, and DIN 6935 / Trumpf V-die hole-pull and minimum-flange checks</td>
+                  </tr>
+                  <tr>
                     <td><strong>Plasma Physics &amp; Nesting</strong></td>
                     <td>Multi-process laser/plasma nesting linked to SigmaNEST ERP/MRP and inventory control</td>
                     <td>Kerf-Crossing THC Auto-Lock, True Hole rules, 1,025 plasma presets, 1D stick nesting + common-line sever, and 2D Matryoshka nesting</td>
@@ -229,6 +252,18 @@
                   Get 1D interlocking stick nesting, 2D Matryoshka plate nesting, Cut-and-Bend unfolding, and 1,025 plasma presets for $199 or $399 once, offline on macOS, Windows, or Linux.
                 </p>
               </div>
+              <div class="compare-feature-box">
+                <h3>Weldment Synthesis Without SOLIDWORKS Edits</h3>
+                <p>
+                  Auto-add <a href="{{ docs_prefix }}weldment-fabrication-synthesis.html">ASTM A385 galv vents, corner snipes, captive end-caps, Fold-and-Weld tube blanks, and stepped-scarf splices</a> with weld shrinkage growth straight from STEP. Cut flat-pack welding jigs from scrap sheet and print fit-up packets for assembly.
+                </p>
+              </div>
+              <div class="compare-feature-box">
+                <h3>Plasma-Native Tab &amp; Slot, V-Die Guard &amp; Kerf Coupon</h3>
+                <p>
+                  Avoid laser-tight slots that bind on plasma taper using <a href="{{ docs_prefix }}tab-and-slot-joinery.html">T-Bone/stadium corner reliefs</a> and a 60-second <a href="{{ docs_prefix }}kerf-taper-calibration-coupon.html">8-slot taper coupon</a>. Unfold bent brackets with <a href="{{ docs_prefix }}sheet-metal-unfolding.html">dross control and press-brake V-die checks</a> in the same workspace.
+                </p>
+              </div>
             </div>
           </div>
         </article>
@@ -258,8 +293,8 @@
                 <h3>Choose RotaryCAM if:</h3>
                 <ul class="doc-bullet-list">
                   <li><strong>You run a 4-axis rotary/plate plasma table</strong> on SimCNC, MASSO, Acorn, Mach3/4, LinuxCNC QTPlasmaC, or FireControl.</li>
-                  <li><strong>You want standalone STEP/IGES + DXF/SVG CAM</strong> across all 6 profiles without paying for SOLIDWORKS seats or $12k-$30k+ enterprise quotes.</li>
-                  <li><strong>You need zero-bevel copes, 4-axis eccentric V-bevels</strong>, Kerf-Crossing THC Auto-Lock, and 1D/2D nesting offline on Mac, Windows, or Linux.</li>
+                  <li><strong>You want standalone STEP/IGES + DXF/SVG CAM</strong> with Weldment Fabrication Synthesis (galv vents, Fold-and-Weld blanks, welding jigs, fit-up PDFs), plasma-native tab-and-slot, and 3D bracket unfolding with V-die checks.</li>
+                  <li><strong>You want zero-bevel copes, an 8-slot plasma kerf/taper coupon</strong>, Kerf-Crossing THC Auto-Lock, and 1D/2D nesting offline for $199/$399 with zero SOLIDWORKS seats or $12k-$30k+ quotes.</li>
                 </ul>
               </div>
             </div>
@@ -295,6 +330,12 @@
                 <h3>Does RotaryCAM support local automation?</h3>
                 <p>
                   Yes. RotaryCAM ships with a local Model Context Protocol server (<code class="mono">rotarycam-mcp</code>) so you can automate STEP analysis, machine selection, and G-code exports completely offline.
+                </p>
+              </div>
+              <div class="compare-faq-item">
+                <h3>How does RotaryCAM handle plasma tab-and-slot, Fold-and-Weld blanks, and welding jigs?</h3>
+                <p>
+                  RotaryCAM adds <a href="{{ docs_prefix }}tab-and-slot-joinery.html">plasma-native T-Bone and Full Stadium slot reliefs</a> plus Poka-Yoke asymmetric spacing so tabbed parts slip together cleanly despite plasma bevel taper, backed by a 60-second <a href="{{ docs_prefix }}kerf-taper-calibration-coupon.html">8-slot calibration coupon</a>. From the same STEP weldment, it also builds <a href="{{ docs_prefix }}weldment-fabrication-synthesis.html">Fold-and-Weld blanks, ASTM A385 galv vents, scrap-sheet welding jigs, and printable fit-up PDFs</a>.
                 </p>
               </div>
               <div class="compare-faq-item">
