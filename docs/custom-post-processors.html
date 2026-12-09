@@ -343,7 +343,7 @@
                 <span class="nav-dropdown-num">3.5</span>
                 <span class="nav-dropdown-content">
                   <span class="nav-dropdown-title">Bending HSS & HSS-O</span>
-                  <span class="nav-dropdown-sub">ROTARY • 5 Steps</span>
+                  <span class="nav-dropdown-sub">ROTARY • 8 Steps</span>
                 </span>
                 
               </a>
@@ -934,7 +934,7 @@
           <ul class="doc-bullet-list" style="margin-top: 0.85rem;">
             <li><strong>Built for both 2D plate and 4-axis rotary:</strong> One post handles flat sheet, round pipe, HSS, open beams, and multi-stick Pack Mode without maintaining separate files.</li>
             <li><strong>Strictly sandboxed:</strong> No filesystem (<code class="mono">io</code>), no OS shell (<code class="mono">os</code>), and no external modules (<code class="mono">package</code>). Each run is capped at <code class="mono">4 MB</code> of memory and <code class="mono">2,000,000</code> VM instructions, so accidental infinite loops abort cleanly in milliseconds.</li>
-            <li><strong>Included in every paid tier:</strong> Custom Lua post-processors are unlocked on both <strong>Maker ($199)</strong> and <strong>Pro Shop ($399)</strong> licenses.</li>
+            <li><strong>Included in every tier:</strong> Custom Lua post-processors work on the <strong>30-day free trial</strong> as well as <strong>Maker ($199)</strong> and <strong>Pro Shop ($399)</strong> licenses.</li>
           </ul>
 
           <div class="doc-intro-grid">
@@ -948,7 +948,7 @@
             </div>
             <div class="doc-intro-stat">
               <span class="label">License Access</span>
-              <span class="value">Maker &amp; Pro Shop</span>
+              <span class="value">30-Day Trial, Maker &amp; Pro Shop</span>
             </div>
           </div>
         </div>
@@ -964,7 +964,7 @@
 
           <div class="doc-step-body">
             <p>
-              Every custom post starts with a global <code class="mono">post</code> table. Only <code class="mono">api_version</code>, <code class="mono">id</code>, and <code class="mono">name</code> are required; all 34 remaining options fall back to safe RS-274 defaults when omitted.
+              Every custom post starts with a global <code class="mono">post</code> table. Only <code class="mono">api_version</code>, <code class="mono">id</code>, and <code class="mono">name</code> are required; all 44 remaining options fall back to safe RS-274 defaults when omitted.
             </p>
 
             <div class="doc-code-block">
@@ -979,14 +979,14 @@
   description      = "G38.2 touch-off with ref-distance skip and M62/M63 THC sync",
   file_extension   = "nc",
   base_dialect     = "generic_g94",
-  comment_style    = "parens",             -- "parens", "semicolon", "brackets", "semicolon_and_parens"
+  comment_style    = "parens",             -- "parens", "semicolon", "brackets", "semicolon_and_parens", "apostrophe"
   rotary_feed_mode = "inverse_time_g93",   -- "modal_g94" or "inverse_time_g93"
   z_model          = "explicit",           -- "explicit" or "controller"
 }</code></pre>
             </div>
 
             <p style="margin-top: 1rem;">
-              Below is the complete reference for all <strong>37 options</strong> accepted in <code class="mono">post = { ... }</code>.
+              Below is the complete reference for all <strong>47 options</strong> accepted in <code class="mono">post = { ... }</code>.
             </p>
 
             <h3 style="color: #fff; font-size: 1.05rem; margin-top: 1.25rem; margin-bottom: 0.45rem;">A. Identity &amp; Base Dialect (6 Fields)</h3>
@@ -1034,8 +1034,8 @@
                   <tr>
                     <td><code class="mono">base_dialect</code></td>
                     <td>
-                      One of 14 built-in IDs:<br>
-                      <code class="mono">"simcnc"</code>, <code class="mono">"linuxcnc_qtplasmac"</code>, <code class="mono">"langmuir_firecontrol"</code>, <code class="mono">"mach4_ess"</code>, <code class="mono">"masso_g3"</code>, <code class="mono">"mach3"</code>, <code class="mono">"centroid_acorn"</code>, <code class="mono">"grblhal"</code>, <code class="mono">"uccnc"</code>, <code class="mono">"flashcut"</code>, <code class="mono">"edingcnc"</code>, <code class="mono">"planetcnc"</code>, <code class="mono">"shopsabre_wincnc"</code>, <code class="mono">"generic_g94"</code>
+                      One of 19 built-in IDs:<br>
+                      <code class="mono">"simcnc"</code>, <code class="mono">"linuxcnc_qtplasmac"</code>, <code class="mono">"langmuir_firecontrol"</code>, <code class="mono">"mach4_ess"</code>, <code class="mono">"masso_g3"</code>, <code class="mono">"mach3"</code>, <code class="mono">"centroid_acorn"</code>, <code class="mono">"grblhal"</code>, <code class="mono">"uccnc"</code>, <code class="mono">"flashcut"</code>, <code class="mono">"edingcnc"</code>, <code class="mono">"planetcnc"</code>, <code class="mono">"shopsabre_wincnc"</code>, <code class="mono">"candcnc_commandcnc"</code>, <code class="mono">"torchmate_vmd"</code>, <code class="mono">"myplasm_cnc"</code>, <code class="mono">"hypertherm_eia"</code>, <code class="mono">"starfire_fangling"</code>, <code class="mono">"generic_g94"</code>
                     </td>
                     <td><code class="mono">"generic_g94"</code></td>
                     <td>Inherits controller touch-off strategy, THC lock syntax, scribe on/off codes, work-origin policy, and flat corner blending for any hooks you omit.</td>
@@ -1058,9 +1058,9 @@
                 <tbody>
                   <tr>
                     <td><code class="mono">comment_style</code></td>
-                    <td><code class="mono">"parens"</code>, <code class="mono">"semicolon"</code>, <code class="mono">"brackets"</code>, <code class="mono">"semicolon_and_parens"</code></td>
+                    <td><code class="mono">"parens"</code>, <code class="mono">"semicolon"</code>, <code class="mono">"brackets"</code>, <code class="mono">"semicolon_and_parens"</code>, <code class="mono">"apostrophe"</code></td>
                     <td><code class="mono">"parens"</code></td>
-                    <td>Enforces comment delimiters (<code class="mono">(text)</code>, <code class="mono">; text</code>, <code class="mono">[text]</code>, or both <code class="mono">;</code> and <code class="mono">()</code>) in output sanitization and <code class="mono">GCodeGrammarLinter</code>.</td>
+                    <td>Enforces comment delimiters (<code class="mono">(text)</code>, <code class="mono">; text</code>, <code class="mono">[text]</code>, both <code class="mono">;</code> and <code class="mono">()</code>, or <code class="mono">' text</code>) in output sanitization and <code class="mono">GCodeGrammarLinter</code>.</td>
                   </tr>
                   <tr>
                     <td><code class="mono">percent_framing</code></td>
@@ -1198,9 +1198,9 @@
                   </tr>
                   <tr>
                     <td><code class="mono">dwell_unit</code></td>
-                    <td><code class="mono">"seconds"</code>, <code class="mono">"milliseconds"</code></td>
+                    <td><code class="mono">"seconds"</code>, <code class="mono">"milliseconds"</code>, <code class="mono">"centiseconds"</code></td>
                     <td><code class="mono">"seconds"</code></td>
-                    <td>Controls whether built-in pierce dwells emit decimal seconds (<code class="mono">G4 P0.500</code>) or integer milliseconds (<code class="mono">G4 P500</code>).</td>
+                    <td>Controls whether built-in pierce dwells emit decimal seconds (<code class="mono">G4 P0.500</code>), integer milliseconds (<code class="mono">G4 P500</code>), or integer centiseconds (<code class="mono">G04 P50</code>).</td>
                   </tr>
                   <tr>
                     <td><code class="mono">dwell_g_word</code></td>
@@ -1289,6 +1289,82 @@
                     <td>Array of Strings (non-empty)</td>
                     <td><code class="mono">{"M30", "M2", "M02"}</code></td>
                     <td>EOF program-end codes accepted by <code class="mono">GCodeGrammarLinter</code> (for example add <code class="mono">"M60"</code> on EdingCNC or <code class="mono">"M66"</code> on WinCNC).</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3 style="color: #fff; font-size: 1.05rem; margin-top: 1.25rem; margin-bottom: 0.45rem;">F. Industrial Dialects, Arcs &amp; Post Options (10 Fields)</h3>
+            <div class="table-wrap" style="margin: 0.5rem 0 0;">
+              <table class="doc-table">
+                <thead>
+                  <tr>
+                    <th style="min-width: 215px;">Field</th>
+                    <th style="min-width: 175px;">Type &amp; Allowed Values</th>
+                    <th style="min-width: 95px;">Default</th>
+                    <th>What It Controls on Your Table</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><code class="mono">forces_metric_output</code></td>
+                    <td>Boolean</td>
+                    <td><code class="mono">false</code></td>
+                    <td>Forces metric <code class="mono">G21</code> output and auto-converts inch jobs to mm (for metric-only controls like MyPlasm).</td>
+                  </tr>
+                  <tr>
+                    <td><code class="mono">emits_explicit_motion_code_per_line</code></td>
+                    <td>Boolean</td>
+                    <td><code class="mono">false</code></td>
+                    <td>Repeats <code class="mono">G0/G1/G2/G3</code> on every motion line instead of modal suppression.</td>
+                  </tr>
+                  <tr>
+                    <td><code class="mono">zero_pad_motion_codes</code></td>
+                    <td>Boolean</td>
+                    <td><code class="mono">false</code></td>
+                    <td>Formats two-digit motion and M-codes (<code class="mono">G00-G04</code>, <code class="mono">M02</code>, <code class="mono">M03</code>, <code class="mono">M05</code>).</td>
+                  </tr>
+                  <tr>
+                    <td><code class="mono">coordinate_mode</code></td>
+                    <td><code class="mono">"absolute"</code>, <code class="mono">"incremental"</code></td>
+                    <td><code class="mono">"absolute"</code></td>
+                    <td>Selects <code class="mono">G90</code> absolute coordinates or quantized <code class="mono">G91</code> incremental deltas.</td>
+                  </tr>
+                  <tr>
+                    <td><code class="mono">allow_native_arcs</code></td>
+                    <td>Boolean</td>
+                    <td><code class="mono">true</code></td>
+                    <td>Emits native <code class="mono">G2/G3</code> arcs when <code class="mono">true</code>, or linearizes arcs into <code class="mono">G1/G01</code> segments when <code class="mono">false</code>.</td>
+                  </tr>
+                  <tr>
+                    <td><code class="mono">max_arc_sweep_deg</code></td>
+                    <td>Number (<code class="mono">0..360</code>) or <code class="mono">nil</code></td>
+                    <td><code class="mono">nil</code></td>
+                    <td>Splits arcs larger than this angle (for example <code class="mono">180</code> splits full circles into two 180&deg; arcs).</td>
+                  </tr>
+                  <tr>
+                    <td><code class="mono">emit_comments</code></td>
+                    <td>Boolean</td>
+                    <td><code class="mono">true</code></td>
+                    <td>Emits comments when <code class="mono">true</code>, or strips them completely for bare-EIA controls when <code class="mono">false</code>.</td>
+                  </tr>
+                  <tr>
+                    <td><code class="mono">emit_feedrate</code></td>
+                    <td>Boolean</td>
+                    <td><code class="mono">true</code></td>
+                    <td>Emits <code class="mono">F</code> feedrate words when <code class="mono">true</code>, or omits them when the controller cut chart owns speed.</td>
+                  </tr>
+                  <tr>
+                    <td><code class="mono">emit_line_numbers</code></td>
+                    <td>Boolean</td>
+                    <td><code class="mono">false</code></td>
+                    <td>Prepends sequential <code class="mono">N10</code>, <code class="mono">N20</code> line numbers when <code class="mono">true</code>.</td>
+                  </tr>
+                  <tr>
+                    <td><code class="mono">options</code></td>
+                    <td>Array of Option Tables</td>
+                    <td><code class="mono">{}</code></td>
+                    <td>Declares custom UI controls shown in <strong>Machines &rarr; Post Options</strong> and passed via <code class="mono">ctx.settings</code>.</td>
                   </tr>
                 </tbody>
               </table>
@@ -1409,7 +1485,7 @@
 
             <h3 style="color: #fff; font-size: 1.1rem; margin-top: 1.5rem; margin-bottom: 0.5rem;">2. Dynamic Overrides Returned by <code class="mono">on_capabilities(ctx)</code></h3>
             <p style="margin-bottom: 0.5rem;">
-              <code class="mono">on_capabilities(ctx)</code> receives <code class="mono">ctx.feat_dynamic_z</code>, <code class="mono">ctx.is_plasma_cut</code>, <code class="mono">ctx.is_small_hole</code>, <code class="mono">ctx.arc_volts</code>, <code class="mono">ctx.amps</code>, <code class="mono">ctx.stock</code>, and <code class="mono">ctx.settings</code>. Return a table containing any of these <strong>31 dynamic fields</strong>:
+              <code class="mono">on_capabilities(ctx)</code> receives <code class="mono">ctx.feat_dynamic_z</code>, <code class="mono">ctx.is_plasma_cut</code>, <code class="mono">ctx.is_small_hole</code>, <code class="mono">ctx.arc_volts</code>, <code class="mono">ctx.amps</code>, <code class="mono">ctx.stock</code>, and <code class="mono">ctx.settings</code>. Return a table containing any of these <strong>43 dynamic fields</strong>:
             </p>
             <div class="table-wrap" style="margin: 0.75rem 0;">
               <table class="doc-table">
@@ -1430,7 +1506,7 @@
                   </tr>
                   <tr>
                     <td><code class="mono">dwell_unit</code></td>
-                    <td><code class="mono">"seconds"</code>, <code class="mono">"milliseconds"</code></td>
+                    <td><code class="mono">"seconds"</code>, <code class="mono">"milliseconds"</code>, <code class="mono">"centiseconds"</code></td>
                     <td><code class="mono">post.dwell_unit</code></td>
                     <td>Dynamically overrides <code class="mono">post.dwell_unit</code> from settings.</td>
                   </tr>
@@ -2015,7 +2091,7 @@ curl -s -X DELETE http://localhost:3000/api/post-processors/my_custom_post | jq 
                   <tr>
                     <td><strong>Comment delimiter violation</strong></td>
                     <td>Syntax error on strict controls (nested parens on GRBL/Mach, parens on Acorn, or unbracketed text on WinCNC).</td>
-                    <td>Match <code class="mono">post.comment_style</code> (<code class="mono">"parens"</code>, <code class="mono">"semicolon"</code>, <code class="mono">"brackets"</code>, or <code class="mono">"semicolon_and_parens"</code>) and avoid nested <code class="mono">( )</code> or stray <code class="mono">;</code> inside comments.</td>
+                    <td>Match <code class="mono">post.comment_style</code> (<code class="mono">"parens"</code>, <code class="mono">"semicolon"</code>, <code class="mono">"brackets"</code>, <code class="mono">"semicolon_and_parens"</code>, or <code class="mono">"apostrophe"</code>) and avoid nested <code class="mono">( )</code> or stray <code class="mono">;</code> inside comments.</td>
                   </tr>
                   <tr>
                     <td><strong>Sandbox memory / op timeout</strong></td>

@@ -344,7 +344,7 @@
                 <span class="nav-dropdown-num">3.5</span>
                 <span class="nav-dropdown-content">
                   <span class="nav-dropdown-title">Bending HSS & HSS-O</span>
-                  <span class="nav-dropdown-sub">ROTARY • 5 Steps</span>
+                  <span class="nav-dropdown-sub">ROTARY • 8 Steps</span>
                 </span>
                 
               </a>
@@ -1083,7 +1083,7 @@
             <ul class="doc-bullet-list">
               <li>Set part quantities for your kit (for example: 8 corner gussets, 16 shock tabs, and 6 winch plates, 30 pieces total).</li>
               <li>Enter your plate size (e.g. <code class="mono">96 &times; 48 in</code> or <code class="mono">2500 &times; 1250 mm</code>) and part gap (e.g. <code class="mono">0.250 in</code> / <code class="mono">6.35 mm</code>).</li>
-              <li>Click <span class="ui-chip cyan">Nest Sheet</span> to pack all 30 parts cleanly inside your sheet margins.</li>
+              <li>Parts pack automatically as you adjust quantity or sheet size (or click <span class="ui-chip cyan">Select Matching</span> to batch-edit matching sheets and pack cleanly inside your sheet margins).</li>
               <li><strong>Interactive Canvas Drag &amp; Halos:</strong> Drag parts in <code class="mono">&Delta;X, &Delta;Y</code>, rotate in <code class="mono">15&deg;</code> steps or free angles, and flip horizontally or vertically right on the sheet. Green and red halos warn you about spacing or edge collisions before you export G-code. Click <span class="ui-chip">Reset Auto-Nest</span> anytime to snap back (<code class="mono">Maker</code> auto-nests 10 flat / 5 rotary with unlimited manual placement; <code class="mono">Pro Shop</code> unlimited auto-nest).</li>
               <li><strong>Cutout-in-Cutout Nesting:</strong> Small tabs and washers pack inside the open dropouts of larger brackets up to three levels deep. Innermost cutouts always cut before outer perimeters, so nested parts never tip into the water table before the torch cuts them.</li>
               <li><strong>2D Common-Line Cutting:</strong> Check <span class="ui-chip">Common-line cutting</span> to butt matching straight edges together with zero gap. One kerf-compensated pass cuts both parts, slashing pierces, cut time, and skeleton scrap.</li>
@@ -1158,7 +1158,7 @@
             </p>
             <ul class="doc-bullet-list">
               <li><strong>Open-Path Left / Right / Center Kerf (<code class="mono">Maker</code> &amp; <code class="mono">Pro Shop</code>):</strong> Pick <span class="ui-chip">Center (On-Line)</span>, <span class="ui-chip">Left</span>, or <span class="ui-chip">Right</span> kerf on open slit lines, edge trims, and bend reliefs. Offset side locks to the CAD stroke direction so trimmed plates hit exact size.</li>
-              <li><strong>Thick-Plate Edge-Start Piercing (<code class="mono">Maker</code> &amp; <code class="mono">Pro Shop</code>):</strong> On plate <code class="mono">&ge; 12 mm</code> (<code class="mono">1/2&Prime;</code>), switch Lead-In Strategy to <span class="ui-chip">Edge-Start (Thick Plate)</span> (Edge Overhang defaults to <code class="mono">4.0 mm</code>). Your torch probes IHS on solid steel, lifts to pierce height, shifts off the plate edge to fire without slag blowback, and locks THC for the first <code class="mono">6.0 mm</code> back onto solid steel.</li>
+              <li><strong>Thick-Plate Edge-Start Piercing (<code class="mono">Maker</code> &amp; <code class="mono">Pro Shop</code>):</strong> On plate <code class="mono">&ge; 12 mm</code> (<code class="mono">1/2&Prime;</code>), switch Lead-In Strategy to <span class="ui-chip">Edge-Start (Thick Plate)</span> (Edge Overhang defaults to <code class="mono">2.0 mm</code>). Your torch probes IHS on solid steel, lifts to pierce height, shifts off the plate edge to fire without slag blowback, and locks THC for the first <code class="mono">6.0 mm</code> back onto solid steel.</li>
               <li>
                 <strong>Flared Chain &amp; Bridge Cutting (<code class="mono">Pro Shop</code>):</strong> Pick a chain mode inside Nesting's 2D sheet controls (Common-Line turns off while active):
                 <ul class="doc-bullet-list" style="margin-top: 0.35rem; margin-bottom: 0.35rem;">
@@ -1187,9 +1187,9 @@
             </p>
             <ul class="doc-bullet-list">
               <li><strong>Step 1. Nest Parts &amp; Open 2D Controls:</strong> Drop your <code class="mono">.dxf</code> or <code class="mono">.svg</code> parts, confirm sheet thickness, switch to <strong>Nesting</strong>, set quantities and sheet size, and open the 2D controls beside the 2D Pack Part Preview.</li>
-              <li><strong>Step 2. Pick Crop Mode &amp; Clearance Margin:</strong> Open <span class="ui-chip">Guillotine Crop Cut</span> and choose <code class="mono">Best Single Cut (Max Remnant)</code>, <code class="mono">L-Cut (Both X &amp; Y)</code>, <code class="mono">Vertical (X)</code>, or <code class="mono">Horizontal (Y)</code>. Set <code class="mono">Margin</code> (default <code class="mono">5.0 mm</code> plus kerf, giving <code class="mono">kerf + 5.0 mm</code> clearance from the nearest part).</li>
+              <li><strong>Step 2. Pick Crop Mode &amp; Clearance Margin:</strong> Open <span class="ui-chip">Crop Cut</span> and choose <code class="mono">Best Single Cut (Max Remnant)</code>, <code class="mono">L-Cut (Both X &amp; Y)</code>, <code class="mono">Vertical (X)</code>, or <code class="mono">Horizontal (Y)</code>. Set <code class="mono">Margin</code> (defaults to <code class="mono">5.0 mm</code> in the UI, or <code class="mono">kerf + 5.0 mm</code> when left automatic via the API).</li>
               <li><strong>Step 3. Check the Crop Line &amp; Remnant Box:</strong> In the 2D Pack Part Preview SVG, check the dashed <code class="mono">CROP</code> line(s), off-sheet entry circle, and highlighted <code class="mono">Usable Remnant</code> dimensions before exporting G-code.</li>
-              <li><strong>Step 4. Run the Cut Safely:</strong> Click <span class="ui-chip emerald">⚡ Compile Pack G-Code</span> and run it at the table. All interior holes and parts cut first. Then your torch starts off-sheet with automatic Void THC lock across kerf lines, dropping a clean rectangular remnant ready for your plate rack.</li>
+              <li><strong>Step 4. Run the Cut Safely:</strong> Let the right panel compile live (or click <span class="ui-chip emerald">↻ Compile</span>), then run the G-code at the table. All interior holes and parts cut first. Then your torch starts off-sheet with automatic Void THC lock across kerf lines, dropping a clean rectangular remnant ready for your plate rack.</li>
             </ul>
 
             <div class="doc-callout tip" style="margin-top: 1.25rem;">

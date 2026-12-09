@@ -7,11 +7,11 @@
           <p>
             When you drop a STEP file, your tubes are scanned automatically for cross-section family (<code class="mono">Profile_HSS_Rect</code>, <code class="mono">Profile_HSS_Round</code>, <code class="mono">Profile_Angle</code>, <code class="mono">Profile_Channel</code>), outer dimensions, and wall thickness.
           </p>
-          <div class="doc-callout warning" style="margin-top: 1rem; margin-bottom: 1.25rem;">
-            <span class="doc-callout-icon">⚠️</span>
+          <div class="doc-callout info" style="margin-top: 1rem; margin-bottom: 1.25rem;">
+            <span class="doc-callout-icon">💡</span>
             <div>
-              <strong>Use Autodesk Fusion 360 + Structural Member:</strong>
-              Every CAD program writes slightly different surface math. Right now, automatic tube scanning is calibrated for <strong>Autodesk Fusion 360</strong> assemblies built with the <strong>Structural Member (<code class="mono">SM</code>)</strong> tool. Follow these 8 steps so your parts size and nest cleanly on the first load.
+              <strong>Works With Any STEP B-Rep CAD (Fusion 360 SM Shown Below):</strong>
+              RotaryCAM automatically detects tube profiles, outer dimensions, and wall thickness from standard <code class="mono">.step</code> B-Rep solids exported by <strong>Fusion 360</strong>, <strong>SolidWorks</strong>, <strong>Rhino</strong>, <strong>Shapr3D</strong>, <strong>Tekla</strong>, <strong>Onshape</strong>, and <strong>FreeCAD</strong>. Fusion 360's <strong>Structural Member (<code class="mono">SM</code>)</strong> tool is a fast way to build clean hollow tube solids (not a hard requirement), and these 8 steps show that workflow end to end.
             </div>
           </div>
           <div class="doc-intro-grid">
@@ -277,33 +277,33 @@
               Open RotaryCAM (<code class="mono">Pipe CAM</code>) and load your <code class="mono">rotarycam-demo.step</code> file:
             </p>
             <ul class="doc-bullet-list">
-              <li><strong>1. Drop Your STEP File (7a):</strong> Drag <code class="mono">rotarycam-demo.step</code> into <strong>CAD INGESTION (Drop STEP or ZIP Bundle)</strong> in the left sidebar, or click to browse.</li>
-              <li><strong>2. Click <span class="ui-chip cyan">Load &amp; Process CAD</span> (7b):</strong> Preview your 3D assembly in the viewport. Keep <code class="mono">☑ One-Shot</code> checked in the top bar, then click <strong>Load &amp; Process CAD</strong> to extract features, unfold bends, and build G-code automatically.</li>
+              <li><strong>1. Drop Your STEP File (7a):</strong> On the <strong>Home screen</strong> (click <span class="ui-chip">New</span> in the top bar if a job is already open), drag <code class="mono">rotarycam-demo.step</code> into <strong>CAD &amp; 2D Ingestion</strong> in the left sidebar, or click to browse.</li>
+              <li><strong>2. Click <span class="ui-chip cyan">Load &amp; Process CAD / Sheet</span> (7b):</strong> Preview your 3D assembly in the viewport, then click <strong>Load &amp; Process CAD / Sheet</strong> to extract features, unfold bends, and build G-code automatically.</li>
             </ul>
           </div>
 
           <figure class="doc-figure">
             <div class="doc-figure-bar">
-              <span class="doc-figure-caption"><span class="dot"></span> Step 7a: Dragging or selecting the exported .step file in the CAD Ingestion panel</span>
+              <span class="doc-figure-caption"><span class="dot"></span> Step 7a: Dragging or selecting the exported .step file in CAD &amp; 2D Ingestion on the Home screen</span>
               <span class="doc-figure-zoom">🔍 Click image to enlarge</span>
             </div>
             <div class="doc-figure-img-wrap">
               <picture>
                 <source srcset="assets/ai-cad-7a-drop.webp" type="image/webp" />
-                <img src="assets/ai-cad-7a-drop.png" alt="Step 7a: Dropping the exported STEP file into the RotaryCAM CAD Ingestion panel" width="2324" height="1397" loading="lazy" />
+                <img src="assets/ai-cad-7a-drop.png" alt="Step 7a: Dropping the exported STEP file into the RotaryCAM CAD & 2D Ingestion panel" width="2324" height="1397" loading="lazy" />
               </picture>
             </div>
           </figure>
 
           <figure class="doc-figure" style="margin-top: 1.5rem;">
             <div class="doc-figure-bar">
-              <span class="doc-figure-caption"><span class="dot"></span> Step 7b: Previewing rotarycam-demo.step in 3D and clicking Load &amp; Process CAD</span>
+              <span class="doc-figure-caption"><span class="dot"></span> Step 7b: Previewing rotarycam-demo.step in 3D and clicking Load &amp; Process CAD / Sheet</span>
               <span class="doc-figure-zoom">🔍 Click image to enlarge</span>
             </div>
             <div class="doc-figure-img-wrap">
               <picture>
                 <source srcset="assets/ai-cad-7b-load.webp" type="image/webp" />
-                <img src="assets/ai-cad-7b-load.png" alt="Step 7b: 3D preview of rotarycam-demo.step and clicking Load & Process CAD" width="2324" height="1397" loading="lazy" />
+                <img src="assets/ai-cad-7b-load.png" alt="Step 7b: 3D preview of rotarycam-demo.step and clicking Load & Process CAD / Sheet" width="2324" height="1397" loading="lazy" />
               </picture>
             </div>
           </figure>
@@ -315,28 +315,28 @@
         <article class="doc-step-card" id="step-8">
           <div class="doc-step-header">
             <span class="doc-step-badge">Step 08</span>
-            <h2 class="doc-step-title">Check Autodetected Tube Profiles &amp; Pack Groups</h2>
+            <h2 class="doc-step-title">Check Autodetected Tube Profiles &amp; Stock Nesting Groups</h2>
           </div>
 
           <div class="doc-step-body">
             <p>
-              Once processing finishes, the built-in tube scanner identifies every profile in your assembly with zero manual typing:
+              Once processing finishes, the built-in geometry scanner identifies every profile in your assembly with zero manual typing:
             </p>
             <ul class="doc-bullet-list">
-              <li><strong>1. Check Cross-Section &amp; Dimensions (<span class="ui-chip">AI</span> Badge):</strong> Look at <strong>CROSS-SECTION &amp; DIMENSIONS</strong> in the left sidebar. You will see <code class="mono">Profile_HSS_Rect</code>, outer dimensions <code class="mono">38.1&times;38.1 mm</code> (<code class="mono">1-1/2&Prime; &times; 1-1/2&Prime;</code>), wall thickness <code class="mono">3.17 mm</code> (<code class="mono">1/8&Prime;</code>), and stock length <code class="mono">110.0 mm</code>.</li>
-              <li><strong>2. Check Pack Nesting Groups:</strong> Open the <strong>CUTTING PROFILE</strong> dropdown in the center bar. Both tube profiles (<code class="mono">Profile_HSS_Rect (38.1x38.1mm) (1 part)</code> and <code class="mono">Profile_HSS_Round (OD 42.2mm) (1 part)</code>) are grouped separately by stock size, ready to simulate and export G-code.</li>
+              <li><strong>1. Check Profile Dropdown &amp; Viewport Dimensions:</strong> Look at the <strong>Profile</strong> dropdown and <span class="ui-chip">Geometry</span> / <span class="ui-chip">Auto</span> badge at the top of the <strong>center pane</strong>, and verify outer dimensions (<code class="mono">38.1&times;38.1 mm</code> / <code class="mono">1-1/2&Prime; &times; 1-1/2&Prime;</code>), wall thickness (<code class="mono">3.17 mm</code> / <code class="mono">1/8&Prime;</code>), and stock length (<code class="mono">110.0 mm</code>) in the 3D viewport badge.</li>
+              <li><strong>2. Check Stock Nesting Groups:</strong> Open the <strong>Stock Nesting</strong> tab and use the profile dropdown in its top toolbar. Both tube profiles (<code class="mono">Rect Tube (38.1x38.1mm) (1 part)</code> and <code class="mono">Round Tube (OD 42.2mm) (1 part)</code>) are grouped separately by stock size, ready to simulate and export G-code.</li>
             </ul>
           </div>
 
           <figure class="doc-figure">
             <div class="doc-figure-bar">
-              <span class="doc-figure-caption"><span class="dot"></span> Step 8: Autodetected Profile_HSS_Rect (38.1×38.1×3.17mm) and Profile_HSS_Round (OD 42.2mm)</span>
+              <span class="doc-figure-caption"><span class="dot"></span> Step 8: Autodetected Rect Tube (38.1×38.1×3.17mm) and Round Tube (OD 42.2mm)</span>
               <span class="doc-figure-zoom">🔍 Click image to enlarge</span>
             </div>
             <div class="doc-figure-img-wrap">
               <picture>
                 <source srcset="assets/ai-cad-8-autodetect.webp" type="image/webp" />
-                <img src="assets/ai-cad-8-autodetect.png" alt="Step 8: RotaryCAM AI Cross-Section & Dimensions card and Multi-Part Pack Nesting dropdown showing autodetected rectangular and round tube profiles" width="2324" height="1397" loading="lazy" />
+                <img src="assets/ai-cad-8-autodetect.png" alt="Step 8: RotaryCAM Profile dropdown, Geometry / Auto badge, and Stock Nesting profile selector showing autodetected Rect Tube and Round Tube profiles" width="2324" height="1397" loading="lazy" />
               </picture>
             </div>
           </figure>

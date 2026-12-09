@@ -230,7 +230,7 @@ TUTORIALS = [
             "Synchronous M62/M63 THC locking &amp; 60% small-hole bolt speed",
             "Hardware motor polarity (Invert X/Y/A) &amp; air-scribe setup",
         ],
-        "hub_cta_right": "5 Annotated Screenshots",
+        "hub_cta_right": "8 Annotated Screenshots",
         "has_lightbox": True,
     },
     {
@@ -512,7 +512,7 @@ TUTORIALS = [
             "2D XY Sheet Nesting with recursive part-in-cutout packing &amp; 2D common-line cutting",
             "Native `G20` 4-decimal inch or `G21` metric G-code for FireControl &amp; WinCNC",
         ],
-        "hub_cta_right": "5 Annotated Screenshots",
+        "hub_cta_right": "8 Annotated Screenshots",
         "has_lightbox": True,
     },
     {
@@ -693,7 +693,7 @@ TUTORIALS = [
         "steps_label": "4 Steps",
         "meta_pills": [
             {"style": "cyan", "html": '<strong>Feature:</strong> 4-Corner Photo Extraction &bull; Per-Sheet Layouts &bull; 3D Sim Overlays'},
-            {"style": "", "html": '<strong>Licensing:</strong> Requires <code class="mono">Pro Shop</code> (Included in 30-Day Free Beta)'},
+            {"style": "", "html": '<strong>Licensing:</strong> Requires <code class="mono">Pro Shop</code>'},
         ],
         "toc": [
             {"id": "step-1", "badge": "01", "label": "Photograph Drop &amp; Extract Steel"},
@@ -732,7 +732,7 @@ TUTORIALS = [
         "steps_count": 8,
         "steps_label": "8 Steps",
         "meta_pills": [
-            {"style": "cyan", "html": "<strong>Fixture Used:</strong> Saddle Joint (Zero-Bevel)"},
+            {"style": "cyan", "html": "<strong>Fixture Used:</strong> 1.6in Round Fishmouth"},
             {"style": "", "html": "<strong>Key Feature:</strong> Per-Contour Lead-In / Zero-Bevel &amp; 3D Simulation"},
         ],
         "toc": [
@@ -768,16 +768,16 @@ TUTORIALS = [
         "nav_short": "AI CAD",
         "sidebar_label": "Fusion 360 & AI Autodetect",
         "footer_label": "Fusion 360 & AI Autodetect",
-        "breadcrumb_title": "Fusion 360 & AI Profile Autodetection",
-        "meta_title": "Fusion 360 Structural Member & AI Detect | RotaryCAM Docs",
+        "breadcrumb_title": "Fusion 360 & Automatic Profile Detection",
+        "meta_title": "Fusion 360 Structural Member & Auto Detect | RotaryCAM Docs",
         "meta_description": "Model tube frames in Fusion 360 with the Structural Member plugin, combine bend bodies, export STEP assemblies, and auto-detect profiles in RotaryCAM.",
-        "hero_title_html": 'Fusion 360 &amp; <span class="text-gradient-amber">AI Profile Autodetection</span>',
-        "hero_subtitle_html": 'How to model tube and pipe structures in <strong>Autodesk Fusion 360</strong> using the <strong>Structural Member (<code class="mono">SM</code>)</strong> plugin so that RotaryCAM automatically recognizes every tube profile, wall thickness, and bend centerline straight out of CAD.',
+        "hero_title_html": 'Fusion 360 &amp; <span class="text-gradient-amber">Automatic Profile Detection</span>',
+        "hero_subtitle_html": 'How to model tube and pipe structures in <strong>Autodesk Fusion 360</strong> using the <strong>Structural Member (<code class="mono">SM</code>)</strong> plugin so RotaryCAM automatically detects every tube profile, wall thickness, and bend centerline straight from standard STEP B-Rep solids.',
         "steps_count": 8,
         "steps_label": "8 Steps • 11 Screenshots",
         "meta_pills": [
-            {"style": "cyan", "html": "<strong>Required CAD Stack:</strong> Autodesk Fusion 360 + Structural Member Plugin"},
-            {"style": "", "html": "<strong>AI Engine:</strong> Automatic CAD Tube Recognition &amp; Sizing"},
+            {"style": "cyan", "html": "<strong>Recommended CAD Workflow:</strong> Standard STEP B-Rep (Shown in Fusion 360 SM)"},
+            {"style": "", "html": "<strong>Geometry Detection:</strong> Automatic CAD Tube Recognition &amp; Sizing"},
         ],
         "toc": [
             {"id": "step-1", "badge": "01", "label": "Start New Design in Fusion 360"},
@@ -787,19 +787,19 @@ TUTORIALS = [
             {"id": "step-5", "badge": "05", "label": "Combine Bodies (Required for Cut &amp; Bend)"},
             {"id": "step-6", "badge": "06", "label": "Export Full Assembly as STEP (.step)"},
             {"id": "step-7", "badge": "07", "label": "Drop STEP File into RotaryCAM"},
-            {"id": "step-8", "badge": "08", "label": "Verify AI Profile Autodetection"},
+            {"id": "step-8", "badge": "08", "label": "Verify Automatic Profile Detection"},
         ],
-        "pagination_title": "Fusion 360 & AI Profile Autodetection",
-        "pagination_desc": "Model with Structural Member (SM) so RotaryCAM auto-detects tube profiles out of the box",
+        "pagination_title": "Fusion 360 & Automatic Profile Detection",
+        "pagination_desc": "Model clean hollow STEP solids so RotaryCAM auto-detects tube profiles out of the box",
         "hub_thumb": "assets/ai-cad-8-autodetect.png",
         "hub_thumb_alt": "RotaryCAM Fusion 360 Structural Member & Automatic Tube Detection",
-        "hub_title": "Fusion 360 &amp; AI Profile Autodetection",
-        "hub_desc": "Design 2D centerline sketches and 3D tube assemblies in Autodesk Fusion 360 using the Structural Member (`SM`) add-in, combine contiguous bend segments, export a full-design STEP file, and watch RotaryCAM automatically identify every tube size and wall thickness.",
+        "hub_title": "Fusion 360 &amp; Automatic Profile Detection",
+        "hub_desc": "Works with standard STEP B-Rep solids from any CAD system. This guide walks through Autodesk Fusion 360 Structural Member (SM) as a fast workflow to build clean hollow tubes, combine bend bodies, export STEP, and auto-detect every size and wall thickness.",
         "hub_topics": [
-            "Why Fusion 360 + Structural Member (`SM`) is required today",
+            "Automatic B-Rep detection from any STEP CAD (Fusion 360 SM workflow shown)",
             "Drawing 2D centerline sketches &amp; applying ANSI/AISC HSS/Pipe profiles",
             "Using `Modify → Combine` (`Join`) for Cut-and-Bend support",
-            "Full-assembly STEP export &amp; zero-click `AI` profile detection",
+            "Full-assembly STEP export &amp; zero-click automatic profile detection",
         ],
         "hub_cta_right": "11 Annotated Screenshots",
         "has_lightbox": True,
@@ -820,7 +820,7 @@ TUTORIALS = [
         "steps_count": 7,
         "steps_label": "7 Steps",
         "meta_pills": [
-            {"style": "cyan", "html": "<strong>2D Flat Library:</strong> 50 Shapes Across 8 Shop Categories + Sheet Gauge"},
+            {"style": "cyan", "html": "<strong>2D Flat Library:</strong> 50 Shapes Across 7 Shop Categories + Sheet Gauge"},
             {"style": "", "html": "<strong>3D Tube Frames:</strong> Rotated 2D Sheets, &ang;/&parallel; Constraints, 3D Bay Extrude &amp; STEP Export"},
         ],
         "toc": [
@@ -879,7 +879,7 @@ TUTORIALS = [
         ],
         "toc": [
             {"id": "step-1", "badge": "01", "label": "Load 37-Part Headache Rack Fixture"},
-            {"id": "step-2", "badge": "02", "label": "Open Multi-Part Pack Nesting Tab"},
+            {"id": "step-2", "badge": "02", "label": "Open the Stock Nesting Tab"},
             {"id": "step-3", "badge": "03", "label": "Open the Cutting Profile Selector"},
             {"id": "step-4", "badge": "04", "label": "Select 25.4×25.4 mm HSS Profile (17 Parts)"},
             {"id": "step-5", "badge": "05", "label": "Review Multi-Stick Layout &amp; Compile G-Code"},
@@ -913,10 +913,10 @@ TUTORIALS = [
         "meta_description": "Unfold 3D bent square HSS and round pipe STEP models into straight sticks with custom kerf relief cuts and spine widths, then preview and export G-code.",
         "hero_title_html": 'Bending <span class="text-gradient-amber">HSS &amp; HSS-O Sticks</span>',
         "hero_subtitle_html": 'How to load a 3D bent tube STEP model, automatically unfold its centerline into a straight stick with kerf-bending relief cuts, customize the number of relief cuts (<code class="mono">3 → 5</code>) and the uncut spine bridge width (<code class="mono">Edge Left: 30 mm</code>), preview the unfolded straight stick in 3D simulation, and download shop-ready G-code.',
-        "steps_count": 5,
-        "steps_label": "5 Steps",
+        "steps_count": 8,
+        "steps_label": "8 Steps",
         "meta_pills": [
-            {"style": "cyan", "html": "<strong>Fixture Used:</strong> HSS Bending [CUT &amp; BEND] (3 Bends)"},
+            {"style": "cyan", "html": "<strong>Fixture Used:</strong> HSS Bending (Cut &amp; Bend, 3 Bends)"},
             {"style": "", "html": "<strong>Profiles Supported:</strong> Square/Rectangular HSS &amp; Round Tube (HSS-O)"},
         ],
         "toc": [
@@ -925,6 +925,9 @@ TUTORIALS = [
             {"id": "step-3", "badge": "03", "label": "Inspect Expanded Relief Cuts"},
             {"id": "step-4", "badge": "04", "label": "Set Cuts to 5 &amp; Edge Left to 30 mm"},
             {"id": "step-5", "badge": "05", "label": "Preview Cut Simulation &amp; Download"},
+            {"id": "step-6", "badge": "06", "label": "Mandrel Bender Mode"},
+            {"id": "step-7", "badge": "07", "label": "Bender Die Library"},
+            {"id": "step-8", "badge": "08", "label": "Printable LRA Setup Card"},
         ],
         "pagination_title": "Bending HSS & HSS-O Sticks",
         "pagination_desc": "Unfold 3D bent tubes into straight-stick kerf relief cut patterns",
@@ -938,7 +941,7 @@ TUTORIALS = [
             "Custom relief cut count (`5`) &amp; living-hinge spine (`Edge Left: 30 mm`)",
             "3D straight-stick Cut Preview &amp; one-click `.nc` export",
         ],
-        "hub_cta_right": "5 Annotated Screenshots",
+        "hub_cta_right": "8 Annotated Screenshots",
         "has_lightbox": True,
     },
     {
@@ -1128,6 +1131,7 @@ TUTORIALS = [
         "meta_pills": [
             {"style": "cyan", "html": "<strong>Shop Outputs:</strong> Customer Quote PDF &bull; Batch .zip &bull; Shop Traveler PDF"},
             {"style": "", "html": '<strong>Verification:</strong> <code class="mono">00_MANIFEST.json</code> &amp; per-<code class="mono">.nc</code> <code class="mono">SHA-256</code> Hashes'},
+            {"style": "", "html": '<strong>Licensing:</strong> <code class="mono">Pro Shop</code> Only'},
         ],
         "toc": [
             {"id": "step-1", "badge": "01", "label": "Job Cost &amp; Customer Quote PDF"},
@@ -1140,8 +1144,8 @@ TUTORIALS = [
         "pagination_desc": "Build customer PDF quotes, reconcile CSV BOMs, batch-export .zip packets, and print Shop Travelers",
         "hub_thumb": "assets/shop-suite-1-quote-modal.png",
         "hub_thumb_alt": "RotaryCAM Job Cost and Customer Quote modal with live rate cards and PDF downloads",
-        "hub_title": "Shop Suite: Quoting, CSV BOM, Batch .zip &amp; Shop Traveler",
-        "hub_desc": "Quote multi-profile weldments from live cut stats, import <code class=\"mono\">CSV BOM</code> part counts and non-CAD hardware, batch-compile every tube and plate profile into one <code class=\"mono\">.zip</code>, and print <code class=\"mono\">SHA-256</code> verified Shop Travelers.",
+        "hub_title": "Shop Suite: Quoting, CSV BOM, Batch .zip &amp; Shop Traveler (<code class=\"mono\">Pro Shop</code>)",
+        "hub_desc": "Requires Pro Shop. Quote multi-profile weldments from live cut stats, import <code class=\"mono\">CSV BOM</code> part counts and non-CAD hardware, batch-compile every tube and plate profile into one <code class=\"mono\">.zip</code>, and print <code class=\"mono\">SHA-256</code> verified Shop Travelers.",
         "hub_topics": [
             'Live shop rate cards, PO reference, markup % &amp; customer PDF quotes',
             '<code class="mono">CSV BOM</code> import, CAD solid matching, Pack Mode sync &amp; non-CAD buyouts',
@@ -1200,13 +1204,13 @@ TUTORIALS = [
         "footer_label": "Offline MCP & AI Automation",
         "breadcrumb_title": "Offline Model Context Protocol (MCP) & AI Automation",
         "meta_title": "Offline MCP Server & AI Automation | RotaryCAM Docs",
-        "meta_description": "Connect Claude Desktop, Cursor, or LM Studio to 51 offline rotarycam-mcp tools for Smart CAM, 1D/2D nesting, parametric CAD, Lua posts, and PDF quoting.",
+        "meta_description": "Connect Claude Desktop, Cursor, or LM Studio to 55 offline rotarycam-mcp tools for Smart CAM, 1D/2D nesting, parametric CAD, Lua posts, and PDF quoting.",
         "hero_title_html": 'Offline Model Context Protocol (MCP) &amp; <span class="text-gradient-amber">AI Automation</span>',
-        "hero_subtitle_html": 'Connect local AI assistants (Claude Desktop, Cursor, VS Code, LM Studio) to all 51 offline <code class="mono">rotarycam-mcp</code> tools: compute drive math, import XML configs, review Smart CAM overrides (with live browser WebMCP parity), configure 1D/2D nesting and Sheet Indexing, build parametric parts and mandrel bend cards, edit Lua 5.4 posts and cut charts, and export Quote/Shop Traveler PDFs and whole-BOM <code class="mono">.zip</code> packets.',
+        "hero_subtitle_html": 'Connect local AI assistants (Claude Desktop, Cursor, VS Code, LM Studio) to all 55 offline <code class="mono">rotarycam-mcp</code> tools: compute drive math, import XML configs, review Smart CAM overrides (with live browser WebMCP parity), configure 1D/2D nesting and Sheet Indexing, build parametric parts and mandrel bend cards, edit Lua 5.4 posts and cut charts, and export Quote/Shop Traveler PDFs and whole-BOM <code class="mono">.zip</code> packets.',
         "steps_count": 11,
         "steps_label": "11 Steps • Integration Guide",
         "meta_pills": [
-            {"style": "cyan", "html": "<strong>51 Offline Tools:</strong> 3 Prompts &bull; 3 References &bull; Zero Cloud"},
+            {"style": "cyan", "html": "<strong>55 Offline Tools:</strong> 3 Prompts &bull; 3 References &bull; Zero Cloud"},
             {"style": "", "html": "<strong>Supported Clients:</strong> Claude Desktop, Cursor, VS Code, LM Studio, Browser WebMCP"},
         ],
         "toc": [
@@ -1223,11 +1227,11 @@ TUTORIALS = [
             {"id": "step-11", "badge": "11", "label": "BOMs, Quotes &amp; Shop Packets"},
         ],
         "pagination_title": "Offline MCP & AI Automation",
-        "pagination_desc": "Run 51 offline CAM, Smart CAM, nesting, Lua post, and quoting tools from your local AI assistant",
+        "pagination_desc": "Run 55 offline CAM, Smart CAM, nesting, Lua post, and quoting tools from your local AI assistant",
         "hub_thumb": None,
         "hub_custom_thumb_html": """<div class="docs-hub-code-preview">
               <div>
-                <div class="code-line-muted"># rotarycam-mcp (51 offline tools)</div>
+                <div class="code-line-muted"># rotarycam-mcp (55 offline tools)</div>
                 <div class="code-line-amber">→ analyze_step("rollcage.step")</div>
                 <div class="code-line-cyan">→ get_smart_cam_plan(mode="pack")</div>
               </div>
@@ -1238,9 +1242,9 @@ TUTORIALS = [
               </div>
             </div>""",
         "hub_title": "Offline MCP &amp; AI Automation",
-        "hub_desc": "Connect Claude Desktop, Cursor, or LM Studio to all 51 offline `rotarycam-mcp` tools. Review Smart CAM overrides (with live browser WebMCP status), run 1D/2D nesting and Sheet Indexing, build parametric parts and mandrel LRA cards, edit Lua 5.4 posts, and export Quote/Shop Traveler PDFs.",
+        "hub_desc": "Connect Claude Desktop, Cursor, or LM Studio to all 55 offline `rotarycam-mcp` tools. Review Smart CAM overrides (with live browser WebMCP status), run 1D/2D nesting and Sheet Indexing, build parametric parts and mandrel LRA cards, edit Lua 5.4 posts, and export Quote/Shop Traveler PDFs.",
         "hub_topics": [
-            "51 offline stdio tools for macOS, Linux, and Windows",
+            "55 offline stdio tools for macOS, Linux, and Windows",
             "Smart CAM review, raw-CAD revert, and browser WebMCP parity",
             "1D/2D nesting, Sheet Indexing, parametric parts &amp; mandrel bender dies",
             "Lua 5.4 posts, CSV cut charts, BOM quotes, Traveler PDFs &amp; `.zip` packets",
@@ -1283,7 +1287,7 @@ TUTORIALS = [
             "Top-right `ⓘ About` quick access from any workspace tab",
             "Version, Git commit hash, platform &amp; license status table",
             "Local file locations: machine profiles, cut charts &amp; offline licenses",
-            "One-click `📋 Copy Diagnostics` for support tickets",
+            "One-click `📦 Download Diagnostics (.zip)` for support tickets",
         ],
         "hub_cta_right": "2 Annotated Screenshots",
         "has_lightbox": True,

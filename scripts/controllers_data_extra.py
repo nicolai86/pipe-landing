@@ -144,20 +144,20 @@ EXTRA_CONTROLLERS = [
         "is_scribing": False,
         "name": "Lincoln Electric Torchmate VMD (Accumove MVC)",
         "short_name": "Torchmate VMD",
-        "ext": ".fgc",
+        "ext": ".gm",
         "rotary_mode": "2D Flat &amp; Concentric Round Y-Wrap (No A / Z)",
         "ihs_summary": "Controller-owned inside M64 (AVHC touch-off &amp; plunge)",
         "torch_summary": "M06 T1 (Plasma) / M06 T2 (Marker) + M64 (On) / M65 (Off)",
         "thc_summary": "Managed by Accumove VMD AVHC (zero Z words emitted)",
         "sync_summary": "G70/G71 units (never G20/G21), G04 D<ms>, explicit G00-G03, M02",
-        "card_summary": "Native .fgc files for Torchmate 4400/4800/Growth Series with G70/G71 units, M64/M65 AVHC firing, G04 D&lt;ms&gt;, and Y-wrap round pipe.",
-        "badge_label": "Lincoln Electric &bull; Torchmate VMD (.fgc)",
+        "card_summary": "Native .gm files for Torchmate 4400/4800/Growth Series with G70/G71 units, M64/M65 AVHC firing, G04 D&lt;ms&gt;, and Y-wrap round pipe.",
+        "badge_label": "Lincoln Electric &bull; Torchmate VMD (.gm)",
         "meta_title": "Lincoln Electric Torchmate VMD Setup & Cut Cycle | RotaryCAM Docs",
-        "meta_description": "Lincoln Electric Torchmate VMD (.fgc) setup guide: G70/G71 units, M06 T1/T2 tool select, M64/M65 AVHC torch firing, G04 D<ms> dwells, and Y-wrap round pipe.",
+        "meta_description": "Lincoln Electric Torchmate VMD (.gm) setup guide: G70/G71 units, M06 T1/T2 tool select, M64/M65 AVHC torch firing, G04 D<ms> dwells, and Y-wrap round pipe.",
         "hero_title_html": 'Lincoln Electric <span class="text-gradient-amber">Torchmate VMD Setup</span>',
-        "subtitle_html": 'Clean <code class="mono">.fgc</code> files for Torchmate 4400, 4800, 5100, and Accumove VMD tables using native <code class="mono">G70/G71</code> units, <code class="mono">M64/M65</code> AVHC cycles, and <code class="mono">M06 T1/T2</code> tool selection.',
+        "subtitle_html": 'Clean <code class="mono">.gm</code> files for Torchmate 4400, 4800, 5100, and Accumove VMD tables using native <code class="mono">G70/G71</code> units, <code class="mono">M64/M65</code> AVHC cycles, and <code class="mono">M06 T1/T2</code> tool selection.',
         "meta_pills": [
-            {"style": "cyan", "html": '<strong>Extension:</strong> <code class="mono">.fgc</code>'},
+            {"style": "cyan", "html": '<strong>Extension:</strong> <code class="mono">.gm</code>'},
             {"style": "", "html": '<strong>Units &amp; End:</strong> <code class="mono">G70 / G71</code> &bull; <code class="mono">M02</code> (Zero <code class="mono">G20/M30</code>)'},
             {"style": "", "html": '<strong>Torch &amp; Marker:</strong> <code class="mono">M06 T1/T2</code> &bull; <code class="mono">M64 / M65</code>'},
         ],
@@ -227,7 +227,7 @@ EXTRA_CONTROLLERS = [
                 "title": "Torchmate VMD Dialect Rules",
                 "body_html": """
             <p>
-              Torchmate VMD rejects standard G-code lines that run fine on other tables. Your <code class="mono">.fgc</code> file follows every VMD rule automatically:
+              Torchmate VMD rejects standard G-code lines that run fine on other tables. Your <code class="mono">.gm</code> file follows every VMD rule automatically:
             </p>
             <ul class="doc-bullet-list">
               <li><strong><code class="mono">G70 / G71</code> Units Only:</strong> On Torchmate VMD, <code class="mono">G20</code> is Program Scale, not inches. Your code always uses <code class="mono">G70</code> (inches) or <code class="mono">G71</code> (mm) and ends with <code class="mono">M02</code> (never <code class="mono">M30</code>).</li>
@@ -260,20 +260,20 @@ EXTRA_CONTROLLERS = [
         "is_scribing": False,
         "name": "Proma Elektronika MyPlasm PRO / CNC",
         "short_name": "MyPlasm PRO / CNC",
-        "ext": ".tap",
+        "ext": ".gcode",
         "rotary_mode": "PRO FW 1.2/1.3+: 4-Axis A | Legacy 2D: Y-Wrap",
         "ihs_summary": "PRO FW 1.3+: G38.2 + G92.38 | FW 1.2: G38.2 + G92 Z",
         "torch_summary": "M3 I / M5 I + Arc-OK Wait (M66 Q# on FW 1.3+, M0 S# on FW 1.2)",
         "thc_summary": "M666 I (THC Off) / M667 I (THC On, optional P volts)",
         "sync_summary": "Strict metric G21, G4 P<int ms>, inline I flag, +/-3600 deg A limit",
-        "card_summary": "Metric .tap post for Proma MyPlasm PRO (FW 1.2 &amp; 1.3+) and Legacy 2D with G92.38 probing, M666/M667 THC, and 4-axis A rotary.",
-        "badge_label": "Proma Elektronika &bull; MyPlasm PRO / CNC (.tap)",
+        "card_summary": "Metric .gcode post for Proma MyPlasm PRO (FW 1.2 &amp; 1.3+) and Legacy 2D with G92.38 probing, M666/M667 THC, and 4-axis A rotary.",
+        "badge_label": "Proma Elektronika &bull; MyPlasm PRO / CNC (.gcode)",
         "meta_title": "Proma MyPlasm PRO / CNC Setup & Cut Cycle | RotaryCAM Docs",
         "meta_description": "Proma Elektronika MyPlasm PRO (FW 1.2 and 1.3+) and Legacy 2D setup guide: G21 metric output, G92.38 probing, M66 Q# vs M0 S# Arc-OK wait, and M666/M667 THC.",
         "hero_title_html": 'Proma <span class="text-gradient-amber">MyPlasm PRO Setup</span>',
-        "subtitle_html": 'Ready-to-run <code class="mono">.tap</code> output for Proma Elektronika MyPlasm PRO (<code class="mono">FW 1.2</code> and <code class="mono">FW 1.3+</code>) and Legacy 2D tables with inline <code class="mono">I</code>-flagged <code class="mono">M666/M667</code> THC and <code class="mono">&plusmn;3600&deg;</code> rotary wrap protection.',
+        "subtitle_html": 'Ready-to-run <code class="mono">.gcode</code> output for Proma Elektronika MyPlasm PRO (<code class="mono">FW 1.2</code> and <code class="mono">FW 1.3+</code>) and Legacy 2D tables with inline <code class="mono">I</code>-flagged <code class="mono">M666/M667</code> THC and <code class="mono">&plusmn;3600&deg;</code> rotary wrap protection.',
         "meta_pills": [
-            {"style": "cyan", "html": '<strong>Extension:</strong> <code class="mono">.tap</code> (Metric <code class="mono">G21</code>)'},
+            {"style": "cyan", "html": '<strong>Extension:</strong> <code class="mono">.gcode</code> (Metric <code class="mono">G21</code>)'},
             {"style": "", "html": '<strong>Firmware Modes:</strong> <code class="mono">PRO FW 1.3+</code> &bull; <code class="mono">PRO FW 1.2</code> &bull; <code class="mono">Legacy 2D</code>'},
             {"style": "", "html": '<strong>THC &amp; Scribe:</strong> <code class="mono">M666/M667 I</code> &bull; <code class="mono">M62/M63 P1..6</code>'},
         ],
