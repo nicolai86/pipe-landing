@@ -119,6 +119,39 @@
       </div>
       {% endfor %}
 
+      <!-- CNC Controller Setup Guides -->
+      <div id="controllers" style="margin-top: 3rem;">
+        <div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.75rem; border-bottom: 1px solid var(--border-subtle); padding-bottom: 0.75rem;">
+          <h2 style="margin: 0; font-size: 1.45rem; font-family: var(--font-display); color: var(--text-primary);">
+            <span class="mono" style="color: var(--cyan-arc); margin-right: 0.45rem;">POSTS</span>CNC Controller Setup Guides ({{ total_controllers }} Dialects &bull; {{ total_profiles }} Profiles)
+          </h2>
+          <p style="margin: 0; font-size: 0.92rem; color: var(--text-secondary);">Touch-off probing, THC lock macros, and 6-phase cut-cycle G-code for every supported plasma controller.</p>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 0.75rem; margin-top: 1.25rem; margin-bottom: 2.5rem;">
+          {% for c in controllers %}
+          <a href="machine-configuration/{{ c.slug }}/" style="display: flex; flex-direction: column; justify-content: space-between; gap: 0.35rem; padding: 0.85rem 1rem; border-radius: 10px; background: rgba(20, 23, 29, 0.78); border: 1px solid var(--border-subtle); text-decoration: none; color: var(--text-primary); transition: border-color 0.15s ease;">
+            <span style="font-weight: 600; font-size: 0.92rem; color: #fff;">{{ c.short_name }}</span>
+            <span class="mono" style="font-size: 0.74rem; color: var(--cyan-arc);">{% if c.is_scribing %}Scribing Guide{% else %}Setup &amp; Cut Cycle{% endif %} &rarr;</span>
+          </a>
+          {% endfor %}
+        </div>
+      </div>
+
+      <!-- Software Comparisons -->
+      <div id="compare" style="margin-top: 2.5rem; margin-bottom: 3rem;">
+        <div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.75rem; border-bottom: 1px solid var(--border-subtle); padding-bottom: 0.75rem;">
+          <h2 style="margin: 0; font-size: 1.35rem; font-family: var(--font-display); color: var(--text-primary);">
+            <span class="mono" style="color: var(--amber-400); margin-right: 0.45rem;">COMPARE</span>RotaryCAM vs. Other Plasma CAM
+          </h2>
+          <p style="margin: 0; font-size: 0.92rem; color: var(--text-secondary);">Side-by-side breakdowns on 3D STEP import, 4-axis tube cutting, controllers, and one-time pricing.</p>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 0.55rem; margin-top: 1.1rem;">
+          {% for cmp in compare_pages %}
+          <a href="../compare/{{ cmp.slug }}/" class="mono" style="display: inline-flex; align-items: center; padding: 0.45rem 0.8rem; border-radius: 8px; background: rgba(20, 23, 29, 0.78); border: 1px solid var(--border-subtle); font-size: 0.8rem; color: var(--text-secondary); text-decoration: none;">{{ cmp.footer_label }} &rarr;</a>
+          {% endfor %}
+        </div>
+      </div>
+
       <!-- Quick Reference Callout -->
       <div class="doc-intro-card" style="margin-bottom: 5rem;">
         <h2>First-Time Setup Order</h2>

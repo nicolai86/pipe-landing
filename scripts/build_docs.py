@@ -1546,6 +1546,7 @@ def build_all_docs():
         tutorials=TUTORIALS,
         tutorial_categories=tutorial_categories,
         compare_pages=COMPARE_PAGES,
+        controllers=controllers_data.CONTROLLERS,
         total_tutorials=total_tutorials,
         total_steps=total_steps,
         total_controllers=total_controllers,
