@@ -1,0 +1,458 @@
+"""
+RotaryCAM Static Blog Builder (`scripts/blog_builder.py`)
+=========================================================
+Stdlib-only Markdown + YAML frontmatter parser and generator for `/blog/`.
+Called by `scripts/build_docs.py` to build:
+  - `blog/index.html`
+  - `blog/<slug>/index.html`
+  - `blog/feed.xml` (RSS 2.0)
+And to verify frontmatter, RSS XML validity, and sitemap coverage.
+"""
+
+from __future__ import annotations
+
+import html
+import math
+import re
+import sys
+import xml.etree.ElementTree as ET
+from datetime import datetime, timezone
+from email.utils import format_datetime
+from pathlib import Path
+
+REQUIRED_FRONTMATTER = ("title", "date", "slug", "description", "tags", "author")
+SLUG_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
+DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+
+
+def parse_frontmatter(text: str, source_path: Path) -> tuple[dict, str]:
+    """Parse simple YAML frontmatter delimited by `---` lines."""
+    lines = text.splitlines()
+    if not lines or lines[0].strip() != "---":
+        raise ValueError(f"{source_path.name}: missing opening '---' frontmatter fence")
+
+    end_idx = None
+    for idx in range(1, len(lines)):
+        if lines[idx].strip() == "---":
+            end_idx = idx
+            break
+    if end_idx is None:
+        raise ValueError(f"{source_path.name}: missing closing '---' frontmatter fence")
+
+    meta: dict = {}
+    current_list_key: str | None = None
+    for raw_line in lines[1:end_idx]:
+        line = raw_line.rstrip()
+        if not line.strip() or line.strip().startswith("#"):
+            continue
+
+        if current_list_key and re.match(r"^\s*-\s+", line):
+            item = re.sub(r"^\s*-\s+", "", line).strip()
+            meta[current_list_key].append(_unquote(item))
+            continue
+
+        current_list_key = None
+        if ":" not in line:
+            raise ValueError(f"{source_path.name}: invalid frontmatter line: {line!r}")
+
+        key, val = line.split(":", 1)
+        key = key.strip()
+        val = val.strip()
+
+        if val == "":
+            meta[key] = []
+            current_list_key = key
+        elif val.startswith("[") and val.endswith("]"):
+            inner = val[1:-1].strip()
+            if not inner:
+                meta[key] = []
+            else:
+                meta[key] = [_unquote(part.strip()) for part in inner.split(",") if part.strip()]
+        else:
+            meta[key] = _unquote(val)
+
+    body = "\n".join(lines[end_idx + 1 :]).strip()
+    return meta, body
+
+
+def _unquote(val: str) -> str:
+    if len(val) >= 2 and val[0] == val[-1] and val[0] in ("'", '"'):
+        return val[1:-1]
+    return val
+
+
+def _format_inline(text: str) -> str:
+    """Convert inline Markdown (code, links, bold, italic) to HTML."""
+    # Protect inline code spans first
+    code_tokens: list[str] = []
+
+    def _stash_code(match: re.Match) -> str:
+        idx = len(code_tokens)
+        code_tokens.append(f'<code class="mono">{html.escape(match.group(1))}</code>')
+        return f"\x00CODE{idx}\x00"
+
+    text = re.sub(r"`([^`]+)`", _stash_code, text)
+    text = html.escape(text, quote=False)
+
+    # Markdown links [label](url)
+    def _link_repl(match: re.Match) -> str:
+        label = match.group(1)
+        url = html.escape(match.group(2), quote=True)
+        if url.startswith(("http://", "https://")):
+            return f'<a href="{url}" target="_blank" rel="noopener noreferrer">{label}</a>'
+        return f'<a href="{url}">{label}</a>'
+
+    text = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", _link_repl, text)
+    # Bold then italic
+    text = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", text)
+    text = re.sub(r"(?<!\*)\*([^*]+)\*(?!\*)", r"<em>\1</em>", text)
+
+    for idx, token in enumerate(code_tokens):
+        text = text.replace(f"\x00CODE{idx}\x00", token)
+    return text
+
+
+def _slugify_heading(text: str) -> str:
+    clean = re.sub(r"`([^`]+)`", r"\1", text)
+    clean = re.sub(r"[^a-zA-Z0-9\s-]", "", clean).strip().lower()
+    return re.sub(r"[\s-]+", "-", clean)
+
+
+def render_markdown(md_text: str) -> str:
+    """Render a clean subset of Markdown to semantic HTML."""
+    lines = md_text.splitlines()
+    out: list[str] = []
+    i = 0
+    n = len(lines)
+
+    while i < n:
+        line = lines[i]
+        stripped = line.strip()
+
+        if not stripped:
+            i += 1
+            continue
+
+        # Fenced code block
+        if stripped.startswith("```"):
+            lang = stripped[3:].strip()
+            code_lines: list[str] = []
+            i += 1
+            while i < n and not lines[i].strip().startswith("```"):
+                code_lines.append(lines[i])
+                i += 1
+            i += 1  # consume closing fence
+            lang_attr = f' class="language-{html.escape(lang, quote=True)}"' if lang else ""
+            out.append(f"<pre><code{lang_attr}>{html.escape(chr(10).join(code_lines))}</code></pre>")
+            continue
+
+        # Horizontal rule
+        if re.match(r"^([-*_])\1{2,}$", stripped):
+            out.append("<hr />")
+            i += 1
+            continue
+
+        # Heading (h2..h4; h1 is rendered by the template header)
+        h_match = re.match(r"^(#{1,4})\s+(.+)$", stripped)
+        if h_match:
+            level = max(2, min(4, len(h_match.group(1))))
+            heading_text = h_match.group(2).strip()
+            hid = _slugify_heading(heading_text)
+            out.append(f'<h{level} id="{hid}">{_format_inline(heading_text)}</h{level}>')
+            i += 1
+            continue
+
+        # Blockquote
+        if stripped.startswith(">"):
+            quote_lines: list[str] = []
+            while i < n and lines[i].strip().startswith(">"):
+                quote_lines.append(re.sub(r"^>\s?", "", lines[i].strip()))
+                i += 1
+            out.append(f"<blockquote><p>{_format_inline(' '.join(quote_lines))}</p></blockquote>")
+            continue
+
+        # Unordered list
+        if re.match(r"^[-*]\s+", stripped):
+            items: list[str] = []
+            while i < n and re.match(r"^[-*]\s+", lines[i].strip()):
+                item_text = re.sub(r"^[-*]\s+", "", lines[i].strip())
+                items.append(f"  <li>{_format_inline(item_text)}</li>")
+                i += 1
+            out.append("<ul>\n" + "\n".join(items) + "\n</ul>")
+            continue
+
+        # Ordered list
+        if re.match(r"^\d+\.\s+", stripped):
+            items = []
+            while i < n and re.match(r"^\d+\.\s+", lines[i].strip()):
+                item_text = re.sub(r"^\d+\.\s+", "", lines[i].strip())
+                items.append(f"  <li>{_format_inline(item_text)}</li>")
+                i += 1
+            out.append("<ol>\n" + "\n".join(items) + "\n</ol>")
+            continue
+
+        # Paragraph (accumulate consecutive plain lines)
+        para_lines: list[str] = []
+        while i < n:
+            cur = lines[i].strip()
+            if (
+                not cur
+                or cur.startswith("```")
+                or cur.startswith("#")
+                or cur.startswith(">")
+                or re.match(r"^[-*]\s+", cur)
+                or re.match(r"^\d+\.\s+", cur)
+                or re.match(r"^([-*_])\1{2,}$", cur)
+            ):
+                break
+            para_lines.append(cur)
+            i += 1
+        out.append(f"<p>{_format_inline(' '.join(para_lines))}</p>")
+
+    return "\n\n".join(out)
+
+
+def load_blog_posts(root_dir: Path, site_base: str) -> list[dict]:
+    """Load, validate, and sort all Markdown posts in `blog/posts/*.md`."""
+    posts_dir = root_dir / "blog" / "posts"
+    if not posts_dir.is_dir():
+        return []
+
+    posts: list[dict] = []
+    seen_slugs: set[str] = set()
+
+    for md_path in sorted(posts_dir.glob("*.md")):
+        raw = md_path.read_text(encoding="utf-8")
+        meta, body_md = parse_frontmatter(raw, md_path)
+
+        for field in REQUIRED_FRONTMATTER:
+            val = meta.get(field)
+            if not val:
+                raise ValueError(f"{md_path.name}: missing required frontmatter field '{field}'")
+
+        slug = str(meta["slug"]).strip()
+        if not SLUG_RE.match(slug):
+            raise ValueError(f"{md_path.name}: invalid slug '{slug}' (use lowercase letters, digits, hyphens)")
+        if slug in seen_slugs:
+            raise ValueError(f"{md_path.name}: duplicate blog slug '{slug}'")
+        seen_slugs.add(slug)
+
+        date_str = str(meta["date"]).strip()
+        if not DATE_RE.match(date_str):
+            raise ValueError(f"{md_path.name}: date '{date_str}' must be YYYY-MM-DD")
+        dt = datetime.strptime(date_str, "%Y-%m-%d").replace(tzinfo=timezone.utc)
+
+        tags = meta["tags"]
+        if isinstance(tags, str):
+            tags = [t.strip() for t in tags.split(",") if t.strip()]
+        if not isinstance(tags, list) or not tags:
+            raise ValueError(f"{md_path.name}: 'tags' must be a non-empty list")
+
+        word_count = len(re.findall(r"\b\w+\b", body_md))
+        read_minutes = max(1, math.ceil(word_count / 220))
+        body_html = render_markdown(body_md)
+
+        posts.append(
+            {
+                "source_path": md_path,
+                "title": str(meta["title"]).strip(),
+                "date": date_str,
+                "date_display": dt.strftime("%B %d, %Y").replace(" 0", " "),
+                "date_rfc2822": format_datetime(dt),
+                "slug": slug,
+                "description": str(meta["description"]).strip(),
+                "tags": [str(t).strip() for t in tags],
+                "author": str(meta["author"]).strip(),
+                "word_count": word_count,
+                "read_minutes": read_minutes,
+                "body_html": body_html,
+                "url": f"{site_base}/blog/{slug}/",
+                "output_path": root_dir / "blog" / slug / "index.html",
+            }
+        )
+
+    posts.sort(key=lambda p: (p["date"], p["slug"]), reverse=True)
+    return posts
+
+
+def generate_rss_feed(posts: list[dict], root_dir: Path, site_base: str) -> Path:
+    """Write a valid RSS 2.0 feed to `blog/feed.xml`."""
+    build_dt = (
+        posts[0]["date_rfc2822"]
+        if posts
+        else format_datetime(datetime.now(timezone.utc))
+    )
+    items_xml: list[str] = []
+    for p in posts:
+        cats = "\n".join(f"      <category>{html.escape(tag)}</category>" for tag in p["tags"])
+        items_xml.append(
+            "\n".join(
+                [
+                    "    <item>",
+                    f"      <title>{html.escape(p['title'])}</title>",
+                    f"      <link>{html.escape(p['url'])}</link>",
+                    f"      <guid isPermaLink=\"true\">{html.escape(p['url'])}</guid>",
+                    f"      <pubDate>{p['date_rfc2822']}</pubDate>",
+                    f"      <description>{html.escape(p['description'])}</description>",
+                    cats,
+                    "    </item>",
+                ]
+            )
+        )
+
+    feed_xml = "\n".join(
+        [
+            '<?xml version="1.0" encoding="UTF-8"?>',
+            '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">',
+            "  <channel>",
+            "    <title>RotaryCAM Engineering &amp; Shop-Floor Blog</title>",
+            f"    <link>{site_base}/blog/</link>",
+            f'    <atom:link href="{site_base}/blog/feed.xml" rel="self" type="application/rss+xml" />',
+            "    <description>4-axis rotary plasma kinematics, Hypertherm SYNC and Hardware THC design, CAD-to-G-code engineering notes, and shop-floor fabrication workflows.</description>",
+            "    <language>en-us</language>",
+            f"    <lastBuildDate>{build_dt}</lastBuildDate>",
+            *items_xml,
+            "  </channel>",
+            "</rss>",
+            "",
+        ]
+    )
+    feed_path = root_dir / "blog" / "feed.xml"
+    feed_path.parent.mkdir(parents=True, exist_ok=True)
+    feed_path.write_text(feed_xml, encoding="utf-8")
+    return feed_path
+
+
+def build_blog(
+    env,
+    root_dir: Path,
+    common_ctx: dict,
+    site_base: str,
+    default_og_image: str,
+    default_og_alt: str,
+) -> list[dict]:
+    """Build `/blog/index.html`, `/blog/<slug>/index.html`, and `/blog/feed.xml`."""
+    posts = load_blog_posts(root_dir, site_base)
+    blog_dir = root_dir / "blog"
+    blog_dir.mkdir(parents=True, exist_ok=True)
+
+    # Collect unique tags in frequency/alphabetical order
+    all_tags = sorted({tag for p in posts for tag in p["tags"]})
+
+    # 1. Render blog/index.html
+    index_tmpl = env.get_template("blog/index.html.j2")
+    index_page = {
+        "slug": "blog-index",
+        "is_blog": True,
+        "meta_title": "RotaryCAM Blog | 4-Axis Plasma CAM & Shop-Floor Engineering",
+        "meta_description": "Engineering notes and shop-floor guides on 4-axis rotary plasma kinematics, Hypertherm SYNC, 10 kHz Hardware THC, and CAD-to-G-code workflows.",
+        "has_lightbox": False,
+    }
+    index_html = index_tmpl.render(
+        **common_ctx,
+        page=index_page,
+        posts=posts,
+        all_tags=all_tags,
+        docs_prefix="../docs/",
+        root_prefix="../",
+        blog_prefix="./",
+        canonical_url=f"{site_base}/blog/",
+        og_type="website",
+        og_image=default_og_image,
+        og_image_alt=default_og_alt,
+        site_base=site_base,
+    )
+    (blog_dir / "index.html").write_text(index_html, encoding="utf-8")
+    print(f"[build] Rendered blog/index.html ({len(posts)} post(s))")
+
+    # 2. Render each blog/<slug>/index.html
+    post_tmpl = env.get_template("blog/post.html.j2")
+    for idx, post in enumerate(posts):
+        newer_post = posts[idx - 1] if idx > 0 else None
+        older_post = posts[idx + 1] if idx + 1 < len(posts) else None
+        post_page = {
+            "slug": f"blog-{post['slug']}",
+            "is_blog": True,
+            "meta_title": f"{post['title']} | RotaryCAM Blog",
+            "meta_description": post["description"],
+            "has_lightbox": False,
+        }
+        rendered = post_tmpl.render(
+            **common_ctx,
+            page=post_page,
+            post=post,
+            newer_post=newer_post,
+            older_post=older_post,
+            docs_prefix="../../docs/",
+            root_prefix="../../",
+            blog_prefix="../",
+            canonical_url=post["url"],
+            og_type="article",
+            og_image=default_og_image,
+            og_image_alt=post["title"],
+            site_base=site_base,
+        )
+        post["output_path"].parent.mkdir(parents=True, exist_ok=True)
+        post["output_path"].write_text(rendered, encoding="utf-8")
+        print(f"[build] Rendered blog/{post['slug']}/index.html")
+
+    # 3. Render blog/feed.xml
+    generate_rss_feed(posts, root_dir, site_base)
+    print(f"[build] Generated blog/feed.xml ({len(posts)} item(s))")
+    return posts
+
+
+def blog_html_paths(root_dir: Path, posts: list[dict]) -> list[Path]:
+    return [root_dir / "blog" / "index.html"] + [p["output_path"] for p in posts]
+
+
+def verify_blog(root_dir: Path, posts: list[dict], site_base: str) -> None:
+    """Verify blog outputs, RSS 2.0 XML validity, and sitemap.xml coverage."""
+    errors: list[str] = []
+
+    if not posts:
+        errors.append("No Markdown posts found in blog/posts/*.md")
+
+    blog_index = root_dir / "blog" / "index.html"
+    if not blog_index.is_file():
+        errors.append("Missing generated blog/index.html")
+
+    feed_path = root_dir / "blog" / "feed.xml"
+    if not feed_path.is_file():
+        errors.append("Missing generated blog/feed.xml")
+    else:
+        try:
+            feed_root = ET.fromstring(feed_path.read_text(encoding="utf-8"))
+            if feed_root.tag != "rss" or feed_root.attrib.get("version") != "2.0":
+                errors.append("blog/feed.xml is not RSS 2.0")
+            feed_links = {
+                el.text.strip()
+                for el in feed_root.findall("./channel/item/link")
+                if el.text
+            }
+            for p in posts:
+                if p["url"] not in feed_links:
+                    errors.append(f"blog/feed.xml is missing post URL: {p['url']}")
+        except ET.ParseError as exc:
+            errors.append(f"blog/feed.xml is invalid XML: {exc}")
+
+    sitemap_path = root_dir / "sitemap.xml"
+    if not sitemap_path.is_file():
+        errors.append("Missing sitemap.xml")
+    else:
+        sitemap_text = sitemap_path.read_text(encoding="utf-8")
+        expected_urls = [f"{site_base}/blog/"] + [p["url"] for p in posts]
+        for url in expected_urls:
+            if f"<loc>{url}</loc>" not in sitemap_text:
+                errors.append(f"sitemap.xml is missing blog URL: {url}")
+
+    for p in posts:
+        if not p["output_path"].is_file():
+            errors.append(f"Missing generated post HTML: {p['output_path'].relative_to(root_dir)}")
+
+    if errors:
+        for err in errors:
+            print(f"[ERROR] Blog verification: {err}", file=sys.stderr)
+        sys.exit(1)
+
+    print(f"[verify] Verified blog ({len(posts)} post(s), RSS 2.0 feed.xml, and sitemap.xml entries)!")

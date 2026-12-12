@@ -1,0 +1,124 @@
+{% extends "base.html.j2" %}
+
+{% block head_extra %}
+  <link rel="alternate" type="application/rss+xml" title="RotaryCAM Blog RSS" href="{{ site_base }}/blog/feed.xml" />
+  <link rel="stylesheet" href="{{ blog_prefix }}blog.css?v={{ css_version }}" />
+{% endblock %}
+
+{% block structured_data %}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": {{ post.title | tojson }},
+    "description": {{ post.description | tojson }},
+    "url": "{{ canonical_url }}",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "{{ canonical_url }}"
+    },
+    "datePublished": "{{ post.date }}",
+    "dateModified": "{{ post.date }}",
+    "wordCount": {{ post.word_count }},
+    "keywords": {{ post.tags | join(", ") | tojson }},
+    "author": {
+      "@type": "Person",
+      "name": {{ post.author | tojson }}
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "RotaryCAM",
+      "url": "{{ site_base }}/"
+    },
+    "image": "{{ og_image }}"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "RotaryCAM",
+        "item": "{{ site_base }}/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Blog",
+        "item": "{{ site_base }}/blog/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": {{ post.title | tojson }},
+        "item": "{{ canonical_url }}"
+      }
+    ]
+  }
+  </script>
+{% endblock %}
+
+{% block main %}
+  <article class="blog-article-wrap">
+    <nav class="blog-breadcrumb" aria-label="Breadcrumb">
+      <a href="{{ root_prefix }}">RotaryCAM</a>
+      <span>/</span>
+      <a href="{{ blog_prefix }}">Blog</a>
+      <span>/</span>
+      <span>{{ post.title }}</span>
+    </nav>
+
+    <header class="blog-article-header">
+      <h1>{{ post.title }}</h1>
+      <p class="blog-article-lead">{{ post.description }}</p>
+      <div class="blog-article-meta">
+        <span>By <strong>{{ post.author }}</strong></span>
+        <span>&bull;</span>
+        <time datetime="{{ post.date }}">{{ post.date_display }}</time>
+        <span>&bull;</span>
+        <span>{{ post.read_minutes }} min read</span>
+      </div>
+      <div class="blog-tag-strip">
+        {% for tag in post.tags %}
+        <span class="blog-tag">#{{ tag }}</span>
+        {% endfor %}
+      </div>
+    </header>
+
+    <div class="blog-prose">
+      {{ post.body_html }}
+    </div>
+
+    <aside class="blog-cta-box" aria-label="Try RotaryCAM">
+      <h3>Put RotaryCAM on your own plasma table</h3>
+      <p>Import 3D STEP tube weldments or 2D DXF/SVG sheets, simulate every pierce and rapid move, and export G-code for 19 CNC controllers offline.</p>
+      <div class="blog-cta-links">
+        <a href="{{ root_prefix }}#download" class="blog-cta-primary">Start 30-Day Free Trial</a>
+        <a href="{{ docs_prefix }}" class="blog-cta-secondary">Browse Documentation</a>
+        <a href="{{ root_prefix }}hardware-thc.html" class="blog-cta-secondary">Explore 10 kHz Hardware THC</a>
+      </div>
+    </aside>
+
+    <nav class="blog-post-nav" aria-label="Post navigation">
+      {% if newer_post %}
+      <a href="../{{ newer_post.slug }}/" class="blog-post-nav-card">
+        <span class="blog-post-nav-label">&larr; Newer Post</span>
+        <span class="blog-post-nav-title">{{ newer_post.title }}</span>
+      </a>
+      {% endif %}
+      {% if older_post %}
+      <a href="../{{ older_post.slug }}/" class="blog-post-nav-card">
+        <span class="blog-post-nav-label">Older Post &rarr;</span>
+        <span class="blog-post-nav-title">{{ older_post.title }}</span>
+      </a>
+      {% endif %}
+      <a href="{{ blog_prefix }}" class="blog-post-nav-card">
+        <span class="blog-post-nav-label">Archive</span>
+        <span class="blog-post-nav-title">All Blog Posts &amp; RSS Feed</span>
+      </a>
+    </nav>
+  </article>
+{% endblock %}

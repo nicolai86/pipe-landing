@@ -1,0 +1,92 @@
+{% extends "base.html.j2" %}
+
+{% block head_extra %}
+  <link rel="alternate" type="application/rss+xml" title="RotaryCAM Blog RSS" href="{{ site_base }}/blog/feed.xml" />
+  <link rel="stylesheet" href="{{ blog_prefix }}blog.css?v={{ css_version }}" />
+{% endblock %}
+
+{% block structured_data %}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Blog",
+    "name": "RotaryCAM Engineering & Shop-Floor Blog",
+    "url": "{{ canonical_url }}",
+    "description": "{{ page.meta_description }}",
+    "publisher": {
+      "@type": "Organization",
+      "name": "RotaryCAM",
+      "url": "{{ site_base }}/"
+    },
+    "blogPost": [
+      {% for post in posts %}
+      {
+        "@type": "BlogPosting",
+        "headline": {{ post.title | tojson }},
+        "url": "{{ post.url }}",
+        "datePublished": "{{ post.date }}",
+        "description": {{ post.description | tojson }},
+        "author": {
+          "@type": "Person",
+          "name": {{ post.author | tojson }}
+        }
+      }{% if not loop.last %},{% endif %}
+      {% endfor %}
+    ]
+  }
+  </script>
+{% endblock %}
+
+{% block main %}
+  <section class="blog-hero">
+    <div class="container">
+      <div class="blog-eyebrow">Engineering &amp; Shop-Floor Notes</div>
+      <h1>RotaryCAM <span class="text-gradient-amber">Blog</span></h1>
+      <p class="blog-hero-lead">
+        Deep-dive notes from the cut table and compiler: 4-axis rotary plasma kinematics, Hypertherm SYNC and 10 kHz Hardware THC design, CAD-to-G-code geometry, and fabrication workflows.
+      </p>
+      <div class="blog-hero-actions">
+        <a href="feed.xml" class="blog-rss-btn">
+          <span>RSS Feed (feed.xml)</span>
+        </a>
+        <div class="blog-tag-strip" aria-label="Blog topics">
+          {% for tag in all_tags %}
+          <span class="blog-tag">#{{ tag }}</span>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="blog-list-section">
+    <div class="container">
+      <div class="blog-grid">
+        {% for post in posts %}
+        <article class="blog-card">
+          <div>
+            <div class="blog-card-meta">
+              <time datetime="{{ post.date }}">{{ post.date_display }}</time>
+              <span>&bull;</span>
+              <span>{{ post.read_minutes }} min read</span>
+              <span>&bull;</span>
+              <span>{{ post.author }}</span>
+            </div>
+            <h2 class="blog-card-title">
+              <a href="{{ post.slug }}/">{{ post.title }}</a>
+            </h2>
+            <p class="blog-card-desc">{{ post.description }}</p>
+          </div>
+          <div class="blog-card-footer">
+            <div class="blog-tag-strip">
+              {% for tag in post.tags %}
+              <span class="blog-tag">#{{ tag }}</span>
+              {% endfor %}
+            </div>
+            <a href="{{ post.slug }}/" class="blog-read-more">Read &rarr;</a>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+{% endblock %}
