@@ -37,6 +37,7 @@ ROOT_DIR = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import version
 import controllers_data
+import blog_builder
 TEMPLATES_DIR = ROOT_DIR / "templates" / "docs"
 PAGES_TEMPLATE_DIR = TEMPLATES_DIR / "pages"
 DOCS_OUT_DIR = ROOT_DIR / "docs"
@@ -1435,15 +1436,18 @@ def png_dimensions(png_path: Path):
     return struct.unpack(">II", header[16:24])
 
 
-def generate_sitemap(controllers):
+def generate_sitemap(controllers, blog_posts=None):
     entries = [
         (f"{SITE_BASE}/", ROOT_DIR / "index.html"),
         (f"{SITE_BASE}/hardware-thc.html", ROOT_DIR / "hardware-thc.html"),
         (f"{SITE_BASE}/hardware-ohmic.html", ROOT_DIR / "hardware-ohmic.html"),
         (f"{SITE_BASE}/build-guide.html", ROOT_DIR / "build-guide.html"),
         (f"{SITE_BASE}/changelog.html", ROOT_DIR / "changelog.html"),
+        (f"{SITE_BASE}/blog/", ROOT_DIR / "blog" / "index.html"),
         (f"{SITE_BASE}/docs/", DOCS_OUT_DIR / "index.html"),
     ]
+    for post in (blog_posts or []):
+        entries.append((post["url"], post["output_path"]))
     for t in TUTORIALS:
         entries.append((f"{SITE_BASE}/docs/{t['filename']}", DOCS_OUT_DIR / t["filename"]))
     for c in controllers:
@@ -1682,8 +1686,32 @@ def build_all_docs():
         out_path.write_text(rendered, encoding="utf-8")
         print(f"[build] Rendered compare/{cmp_page['slug']}/index.html")
 
+    # 3c. Render static blog (/blog/, /blog/<slug>/, /blog/feed.xml)
+    blog_common_ctx = {
+        "tutorials": TUTORIALS,
+        "tutorial_categories": tutorial_categories,
+        "compare_pages": COMPARE_PAGES,
+        "total_tutorials": total_tutorials,
+        "total_steps": total_steps,
+        "total_controllers": total_controllers,
+        "total_profiles": total_profiles,
+        "css_version": CSS_VERSION,
+        "version": VERSION,
+        "beta_label": BETA_LABEL,
+        "footer_tech_strip": FOOTER_TECH_STRIP,
+    }
+    blog_posts = blog_builder.build_blog(
+        env=env,
+        root_dir=ROOT_DIR,
+        common_ctx=blog_common_ctx,
+        site_base=SITE_BASE,
+        default_og_image=DEFAULT_OG_IMAGE,
+        default_og_alt=DEFAULT_OG_ALT,
+    )
+
     # 4. Generate sitemap.xml covering all pages
-    generate_sitemap(controllers)
+    generate_sitemap(controllers, blog_posts)
+    return blog_posts
 
 
 def controller_subpage_paths():
@@ -1700,7 +1728,7 @@ def compare_page_paths():
     ]
 
 
-def verify_links_and_assets():
+def verify_links_and_assets(blog_posts=None):
     html_files = (
         [
             ROOT_DIR / "index.html",
@@ -1713,6 +1741,7 @@ def verify_links_and_assets():
         + [DOCS_OUT_DIR / t["filename"] for t in TUTORIALS]
         + controller_subpage_paths()
         + compare_page_paths()
+        + blog_builder.blog_html_paths(ROOT_DIR, blog_posts or [])
     )
 
     missing = []
@@ -1739,7 +1768,7 @@ def verify_links_and_assets():
     print(f"[verify] Verified {checked} internal href/src/srcset references across {len(html_files)} HTML files: 0 broken links!")
 
 
-def verify_zero_em_dashes():
+def verify_zero_em_dashes(blog_posts=None):
     html_files = (
         [
             ROOT_DIR / "index.html",
@@ -1749,10 +1778,14 @@ def verify_zero_em_dashes():
             ROOT_DIR / "hardware-ohmic.html",
             DOCS_OUT_DIR / "index.html",
             DOCS_OUT_DIR / "docs.css",
+            ROOT_DIR / "blog" / "blog.css",
+            ROOT_DIR / "blog" / "feed.xml",
         ]
         + [DOCS_OUT_DIR / t["filename"] for t in TUTORIALS]
         + controller_subpage_paths()
         + compare_page_paths()
+        + blog_builder.blog_html_paths(ROOT_DIR, blog_posts or [])
+        + sorted((ROOT_DIR / "blog" / "posts").glob("*.md"))
     )
 
     # Copywriting Rule #5: strictly ban em-dashes
@@ -1845,9 +1878,10 @@ def verify_tutorial_e2e_map():
 
 
 if __name__ == "__main__":
-    build_all_docs()
+    built_blog_posts = build_all_docs()
     if "--verify" in sys.argv:
-        verify_links_and_assets()
-        verify_zero_em_dashes()
+        verify_links_and_assets(built_blog_posts)
+        verify_zero_em_dashes(built_blog_posts)
         verify_cut_cycle_dom()
         verify_tutorial_e2e_map()
+        blog_builder.verify_blog(ROOT_DIR, built_blog_posts, SITE_BASE)

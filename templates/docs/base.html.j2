@@ -29,6 +29,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="{{ root_prefix | default('../') }}apple-touch-icon.png" />
 
   {% block structured_data %}{% endblock %}
+  {% block head_extra %}{% endblock %}
 
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -164,6 +165,7 @@
         <a href="{{ root_prefix | default('../') }}hardware-ohmic.html">Ohmic Sensor</a>
         <a href="{{ root_prefix | default('../') }}build-guide.html">Machine Blueprint</a>
         <a href="{{ root_prefix | default('../') }}changelog.html">Changelog</a>
+        <a href="{{ root_prefix | default('../') }}blog/"{% if page.is_blog %} class="active"{% endif %}>Blog</a>
       </div>
 
       <div class="site-header-right">
@@ -188,6 +190,7 @@
       <a href="{{ root_prefix | default('../') }}hardware-ohmic.html" class="docs-mobile-link">Smart Ohmic Sensor</a>
       <a href="{{ root_prefix | default('../') }}build-guide.html" class="docs-mobile-link">Machine Build Guide Blueprint</a>
       <a href="{{ root_prefix | default('../') }}changelog.html" class="docs-mobile-link">Release Notes &amp; Downloads</a>
+      <a href="{{ root_prefix | default('../') }}blog/" class="docs-mobile-link{% if page.is_blog %} active{% endif %}">Engineering Blog</a>
     </div>
 
     {% for cat in tutorial_categories %}
@@ -301,6 +304,7 @@
           <a href="{{ root_prefix | default('../') }}hardware-ohmic.html">Smart Ohmic Sensor</a>
           <a href="{{ root_prefix | default('../') }}build-guide.html">Build Your Own Table</a>
           <a href="{{ root_prefix | default('../') }}changelog.html">Release Changelog &amp; Downloads</a>
+          <a href="{{ root_prefix | default('../') }}blog/">Engineering Blog</a>
         </div>
         <div class="footer-col">
           <h4>Compare</h4>
