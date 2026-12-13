@@ -357,6 +357,20 @@
         </article>
         {% endif %}
 
+        {% if lua_post_filename %}
+        <!-- Built-In Lua 5.4 Post-Processor Download -->
+        <div class="doc-callout tip" id="builtin-lua-post" style="margin-bottom: 1.5rem;">
+          <div class="doc-callout-title">Built-In Lua Post-Processor (<code class="mono">{{ lua_post_filename }}</code> &bull; <code class="mono">api_version = 2</code>)</div>
+          <p style="margin-bottom: 0.9rem;">
+            Download the exact <code class="mono">api_version = 2</code> Lua 5.4 post-processor RotaryCAM runs for {{ controller.short_name }}. Edit any of the 12 lifecycle hooks (<code class="mono">on_program</code>, <code class="mono">on_pierce</code>, <code class="mono">on_torch_off</code>, <code class="mono">on_thc</code>) and leave the rest to fall back to built-in defaults.
+          </p>
+          <div class="compare-cta-actions">
+            <a href="{{ docs_prefix }}assets/post_processors/{{ lua_post_filename }}" download="{{ lua_post_filename }}" class="compare-btn-primary">Download Built-In Lua Post-Processor (<code class="mono">{{ lua_post_filename }}</code>) &darr;</a>
+            <a href="{{ docs_prefix }}custom-post-processors.html" class="compare-btn-secondary">Custom Lua Posts Guide (<code class="mono">api_version = 2</code>) &rarr;</a>
+          </div>
+        </div>
+        {% endif %}
+
         <!-- Contextual Controller CTA -->
         <div class="compare-cta-box" id="controller-download-cta">
           <div class="compare-cta-copy">

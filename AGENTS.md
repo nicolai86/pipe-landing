@@ -98,6 +98,7 @@ All `docs/*.html` pages (`docs/index.html` and every `docs/<slug>.html` tutorial
    This automatically stamps out `docs/index.html`, all `docs/<slug>.html` pages, controller subpages, compare pages, and `sitemap.xml` with synchronized `.nav-links`, `.docs-nav-list`, category `X.Y` badges, `.docs-pagination`, and `.footer-links`, and verifies that every `href` and `src` across the entire site resolves on disk.
 4. Also add a card for the new tutorial to the matching category cluster in the `#documentation` section of `index.html` and sync `webmcp.js`.
 5. Verify with headless Chrome at `1202px` width that `.site-header` remains a single `69px` horizontal bar.
+6. **Built-in `.lua` Post-Processor Sync (`CONTROLLER_LUA_POST_MAP`):** Whenever any `.lua` post in `../pipe-web/assets/post_processors/` changes, run `python3 scripts/build_docs.py --verify` so `docs/assets/post_processors/*.lua` stays byte-for-byte in sync with `pipe-web/assets/post_processors/*.lua` for all 19 controller pages (`docs/machine-configuration/<Slug>/index.html`). `--verify` fails immediately if any of the 19 `.lua` files is missing or drifted.
 
 ### Tutorial Categories, Per-Category Ordering & SEO URL Stability (MANDATORY)
 - **Four Fixed Categories (Do Not Invent Ad-Hoc Top-Level Clusters):** Every tutorial belongs to exactly one of the four `TUTORIAL_CATEGORIES` in `scripts/build_docs.py`:

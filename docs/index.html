@@ -842,12 +842,12 @@
               
               <div class="docs-hub-code-preview">
               <div>
-                <div class="code-line-muted">-- Sandboxed Lua 5.4 (api_version = 1)</div>
-                <div class="code-line-amber">post = { api_version = 1, rotary_feed_mode = "inverse_time_g93" }</div>
+                <div class="code-line-muted">-- Sandboxed Lua 5.4 (api_version = 2)</div>
+                <div class="code-line-amber">post = { api_version = 2, rotary_feed_mode = "inverse_time_g93" }</div>
                 <div class="code-line-cyan">function on_pierce(ctx) ... return { initial_thc_locked = true } end</div>
               </div>
               <div>
-                <div class="code-line-emerald">function on_thc_lock(ctx) ctx.emit("M63 P0") end</div>
+                <div class="code-line-emerald">function on_thc(ctx) if ctx.phase == "lock" then ctx.emit("M63 P0") end end</div>
                 <div>POST /api/post-processors/validate (Flat + Rotary + Pack)</div>
                 <div class="code-line-amber">→ GCodeGrammarLinter PASS → Save &amp; Assign</div>
               </div>
@@ -858,15 +858,15 @@
             <div class="docs-hub-content">
               <h3 class="docs-hub-title">Custom Post-Processors (Lua 5.4)</h3>
               <p class="docs-hub-desc">
-                Write sandboxed Lua 5.4 post-processors on RotaryCAM's native `api_version = 1` contract for both 2D flat sheet and 4-axis rotary tube jobs, validate in the Machines UI or via `curl`, and catch torch or G93 hazards before cutting.
+                Write sandboxed Lua 5.4 post-processors on RotaryCAM's 12-hook `api_version = 2` contract for both 2D flat sheet and 4-axis rotary tube jobs, import SheetCam `.scpost` files automatically, and catch torch or G93 hazards before cutting.
               </p>
               <ul class="docs-hub-topics">
                 
-                <li>Sandboxed Lua 5.4 (<code class="mono">4 MB</code> RAM, <code class="mono">2M</code> ops, zero I/O) on Maker &amp; Pro Shop</li>
+                <li>Sandboxed Lua 5.4 (<code class="mono">4 MB</code> RAM, <code class="mono">2M</code> ops, zero I/O) + SheetCam <code class="mono">.scpost</code> auto-import</li>
                 
-                <li>Full <code class="mono">api_version = 1</code> hook, <code class="mono">ctx</code> field, and <code class="mono">rc</code> helper reference</li>
+                <li>Full 12-hook <code class="mono">api_version = 2</code>, <code class="mono">ctx.phase</code> fallback, and <code class="mono">rc</code> helper reference</li>
                 
-                <li>Complete 60-line post with <code class="mono">ref_distance</code> probe skipping, <code class="mono">M62/M63</code> THC &amp; unwind</li>
+                <li>Complete <code class="mono">api_version = 2</code> post with <code class="mono">ref_distance</code> probe skipping, <code class="mono">M62/M63</code> THC &amp; G93</li>
                 
                 <li>Machines UI live preview + local HTTP API (<code class="mono">/api/post-processors</code>) &amp; grammar linter</li>
                 

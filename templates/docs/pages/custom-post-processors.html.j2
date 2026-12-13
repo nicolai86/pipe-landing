@@ -8,7 +8,7 @@
             Need a custom M-code for an older plasma table, a shop-built floating head, or a specific IHS probe cycle? Write a single <code class="mono">.lua</code> post-processor and run it on both <strong>2D Flat Sheet</strong> and <strong>4-Axis Rotary Tube/Structural</strong> jobs with Pack Mode parity built in.
           </p>
           <p style="margin-top: 0.75rem;">
-            Your custom post runs on the exact same <code class="mono">api_version = 1</code> Lua 5.4 contract that powers RotaryCAM&rsquo;s built-in controllers. If you have ever edited a SheetCam <code class="mono">.scpost</code> file, the hook layout will feel familiar right away.
+            Your custom post runs on the exact same <strong>12-hook <code class="mono">api_version = 2</code></strong> Lua 5.4 contract that powers all 19 built-in RotaryCAM controllers. Import an existing SheetCam <code class="mono">.scpost</code> file and RotaryCAM converts it into a clean <code class="mono">api_version = 2</code> Lua post automatically.
           </p>
 
           <ul class="doc-bullet-list" style="margin-top: 0.85rem;">
@@ -20,7 +20,7 @@
           <div class="doc-intro-grid">
             <div class="doc-intro-stat">
               <span class="label">Runtime Contract</span>
-              <span class="value">Sandboxed Lua 5.4 (<code class="mono">api_version = 1</code>)</span>
+              <span class="value">Sandboxed Lua 5.4 (<code class="mono">api_version = 2</code> &bull; 12 Hooks)</span>
             </div>
             <div class="doc-intro-stat">
               <span class="label">Sandbox Guardrails</span>
@@ -39,12 +39,12 @@
         <article class="doc-step-card" id="step-1">
           <div class="doc-step-header">
             <span class="doc-step-badge">Step 01</span>
-            <h2 class="doc-step-title">Anatomy of a <code class="mono">.lua</code> Post-Processor (<code class="mono">api_version = 1</code>)</h2>
+            <h2 class="doc-step-title">Anatomy of a <code class="mono">.lua</code> Post-Processor (<code class="mono">api_version = 2</code>)</h2>
           </div>
 
           <div class="doc-step-body">
             <p>
-              Every custom post starts with a global <code class="mono">post</code> table. Only <code class="mono">api_version</code>, <code class="mono">id</code>, and <code class="mono">name</code> are required; all 44 remaining options fall back to safe RS-274 defaults when omitted.
+              Every custom post starts with a global <code class="mono">post</code> table. Only <code class="mono">api_version</code>, <code class="mono">id</code>, and <code class="mono">name</code> are required; all 45 remaining options fall back to safe RS-274 defaults when omitted.
             </p>
 
             <div class="doc-code-block">
@@ -53,7 +53,7 @@
                 <span class="doc-code-lang">Lua 5.4</span>
               </div>
               <pre><code>post = {
-  api_version      = 1,
+  api_version      = 2,
   id               = "shop_custom_thc",
   name             = "Shop Custom Plasma + THC",
   description      = "G38.2 touch-off with ref-distance skip and M62/M63 THC sync",
@@ -66,10 +66,10 @@
             </div>
 
             <p style="margin-top: 1rem;">
-              Below is the complete reference for all <strong>47 options</strong> accepted in <code class="mono">post = { ... }</code>.
+              Below is the complete reference for all <strong>48 options</strong> accepted in <code class="mono">post = { ... }</code>.
             </p>
 
-            <h3 style="color: #fff; font-size: 1.05rem; margin-top: 1.25rem; margin-bottom: 0.45rem;">A. Identity &amp; Base Dialect (6 Fields)</h3>
+            <h3 style="color: #fff; font-size: 1.05rem; margin-top: 1.25rem; margin-bottom: 0.45rem;">A. Identity, Base Dialect &amp; Bridge (7 Fields)</h3>
             <div class="table-wrap" style="margin: 0.5rem 0 1rem;">
               <table class="doc-table">
                 <thead>
@@ -83,9 +83,9 @@
                 <tbody>
                   <tr>
                     <td><code class="mono">api_version</code></td>
-                    <td>Integer (<code class="mono">1</code>)</td>
+                    <td>Integer (<code class="mono">2</code>)</td>
                     <td><strong>Required</strong></td>
-                    <td>Contract version checked when loading your script. Must be <code class="mono">1</code>.</td>
+                    <td>Contract version checked when loading your script. Must be <code class="mono">2</code>.</td>
                   </tr>
                   <tr>
                     <td><code class="mono">id</code></td>
@@ -118,7 +118,13 @@
                       <code class="mono">"simcnc"</code>, <code class="mono">"linuxcnc_qtplasmac"</code>, <code class="mono">"langmuir_firecontrol"</code>, <code class="mono">"mach4_ess"</code>, <code class="mono">"masso_g3"</code>, <code class="mono">"mach3"</code>, <code class="mono">"centroid_acorn"</code>, <code class="mono">"grblhal"</code>, <code class="mono">"uccnc"</code>, <code class="mono">"flashcut"</code>, <code class="mono">"edingcnc"</code>, <code class="mono">"planetcnc"</code>, <code class="mono">"shopsabre_wincnc"</code>, <code class="mono">"candcnc_commandcnc"</code>, <code class="mono">"torchmate_vmd"</code>, <code class="mono">"myplasm_cnc"</code>, <code class="mono">"hypertherm_eia"</code>, <code class="mono">"starfire_fangling"</code>, <code class="mono">"generic_g94"</code>
                     </td>
                     <td><code class="mono">"generic_g94"</code></td>
-                    <td>Inherits controller touch-off strategy, THC lock syntax, scribe on/off codes, work-origin policy, and flat corner blending for any hooks you omit.</td>
+                    <td>Inherits controller touch-off strategy, THC lock syntax, scribe on/off codes, work-origin policy, and flat corner blending for any hooks or phases you leave unhandled.</td>
+                  </tr>
+                  <tr>
+                    <td><code class="mono">use_simcnc_bridge</code></td>
+                    <td>Boolean</td>
+                    <td><code class="mono">true</code> if <code class="mono">base_dialect == "simcnc"</code>, else <code class="mono">false</code></td>
+                    <td>Enables the built-in SimCNC motion-sync bridge. Set <code class="mono">false</code> if your custom SimCNC post writes its own standard hooks instead.</td>
                   </tr>
                 </tbody>
               </table>
@@ -338,7 +344,7 @@
                     <td><code class="mono">supports_hardware_kerf</code></td>
                     <td>Boolean</td>
                     <td><code class="mono">false</code></td>
-                    <td>Enables controller-side <code class="mono">G41</code>/<code class="mono">G42</code> cutter compensation via <code class="mono">on_hardware_kerf</code> or built-in <code class="mono">D</code>/<code class="mono">P</code> words.</td>
+                    <td>Enables controller-side <code class="mono">G41</code>/<code class="mono">G42</code> cutter compensation via <code class="mono">on_mode</code> (<code class="mono">"hardware_kerf"</code>) or built-in <code class="mono">D</code>/<code class="mono">P</code> words.</td>
                   </tr>
                   <tr>
                     <td><code class="mono">supports_scribe_g52</code></td>
@@ -356,7 +362,7 @@
                     <td><code class="mono">emits_program_end_safe_z_before_footer</code></td>
                     <td>Boolean</td>
                     <td><code class="mono">true</code></td>
-                    <td>Emits <code class="mono">G0 Z&lt;safe_z&gt;</code> right before <code class="mono">on_footer(ctx)</code> runs. Set <code class="mono">false</code> if your footer handles safe retract itself.</td>
+                    <td>Emits <code class="mono">G0 Z&lt;safe_z&gt;</code> right before <code class="mono">on_program(ctx)</code> runs <code class="mono">ctx.phase == "footer"</code>. Set <code class="mono">false</code> if your footer handles safe retract itself.</td>
                   </tr>
                   <tr>
                     <td><code class="mono">preamble_sentinel_line</code></td>
@@ -458,106 +464,173 @@
         <article class="doc-step-card" id="step-2">
           <div class="doc-step-header">
             <span class="doc-step-badge">Step 02</span>
-            <h2 class="doc-step-title">Lifecycle Hooks, <code class="mono">on_capabilities</code>, <code class="mono">ctx</code> &amp; <code class="mono">rc</code> Helpers</h2>
+            <h2 class="doc-step-title">The 12 Lifecycle Hooks, Fallbacks, <code class="mono">ctx</code> &amp; <code class="mono">rc</code> API</h2>
           </div>
 
           <div class="doc-step-body">
             <p>
-              Every hook function is optional. Omit any hook you do not need, and RotaryCAM falls back to clean RS-274 defaults so you only write the lines that differ on your controller.
+              Every <code class="mono">api_version = 2</code> post uses up to <strong>12 coarse lifecycle hooks</strong>. Omit any hook or sub-phase you do not need, and RotaryCAM runs the built-in default for your <code class="mono">base_dialect</code>.
             </p>
 
             <div class="doc-callout tip" style="margin: 0.85rem 0 1.1rem;">
               <div class="doc-callout-title">Two-Stage Compilation Order (Important for State)</div>
               <p>
-                RotaryCAM compiles body cuts first (<strong>Stage 1:</strong> <code class="mono">on_piece_start</code>, <code class="mono">on_pierce</code>, <code class="mono">on_torch_off</code>, <code class="mono">on_between_pieces</code>) so it can measure exact rotary bounds, and then runs <strong>Stage 2</strong> (<code class="mono">on_preamble</code>, <code class="mono">on_preamble_post_sim</code>, <code class="mono">on_footer</code>). Initialize Lua counters at script top level (<code class="mono">local pierce_count = 0</code>) or inside <code class="mono">on_piece_start</code> rather than resetting them inside <code class="mono">on_preamble</code>.
+                RotaryCAM compiles body cuts first (<strong>Stage 1:</strong> <code class="mono">on_piece</code>, <code class="mono">on_feature</code>, <code class="mono">on_pierce</code>, <code class="mono">on_torch_off</code>, <code class="mono">on_thc</code>, <code class="mono">on_scribe</code>, <code class="mono">on_tab</code>, <code class="mono">on_mode</code>) so it can measure exact rotary bounds, and then runs <strong>Stage 2</strong> (<code class="mono">on_program</code> for <code class="mono">"preamble"</code>, <code class="mono">"preamble_post_sim"</code>, <code class="mono">"footer"</code>, and <code class="mono">"program_end"</code>). Initialize counters at script top level (<code class="mono">local pierce_count = 0</code>) or inside <code class="mono">on_piece(ctx)</code> when <code class="mono">ctx.phase == "start"</code> rather than resetting them in <code class="mono">"preamble"</code>.
               </p>
             </div>
 
-            <h3 style="color: #fff; font-size: 1.1rem; margin-top: 1.25rem; margin-bottom: 0.5rem;">1. Lifecycle Hooks</h3>
+            <div class="doc-callout warning" style="margin: 0.85rem 0 1.25rem;">
+              <div class="doc-callout-title">3-State Phase Fallback Rule: <code class="mono">return nil</code> vs. <code class="mono">return {}</code></div>
+              <p>
+                Each multi-phase hook passes <code class="mono">ctx.phase</code> so one function covers several related steps (for example, <code class="mono">on_program</code> handles both <code class="mono">"preamble"</code> and <code class="mono">"footer"</code>). How your hook finishes tells RotaryCAM what to do next:
+              </p>
+              <ul class="doc-bullet-list" style="margin-top: 0.5rem;">
+                <li><strong>1. Run RotaryCAM&rsquo;s built-in default (<code class="mono">return nil</code> with no <code class="mono">ctx.emit</code> / <code class="mono">ctx.set_state</code>):</strong> If you skip a phase or return <code class="mono">nil</code> without emitting lines, RotaryCAM automatically runs its standard code for that phase. That way, overriding <code class="mono">"center_spot"</code> inside <code class="mono">on_scribe</code> never breaks built-in <code class="mono">"coaxial_touch_off"</code> probing.</li>
+                <li><strong>2. Suppress output on purpose (<code class="mono">return {}</code>, <code class="mono">""</code>, or <code class="mono">{ handled = true }</code> with 0 lines):</strong> Returning an empty table <code class="mono">{}</code> tells RotaryCAM you handled that phase intentionally and want nothing emitted (for example, skipping THC unlock during dry runs).</li>
+                <li><strong>3. Emit your own G-code (<code class="mono">ctx.emit(...)</code> / <code class="mono">ctx.set_state(...)</code> or return a payload):</strong> Your lines go straight into the program and skip the built-in fallback for that phase.</li>
+              </ul>
+            </div>
+
+            <h3 style="color: #fff; font-size: 1.1rem; margin-top: 1.25rem; margin-bottom: 0.5rem;">1. The 12 Coarse Lifecycle Hooks (<code class="mono">api_version = 2</code>)</h3>
             <div class="table-wrap" style="margin: 0.75rem 0;">
               <table class="doc-table">
                 <thead>
                   <tr>
-                    <th style="min-width: 245px;">Hook Signature</th>
-                    <th>When It Runs &amp; Return Contract</th>
+                    <th style="min-width: 170px;">Hook Signature</th>
+                    <th style="min-width: 225px;"><code class="mono">ctx.phase</code> Values</th>
+                    <th>What It Does on Your Table &amp; Return Contract</th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr>
                     <td><code class="mono">on_capabilities(ctx)</code></td>
-                    <td>Computes dynamic per-job or per-feature capabilities from <code class="mono">ctx.settings</code> and <code class="mono">ctx.stock</code>. Returns an optional capability override table (see Section 2 below).</td>
+                    <td><em>(single-phase)</em></td>
+                    <td>Computes per-job or per-feature settings from <code class="mono">ctx.settings</code>, <code class="mono">ctx.options</code>, and <code class="mono">ctx.stock</code>. Returns a capability override table (set <code class="mono">uses_inline_thc_suffix = true</code> if using inline THC words).</td>
                   </tr>
                   <tr>
                     <td><code class="mono">on_validate(ctx)</code></td>
-                    <td>Runs before generation. Return a non-empty error string to block unsupported stock profiles or machine settings, or <code class="mono">nil</code> to proceed.</td>
+                    <td><em>(single-phase)</em></td>
+                    <td>Checks machine settings and stock before generating G-code. Return a non-empty error string to block invalid setups, or <code class="mono">nil</code> to proceed.</td>
                   </tr>
                   <tr>
-                    <td><code class="mono">on_preamble(ctx)</code><br><code class="mono">on_preamble_post_sim(ctx)</code></td>
-                    <td><code class="mono">on_preamble</code> emits modal setup (<code class="mono">G20/G21</code>, <code class="mono">G90</code>, <code class="mono">G40</code>, <code class="mono">G94</code>, <code class="mono">ctx.rotary_zero_line</code>, safe Z). <code class="mono">on_preamble_post_sim</code> emits extra lines right after <code class="mono">ROTARYCAM SIM</code>. Returns <code class="mono">nil</code>.</td>
+                    <td><code class="mono">on_program(ctx)</code></td>
+                    <td><code class="mono">"preamble"</code>, <code class="mono">"preamble_post_sim"</code>, <code class="mono">"startup_modal"</code>, <code class="mono">"startup_vars"</code>, <code class="mono">"closed_profile_var"</code>, <code class="mono">"footer"</code>, <code class="mono">"program_end"</code></td>
+                    <td>Emits program startup (<code class="mono">G20/G21</code>, <code class="mono">G90</code>, <code class="mono">G40</code>, <code class="mono">G94</code>, <code class="mono">ctx.rotary_zero_line</code>, safe Z), lines after <code class="mono">ROTARYCAM SIM</code>, startup modal/variable setup, and EOF cleanup (<code class="mono">G92.1</code>, unwind, <code class="mono">M0</code>, <code class="mono">M30/M2</code>). Return <code class="mono">{}</code> when handled, or <code class="mono">nil</code> for defaults.</td>
                   </tr>
                   <tr>
-                    <td><code class="mono">on_piece_start(ctx)</code><br><code class="mono">on_between_pieces(ctx)</code><br><code class="mono">on_post_piece_wrap(ctx)</code></td>
-                    <td>Pack Mode and stick transition hooks. Emit per-piece headers (<code class="mono">ctx.piece_index</code> / <code class="mono">ctx.total_pieces</code>), reset rotary/probe state between packed parts, or unwrap rotary after the last piece. Returns <code class="mono">nil</code>.</td>
+                    <td><code class="mono">on_piece(ctx)</code></td>
+                    <td><code class="mono">"start"</code>, <code class="mono">"between"</code>, <code class="mono">"post_wrap"</code>, <code class="mono">"before_pause"</code>, <code class="mono">"intra_body_rotary_reset"</code></td>
+                    <td>Handles Pack Mode stick transitions: per-piece headers (<code class="mono">ctx.piece_index</code> / <code class="mono">ctx.total_pieces</code>), rotary/probe resets between parts, unwrap after the last part, pre-<code class="mono">M0</code> pause prep, and modulo-360&deg; rotary resets between features. Return <code class="mono">{}</code> when handled, or <code class="mono">nil</code> for defaults.</td>
                   </tr>
                   <tr>
-                    <td><code class="mono">on_intra_body_rotary_reset(ctx)</code></td>
-                    <td>Optional custom modulo-360&deg; rotary coordinate reset between features on the same stick (receives <code class="mono">ctx.rotary_axis_letter</code> and <code class="mono">ctx.mod_deg_formatted</code>). Returns <code class="mono">nil</code>.</td>
-                  </tr>
-                  <tr>
-                    <td><code class="mono">on_pre_cut_setup(ctx)</code></td>
-                    <td>Runs before positioning to the pierce point. Receives <code class="mono">ctx.feature_name</code>, <code class="mono">ctx.feature_cut_feed</code>, <code class="mono">ctx.feat_dynamic_z</code>, <code class="mono">ctx.is_entry_ramped</code>, <code class="mono">ctx.is_small_hole</code>, <code class="mono">ctx.is_plasma_mark</code>. Returns <code class="mono">nil</code>.</td>
+                    <td><code class="mono">on_feature(ctx)</code></td>
+                    <td><code class="mono">"swirl_comment"</code>, <code class="mono">"pre_cut_setup"</code>, <code class="mono">"consumable_swap"</code>, <code class="mono">"ensure_plasma_tool"</code>, <code class="mono">"before_scribe_swap"</code>, <code class="mono">"end_label_plate_z_reuse"</code>, <code class="mono">"post_cut_reset"</code>, <code class="mono">"post_cut_param_reset"</code></td>
+                    <td>Runs before and after each cut feature: swirl-direction comments (<code class="mono">"swirl_comment"</code> returns a <code class="mono">string</code> or <code class="mono">nil</code>), pre-cut setup, EasyScribe consumable swaps, restoring plasma tool mode, and post-cut resets. Return <code class="mono">{}</code> when handled, or <code class="mono">nil</code> for defaults.</td>
                   </tr>
                   <tr>
                     <td><code class="mono">on_pierce(ctx)</code></td>
-                    <td>Performs IHS touch-off, pierce height move, <code class="mono">ctx.emit_edge_start_move()</code> if <code class="mono">ctx.has_edge_start_move</code>, <code class="mono">M3</code> ignition, dwell (<code class="mono">ctx.effective_dwell_sec</code>), plunge if <code class="mono">ctx.should_emit_vertical_plunge</code>, and optional <code class="mono">G93</code> entry. Return <code class="mono">{ initial_thc_locked = true/false }</code>.</td>
+                    <td><code class="mono">"pierce"</code>, <code class="mono">"edge_start_check"</code>, <code class="mono">"edge_start_ihs"</code>, <code class="mono">"pre_pierce_move"</code>, <code class="mono">"pre_pierce_comment"</code>, <code class="mono">"pre_torch_on"</code>, <code class="mono">"torch_on"</code>, <code class="mono">"post_torch_on_thc_lock"</code>, <code class="mono">"post_arc_ok_check"</code>, <code class="mono">"post_explicit_probe"</code></td>
+                    <td>Runs IHS touch-off, edge-start pierce checks (<code class="mono">"edge_start_check"</code> returns <code class="mono">true</code>/<code class="mono">false</code> or <code class="mono">nil</code>), pierce height rapid, <code class="mono">ctx.emit_edge_start_move()</code>, <code class="mono">M3</code> ignition, dwell, plunge, and post-probe or Arc-OK THC lock lines. <code class="mono">"pierce"</code> returns <code class="mono">{ initial_thc_locked = true/false }</code>.</td>
                   </tr>
                   <tr>
                     <td><code class="mono">on_torch_off(ctx)</code></td>
-                    <td>Locks THC if <code class="mono">not ctx.thc_locked</code>, turns torch off (<code class="mono">M5</code>), and restores <code class="mono">G94</code> if needed. Return <code class="mono">{ thc_locked = true/false }</code>.</td>
+                    <td><code class="mono">"torch_off"</code>, <code class="mono">"early_torch_off"</code>, <code class="mono">"torch_off_and_retract"</code>, <code class="mono">"post_safe_z_retract"</code></td>
+                    <td>Locks THC if unlocked, shuts off the arc (<code class="mono">M5</code>), restores <code class="mono">G94</code> if needed, and emits post-retract sync lines. <code class="mono">"torch_off"</code> returns <code class="mono">{ thc_locked = true/false }</code>; <code class="mono">"early_torch_off"</code> returns a bridge table or <code class="mono">nil</code>.</td>
                   </tr>
                   <tr>
-                    <td><code class="mono">on_thc_lock(ctx)</code><br><code class="mono">on_thc_unlock(ctx)</code><br><code class="mono">on_inline_thc_suffix(ctx)</code></td>
-                    <td>Standalone THC lock/unlock hooks (<code class="mono">ctx.reason</code> tags corners, small holes, or voids), or <code class="mono">on_inline_thc_suffix</code> returning an inline suffix string (e.g., for Mach3/WinCNC) or <code class="mono">nil</code>.</td>
+                    <td><code class="mono">on_thc(ctx)</code></td>
+                    <td><code class="mono">"lock"</code>, <code class="mono">"unlock"</code>, <code class="mono">"inline_suffix"</code>, <code class="mono">"void_arc_ok_ignore"</code>, <code class="mono">"void_arc_ok_restore"</code>, <code class="mono">"flat_param_sync_boundary"</code></td>
+                    <td>Emits THC lock/unlock M-codes (<code class="mono">ctx.reason</code> tags corners, small holes, or voids), disables/restores Arc-OK over kerf voids, or returns an inline motion suffix string on <code class="mono">"inline_suffix"</code> (only called when <code class="mono">on_capabilities</code> sets <code class="mono">uses_inline_thc_suffix = true</code>).</td>
                   </tr>
                   <tr>
-                    <td><code class="mono">on_post_arc_ok_check(ctx)</code><br><code class="mono">on_should_check_post_ramp_thc_unlock(ctx)</code></td>
-                    <td><code class="mono">on_post_arc_ok_check</code> emits THC lock lines after the initial Arc-OK step. <code class="mono">on_should_check_post_ramp_thc_unlock</code> returns <code class="mono">true</code>/<code class="mono">false</code> using <code class="mono">ctx.is_entry_ramped</code> and <code class="mono">ctx.seg_idx</code>.</td>
+                    <td><code class="mono">on_scribe(ctx)</code></td>
+                    <td><code class="mono">"center_spot"</code>, <code class="mono">"center_mark_end"</code>, <code class="mono">"coaxial_preamble"</code>, <code class="mono">"coaxial_touch_off"</code>, <code class="mono">"coaxial_postamble"</code>, <code class="mono">"pneumatic_select"</code>, <code class="mono">"pneumatic_on"</code>, <code class="mono">"pneumatic_off"</code>, <code class="mono">"pneumatic_restore"</code>, <code class="mono">"post_pneumatic"</code>, <code class="mono">"stroke_transition"</code></td>
+                    <td>Handles center-point spotting, coaxial EasyScribe spring-preload touch-off and cleanup, and pneumatic air-scribe tool offsets and solenoid on/off codes. Return <code class="mono">{}</code> for phases you handle and <code class="mono">nil</code> for the rest.</td>
                   </tr>
                   <tr>
-                    <td><code class="mono">on_void_arc_ok_ignore(ctx)</code><br><code class="mono">on_void_arc_ok_restore(ctx)</code></td>
-                    <td>Disables and re-enables Arc-OK transfer failure detection when crossing a previously cut kerf void. Returns <code class="mono">nil</code>.</td>
+                    <td><code class="mono">on_tab(ctx)</code></td>
+                    <td><em>(single-phase)</em></td>
+                    <td>Emits custom G-code around kerf-compensated micro-joint tab transitions. Return <code class="mono">{}</code> when handled, or <code class="mono">nil</code> for default tab moves.</td>
                   </tr>
                   <tr>
-                    <td><code class="mono">on_hardware_kerf(ctx)</code></td>
-                    <td>Returns <code class="mono">G41</code>/<code class="mono">G42</code> activation words as a string array (e.g., <code class="mono">{"G41.1", "D1.500"}</code>) or emits lines when <code class="mono">post.supports_hardware_kerf = true</code>. Receives <code class="mono">ctx.mode</code> (<code class="mono">"g41"</code>/<code class="mono">"g42"</code>) and <code class="mono">ctx.kerf_diameter_mm</code>.</td>
+                    <td><code class="mono">on_mode(ctx)</code></td>
+                    <td><code class="mono">"hardware_kerf"</code>, <code class="mono">"enter_cut_feed"</code>, <code class="mono">"exit_cut_feed"</code>, <code class="mono">"dwell"</code></td>
+                    <td><code class="mono">"hardware_kerf"</code> returns <code class="mono">G41</code>/<code class="mono">G42</code> words as a string array (e.g. <code class="mono">{"G41.1", "D1.500"}</code>) or emits lines when <code class="mono">post.supports_hardware_kerf = true</code>. <code class="mono">"dwell"</code> returns a formatted dwell string for <code class="mono">ctx.seconds</code>, or <code class="mono">nil</code> for default formatting.</td>
                   </tr>
                   <tr>
-                    <td><code class="mono">on_dwell(ctx)</code><br><code class="mono">on_resolve_cut_z(ctx)</code></td>
-                    <td><code class="mono">on_dwell</code> formats a custom dwell string for <code class="mono">ctx.seconds</code> (or <code class="mono">""</code>). <code class="mono">on_resolve_cut_z</code> returns a custom per-vertex cut Z number (mm) from <code class="mono">ctx.curr_z</code>, <code class="mono">ctx.pierce_surface_z</code>, <code class="mono">ctx.feat_dynamic_z</code>, or <code class="mono">nil</code> to omit Z.</td>
+                    <td><code class="mono">on_format(ctx)</code></td>
+                    <td><code class="mono">"sanitize_comment"</code></td>
+                    <td>Customizes comment text before emission. Return a <code class="mono">string</code>, or <code class="mono">nil</code> to keep RotaryCAM&rsquo;s default comment formatting unchanged.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3 style="color: #fff; font-size: 1.05rem; margin-top: 1.25rem; margin-bottom: 0.45rem;">Return Values for Non-Line Phases</h3>
+            <div class="table-wrap" style="margin: 0.5rem 0 1rem;">
+              <table class="doc-table">
+                <thead>
+                  <tr>
+                    <th style="min-width: 150px;">Hook</th>
+                    <th style="min-width: 155px;"><code class="mono">ctx.phase</code></th>
+                    <th>Expected Return Value</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><code class="mono">on_capabilities</code></td>
+                    <td><em>(single)</em></td>
+                    <td>Table of dynamic overrides (including <code class="mono">uses_inline_thc_suffix = bool</code>, default <code class="mono">false</code>)</td>
                   </tr>
                   <tr>
-                    <td><code class="mono">on_center_spot(ctx)</code></td>
-                    <td>Touches off, fires a spot mark at <code class="mono">ctx.target_z + ctx.standoff_mm</code> for <code class="mono">ctx.spot_sec</code>, turns torch off, and retracts to <code class="mono">ctx.safe_z</code>. Returns <code class="mono">nil</code>.</td>
+                    <td><code class="mono">on_validate</code></td>
+                    <td><em>(single)</em></td>
+                    <td>Non-empty error <code class="mono">string</code>, or <code class="mono">nil</code> (valid)</td>
                   </tr>
                   <tr>
-                    <td><code class="mono">on_coaxial_scribe_preamble(ctx)</code><br><code class="mono">on_coaxial_scribe_touch_off(ctx)</code><br><code class="mono">on_coaxial_scribe_postamble(ctx)</code></td>
-                    <td>Setup, spring-preload surface touch-off, and cleanup hooks for coaxial EasyScribe routines. Returns <code class="mono">nil</code>.</td>
+                    <td><code class="mono">on_pierce</code></td>
+                    <td><code class="mono">"pierce"</code></td>
+                    <td>Optional <code class="mono">{ initial_thc_locked = bool }</code> + <code class="mono">ctx.emit(...)</code></td>
                   </tr>
                   <tr>
-                    <td><code class="mono">on_pneumatic_scribe_select(ctx)</code><br><code class="mono">on_pneumatic_scribe_on(ctx)</code><br><code class="mono">on_pneumatic_scribe_off(ctx)</code><br><code class="mono">on_pneumatic_scribe_restore(ctx)</code><br><code class="mono">on_post_pneumatic_scribe(ctx)</code></td>
-                    <td>Selects pneumatic scribe tool offset, deploys/retracts the scribe solenoid, restores the primary plasma tool, and cleans up after scribing. Returns <code class="mono">nil</code>.</td>
+                    <td><code class="mono">on_pierce</code></td>
+                    <td><code class="mono">"edge_start_check"</code></td>
+                    <td><code class="mono">bool</code> (<code class="mono">true</code> / <code class="mono">false</code>), or <code class="mono">nil</code> (fallback)</td>
                   </tr>
                   <tr>
-                    <td><code class="mono">on_before_pause(ctx)</code><br><code class="mono">on_before_scribe_swap(ctx)</code><br><code class="mono">on_ensure_plasma_tool(ctx)</code></td>
-                    <td>Prep commands before inter-piece <code class="mono">M0</code> pauses, EasyScribe consumable swap pauses, or restoring plasma tool mode (receives <code class="mono">ctx.emit_g93_if_needed</code>). Returns <code class="mono">nil</code>.</td>
+                    <td><code class="mono">on_torch_off</code></td>
+                    <td><code class="mono">"torch_off"</code></td>
+                    <td>Optional <code class="mono">{ thc_locked = bool }</code> + <code class="mono">ctx.emit(...)</code></td>
                   </tr>
                   <tr>
-                    <td><code class="mono">on_post_safe_z_retract(ctx)</code><br><code class="mono">on_post_explicit_probe(ctx)</code></td>
-                    <td>Emits extra controller sync or fail-safe lines right after rising to safe Z or completing <code class="mono">ctx.emit_explicit_probe</code>. Returns <code class="mono">nil</code>.</td>
+                    <td><code class="mono">on_torch_off</code></td>
+                    <td><code class="mono">"early_torch_off"</code></td>
+                    <td><code class="mono">{ ops = ..., updates = ..., should_break = bool }</code>, or <code class="mono">nil</code> (fallback)</td>
                   </tr>
                   <tr>
-                    <td><code class="mono">on_footer(ctx)</code></td>
-                    <td>Emits EOF cleanup (<code class="mono">G92.1</code>, rotary reset/home, optional <code class="mono">M0</code> if <code class="mono">ctx.pause_at_program_end</code>, and <code class="mono">M30</code>/<code class="mono">M2</code>). Returns <code class="mono">nil</code>.</td>
+                    <td><code class="mono">on_thc</code></td>
+                    <td><code class="mono">"inline_suffix"</code></td>
+                    <td><code class="mono">string</code> (e.g. <code class="mono">"D1"</code> / <code class="mono">"D0"</code>), or <code class="mono">nil</code> (only called when <code class="mono">uses_inline_thc_suffix == true</code>)</td>
+                  </tr>
+                  <tr>
+                    <td><code class="mono">on_mode</code></td>
+                    <td><code class="mono">"hardware_kerf"</code></td>
+                    <td><code class="mono">string[]</code> (e.g. <code class="mono">{"G41.1", "D1.500"}</code>) or <code class="mono">ctx.emit(...)</code>, or <code class="mono">nil</code> (fallback)</td>
+                  </tr>
+                  <tr>
+                    <td><code class="mono">on_mode</code></td>
+                    <td><code class="mono">"dwell"</code></td>
+                    <td><code class="mono">string</code> (formatted dwell line), or <code class="mono">nil</code> (fallback)</td>
+                  </tr>
+                  <tr>
+                    <td><code class="mono">on_feature</code></td>
+                    <td><code class="mono">"swirl_comment"</code></td>
+                    <td><code class="mono">string</code>, or <code class="mono">nil</code> (fallback)</td>
+                  </tr>
+                  <tr>
+                    <td><code class="mono">on_format</code></td>
+                    <td><code class="mono">"sanitize_comment"</code></td>
+                    <td><code class="mono">string</code>, or <code class="mono">nil</code> (keep unchanged)</td>
                   </tr>
                 </tbody>
               </table>
@@ -565,7 +638,7 @@
 
             <h3 style="color: #fff; font-size: 1.1rem; margin-top: 1.5rem; margin-bottom: 0.5rem;">2. Dynamic Overrides Returned by <code class="mono">on_capabilities(ctx)</code></h3>
             <p style="margin-bottom: 0.5rem;">
-              <code class="mono">on_capabilities(ctx)</code> receives <code class="mono">ctx.feat_dynamic_z</code>, <code class="mono">ctx.is_plasma_cut</code>, <code class="mono">ctx.is_small_hole</code>, <code class="mono">ctx.arc_volts</code>, <code class="mono">ctx.amps</code>, <code class="mono">ctx.stock</code>, and <code class="mono">ctx.settings</code>. Return a table containing any of these <strong>43 dynamic fields</strong>:
+              <code class="mono">on_capabilities(ctx)</code> receives <code class="mono">ctx.feat_dynamic_z</code>, <code class="mono">ctx.is_plasma_cut</code>, <code class="mono">ctx.is_small_hole</code>, <code class="mono">ctx.arc_volts</code>, <code class="mono">ctx.amps</code>, <code class="mono">ctx.stock</code>, <code class="mono">ctx.options</code>, and <code class="mono">ctx.settings</code>. Key capability override fields (<code class="mono">44</code> total) include:
             </p>
             <div class="table-wrap" style="margin: 0.75rem 0;">
               <table class="doc-table">
@@ -612,7 +685,7 @@
                     <td><code class="mono">can_modulate_mid_contour_thc</code></td>
                     <td>Boolean</td>
                     <td><code class="mono">true</code></td>
-                    <td>Allows mid-contour <code class="mono">on_thc_lock</code> / <code class="mono">on_thc_unlock</code> toggling (set <code class="mono">false</code> when <code class="mono">ctx.feat_dynamic_z</code> is true).</td>
+                    <td>Allows mid-contour <code class="mono">on_thc</code> (<code class="mono">"lock"</code> / <code class="mono">"unlock"</code>) toggling (set <code class="mono">false</code> when <code class="mono">ctx.feat_dynamic_z</code> is true).</td>
                   </tr>
                   <tr>
                     <td><code class="mono">allows_intentional_status_comments</code></td>
@@ -642,7 +715,7 @@
                     <td><code class="mono">post_ramp_thc_unlock</code></td>
                     <td><code class="mono">"none"</code>, <code class="mono">"first_segment"</code>, <code class="mono">"constant_z_first_segment"</code>, <code class="mono">"can_modulate_first_segment"</code></td>
                     <td><code class="mono">"none"</code></td>
-                    <td>Automatic THC unlock rule after a 3D ramp lead-in ends on segment 0 (when <code class="mono">on_should_check_post_ramp_thc_unlock</code> is omitted).</td>
+                    <td>Automatic THC unlock rule after a 3D ramp lead-in ends on segment 0.</td>
                   </tr>
                   <tr>
                     <td><code class="mono">g94_restore_line</code></td>
@@ -666,7 +739,7 @@
                     <td><code class="mono">cut_z_mode</code></td>
                     <td><code class="mono">"surface_plus_cut"</code>, <code class="mono">"surface_plus_cut_with_z_origin"</code>, <code class="mono">"explicit_delta"</code>, <code class="mono">"explicit_delta_when_dynamic"</code>, <code class="mono">"controller_delta_when_dynamic"</code>, <code class="mono">"none"</code> (<code class="mono">"omit"</code>)</td>
                     <td>From <code class="mono">post.z_model</code></td>
-                    <td>Controls default per-vertex cut Z emission when <code class="mono">on_resolve_cut_z</code> is omitted.</td>
+                    <td>Controls per-vertex cut Z emission across flat, rotary, and 4D cuts.</td>
                   </tr>
                   <tr>
                     <td><code class="mono">uses_controller_small_hole_feed_override</code></td>
@@ -687,10 +760,16 @@
                     <td>Uses controller HAL cut feed on flat 2D cuts (used by QTPlasmaC).</td>
                   </tr>
                   <tr>
+                    <td><code class="mono">uses_inline_thc_suffix</code></td>
+                    <td>Boolean</td>
+                    <td><code class="mono">false</code></td>
+                    <td>Opt-in flag required before RotaryCAM calls <code class="mono">on_thc(ctx)</code> for <code class="mono">ctx.phase == "inline_suffix"</code>. Keep <code class="mono">false</code> if your controller uses standalone THC M-codes.</td>
+                  </tr>
+                  <tr>
                     <td><code class="mono">uses_inline_thc_suffix_only_mid_cut</code></td>
                     <td>Boolean</td>
                     <td><code class="mono">false</code></td>
-                    <td>Restricts <code class="mono">on_inline_thc_suffix</code> to mid-cut strokes rather than pierce/lead-out moves.</td>
+                    <td>Restricts <code class="mono">on_thc</code> (<code class="mono">"inline_suffix"</code>) to mid-cut strokes rather than pierce or lead-out moves.</td>
                   </tr>
                   <tr>
                     <td><code class="mono">forces_g31_before_every_pierce</code></td>
@@ -720,7 +799,7 @@
                     <td><code class="mono">requires_initial_arc_ok_check_move</code></td>
                     <td>Boolean</td>
                     <td><code class="mono">false</code></td>
-                    <td>Emits a short Arc-OK verification step before running <code class="mono">on_post_arc_ok_check</code>.</td>
+                    <td>Emits a short Arc-OK verification step before running <code class="mono">on_pierce</code> (<code class="mono">"post_arc_ok_check"</code>).</td>
                   </tr>
                   <tr>
                     <td><code class="mono">arc_ok_check_move_distance_mm</code></td>
@@ -833,12 +912,12 @@
                 </thead>
                 <tbody>
                   <tr>
-                    <td><strong>Units &amp; Format</strong></td>
-                    <td><code class="mono">unit_word</code> (<code class="mono">"G21"</code> / <code class="mono">"G20"</code>), <code class="mono">unit_scale_mm</code> (<code class="mono">1.0</code> / <code class="mono">25.4</code>), <code class="mono">linear_decimals</code> (<code class="mono">3</code> / <code class="mono">4</code>), <code class="mono">is_imperial</code></td>
+                    <td><strong>Phase &amp; Format</strong></td>
+                    <td><code class="mono">phase</code> (active sub-phase string in multi-phase hooks), <code class="mono">unit_word</code> (<code class="mono">"G21"</code> / <code class="mono">"G20"</code>), <code class="mono">unit_scale_mm</code> (<code class="mono">1.0</code> / <code class="mono">25.4</code>), <code class="mono">linear_decimals</code> (<code class="mono">3</code> / <code class="mono">4</code>), <code class="mono">is_imperial</code></td>
                   </tr>
                   <tr>
                     <td><strong>Z &amp; Probing</strong></td>
-                    <td><code class="mono">safe_z</code>, <code class="mono">pierce_surface_z</code>, <code class="mono">entry_z</code> (<code class="mono">entry_x</code>, <code class="mono">entry_y</code>, <code class="mono">entry_a</code>, <code class="mono">has_edge_start_move</code> in <code class="mono">on_pierce</code>), <code class="mono">curr_z</code> (in <code class="mono">on_resolve_cut_z</code>), <code class="mono">emitted_z</code></td>
+                    <td><code class="mono">safe_z</code>, <code class="mono">pierce_surface_z</code>, <code class="mono">entry_z</code> (<code class="mono">entry_x</code>, <code class="mono">entry_y</code>, <code class="mono">entry_a</code>, <code class="mono">has_edge_start_move</code> in <code class="mono">on_pierce</code>), <code class="mono">emitted_z</code></td>
                   </tr>
                   <tr>
                     <td><strong>Pierce &amp; Cut</strong></td>
@@ -854,7 +933,7 @@
                   </tr>
                   <tr>
                     <td><strong>THC, Kerf &amp; Cut Chart</strong></td>
-                    <td><code class="mono">thc_locked</code>, <code class="mono">initial_thc_locked</code>, <code class="mono">reason</code>, <code class="mono">seconds</code>, <code class="mono">mode</code>, <code class="mono">kerf_diameter_mm</code>, <code class="mono">seg_idx</code>, <code class="mono">arc_volts</code>, <code class="mono">amps</code>, <code class="mono">settings</code> (<code class="mono">feed_rate</code>, <code class="mono">kerf_width</code>, <code class="mono">cut_height</code>, <code class="mono">pierce_height</code>, <code class="mono">pierce_time_seconds</code>, <code class="mono">touch_off_strategy</code>, <code class="mono">float_switch_offset_mm</code>, <code class="mono">enable_dynamic_thc</code>, <code class="mono">thc_output_mode</code>, and controller settings)</td>
+                    <td><code class="mono">thc_locked</code>, <code class="mono">initial_thc_locked</code>, <code class="mono">reason</code>, <code class="mono">seconds</code>, <code class="mono">mode</code>, <code class="mono">kerf_diameter_mm</code>, <code class="mono">seg_idx</code>, <code class="mono">arc_volts</code>, <code class="mono">amps</code>, <code class="mono">options</code> (resolved <code class="mono">post.options</code>), <code class="mono">settings</code> (<code class="mono">feed_rate</code>, <code class="mono">kerf_width</code>, <code class="mono">cut_height</code>, <code class="mono">pierce_height</code>, <code class="mono">pierce_time_seconds</code>, <code class="mono">touch_off_strategy</code>, <code class="mono">float_switch_offset_mm</code>, <code class="mono">enable_dynamic_thc</code>, <code class="mono">thc_output_mode</code>, and controller settings)</td>
                   </tr>
                 </tbody>
               </table>
@@ -882,7 +961,7 @@
                 <span class="doc-code-lang">Lua 5.4 &bull; Copy-Paste Ready</span>
               </div>
               <pre><code>post = {
-  api_version                        = 1,
+  api_version                        = 2,
   id                                 = "shop_custom_thc",
   name                               = "Shop Custom Plasma + Sync THC",
   description                        = "G38.2 touch-off with ref-distance skip, M62/M63 THC, and G93 rotary",
@@ -913,27 +992,41 @@ function on_capabilities(ctx)
   }
 end
 
-function on_preamble(ctx)
-  local s = ctx.settings
-  ctx.emit_lines({
-    ctx.unit_word .. " G90 G17 G40 G94",
-    "(KERF " .. fmt_u(ctx, s.kerf_width) .. " CUT_H " .. fmt_u(ctx, s.cut_height) .. ")",
-    "M63 P0 (THC LOCKED)",
-  })
-  if not ctx.is_flat then
-    ctx.emit(ctx.rotary_zero_line)
+function on_program(ctx)
+  if ctx.phase == "preamble" then
+    local s = ctx.settings
+    ctx.emit_lines({
+      ctx.unit_word .. " G90 G17 G40 G94",
+      "(KERF " .. fmt_u(ctx, s.kerf_width) .. " CUT_H " .. fmt_u(ctx, s.cut_height) .. ")",
+      "M63 P0 (THC LOCKED)",
+    })
+    if not ctx.is_flat then
+      ctx.emit(ctx.rotary_zero_line)
+    end
+    ctx.emit("G0 Z" .. fmt_u(ctx, ctx.safe_z))
+    ctx.set_state("active_feed_is_g93", false)
+    ctx.set_state("emitted_z", ctx.safe_z)
+    return {}
+  elseif ctx.phase == "footer" then
+    ctx.emit_lines({ "M63 P0", "G94", "G0 Z" .. fmt_u(ctx, ctx.safe_z), "M30" })
+    return {}
   end
-  ctx.emit("G0 Z" .. fmt_u(ctx, ctx.safe_z))
-  ctx.set_state("active_feed_is_g93", false)
-  ctx.set_state("emitted_z", ctx.safe_z)
+  return nil
 end
 
-function on_piece_start(ctx)
-  ctx.set_state("mach4_needs_probe_on_next_pierce", true)
-  ctx.set_state("mach4_cut_travel_since_last_probe_mm", 0.0)
+function on_piece(ctx)
+  if ctx.phase == "start" then
+    ctx.set_state("mach4_needs_probe_on_next_pierce", true)
+    ctx.set_state("mach4_cut_travel_since_last_probe_mm", 0.0)
+    return {}
+  end
+  return nil
 end
 
 function on_pierce(ctx)
+  if ctx.phase ~= "pierce" then
+    return nil
+  end
   local s = ctx.settings
   local need_probe = (not ctx.is_flat)
     or (not ctx.has_executed_first_plasma_pierce)
@@ -982,15 +1075,21 @@ function on_pierce(ctx)
   return { initial_thc_locked = true }
 end
 
-function on_thc_lock(ctx)
-  ctx.emit("M63 P0 (THC LOCK: " .. (ctx.reason or "CUT") .. ")")
-end
-
-function on_thc_unlock(ctx)
-  ctx.emit("M62 P0 (THC UNLOCK)")
+function on_thc(ctx)
+  if ctx.phase == "lock" then
+    ctx.emit("M63 P0 (THC LOCK: " .. (ctx.reason or "CUT") .. ")")
+    return {}
+  elseif ctx.phase == "unlock" then
+    ctx.emit("M62 P0 (THC UNLOCK)")
+    return {}
+  end
+  return nil
 end
 
 function on_torch_off(ctx)
+  if ctx.phase ~= "torch_off" then
+    return nil
+  end
   local locked = (ctx.thc_locked == true)
   if not locked then
     ctx.emit("M63 P0 (THC LOCK)")
@@ -1003,17 +1102,13 @@ function on_torch_off(ctx)
     ctx.set_state("invalidate_modal", true)
   end
   return { thc_locked = locked }
-end
-
-function on_footer(ctx)
-  ctx.emit_lines({ "M63 P0", "G94", "G0 Z" .. fmt_u(ctx, ctx.safe_z), "M30" })
 end</code></pre>
             </div>
 
             <div class="doc-callout tip">
-              <div class="doc-callout-title">✓ Why Three Details in This Post Protect Your Torch</div>
+              <div class="doc-callout-title">✓ Why Four Details in This Post Protect Your Torch</div>
               <p>
-                First, <code class="mono">on_pierce</code> always probes on rotary stock (<code class="mono">not ctx.is_flat</code>) because tube ovality and sag shift the top surface around the stick, while flat sheet skips extra probes inside <code class="mono">REF_DISTANCE_MM</code>. Second, <code class="mono">on_capabilities</code> sets <code class="mono">can_modulate_mid_contour_thc = not (ctx.feat_dynamic_z == true)</code> so voltage spikes on 4D square HSS or 3D ramps never dive the torch. Third, <code class="mono">on_torch_off</code> restores <code class="mono">G94</code> before retracting to <code class="mono">ctx.safe_z</code>.
+                First, <code class="mono">on_pierce</code> (<code class="mono">"pierce"</code>) always probes on rotary stock (<code class="mono">not ctx.is_flat</code>) because tube ovality and sag shift the top surface around the stick, while flat sheet skips extra probes inside <code class="mono">REF_DISTANCE_MM</code>. Second, <code class="mono">on_capabilities</code> sets <code class="mono">can_modulate_mid_contour_thc = not (ctx.feat_dynamic_z == true)</code> so voltage spikes on 4D square HSS or 3D ramps never dive the torch. Third, <code class="mono">on_torch_off</code> (<code class="mono">"torch_off"</code>) restores <code class="mono">G94</code> before retracting to <code class="mono">ctx.safe_z</code>. Fourth, every hook returns <code class="mono">nil</code> for phases it does not override so RotaryCAM&rsquo;s built-in defaults stay active.
               </p>
             </div>
           </div>
@@ -1035,8 +1130,8 @@ end</code></pre>
 
             <ul class="doc-bullet-list">
               <li><strong>1. Open the Lua editor tab:</strong> Click <span class="ui-chip cyan">⚙ Machines</span> in the top bar, then select the <span class="ui-chip">Post Processors (Lua)</span> tab.</li>
-              <li><strong>2. Start from a template:</strong> Click <span class="ui-chip">Clone Built-In</span> to copy an existing controller post (such as Mach4, LinuxCNC, or Generic RS-274), or click <span class="ui-chip">New Blank Post</span> to start clean.</li>
-              <li><strong>3. Edit your hooks:</strong> Set a unique <code class="mono">id</code> and <code class="mono">name</code> in the <code class="mono">post</code> table, then update your probe, torch, THC, or unwind hooks.</li>
+              <li><strong>2. Start from a template or SheetCam post:</strong> Click <span class="ui-chip">Clone Built-In</span> to copy an existing controller post (such as Mach4, LinuxCNC, or Generic RS-274), click <span class="ui-chip">Import SheetCam (.scpost)</span> to automatically generate a clean <code class="mono">api_version = 2</code> Lua post from a SheetCam file, or click <span class="ui-chip">New Blank Post</span> to start clean.</li>
+              <li><strong>3. Edit your hooks:</strong> Set a unique <code class="mono">id</code> and <code class="mono">name</code> in the <code class="mono">post</code> table, then update your <code class="mono">on_program</code>, <code class="mono">on_pierce</code>, <code class="mono">on_torch_off</code>, or <code class="mono">on_thc</code> hooks.</li>
               <li><strong>4. Run Validate &amp; Preview:</strong> Click <span class="ui-chip cyan">Validate &amp; Preview</span>. RotaryCAM compiles your Lua post against three real test jobs (<strong>Flat Sheet</strong>, <strong>4-Axis Rotary</strong>, and <strong>Pack Mode</strong>) and runs <code class="mono">GCodeGrammarLinter</code> on all three outputs with instant pass/fail diagnostics.</li>
               <li><strong>5. Save and assign to a table:</strong> Click <span class="ui-chip emerald">Save Custom Post</span>, then switch to your machine profile&rsquo;s <strong>Controller &amp; Compensation</strong> tab and choose your new post from the <strong>Controller / Post-Processor</strong> dropdown.</li>
             </ul>
@@ -1146,7 +1241,7 @@ curl -s -X DELETE http://localhost:3000/api/post-processors/my_custom_post | jq 
                   <tr>
                     <td><strong>Torch left on at EOF</strong></td>
                     <td>Dragging a live plasma arc across the table or into the chuck at job end.</td>
-                    <td>Emit <code class="mono">M5</code> (or your controller&rsquo;s torch-off M-code) in <code class="mono">on_torch_off(ctx)</code> and verify every pierce closes cleanly.</td>
+                    <td>Emit <code class="mono">M5</code> (or your controller&rsquo;s torch-off M-code) in <code class="mono">on_torch_off(ctx)</code> (<code class="mono">ctx.phase == "torch_off"</code>) and verify every pierce closes cleanly.</td>
                   </tr>
                   <tr>
                     <td><strong><code class="mono">G0</code> rapid with live torch</strong></td>
@@ -1156,12 +1251,12 @@ curl -s -X DELETE http://localhost:3000/api/post-processors/my_custom_post | jq 
                   <tr>
                     <td><strong><code class="mono">G93</code> left active at EOF</strong></td>
                     <td>Next jog or MDI move runs at runaway inverse-time speed.</td>
-                    <td>Emit <code class="mono">G94</code> in <code class="mono">on_torch_off(ctx)</code> (when <code class="mono">ctx.is_rotary_g93</code> is true) and again in <code class="mono">on_footer(ctx)</code> before <code class="mono">M30</code>.</td>
+                    <td>Emit <code class="mono">G94</code> in <code class="mono">on_torch_off(ctx)</code> (<code class="mono">"torch_off"</code> when <code class="mono">ctx.is_rotary_g93</code> is true) and again in <code class="mono">on_program(ctx)</code> (<code class="mono">"footer"</code>) before <code class="mono">M30</code>.</td>
                   </tr>
                   <tr>
                     <td><strong>Missing <code class="mono">M30</code> / <code class="mono">M2</code></strong></td>
                     <td>Controller hangs at end of file or refuses to rewind for the next stick.</td>
-                    <td>Always finish <code class="mono">on_footer(ctx)</code> with <code class="mono">M30</code> (or <code class="mono">M2</code> if your control expects it).</td>
+                    <td>Always finish <code class="mono">on_program(ctx)</code> (<code class="mono">ctx.phase == "footer"</code>) with <code class="mono">M30</code> (or <code class="mono">M2</code> if your control expects it).</td>
                   </tr>
                   <tr>
                     <td><strong><code class="mono">NaN</code> or infinite coordinates</strong></td>

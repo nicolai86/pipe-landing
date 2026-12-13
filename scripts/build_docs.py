@@ -14,6 +14,7 @@ Usage:
 
 import os
 import re
+import shutil
 import struct
 import sys
 from datetime import datetime, timezone
@@ -389,21 +390,21 @@ TUTORIALS = [
         "sidebar_label": "Custom Post-Processors (Lua)",
         "footer_label": "Custom Post-Processors (Lua)",
         "breadcrumb_title": "How to Write a Custom Post-Processor (Lua)",
-        "meta_title": "Custom Lua Post-Processors (api_version = 1) | RotaryCAM Docs",
-        "meta_description": "Write sandboxed Lua 5.4 custom post-processors for 2D flat sheet and 4-axis rotary plasma cutting with live GCodeGrammarLinter validation and HTTP API.",
+        "meta_title": "Custom Lua Post-Processors (api_version = 2) | RotaryCAM Docs",
+        "meta_description": "Write sandboxed Lua 5.4 custom post-processors for 2D flat sheet and 4-axis rotary plasma cutting on the 12-hook api_version = 2 contract with SheetCam .scpost import.",
         "hero_title_html": 'How to Write a <span class="text-gradient-amber">Custom Post-Processor (Lua)</span>',
-        "hero_subtitle_html": 'Build your own sandboxed Lua 5.4 post-processor on the exact <code class="mono">api_version = 1</code> contract that drives RotaryCAM&rsquo;s built-in controllers, covering both 2D Flat Sheet and 4-Axis Rotary Tube/Structural jobs with pre-save <code class="mono">GCodeGrammarLinter</code> checks.',
+        "hero_subtitle_html": 'Build your own sandboxed Lua 5.4 post-processor on the 12-hook <code class="mono">api_version = 2</code> contract that drives all 19 RotaryCAM controllers, or import a SheetCam <code class="mono">.scpost</code> file automatically.',
         "steps_count": 6,
         "steps_label": "6 Steps • Lua 5.4 Guide",
         "meta_pills": [
-            {"style": "cyan", "html": '<strong>Runtime:</strong> Sandboxed Lua 5.4 (<code class="mono">api_version = 1</code>) &bull; 4 MB / 2M Ops'},
+            {"style": "cyan", "html": '<strong>Runtime:</strong> Sandboxed Lua 5.4 (<code class="mono">api_version = 2</code> &bull; 12 Hooks) &bull; 4 MB / 2M Ops'},
             {"style": "", "html": '<strong>Tiers:</strong> Maker (<code class="mono">$199</code>) &amp; Pro Shop (<code class="mono">$399</code>) &bull; Flat + 4-Axis Rotary'},
         ],
         "toc": [
             {"id": "step-1", "badge": "01", "label": "Anatomy of a .lua Post (<code class=\"mono\">post</code> Table)"},
-            {"id": "step-2", "badge": "02", "label": "Lifecycle Hooks, <code class=\"mono\">ctx</code> &amp; <code class=\"mono\">rc</code> API"},
-            {"id": "step-3", "badge": "03", "label": "Worked 60-Line Shop-Floor Example"},
-            {"id": "step-4", "badge": "04", "label": "Method A: Machines UI Editor"},
+            {"id": "step-2", "badge": "02", "label": "12 Lifecycle Hooks, Fallbacks &amp; <code class=\"mono\">ctx</code> API"},
+            {"id": "step-3", "badge": "03", "label": "Worked <code class=\"mono\">api_version = 2</code> Example"},
+            {"id": "step-4", "badge": "04", "label": "Method A: Machines UI &amp; .scpost Import"},
             {"id": "step-5", "badge": "05", "label": "Method B: Local HTTP API (<code class=\"mono\">curl</code>)"},
             {"id": "step-6", "badge": "06", "label": "Pre-Save Safety Checks &amp; Linter"},
         ],
@@ -412,22 +413,22 @@ TUTORIALS = [
         "hub_thumb": None,
         "hub_custom_thumb_html": """<div class="docs-hub-code-preview">
               <div>
-                <div class="code-line-muted">-- Sandboxed Lua 5.4 (api_version = 1)</div>
-                <div class="code-line-amber">post = { api_version = 1, rotary_feed_mode = "inverse_time_g93" }</div>
+                <div class="code-line-muted">-- Sandboxed Lua 5.4 (api_version = 2)</div>
+                <div class="code-line-amber">post = { api_version = 2, rotary_feed_mode = "inverse_time_g93" }</div>
                 <div class="code-line-cyan">function on_pierce(ctx) ... return { initial_thc_locked = true } end</div>
               </div>
               <div>
-                <div class="code-line-emerald">function on_thc_lock(ctx) ctx.emit("M63 P0") end</div>
+                <div class="code-line-emerald">function on_thc(ctx) if ctx.phase == "lock" then ctx.emit("M63 P0") end end</div>
                 <div>POST /api/post-processors/validate (Flat + Rotary + Pack)</div>
                 <div class="code-line-amber">→ GCodeGrammarLinter PASS → Save &amp; Assign</div>
               </div>
             </div>""",
         "hub_title": "Custom Post-Processors (Lua 5.4)",
-        "hub_desc": "Write sandboxed Lua 5.4 post-processors on RotaryCAM's native `api_version = 1` contract for both 2D flat sheet and 4-axis rotary tube jobs, validate in the Machines UI or via `curl`, and catch torch or G93 hazards before cutting.",
+        "hub_desc": "Write sandboxed Lua 5.4 post-processors on RotaryCAM's 12-hook `api_version = 2` contract for both 2D flat sheet and 4-axis rotary tube jobs, import SheetCam `.scpost` files automatically, and catch torch or G93 hazards before cutting.",
         "hub_topics": [
-            'Sandboxed Lua 5.4 (<code class="mono">4 MB</code> RAM, <code class="mono">2M</code> ops, zero I/O) on Maker &amp; Pro Shop',
-            'Full <code class="mono">api_version = 1</code> hook, <code class="mono">ctx</code> field, and <code class="mono">rc</code> helper reference',
-            'Complete 60-line post with <code class="mono">ref_distance</code> probe skipping, <code class="mono">M62/M63</code> THC &amp; unwind',
+            'Sandboxed Lua 5.4 (<code class="mono">4 MB</code> RAM, <code class="mono">2M</code> ops, zero I/O) + SheetCam <code class="mono">.scpost</code> auto-import',
+            'Full 12-hook <code class="mono">api_version = 2</code>, <code class="mono">ctx.phase</code> fallback, and <code class="mono">rc</code> helper reference',
+            'Complete <code class="mono">api_version = 2</code> post with <code class="mono">ref_distance</code> probe skipping, <code class="mono">M62/M63</code> THC &amp; G93',
             'Machines UI live preview + local HTTP API (<code class="mono">/api/post-processors</code>) &amp; grammar linter',
         ],
         "hub_cta_right": "6-Step Lua Reference",
@@ -1514,8 +1515,48 @@ def enrich_tutorial_categories():
     return categories_out
 
 
+# Canonical mapping from controller doc slug to built-in Lua post-processor file
+CONTROLLER_LUA_POST_MAP = {
+    "Acorn": "centroid_acorn.lua",
+    "CommandCNC": "candcnc_commandcnc.lua",
+    "EdingCNC": "edingcnc.lua",
+    "FireControl": "langmuir_firecontrol.lua",
+    "FlashCut": "flashcut.lua",
+    "GenericG94": "generic_g94.lua",
+    "grblHAL": "grblhal.lua",
+    "HyperthermEIA": "hypertherm_eia.lua",
+    "LinuxCNC": "linuxcnc_qtplasmac.lua",
+    "Mach3": "mach3.lua",
+    "Mach4": "mach4_ess.lua",
+    "MASSO": "masso_g3.lua",
+    "MyPlasm": "myplasm_cnc.lua",
+    "PlanetCNC": "planetcnc.lua",
+    "SimCNC": "simcnc.lua",
+    "StarfireFangling": "starfire_fangling.lua",
+    "TorchmateVMD": "torchmate_vmd.lua",
+    "UCCNC": "uccnc.lua",
+    "WinCNC": "shopsabre_wincnc.lua",
+}
+
+
+def sync_controller_lua_posts():
+    src_dir = ROOT_DIR.parent / "pipe-web" / "assets" / "post_processors"
+    dest_dir = DOCS_OUT_DIR / "assets" / "post_processors"
+    if not src_dir.is_dir():
+        return
+    dest_dir.mkdir(parents=True, exist_ok=True)
+    for slug, filename in sorted(CONTROLLER_LUA_POST_MAP.items()):
+        src_path = src_dir / filename
+        if not src_path.is_file():
+            print(f"[ERROR] Missing source Lua post for '{slug}': {src_path}", file=sys.stderr)
+            sys.exit(1)
+        shutil.copyfile(src_path, dest_dir / filename)
+    print(f"[build] Synced {len(CONTROLLER_LUA_POST_MAP)} built-in .lua posts to docs/assets/post_processors/")
+
+
 def build_all_docs():
     bootstrap_missing_page_templates()
+    sync_controller_lua_posts()
     tutorial_categories = enrich_tutorial_categories()
 
     for t in TUTORIALS:
@@ -1629,6 +1670,7 @@ def build_all_docs():
         rendered = ctrl_tmpl.render(
             page=ctrl_page,
             controller=c,
+            lua_post_filename=CONTROLLER_LUA_POST_MAP.get(c["slug"]),
             controller_xml_faq=controllers_data.XML_IMPORT_WARNINGS.get(c["slug"]),
             all_controllers=controllers,
             prev_controller=prev_c,
@@ -1877,6 +1919,40 @@ def verify_tutorial_e2e_map():
     )
 
 
+def verify_controller_lua_posts():
+    src_dir = ROOT_DIR.parent / "pipe-web" / "assets" / "post_processors"
+    dest_dir = DOCS_OUT_DIR / "assets" / "post_processors"
+    has_src = src_dir.is_dir()
+    errors = []
+
+    for slug, filename in sorted(CONTROLLER_LUA_POST_MAP.items()):
+        dest_path = dest_dir / filename
+        if not dest_path.is_file():
+            errors.append(
+                f"Missing synced Lua post for '{slug}' at {dest_path.relative_to(ROOT_DIR)}. "
+                "Run `python3 scripts/build_docs.py` from pipe-landing/ to copy from ../pipe-web/assets/post_processors/."
+            )
+            continue
+        if has_src:
+            src_path = src_dir / filename
+            if not src_path.is_file():
+                errors.append(f"Missing canonical source Lua post for '{slug}': {src_path}")
+                continue
+            if dest_path.read_bytes() != src_path.read_bytes():
+                errors.append(
+                    f"Drifted Lua post for '{slug}': {dest_path.relative_to(ROOT_DIR)} differs from {src_path}. "
+                    "Run `python3 scripts/build_docs.py` from pipe-landing/ to resync."
+                )
+
+    if errors:
+        for err in errors:
+            print(f"[ERROR] {err}", file=sys.stderr)
+        sys.exit(1)
+
+    parity_note = " (byte-for-byte parity with ../pipe-web/assets/post_processors/)" if has_src else " (standalone repo; skipped pipe-web byte comparison)"
+    print(f"[verify] Verified {len(CONTROLLER_LUA_POST_MAP)} controller .lua post downloads in docs/assets/post_processors/{parity_note}!")
+
+
 if __name__ == "__main__":
     built_blog_posts = build_all_docs()
     if "--verify" in sys.argv:
@@ -1884,4 +1960,5 @@ if __name__ == "__main__":
         verify_zero_em_dashes(built_blog_posts)
         verify_cut_cycle_dom()
         verify_tutorial_e2e_map()
+        verify_controller_lua_posts()
         blog_builder.verify_blog(ROOT_DIR, built_blog_posts, SITE_BASE)
