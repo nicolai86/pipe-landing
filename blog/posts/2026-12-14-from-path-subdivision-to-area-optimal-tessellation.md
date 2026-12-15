@@ -75,7 +75,7 @@ Here is the pipeline on every smooth Bezier or NURBS span:
 3. **Invert `Phi(u_k) = (k / N) * Phi_tot`:** Binary-search the 16-bin table and run two iterations of bracketed Newton-Raphson to solve for each exact parameter `u_k`.
 4. **Verify every chord with a minimum-segment floor:** Check actual sagitta at quarter, mid, and three-quarter points on each chord against `0.025 mm`. If a chord exceeds tolerance and is longer than the `0.05 mm` minimum segment floor, refine cleanly without emitting microscopic rounding-noise stubs.
 
-For quadratic Beziers, `det(B'(t), B''(t))` is constant, so uniform `t_k = k / N` is already analytically area-optimal and solves in closed form without quadrature.
+For quadratic Beziers, `det(B'(t), B''(t))` is constant, so uniform `t_k = k / N` is already analytically area-optimal (as shown in Pokutnyi, Salimov, and Stefanchuk, [arXiv:2607.24828](https://arxiv.org/abs/2607.24828)) and solves in closed form without quadrature. For 2D rational and non-rational NURBS curves, `area_spline_discretizer.rs` evaluates exact first and second derivatives `(C(u), C'(u), C''(u))` via Piegl and Tiller Algorithms A2.1, A2.3, and A4.2.
 
 ## How This Resolves the Feedrate Issues
 
@@ -100,3 +100,9 @@ The improvements show up directly in the profiler numbers and on the table:
 - **21.3% fewer G1 blocks on the outer ring:** Dropping the power-of-2 constraint cuts the Tree of Life's outer ring from **352 chords** to **277 chords** at the exact same `0.025 mm` chord tolerance, leaving more lookahead headroom for your CNC controller.
 
 Whether you finish with `G2`/`G3` biarc fitting or stream `G1` polylines straight to a table, starting from an area-optimal tessellation means every downstream step sees the true curvature of your part instead of artifacts from a binary subdivision tree.
+
+## References
+
+- O. O. Pokutnyi, R. R. Salimov, and M. V. Stefanchuk, *Extremal problem of area approximation*, [arXiv:2607.24828](https://arxiv.org/abs/2607.24828) (2026). Proves uniform partitioning is analytically area-optimal for quadratic curves and derives non-uniform area-optimal node placement for cubic curves, with applications to CAD and CNC toolpath generation.
+- D. E. McClure and R. A. Vitale, *Polygonal approximation of plane convex bodies*, Journal of Mathematical Analysis and Applications 51(2), 326-358 (1975). Classical `|kappa|^(1/3) ds` asymptotic vertex density for area-optimal polygonal approximation of smooth curves.
+- L. Piegl and W. Tiller, *The NURBS Book* (2nd ed., Springer, 1997). Algorithms A2.1, A2.3, and A4.2 for knot-span lookup and exact 1st/2nd derivatives of rational and non-rational B-splines.

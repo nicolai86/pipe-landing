@@ -42,7 +42,7 @@
     },
     "datePublished": "2026-12-14",
     "dateModified": "2026-12-14",
-    "wordCount": 1643,
+    "wordCount": 1824,
     "keywords": "engineering, flat-sheet, kinematics, g-code",
     "author": {
       "@type": "Person",
@@ -678,7 +678,7 @@
         <span>&bull;</span>
         <time datetime="2026-12-14">December 14, 2026</time>
         <span>&bull;</span>
-        <span>8 min read</span>
+        <span>9 min read</span>
       </div>
       <div class="blog-tag-strip">
         
@@ -765,7 +765,7 @@ v_j   = min(F_nom, sqrt(a_max / k_est)) = min(F_nom, sqrt(a_max * L_avg / |dt|))
   <li><strong>Verify every chord with a minimum-segment floor:</strong> Check actual sagitta at quarter, mid, and three-quarter points on each chord against <code class="mono">0.025 mm</code>. If a chord exceeds tolerance and is longer than the <code class="mono">0.05 mm</code> minimum segment floor, refine cleanly without emitting microscopic rounding-noise stubs.</li>
 </ol>
 
-<p>For quadratic Beziers, <code class="mono">det(B&#x27;(t), B&#x27;&#x27;(t))</code> is constant, so uniform <code class="mono">t_k = k / N</code> is already analytically area-optimal and solves in closed form without quadrature.</p>
+<p>For quadratic Beziers, <code class="mono">det(B&#x27;(t), B&#x27;&#x27;(t))</code> is constant, so uniform <code class="mono">t_k = k / N</code> is already analytically area-optimal (as shown in Pokutnyi, Salimov, and Stefanchuk, <a href="https://arxiv.org/abs/2607.24828" target="_blank" rel="noopener noreferrer">arXiv:2607.24828</a>) and solves in closed form without quadrature. For 2D rational and non-rational NURBS curves, <code class="mono">area_spline_discretizer.rs</code> evaluates exact first and second derivatives <code class="mono">(C(u), C&#x27;(u), C&#x27;&#x27;(u))</code> via Piegl and Tiller Algorithms A2.1, A2.3, and A4.2.</p>
 
 <h2 id="how-this-resolves-the-feedrate-issues">How This Resolves the Feedrate Issues</h2>
 
@@ -793,6 +793,14 @@ New (area-optimal, 16 chords):
 </ul>
 
 <p>Whether you finish with <code class="mono">G2</code>/<code class="mono">G3</code> biarc fitting or stream <code class="mono">G1</code> polylines straight to a table, starting from an area-optimal tessellation means every downstream step sees the true curvature of your part instead of artifacts from a binary subdivision tree.</p>
+
+<h2 id="references">References</h2>
+
+<ul>
+  <li>O. O. Pokutnyi, R. R. Salimov, and M. V. Stefanchuk, <em>Extremal problem of area approximation</em>, <a href="https://arxiv.org/abs/2607.24828" target="_blank" rel="noopener noreferrer">arXiv:2607.24828</a> (2026). Proves uniform partitioning is analytically area-optimal for quadratic curves and derives non-uniform area-optimal node placement for cubic curves, with applications to CAD and CNC toolpath generation.</li>
+  <li>D. E. McClure and R. A. Vitale, <em>Polygonal approximation of plane convex bodies</em>, Journal of Mathematical Analysis and Applications 51(2), 326-358 (1975). Classical <code class="mono">|kappa|^(1/3) ds</code> asymptotic vertex density for area-optimal polygonal approximation of smooth curves.</li>
+  <li>L. Piegl and W. Tiller, <em>The NURBS Book</em> (2nd ed., Springer, 1997). Algorithms A2.1, A2.3, and A4.2 for knot-span lookup and exact 1st/2nd derivatives of rational and non-rational B-splines.</li>
+</ul>
     </div>
 
     <aside class="blog-cta-box" aria-label="Try RotaryCAM">
