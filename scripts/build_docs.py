@@ -476,6 +476,46 @@ TUTORIALS = [
         "has_lightbox": True,
     },
     {
+        "category": "setup",
+        "order": 7,
+        "slug": "parametric-timeline",
+        "filename": "parametric-timeline.html",
+        "nav_short": "Timeline",
+        "sidebar_label": "Parametric CAM Timeline",
+        "footer_label": "Parametric CAM Timeline",
+        "breadcrumb_title": "Parametric CAM Timeline & Non-Destructive History",
+        "meta_title": "Parametric CAM Timeline & History | RotaryCAM Docs",
+        "meta_description": "Navigate the compact bottom timeline bar, open node action popovers, suppress operations without losing your camera view, time-travel in 3D simulation, and undo or redo edits.",
+        "hero_title_html": 'Parametric <span class="text-gradient-amber">CAM Timeline</span>',
+        "hero_subtitle_html": 'Track every cut-path, SmartCAM, and nesting edit along one compact bottom timeline bar. Suppress operations, roll back the blue End-of-Part marker inside live 3D Simulation, and undo or redo with <code class="mono">Cmd/Ctrl+Z</code> while keeping your active view and camera angle intact.',
+        "steps_count": 4,
+        "steps_label": "4 Steps",
+        "meta_pills": [
+            {"style": "cyan", "html": '<strong>Controls:</strong> Edit &bull; Roll Back &bull; Suppress &bull; Delete &bull; <code class="mono">Cmd/Ctrl+Z</code>'},
+            {"style": "", "html": '<strong>Applies To:</strong> All Tiers (STEP, DXF &amp; SVG Sessions)'},
+        ],
+        "toc": [
+            {"id": "step-1", "badge": "01", "label": "Read the Bottom Timeline Bar"},
+            {"id": "step-2", "badge": "02", "label": "Open Node Action Popovers"},
+            {"id": "step-3", "badge": "03", "label": "Suppress Without Losing View"},
+            {"id": "step-4", "badge": "04", "label": "Time-Travel in 3D Sim &amp; Tips"},
+        ],
+        "pagination_title": "Parametric CAM Timeline",
+        "pagination_desc": "Suppress operations, roll back in live 3D simulation, and undo or redo edits without losing your place",
+        "hub_thumb": "assets/parametric-timeline-1-bar.png",
+        "hub_thumb_alt": "RotaryCAM compact bottom parametric CAM timeline bar showing Model Setup and SmartCAM groups beside the blue End-of-Part marker",
+        "hub_title": "Parametric CAM Timeline",
+        "hub_desc": 'Review every cut-path, SmartCAM, and nesting step in a compact bottom timeline bar. Suppress operations, roll back the End-of-Part marker inside live 3D Simulation, and undo or redo with <code class="mono">Cmd/Ctrl+Z</code> without losing your view.',
+        "hub_topics": [
+            'Collapsed <code class="mono">Model Setup</code> &amp; <code class="mono">SmartCAM</code> groups + <code class="mono">Compact</code> toggle',
+            'Node popover actions: <strong>Edit</strong> deep-link, <strong>Roll back here</strong>, <strong>Suppress</strong> &amp; <strong>Delete</strong>',
+            'Focus-preserving suppress &amp; rollback across 3D Simulation and Stock Nesting',
+            'Full <code class="mono">Cmd/Ctrl+Z</code> / <code class="mono">Cmd/Ctrl+Shift+Z</code> undo/redo saved per session',
+        ],
+        "hub_cta_right": "4 Annotated Screenshots",
+        "has_lightbox": True,
+    },
+    {
         "category": "flat-sheet",
         "order": 1,
         "slug": "dxf-svg-flat-sheet",
@@ -1387,6 +1427,12 @@ TUTORIAL_E2E_MAP = {
     },
     "kerf-taper-calibration-coupon": {
         "specs": ["pipe-web/e2e/tutorial-23-kerf-taper-calibration.spec.mjs"],
+    },
+    "parametric-timeline": {
+        "specs": [
+            "pipe-web/e2e/tutorial-24-parametric-timeline.spec.mjs",
+            "pipe-web/e2e/timeline-bar.spec.mjs",
+        ],
     },
 }
 

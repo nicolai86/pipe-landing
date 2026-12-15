@@ -1,0 +1,172 @@
+{% extends "tutorial_base.html.j2" %}
+
+{% block tutorial_body %}
+        <!-- Intro Card -->
+        <div class="doc-intro-card">
+          <h2>Time-Travel Every CAM Edit Without Losing Your Place</h2>
+          <p>
+            Every cut-path tweak, SmartCAM change, and nesting update lands in one compact bottom timeline bar. Suppress a single edit, roll back the blue End-of-Part marker, or undo with <code class="mono">Cmd/Ctrl+Z</code> while staying right in your active tab, camera angle, and selected feature.
+          </p>
+          <div class="doc-intro-grid">
+            <div class="doc-intro-stat">
+              <span class="label">Timeline Strip</span>
+              <span class="value">Bottom Bar (Compact / Detailed)</span>
+            </div>
+            <div class="doc-intro-stat">
+              <span class="label">Node Actions</span>
+              <span class="value">Edit, Roll Back, Suppress, Delete</span>
+            </div>
+            <div class="doc-intro-stat">
+              <span class="label">Undo / Redo</span>
+              <span class="value">Cmd/Ctrl+Z &amp; Cmd/Ctrl+Shift+Z</span>
+            </div>
+            <div class="doc-intro-stat">
+              <span class="label">Session Save</span>
+              <span class="value">Reopens With Full History</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================================================================
+             STEP 1
+             ================================================================== -->
+        <article class="doc-step-card" id="step-1">
+          <div class="doc-step-header">
+            <span class="doc-step-badge">Step 01</span>
+            <h2 class="doc-step-title">Read the Compact Bottom Timeline Bar</h2>
+          </div>
+
+          <div class="doc-step-body">
+            <p>
+              Load any <code class="mono">.step</code>, <code class="mono">.dxf</code>, or <code class="mono">.svg</code> job and check the timeline bar docked across the bottom of the workspace.
+            </p>
+            <ul class="doc-bullet-list">
+              <li><strong>Collapsed Setup Groups:</strong> Initial import and setup steps stay folded inside <code class="mono">Model Setup</code> and <code class="mono">SmartCAM</code> group pills so the bar stays uncluttered. Click any pill to expand its individual operation icons, or click its header again to collapse it back.</li>
+              <li><strong>Undo, Redo &amp; Step Controls:</strong> Use the left transport buttons for <code class="mono">Undo</code> (<code class="mono">Cmd/Ctrl+Z</code>), <code class="mono">Redo</code> (<code class="mono">Cmd/Ctrl+Shift+Z</code>), <code class="mono">Jump to Start</code>, <code class="mono">Step Back</code>, <code class="mono">Step Forward</code>, and <code class="mono">Jump to End</code>.</li>
+              <li><strong>End-of-Part Marker &amp; Strip Height:</strong> The vertical blue marker shows where active geometry and G-code currently stop. Click <span class="ui-chip">Compact</span> on the right side of the bar anytime to switch strip size.</li>
+            </ul>
+          </div>
+
+          <figure class="doc-figure">
+            <div class="doc-figure-bar">
+              <span class="doc-figure-caption"><span class="dot"></span> Step 1: Compact bottom timeline bar showing expanded Model Setup operation icons, collapsed SmartCAM 1 pill, and the blue End-of-Part marker</span>
+              <span class="doc-figure-zoom">&#128269; Click image to enlarge</span>
+            </div>
+            <div class="doc-figure-img-wrap">
+              <picture>
+                <source srcset="assets/parametric-timeline-1-bar.webp" type="image/webp" />
+                <img src="assets/parametric-timeline-1-bar.png" alt="Step 1: Compact bottom timeline bar in RotaryCAM showing Undo and Redo controls, step buttons, expanded Model Setup icons, collapsed SmartCAM pill, and the blue End-of-Part marker" width="1440" height="900" loading="lazy" />
+              </picture>
+            </div>
+          </figure>
+        </article>
+
+        <!-- ==================================================================
+             STEP 2
+             ================================================================== -->
+        <article class="doc-step-card" id="step-2">
+          <div class="doc-step-header">
+            <span class="doc-step-badge">Step 02</span>
+            <h2 class="doc-step-title">Click Any Operation Icon to Open Its Action Popover</h2>
+          </div>
+
+          <div class="doc-step-body">
+            <p>
+              Every change you make in <strong>Part &amp; Cut Paths</strong>, <strong>SmartCAM</strong>, or <strong>Stock Nesting</strong> appends a new icon after the setup pills (such as changing stock tube length to <code class="mono">4500 mm</code>).
+            </p>
+            <ul class="doc-bullet-list">
+              <li><strong>Full Operation Details:</strong> Click any timeline icon to open its popover showing the full operation title (like <code class="mono">Update Pack Settings</code>), step number (<code class="mono">#6</code>), and category tags.</li>
+              <li><strong>Four One-Click Actions:</strong> Hit <span class="ui-chip cyan">Edit</span> to jump straight to that setting panel, <span class="ui-chip">Roll back here</span> to stop the part right after that step, <span class="ui-chip">Suppress</span> to mute only that step, or <span class="ui-chip">Delete</span> to drop it from history.</li>
+            </ul>
+          </div>
+
+          <figure class="doc-figure">
+            <div class="doc-figure-bar">
+              <span class="doc-figure-caption"><span class="dot"></span> Step 2: Action popover on operation #6 (Update Pack Settings) with Edit, Roll back here, Suppress, and Delete buttons</span>
+              <span class="doc-figure-zoom">&#128269; Click image to enlarge</span>
+            </div>
+            <div class="doc-figure-img-wrap">
+              <picture>
+                <source srcset="assets/parametric-timeline-2-popover.webp" type="image/webp" />
+                <img src="assets/parametric-timeline-2-popover.png" alt="Step 2: Timeline node popover open over Stock Nesting showing Update Pack Settings #6 PACK USER ACTION with Edit, Roll back here, Suppress, and Delete buttons" width="1440" height="900" loading="lazy" />
+              </picture>
+            </div>
+          </figure>
+        </article>
+
+        <!-- ==================================================================
+             STEP 3
+             ================================================================== -->
+        <article class="doc-step-card" id="step-3">
+          <div class="doc-step-header">
+            <span class="doc-step-badge">Step 03</span>
+            <h2 class="doc-step-title">Suppress Any Feature Without Losing Your Active View</h2>
+          </div>
+
+          <div class="doc-step-body">
+            <p>
+              Click <span class="ui-chip">Suppress</span> in the popover to pull that operation out of the part, assembly, nest, and G-code while keeping all of its settings saved.
+            </p>
+            <ul class="doc-bullet-list">
+              <li><strong>Active View &amp; Camera Stay Locked:</strong> Suppressing operation <code class="mono">#6</code> updates the G-code right away while keeping you in <strong>2. Part &amp; Cut Paths</strong> with feature row <code class="mono">#1 ENDCUT</code> selected and your 3D camera angle untouched.</li>
+              <li><strong>Quick Unsuppress:</strong> Suppressed icons turn dimmed with a slash icon so you never lose track of muted steps. Click the icon and hit <span class="ui-chip">Suppress</span> again to turn it right back on.</li>
+            </ul>
+          </div>
+
+          <figure class="doc-figure">
+            <div class="doc-figure-bar">
+              <span class="doc-figure-caption"><span class="dot"></span> Step 3: Suppressed operation #6 dimmed in the bottom bar while 2. Part &amp; Cut Paths, feature #1 ENDCUT, and 3D camera stay right in place</span>
+              <span class="doc-figure-zoom">&#128269; Click image to enlarge</span>
+            </div>
+            <div class="doc-figure-img-wrap">
+              <picture>
+                <source srcset="assets/parametric-timeline-3-suppress.webp" type="image/webp" />
+                <img src="assets/parametric-timeline-3-suppress.png" alt="Step 3: Suppressed timeline tile shown dimmed with slash icon while active 2. Part and Cut Paths tab, 3D viewport camera, and selected ENDCUT feature row stay intact" width="1440" height="900" loading="lazy" />
+              </picture>
+            </div>
+          </figure>
+        </article>
+
+        <!-- ==================================================================
+             STEP 4
+             ================================================================== -->
+        <article class="doc-step-card" id="step-4">
+          <div class="doc-step-header">
+            <span class="doc-step-badge">Step 04</span>
+            <h2 class="doc-step-title">Time-Travel Live in 3D Simulation &amp; Stock Nesting</h2>
+          </div>
+
+          <div class="doc-step-body">
+            <p>
+              Click <code class="mono">Step Back</code>, pick <span class="ui-chip">Roll back here</span>, or drag the blue End-of-Part marker left and right to compare earlier states against your latest toolpaths.
+            </p>
+            <ul class="doc-bullet-list">
+              <li><strong>Stays Live in Simulation &amp; Nesting:</strong> Rolling back while watching <strong>4. 3D Simulation</strong> or tweaking <strong>3. Stock Nesting</strong> keeps you inside that tab instead of kicking you back to Step 1.</li>
+              <li><strong>Smart Simulation Anchor:</strong> In <strong>4. 3D Simulation</strong>, RotaryCAM anchors your cut progress near the same feature and G-code block (here <code class="mono">48%</code> at line <code class="mono">N309</code>) so you can inspect the exact cut before and after an edit.</li>
+              <li><strong>Full Undo &amp; Redo:</strong> Press <code class="mono">Cmd/Ctrl+Z</code> to undo or <code class="mono">Cmd/Ctrl+Shift+Z</code> to redo any edit, suppress, rollback, or delete, or click <code class="mono">Jump to End</code> to return straight to the latest cut state.</li>
+            </ul>
+
+            <div class="doc-callout tip" style="margin-top: 1.25rem;">
+              <div class="doc-callout-title">&#10003; Shop-Floor Tips</div>
+              <ul class="doc-bullet-list" style="margin-top: 0.4rem; margin-bottom: 0;">
+                <li><strong>Edit Deep-Links to the Exact Panel:</strong> Click <strong>Edit</strong> inside any timeline popover to jump directly back to the tab, part, or setting card where that operation lives.</li>
+                <li><strong>Suppress vs. Delete:</strong> Use <strong>Suppress</strong> when comparing two lead-in, kerf, or stick-length setups so you can toggle an edit back on in one click. Use <strong>Delete</strong> only when you are sure you will not need that step again.</li>
+                <li><strong>Reopens Exact Timeline Intact:</strong> Your full timeline, suppressed flags, and blue End-of-Part marker position save with the session. Reopen any job from <strong>Recent Models</strong> later and pick up at the exact step where you stopped.</li>
+              </ul>
+            </div>
+          </div>
+
+          <figure class="doc-figure">
+            <div class="doc-figure-bar">
+              <span class="doc-figure-caption"><span class="dot"></span> Step 4: Blue End-of-Part marker stepped back before operation #6 while staying live in 4. 3D Simulation at 48% (N309)</span>
+              <span class="doc-figure-zoom">&#128269; Click image to enlarge</span>
+            </div>
+            <div class="doc-figure-img-wrap">
+              <picture>
+                <source srcset="assets/parametric-timeline-4-rollback-sim.webp" type="image/webp" />
+                <img src="assets/parametric-timeline-4-rollback-sim.png" alt="Step 4: Blue End-of-Part marker stepped back to the left of operation 6 while 4. 3D Simulation stays live at 48 percent and line N309" width="1440" height="900" loading="lazy" />
+              </picture>
+            </div>
+          </figure>
+        </article>
+{% endblock %}
