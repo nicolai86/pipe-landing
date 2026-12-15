@@ -10,6 +10,9 @@ on:
   push:
     tags:
       - "v*"
+  schedule:
+    # Daily at 14:00 UTC (7:00 AM MST / 8:00 AM MDT) so future-dated blog posts publish automatically
+    - cron: "0 14 * * *"
 
 permissions:
   contents: read
@@ -22,7 +25,7 @@ concurrency:
 
 jobs:
   deploy:
-    name: Build & Deploy Homepage on Tag (v*)
+    name: Build & Deploy Site (GitHub Pages)
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

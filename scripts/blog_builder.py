@@ -16,13 +16,23 @@ import math
 import re
 import sys
 import xml.etree.ElementTree as ET
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from email.utils import format_datetime
 from pathlib import Path
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 REQUIRED_FRONTMATTER = ("title", "date", "slug", "description", "tags", "author")
 SLUG_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+PUBLISH_TIMEZONE = "America/Denver"
+
+
+def _current_publish_date() -> date:
+    """Return today's date in the blog publish timezone (fallback to UTC)."""
+    try:
+        return datetime.now(ZoneInfo(PUBLISH_TIMEZONE)).date()
+    except ZoneInfoNotFoundError:
+        return datetime.now(timezone.utc).date()
 
 
 def parse_frontmatter(text: str, source_path: Path) -> tuple[dict, str]:
@@ -213,7 +223,12 @@ def render_markdown(md_text: str) -> str:
             alt_txt = html.escape(img_match.group(1), quote=True)
             src_url = html.escape(img_match.group(2), quote=True)
             caption = img_match.group(3)
-            fig_html = f'<figure class="blog-figure">\n  <img src="{src_url}" alt="{alt_txt}" loading="lazy" />'
+            fig_html = (
+                f'<figure class="blog-figure">\n'
+                f'  <a class="blog-figure-link" href="{src_url}" target="_blank" rel="noopener noreferrer" title="Click to open full-size diagram">\n'
+                f'    <img src="{src_url}" alt="{alt_txt}" loading="lazy" />\n'
+                f'  </a>'
+            )
             if caption:
                 fig_html += f"\n  <figcaption>{_format_inline(caption)}</figcaption>"
             fig_html += "\n</figure>"
@@ -256,15 +271,50 @@ def render_markdown(md_text: str) -> str:
             out.append("<ul>\n" + "\n".join(items) + "\n</ul>")
             continue
 
-        # Ordered list (preserve start="N" when a list resumes after a code block or paragraph)
+        # Ordered list (supports blank lines + indented continuation blocks inside <li>,
+        # and preserves start="N" when a separate list resumes later)
         ol_m = re.match(r"^(\d+)\.\s+", stripped)
         if ol_m:
             start_num = int(ol_m.group(1))
             items = []
-            while i < n and re.match(r"^\d+\.\s+", lines[i].strip()):
-                item_text = re.sub(r"^\d+\.\s+", "", lines[i].strip())
-                items.append(f"  <li>{_format_inline(item_text)}</li>")
+            while i < n:
+                cur_s = lines[i].strip()
+                item_m = re.match(r"^\d+\.\s+", cur_s)
+                if not item_m:
+                    break
+                first_line = cur_s[item_m.end():]
                 i += 1
+                cont_lines: list[str] = []
+                while i < n:
+                    nxt = lines[i]
+                    nxt_s = nxt.strip()
+                    if not nxt_s:
+                        # Look ahead past blank lines to see if indented continuation follows
+                        j = i
+                        while j < n and not lines[j].strip():
+                            j += 1
+                        if j < n and (lines[j].startswith("  ") or lines[j].startswith("\t")):
+                            cont_lines.append("")
+                            i += 1
+                            continue
+                        if j < n and re.match(r"^\d+\.\s+", lines[j].strip()):
+                            i = j
+                        break
+                    if nxt.startswith("  ") or nxt.startswith("\t"):
+                        # Dedent by up to 3 spaces (or 1 tab)
+                        if nxt.startswith("\t"):
+                            cont_lines.append(nxt[1:])
+                        else:
+                            lead = len(nxt) - len(nxt.lstrip(" "))
+                            cont_lines.append(nxt[min(lead, 3):])
+                        i += 1
+                        continue
+                    break
+                if cont_lines:
+                    nested_html = render_markdown("\n".join(cont_lines))
+                    items.append(f"  <li>\n    <p>{_format_inline(first_line)}</p>\n{nested_html}\n  </li>")
+                else:
+                    items.append(f"  <li>{_format_inline(first_line)}</li>")
             start_attr = f' start="{start_num}"' if start_num != 1 else ""
             out.append(f"<ol{start_attr}>\n" + "\n".join(items) + "\n</ol>")
             continue
@@ -338,17 +388,28 @@ def load_blog_posts(root_dir: Path, site_base: str) -> list[dict]:
         word_count = len(re.findall(r"[A-Za-z0-9]+(?:[-'][A-Za-z0-9]+)*", plain_text))
         read_minutes = max(1, round(word_count / 220))
 
+        raw_image = str(meta.get("image", "")).strip()
+        if raw_image:
+            if raw_image.startswith(("http://", "https://")):
+                post_og_image = raw_image
+            else:
+                post_og_image = f"{site_base}/{raw_image.lstrip('/')}"
+        else:
+            post_og_image = ""
+
         posts.append(
             {
                 "source_path": md_path,
                 "title": str(meta["title"]).strip(),
                 "date": date_str,
+                "date_obj": dt.date(),
                 "date_display": dt.strftime("%B %d, %Y").replace(" 0", " "),
                 "date_rfc2822": format_datetime(dt),
                 "slug": slug,
                 "description": str(meta["description"]).strip(),
                 "tags": [str(t).strip() for t in tags],
                 "author": str(meta["author"]).strip(),
+                "og_image": post_og_image,
                 "word_count": word_count,
                 "read_minutes": read_minutes,
                 "body_html": body_html,
@@ -416,9 +477,38 @@ def build_blog(
     site_base: str,
     default_og_image: str,
     default_og_alt: str,
+    include_future: bool = False,
+    as_of: date | None = None,
 ) -> list[dict]:
-    """Build `/blog/index.html`, `/blog/<slug>/index.html`, and `/blog/feed.xml`."""
-    posts = load_blog_posts(root_dir, site_base)
+    """Build `/blog/index.html`, `/blog/<slug>/index.html`, and `/blog/feed.xml`.
+
+    By default, posts with a frontmatter `date` after today (in `PUBLISH_TIMEZONE`)
+    are validated but omitted from the rendered HTML, RSS feed, and sitemap, and any
+    stale rendered HTML for those slugs is removed. Pass `include_future=True` to
+    preview scheduled posts locally.
+    """
+    all_posts = load_blog_posts(root_dir, site_base)
+    cutoff = as_of or _current_publish_date()
+    if include_future:
+        posts = all_posts
+        scheduled_posts: list[dict] = []
+    else:
+        posts = [p for p in all_posts if p["date_obj"] <= cutoff]
+        scheduled_posts = [p for p in all_posts if p["date_obj"] > cutoff]
+
+    for post in scheduled_posts:
+        out_path: Path = post["output_path"]
+        if out_path.exists():
+            out_path.unlink()
+            try:
+                out_path.parent.rmdir()
+            except OSError:
+                pass
+        print(
+            f"[build] Skipping scheduled future post: blog/{post['slug']}/ "
+            f"(publishes {post['date']}, today is {cutoff}; pass --include-future to preview)"
+        )
+
     blog_dir = root_dir / "blog"
     blog_dir.mkdir(parents=True, exist_ok=True)
 
@@ -474,7 +564,9 @@ def build_blog(
             blog_prefix="../",
             canonical_url=post["url"],
             og_type="article",
-            og_image=default_og_image,
+            og_image=post["og_image"] or default_og_image,
+            og_image_width=1200,
+            og_image_height=630,
             og_image_alt=post["title"],
             site_base=site_base,
         )

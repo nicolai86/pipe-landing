@@ -99,7 +99,3 @@ What that means next to your plasma table:
 ## References
 
 - Lu, Z., et al. (2026). *"Third-Order Peak Localization of Tool-Axis Orientation Error for NC Densification in A-C Five-Axis Machining."* *Machines* (MDPI), Vol. 14, Issue 11, Article 1263. [doi:10.3390/machines14111263](https://doi.org/10.3390/machines14111263).
-
----
-
-*Editorial note: The algorithms, benchmarks, and engineering described in this post are original work by Raphael Randschau; AI assistance (Gemini) was used to help draft and edit the prose and figures.*

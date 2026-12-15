@@ -90,7 +90,3 @@ On the shop floor, those numbers show up right on the steel: smoother gantry mot
 - O. O. Pokutnyi, R. R. Salimov, and M. V. Stefanchuk, *Extremal problem of area approximation*, [arXiv:2607.24828](https://arxiv.org/abs/2607.24828) (2026). Proves uniform partitioning is analytically area-optimal for quadratic curves and derives non-uniform area-optimal node placement for cubic curves, with applications to CAD and CNC toolpath generation.
 - D. E. McClure and R. A. Vitale, *Polygonal approximation of plane convex bodies*, Journal of Mathematical Analysis and Applications 51(2), 326-358 (1975). Classical `|kappa|^(1/3) ds` asymptotic vertex density for area-optimal polygonal approximation of smooth curves.
 - L. Piegl and W. Tiller, *The NURBS Book* (2nd ed., Springer, 1997). Algorithms A2.1, A2.3, and A4.2 for knot-span lookup and exact 1st/2nd derivatives of rational and non-rational B-splines.
-
----
-
-*Editorial note: The algorithms, benchmarks, and engineering described in this post are original work by Raphael Randschau; AI assistance (Gemini) was used to help draft and edit the prose and figures.*

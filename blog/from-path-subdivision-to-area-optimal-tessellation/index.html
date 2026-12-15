@@ -15,6 +15,8 @@
   <meta property="og:title" content="Why Your Plasma Table Jerks on Smooth Curves (And How Area-Optimal Tessellation Fixes It) | RotaryCAM Blog" />
   <meta property="og:description" content="A 24-inch Tree of Life sign can pass a 0.025 mm tolerance check on paper and still send your gantry into tight leaf bends 59% too fast. Here is why recursive Bezier subdivision distorts cornering speeds, and how area-optimal tessellation fixes it." />
   <meta property="og:image" content="https://rotarycam.app/assets/og-cad-inspection.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="Why Your Plasma Table Jerks on Smooth Curves (And How Area-Optimal Tessellation Fixes It)" />
 
   <!-- Twitter / X -->
@@ -42,7 +44,7 @@
     },
     "datePublished": "2026-12-14",
     "dateModified": "2026-12-14",
-    "wordCount": 926,
+    "wordCount": 895,
     "keywords": "engineering, flat-sheet, kinematics, g-code",
     "author": {
       "@type": "Person",
@@ -172,7 +174,7 @@
       <div class="site-header-left">
         <a href="../../" class="brand" aria-label="RotaryCAM Home">
           <span>RotaryCAM</span>
-          <span class="brand-tag">v0.9.9-BETA</span>
+          <span class="brand-tag">v1.0.0-rc2-BETA</span>
         </a>
         <div class="nav-divider" aria-hidden="true"></div>
         <a href="../../" class="nav-back-link">← rotarycam.app</a>
@@ -721,7 +723,9 @@
 <p>Because each half splits independently, adjacent pieces of the same smooth curve often stop at different recursion depths. One side clears tolerance at depth <code class="mono">d</code>, while its neighbor barely misses and splits one or two levels deeper. That leaves a <strong>dyadic depth cliff</strong>: an abrupt 3x to 7x jump in adjacent chord length right on a smooth curve. Across the Tree of Life, recursive subdivision creates <strong>526 chord-length cliffs of 3x or greater</strong>.</p>
 
 <figure class="blog-figure">
-  <img src="../assets/2d-tessellation-old-subdivision.png" alt="Old recursive midpoint subdivision on the Tree of Life artwork showing 526 dyadic chord cliffs and an +899 mm/min cornering speed overshoot" loading="lazy" />
+  <a class="blog-figure-link" href="../assets/2d-tessellation-old-subdivision.png" target="_blank" rel="noopener noreferrer" title="Click to open full-size diagram">
+    <img src="../assets/2d-tessellation-old-subdivision.png" alt="Old recursive midpoint subdivision on the Tree of Life artwork showing 526 dyadic chord cliffs and an +899 mm/min cornering speed overshoot" loading="lazy" />
+  </a>
   <figcaption>Before: recursive midpoint subdivision on the 610 mm Tree of Life fixture. On the zoomed 7.1 mm leaf bend, a 7.2x chord cliff (1.23 mm into 0.17 mm) biases discrete curvature low and overshoots the true centripetal speed limit by +899 mm/min.</figcaption>
 </figure>
 
@@ -747,7 +751,9 @@ v_j   = min(F_nom, sqrt(a_max / k_est))</code></pre>
 <p>Compare <strong>Panel 3</strong> of the figure below directly against the old algorithm above. Instead of overshooting the dashed physical speed limit at the bend entry, the cyan profiler curve hugs it all the way through the leaf tip.</p>
 
 <figure class="blog-figure">
-  <img src="../assets/2d-tessellation-new-area-optimal.png" alt="Current area-optimal tessellation on the Tree of Life artwork reducing chord cliffs by 99 percent and tracking true cornering speed within 23 mm/min" loading="lazy" />
+  <a class="blog-figure-link" href="../assets/2d-tessellation-new-area-optimal.png" target="_blank" rel="noopener noreferrer" title="Click to open full-size diagram">
+    <img src="../assets/2d-tessellation-new-area-optimal.png" alt="Current area-optimal tessellation on the Tree of Life artwork reducing chord cliffs by 99 percent and tracking true cornering speed within 23 mm/min" loading="lazy" />
+  </a>
   <figcaption>After: area-optimal |kappa|^(1/3) ds tessellation on the exact same 610 mm Tree of Life fixture. Compare Panel 3 with the figure above: chord cliffs drop from 526 to 5 (-99%), and discrete profiler speed tracks the true analytical limit within 23 mm/min.</figcaption>
 </figure>
 
@@ -802,10 +808,6 @@ New (area-optimal, 16 chords, mm):
   <li>D. E. McClure and R. A. Vitale, <em>Polygonal approximation of plane convex bodies</em>, Journal of Mathematical Analysis and Applications 51(2), 326-358 (1975). Classical <code class="mono">|kappa|^(1/3) ds</code> asymptotic vertex density for area-optimal polygonal approximation of smooth curves.</li>
   <li>L. Piegl and W. Tiller, <em>The NURBS Book</em> (2nd ed., Springer, 1997). Algorithms A2.1, A2.3, and A4.2 for knot-span lookup and exact 1st/2nd derivatives of rational and non-rational B-splines.</li>
 </ul>
-
-<hr />
-
-<p><em>Editorial note: The algorithms, benchmarks, and engineering described in this post are original work by Raphael Randschau; AI assistance (Gemini) was used to help draft and edit the prose and figures.</em></p>
     </div>
 
     <aside class="blog-cta-box" aria-label="Try RotaryCAM">

@@ -8,8 +8,9 @@ single-line top navigation bars (`.site-header`), left sidebars, pagination
 links, `TUTORIAL XX OF YY` badges, footers, and cache-busted `docs.css?v=...`.
 
 Usage:
-  python3 scripts/build_docs.py             # Build all docs/*.html pages
-  python3 scripts/build_docs.py --verify    # Build and verify all internal links & assets
+  python3 scripts/build_docs.py                   # Build all docs & published blog posts
+  python3 scripts/build_docs.py --verify          # Build and verify all internal links & assets
+  python3 scripts/build_docs.py --include-future  # Include future-dated blog posts (local preview)
 """
 
 import os
@@ -1600,7 +1601,7 @@ def sync_controller_lua_posts():
     print(f"[build] Synced {len(CONTROLLER_LUA_POST_MAP)} built-in .lua posts to docs/assets/post_processors/")
 
 
-def build_all_docs():
+def build_all_docs(include_future: bool = False):
     bootstrap_missing_page_templates()
     sync_controller_lua_posts()
     tutorial_categories = enrich_tutorial_categories()
@@ -1795,6 +1796,7 @@ def build_all_docs():
         site_base=SITE_BASE,
         default_og_image=DEFAULT_OG_IMAGE,
         default_og_alt=DEFAULT_OG_ALT,
+        include_future=include_future,
     )
 
     # 4. Generate sitemap.xml covering all pages
@@ -2000,7 +2002,8 @@ def verify_controller_lua_posts():
 
 
 if __name__ == "__main__":
-    built_blog_posts = build_all_docs()
+    include_future = "--include-future" in sys.argv
+    built_blog_posts = build_all_docs(include_future=include_future)
     if "--verify" in sys.argv:
         verify_links_and_assets(built_blog_posts)
         verify_zero_em_dashes(built_blog_posts)
