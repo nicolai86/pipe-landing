@@ -7,7 +7,7 @@ tags: [engineering, flat-sheet, kinematics, g-code]
 author: Raphael Randschau
 ---
 
-Every 2D SVG or DXF spline eventually becomes a chain of `G1` line segments before your plasma table can cut it. For a long time, [RotaryCAM](../../) converted cubic Beziers and NURBS curves using classic recursive midpoint subdivision. It is simple, fast, and hits a `0.025 mm` chord tolerance on paper.
+Every 2D SVG or DXF spline eventually becomes a chain of `G1` line segments before your plasma table can cut it. Since its first public release, [RotaryCAM](../../) converted cubic Beziers and NURBS curves using classic recursive midpoint subdivision. It is simple, fast, and hits a `0.025 mm` chord tolerance on paper.
 
 On real steel, though, hitting a geometric tolerance is only half the job. When you run a CNC velocity profiler or lookahead planner over that polyline, **how** you placed the vertices matters just as much as **how close** they sit to the original curve.
 
@@ -15,7 +15,7 @@ Here is how recursive subdivision broke feedrate calculations on our Tree of Lif
 
 ## How the Old Algorithm Divided the Tree of Life
 
-Our Tree of Life quick-CAD fixture (`artwork.svg`) contains 70 closed contours and 1,762 cubic Bezier curves. Scaled to a typical 24-inch (610 mm) wall-art sign at `0.025 mm` chord tolerance, the old algorithm ran recursive de Casteljau midpoint subdivision on every Bezier:
+Our Tree of Life quick-CAD fixture (`artwork.svg`) contains 70 closed contours and 1,762 cubic Bezier curves. Scaled to a typical 24-inch (610 mm) wall-art sign at `0.025 mm` chord tolerance, the old algorithm ran recursive [de Casteljau midpoint subdivision](https://en.wikipedia.org/wiki/De_Casteljau%27s_algorithm) on every Bezier:
 
 1. Measure the distance of the two interior control points (`P1`, `P2`) from the straight chord `P0 -> P3`.
 2. If `0.75 * max(d1, d2) <= 0.025 mm`, emit the chord and stop.
@@ -55,7 +55,7 @@ Notice `L_avg` in the numerator. When recursive subdivision piles up tiny `0.20 
 
 ## How the Current Area-Optimal Tessellation Works
 
-Instead of chopping curves blindly at `t = 0.5`, RotaryCAM now uses an **area-optimal 2D parametric tessellator** (implemented in `rotary-geom-core/src/area_spline_discretizer.rs`) that places vertices directly by curvature density.
+Instead of chopping curves blindly at `t = 0.5`, RotaryCAM now uses an **area-optimal 2D parametric tessellator** that places vertices directly by curvature density.
 
 For any smooth 2D spline `r(u) = (x(u), y(u))`, the piecewise-linear approximation that minimizes enclosed area error per chord distributes vertices evenly in the cumulative density:
 
