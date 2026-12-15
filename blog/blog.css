@@ -352,6 +352,112 @@
   background: rgba(15, 23, 42, 0.72);
 }
 
+/* Collapsible Deep-Dive Details */
+.blog-details {
+  margin: 1.5rem 0 1.85rem;
+  background: rgba(15, 23, 42, 0.65);
+  border: 1px solid var(--surface-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.blog-details[open] {
+  border-color: rgba(6, 182, 212, 0.35);
+}
+
+.blog-details summary {
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.9rem 1.2rem;
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--cyan-400);
+  background: rgba(6, 182, 212, 0.06);
+  user-select: none;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.blog-details summary::-webkit-details-marker {
+  display: none;
+}
+
+.blog-details summary::before {
+  content: "+";
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.2rem;
+  height: 1.2rem;
+  border-radius: 4px;
+  border: 1px solid rgba(6, 182, 212, 0.4);
+  font-size: 0.85rem;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.blog-details[open] summary::before {
+  content: "-";
+}
+
+.blog-details summary:hover {
+  background: rgba(6, 182, 212, 0.12);
+  color: #ffffff;
+}
+
+.blog-details-body {
+  padding: 1.15rem 1.3rem 0.25rem;
+  border-top: 1px solid var(--surface-border);
+  font-size: 0.95rem;
+}
+
+/* Data Comparison Tables */
+.blog-table-wrap {
+  margin: 1.5rem 0 1.85rem;
+  overflow-x: auto;
+  border: 1px solid var(--surface-border);
+  border-radius: var(--radius-lg);
+  background: #0b1018;
+}
+
+.blog-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+
+.blog-table th,
+.blog-table td {
+  padding: 0.78rem 1rem;
+  text-align: left;
+  border-bottom: 1px solid var(--surface-border);
+}
+
+.blog-table thead th {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-secondary);
+  background: rgba(15, 23, 42, 0.85);
+}
+
+.blog-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.blog-table tbody tr:hover {
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.blog-table td:last-child {
+  font-family: var(--font-mono);
+  color: #6ee7b7;
+}
+
 /* Post Footer CTA & Prev/Next */
 .blog-cta-box {
   margin-top: 3rem;

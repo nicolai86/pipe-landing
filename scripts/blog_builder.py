@@ -146,6 +146,64 @@ def render_markdown(md_text: str) -> str:
             out.append(f"<pre><code{lang_attr}>{html.escape(chr(10).join(code_lines))}</code></pre>")
             continue
 
+        # Collapsible <details> block containing Markdown body
+        if stripped == "<details>" or stripped.startswith("<details "):
+            summary_html = "Details"
+            inner_lines: list[str] = []
+            i += 1
+            while i < n and lines[i].strip() != "</details>":
+                cur_s = lines[i].strip()
+                sum_m = re.match(r"^<summary>(.+)</summary>$", cur_s)
+                if sum_m and not inner_lines:
+                    summary_html = _format_inline(sum_m.group(1).strip())
+                else:
+                    inner_lines.append(lines[i])
+                i += 1
+            if i < n and lines[i].strip() == "</details>":
+                i += 1
+            inner_html = render_markdown("\n".join(inner_lines))
+            out.append(
+                f'<details class="blog-details">\n'
+                f'  <summary>{summary_html}</summary>\n'
+                f'  <div class="blog-details-body">\n{inner_html}\n  </div>\n'
+                f"</details>"
+            )
+            continue
+
+        # Markdown pipe table (header row + | --- | separator row + body rows)
+        if (
+            stripped.startswith("|")
+            and i + 1 < n
+            and re.match(r"^\|[\s:\-|]+\|$", lines[i + 1].strip())
+            and "-" in lines[i + 1]
+        ):
+            def _split_row(row_str: str) -> list[str]:
+                inner = row_str.strip().strip("|")
+                return [cell.strip() for cell in inner.split("|")]
+
+            headers = _split_row(stripped)
+            i += 2  # skip header and separator
+            body_rows: list[list[str]] = []
+            while i < n and lines[i].strip().startswith("|"):
+                body_rows.append(_split_row(lines[i]))
+                i += 1
+            thead = "".join(f"<th>{_format_inline(h)}</th>" for h in headers)
+            tbody_lines = []
+            for row in body_rows:
+                cells = "".join(f"<td>{_format_inline(c)}</td>" for c in row)
+                tbody_lines.append(f"      <tr>{cells}</tr>")
+            out.append(
+                '<div class="blog-table-wrap">\n'
+                '  <table class="blog-table">\n'
+                f"    <thead><tr>{thead}</tr></thead>\n"
+                "    <tbody>\n"
+                + "\n".join(tbody_lines)
+                + "\n    </tbody>\n"
+                "  </table>\n"
+                "</div>"
+            )
+            continue
+
         # Standalone Markdown image / figure: ![alt](src) or ![alt](src "caption")
         img_match = re.match(
             r'^!\[([^\]]*)\]\(([^)\s]+)(?:\s+"([^"]*)")?\)$',
@@ -217,6 +275,10 @@ def render_markdown(md_text: str) -> str:
                 or cur.startswith("```")
                 or cur.startswith("#")
                 or cur.startswith(">")
+                or cur == "<details>"
+                or cur.startswith("<details ")
+                or cur == "</details>"
+                or cur.startswith("|")
                 or re.match(r'^!\[([^\]]*)\]\(([^)\s]+)(?:\s+"([^"]*)")?\)$', cur)
                 or re.match(r"^[-*]\s+", cur)
                 or re.match(r"^\d+\.\s+", cur)
