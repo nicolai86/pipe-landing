@@ -11,11 +11,11 @@ A 24-inch Tree of Life sign can pass a `0.025 mm` tolerance check on paper and s
 
 Many modern CAM systems (including [RotaryCAM](../../)'s own biarc fitter) convert 2D splines into `G2`/`G3` arcs for controllers that support them. Even then, polyline tessellation into `G1` chords still underpins kerf offsetting, planar-map healing, nesting, simulation, and any controller or mode that streams linear moves.
 
-For a long time, RotaryCAM tessellated 2D cubic Beziers and NURBS curves with classic recursive midpoint subdivision. Here is how that algorithm broke feedrate calculations on our Tree of Life fixture, and how switching to area-optimal tessellation fixed it.
+Since its first public release, RotaryCAM tessellated 2D cubic Beziers and NURBS curves with classic recursive midpoint subdivision. Here is how that algorithm broke feedrate calculations on our Tree of Life fixture, and how switching to area-optimal tessellation fixed it.
 
 ## The Hidden Flaw in Recursive Midpoint Subdivision
 
-Our Tree of Life fixture (`artwork.svg`) has 70 closed contours and 1,762 cubic Bezier curves. Scaled to a 24-inch (610 mm) wall-art sign at `0.025 mm` chord tolerance, the old recursive de Casteljau algorithm checked whether a chord was flat enough; if not, it split the curve at parameter `t = 0.5` and recursed on both halves.
+Our Tree of Life fixture (`artwork.svg`) has 70 closed contours and 1,762 cubic Bezier curves. Scaled to a 24-inch (610 mm) wall-art sign at `0.025 mm` chord tolerance, the old recursive [de Casteljau algorithm](https://en.wikipedia.org/wiki/De_Casteljau%27s_algorithm) checked whether a chord was flat enough; if not, it split the curve at parameter `t = 0.5` and recursed on both halves.
 
 Because each half splits independently, adjacent pieces of the same smooth curve often stop at different recursion depths. One side clears tolerance at depth `d`, while its neighbor barely misses and splits one or two levels deeper. That leaves a **dyadic depth cliff**: an abrupt 3x to 7x jump in adjacent chord length right on a smooth curve. Across the Tree of Life, recursive subdivision creates **526 chord-length cliffs of 3x or greater**.
 
@@ -47,7 +47,7 @@ Compare **Panel 3** of the figure below directly against the old algorithm above
 <details>
 <summary>Under the hood: the math, chord arrays, and Rust pipeline</summary>
 
-In `rotary-geom-core/src/area_spline_discretizer.rs`, every smooth 2D Bezier or NURBS span `r(u) = (x(u), y(u))` is discretized by distributing vertices evenly in the cumulative area-optimal curvature density:
+Every smooth 2D Bezier or NURBS span `r(u) = (x(u), y(u))` is discretized by distributing vertices evenly in the cumulative area-optimal curvature density:
 
 ```text
 Phi(u) = integral_a^u ( |x'(t)*y''(t) - y'(t)*x''(t)|^(1/3) + kappa_reg^(1/3) * ||r'(t)|| ) dt
