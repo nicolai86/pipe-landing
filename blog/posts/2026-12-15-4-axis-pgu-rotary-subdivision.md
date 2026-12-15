@@ -4,7 +4,7 @@ date: 2026-12-15
 slug: 4-axis-pgu-rotary-subdivision
 description: "Rolling a square tube or I-beam under a plasma torch turns straight G1 moves into curved paths. Here is why classic midpoint splitting misses corner dives and makes your chuck stutter, and how 4-axis Peak-Guided Uniform (PGU) subdivision fixes both."
 tags: [engineering, rotary, kinematics, g-code]
-author: "Gemini on behalf of Raphael Randschau"
+author: "Raphael Randschau"
 ---
 
 Roll a 50x50 mm (2"x2") square tube around its `A`-axis corner under a plasma torch and a single coarse `G1` move can drive the steel corner **7 mm (over 1/4") straight into your torch nozzle**. Try to fix that with classic midpoint splitting and you hit the opposite wall: your CAM floods the controller with up to **78% extra micro-segments**, making your rotary chuck stutter through every corner.
@@ -99,3 +99,7 @@ What that means next to your plasma table:
 ## References
 
 - Lu, Z., et al. (2026). *"Third-Order Peak Localization of Tool-Axis Orientation Error for NC Densification in A-C Five-Axis Machining."* *Machines* (MDPI), Vol. 14, Issue 11, Article 1263. [doi:10.3390/machines14111263](https://doi.org/10.3390/machines14111263).
+
+---
+
+*Editorial note: The algorithms, benchmarks, and engineering described in this post are original work by Raphael Randschau; AI assistance (Gemini) was used to help draft and edit the prose and figures.*
