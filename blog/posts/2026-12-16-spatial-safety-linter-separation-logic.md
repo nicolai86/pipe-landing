@@ -12,7 +12,7 @@ One missing `G0 Z` retract before spinning a 50x50 mm (2"x2") square tube can dr
 
 High-end 5-axis milling shops have used standalone post-processed `.nc` verifiers (like VERICUT or NCSIMUL) for decades, but most plasma and tube CAM software only checks your cut path *before* the post-processor runs. Once a post-processor formats that path into `.nc` text for SimCNC, LinuxCNC QTPlasmaC, Mach3, MASSO, Centroid Acorn, or Hypertherm EIA, nobody checks the actual lines of G-code going onto your USB drive. You only find out a retract was dropped, a `G92` offset shifted, or a rotary index stayed too low when you press Cycle Start.
 
-In [RotaryCAM](../../), we built a **Spatial Safety Linter** that verifies the *final emitted `.nc` file* across all **19 supported controller dialects**. It runs automatically whenever you validate a custom Lua post-processor or import a SheetCam `.scpost` file (testing Flat Plate, Round Pipe, Square/Rectangular HSS, and Multi-Part Pack previews in milliseconds with zero extra clicks), and gates every built-in dialect in our release verification suite before it ships.
+In [RotaryCAM](../../), we built a **Spatial Safety Linter** that verifies the *final emitted `.nc` file* across all **19 supported controller dialects**. It runs automatically in milliseconds on **every G-code export** (single parts, 2D flat sheets, and multi-stick packs), as well as whenever you validate a custom Lua post-processor or import a SheetCam `.scpost` file, with zero extra clicks. Clean exports show a green **Spatial Safety: Verified** badge and stay one-click to download; if a crash risk is caught, RotaryCAM highlights the exact failing line and asks you to confirm before saving the file to your USB drive.
 
 ![Overview of RotaryCAM's Spatial Safety Linter showing the 3-station torch envelope over a rotating 50x50 mm square tube, the 19-dialect verification pipeline, and a caught counterexample](../assets/spatial-safety-linter-overview.png "Panel 1: A 3-station torch model (shield cone, barrel, breakaway collar) swept against a rotating 50x50x3 mm (2x2 in, R8) tube. At Z = 5.0 mm, spinning to A = 45 deg drives the corner (+7.04 mm) into the nozzle. Panel 2: An independent single-pass decoder reads the final .nc file across all 19 dialects and runs six spatial checks plus a kinematic speed and dwell check. Panel 3: A caught counterexample pinpointing Line 41, the exact 4.04 mm clearance intrusion, and the minimum safe Z retract (9.04 mm / 0.36 in).")
 
@@ -56,7 +56,7 @@ Here is a real bug that happens easily when someone tweaks a custom post-process
 43  G38.2 Z-15.000 F600        (Next IHS touch-off)
 ```
 
-Instead of letting a broken custom post-processor pass validation and hit your USB stick, RotaryCAM marks the post invalid, jumps your editor straight to the failing line, and reports the intrusion depth and fix:
+Instead of silently letting a broken `.nc` file onto your USB drive, RotaryCAM flags the export, opens the counterexample drawer so you can click `Line 41` to jump straight to the offending move in the G-code viewer, and asks you to confirm before downloading:
 
 ```text
 SPATIAL SAFETY FAILED (Line 41, G0, torch_on: false)
@@ -99,7 +99,7 @@ No software linter can see physical steel on your table. Real 20 ft mill sticks 
 
 Static `.nc` verification draws a clean boundary: **it eliminates software and post-processor crashes in the commanded G-code**, so your magnetic breakaway mount, ohmic sensing, and THC only have to handle warped steel and tipped drops, never a buggy Lua script or a missing retract.
 
-- **No more "dry run and pray" on custom posts:** Whether you are writing a Lua post-processor from scratch or importing a SheetCam `.scpost`, RotaryCAM automatically compiles Flat, Round, HSS, and Multi-Part Pack test jobs and verifies every rapid, rotary spin, and clamp keep-out in milliseconds.
+- **No more "dry run and pray" on exports or custom posts:** Every single-part, flat-sheet, and multi-stick `.nc` export is verified automatically right in the G-code viewer, and every custom Lua or imported SheetCam `.scpost` is checked across Flat, Round, HSS, and Multi-Part Pack jobs in milliseconds.
 - **Catches real 4-axis and open-beam traps:** Overhanging I-beam flanges, spinning HSS corners, and `G92` Z-datum shifts after IHS probes are the exact failure modes that break torches on rotary tables.
 - **Pinpoint fixes instead of guesswork:** When something is wrong (like a clamp inside a lead-in arc or a safe-Z setting that is 4 mm too low for a 2"x2" tube), you get the exact line number and the exact clearance needed to fix it.
 
