@@ -256,14 +256,17 @@ def render_markdown(md_text: str) -> str:
             out.append("<ul>\n" + "\n".join(items) + "\n</ul>")
             continue
 
-        # Ordered list
-        if re.match(r"^\d+\.\s+", stripped):
+        # Ordered list (preserve start="N" when a list resumes after a code block or paragraph)
+        ol_m = re.match(r"^(\d+)\.\s+", stripped)
+        if ol_m:
+            start_num = int(ol_m.group(1))
             items = []
             while i < n and re.match(r"^\d+\.\s+", lines[i].strip()):
                 item_text = re.sub(r"^\d+\.\s+", "", lines[i].strip())
                 items.append(f"  <li>{_format_inline(item_text)}</li>")
                 i += 1
-            out.append("<ol>\n" + "\n".join(items) + "\n</ol>")
+            start_attr = f' start="{start_num}"' if start_num != 1 else ""
+            out.append(f"<ol{start_attr}>\n" + "\n".join(items) + "\n</ol>")
             continue
 
         # Paragraph (accumulate consecutive plain lines)
@@ -328,9 +331,12 @@ def load_blog_posts(root_dir: Path, site_base: str) -> list[dict]:
         if not isinstance(tags, list) or not tags:
             raise ValueError(f"{md_path.name}: 'tags' must be a non-empty list")
 
-        word_count = len(re.findall(r"\b\w+\b", body_md))
-        read_minutes = max(1, math.ceil(word_count / 220))
         body_html = render_markdown(body_md)
+        visible_html = re.sub(r"<details\b.*?</details>", " ", body_html, flags=re.S)
+        visible_html = re.sub(r"<pre\b.*?</pre>", " ", visible_html, flags=re.S)
+        plain_text = html.unescape(re.sub(r"<[^>]+>", " ", visible_html))
+        word_count = len(re.findall(r"[A-Za-z0-9]+(?:[-'][A-Za-z0-9]+)*", plain_text))
+        read_minutes = max(1, round(word_count / 220))
 
         posts.append(
             {

@@ -72,7 +72,7 @@ N_chord = ceil( |dA| / (2 * acos(1 - eps_rect / R_c)) )
 N       = clamp( max(1, N_tcp, N_surf, N_dist, N_ang, N_chord), 1, 1024 )
 ```
 
-On symmetric HSS corner rolls (`|dA| >= 45 deg`) and sharp 90-degree pivots, `N` is bumped to the next even integer so `u = 0.5` always lands squarely on the exact 45-degree corner apex. For ADLS-damped HSS corners, PGU preserves the damped rotary `A` ramp across all `N` samples instead of snapping back to raw profile normals.
+On symmetric HSS corner rolls (`|dA| >= 45 deg`) and sharp 90-degree pivots, `N` is bumped to the next even integer so `u = 0.5` always lands squarely on the exact 45-degree corner apex. For Adaptive Damped Least Squares (ADLS) singularity-damped HSS corners, PGU preserves the damped rotary `A` ramp across all `N` samples instead of snapping back to raw profile normals.
 
 </details>
 
@@ -85,10 +85,10 @@ We benchmarked 4-axis PGU head-to-head against the old recursive midpoint bisect
 | Round 60.3 mm OD Saddle Cope | 161 | 113 | **-29.8%** |
 | I-Beam 100x50 Web-to-Flange Cope | 65 | 45 | **-30.8%** |
 | Round 60.3 mm 35 deg Eccentric V-Bevel | 182 | 134 | **-26.4%** |
-| HSS 50x50x3 (R8) 45 deg Saddle Cope* | 155 | 135 | **-12.9%** |
+| HSS 50x50x3 (R8) 45 deg Saddle Cope (see note) | 155 | 135 | **-12.9%** |
 | **Total Across All 4 Profiles** | **563** | **427** | **-24.2%** |
 
-*\*Even after inserting all 8 exact flat-to-fillet C1 tangency breakpoints around the square tube, PGU still emits 12.9% fewer G1 blocks than recursive bisection.*
+*Note: Even after inserting all 8 exact flat-to-fillet C1 tangency breakpoints around the square tube, PGU still emits 12.9% fewer G1 blocks than recursive bisection.*
 
 What that means next to your plasma table:
 
@@ -98,4 +98,4 @@ What that means next to your plasma table:
 
 ## References
 
-- Lu, Y., et al. (2026). *"Third-Order Peak Localization of Tool-Axis Orientation Error for NC Densification in A-C Five-Axis Machining."* *Machines* (MDPI), Vol. 14, Issue 11, Article 1263. [doi:10.3390/machines14111263](https://doi.org/10.3390/machines14111263).
+- Lu, Z., et al. (2026). *"Third-Order Peak Localization of Tool-Axis Orientation Error for NC Densification in A-C Five-Axis Machining."* *Machines* (MDPI), Vol. 14, Issue 11, Article 1263. [doi:10.3390/machines14111263](https://doi.org/10.3390/machines14111263).

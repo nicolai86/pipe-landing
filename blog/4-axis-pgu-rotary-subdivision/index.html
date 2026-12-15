@@ -42,7 +42,7 @@
     },
     "datePublished": "2026-12-15",
     "dateModified": "2026-12-15",
-    "wordCount": 1710,
+    "wordCount": 1123,
     "keywords": "engineering, rotary, kinematics, g-code",
     "author": {
       "@type": "Person",
@@ -172,7 +172,7 @@
       <div class="site-header-left">
         <a href="../../" class="brand" aria-label="RotaryCAM Home">
           <span>RotaryCAM</span>
-          <span class="brand-tag">v0.9.9-BETA</span>
+          <span class="brand-tag">v1.0.0-rc1-BETA</span>
         </a>
         <div class="nav-divider" aria-hidden="true"></div>
         <a href="../../" class="nav-back-link">← rotarycam.app</a>
@@ -692,7 +692,7 @@
         <span>&bull;</span>
         <time datetime="2026-12-15">December 15, 2026</time>
         <span>&bull;</span>
-        <span>8 min read</span>
+        <span>5 min read</span>
       </div>
       <div class="blog-tag-strip">
         
@@ -750,7 +750,7 @@
 
 <p>Shifting <code class="mono">theta_base</code> by <code class="mono">+360 deg * m</code> for every integer turn <code class="mono">m</code> covered by the unwrapped surface-angle span <code class="mono">[a_start, a_end]</code> catches every crossing even on multi-turn wraps. On I-beam web walls, PGU similarly splits at the exact <code class="mono">+/- v_clear</code> coordinates where flange-clearance tilt turns on. Each resulting sub-segment is <a href="https://en.wikipedia.org/wiki/Smoothness#Parametric_continuity" target="_blank" rel="noopener noreferrer">C1-continuous</a> and smooth inside.</p>
 
-<ol>
+<ol start="2">
   <li><strong>Third-order peak localization (zero derivatives):</strong> Define the endpoint-vanishing error vector <code class="mono">e(u) = P_exact(u) - P_lin(u)</code> between exact 4-axis <a href="https://en.wikipedia.org/wiki/Inverse_kinematics" target="_blank" rel="noopener noreferrer">inverse kinematics</a> and linear controller interpolation, with <code class="mono">e(0) = e(1) = 0</code>. Factoring out <code class="mono">u(1 - u)</code> yields the third-order model:</li>
 </ol>
 
@@ -767,7 +767,7 @@ c3 = (16 / 3) * ( e(0.75) - e(0.25) )</code></pre>
 
 <p>RotaryCAM converts this cubic into division-free <a href="https://en.wikipedia.org/wiki/Bernstein_polynomial" target="_blank" rel="noopener noreferrer">Bernstein polynomial</a> control ordinates on <code class="mono">u in [0, 1]</code> and solves for its real roots directly (with deterministic tie-breaking at <code class="mono">u = 0.5 * (1 +/- 1/sqrt(3))</code> for pure odd-cubic inflections where <code class="mono">u = 0.5</code> is a zero). Evaluating the exact kinematics at the roots and probes gives the true peak error <code class="mono">e_peak</code>.</p>
 
-<ol>
+<ol start="3">
   <li><strong>One-shot integer subdivision count:</strong> Because piecewise linear error on a smooth span scales as <code class="mono">O(1 / N^2)</code>, the required uniform count is computed directly:</li>
 </ol>
 
@@ -776,7 +776,7 @@ N_surf  = ceil( sqrt( e_peak_surf / eps_rect ) )    # HSS surface chord guard (&
 N_chord = ceil( |dA| / (2 * acos(1 - eps_rect / R_c)) )
 N       = clamp( max(1, N_tcp, N_surf, N_dist, N_ang, N_chord), 1, 1024 )</code></pre>
 
-<p>On symmetric HSS corner rolls (<code class="mono">|dA| &gt;= 45 deg</code>) and sharp 90-degree pivots, <code class="mono">N</code> is bumped to the next even integer so <code class="mono">u = 0.5</code> always lands squarely on the exact 45-degree corner apex. For ADLS-damped HSS corners, PGU preserves the damped rotary <code class="mono">A</code> ramp across all <code class="mono">N</code> samples instead of snapping back to raw profile normals.</p>
+<p>On symmetric HSS corner rolls (<code class="mono">|dA| &gt;= 45 deg</code>) and sharp 90-degree pivots, <code class="mono">N</code> is bumped to the next even integer so <code class="mono">u = 0.5</code> always lands squarely on the exact 45-degree corner apex. For Adaptive Damped Least Squares (ADLS) singularity-damped HSS corners, PGU preserves the damped rotary <code class="mono">A</code> ramp across all <code class="mono">N</code> samples instead of snapping back to raw profile normals.</p>
   </div>
 </details>
 
@@ -791,13 +791,13 @@ N       = clamp( max(1, N_tcp, N_surf, N_dist, N_ang, N_chord), 1, 1024 )</code>
       <tr><td>Round 60.3 mm OD Saddle Cope</td><td>161</td><td>113</td><td><strong>-29.8%</strong></td></tr>
       <tr><td>I-Beam 100x50 Web-to-Flange Cope</td><td>65</td><td>45</td><td><strong>-30.8%</strong></td></tr>
       <tr><td>Round 60.3 mm 35 deg Eccentric V-Bevel</td><td>182</td><td>134</td><td><strong>-26.4%</strong></td></tr>
-      <tr><td>HSS 50x50x3 (R8) 45 deg Saddle Cope*</td><td>155</td><td>135</td><td><strong>-12.9%</strong></td></tr>
+      <tr><td>HSS 50x50x3 (R8) 45 deg Saddle Cope (see note)</td><td>155</td><td>135</td><td><strong>-12.9%</strong></td></tr>
       <tr><td><strong>Total Across All 4 Profiles</strong></td><td><strong>563</strong></td><td><strong>427</strong></td><td><strong>-24.2%</strong></td></tr>
     </tbody>
   </table>
 </div>
 
-<p><em>\</em>Even after inserting all 8 exact flat-to-fillet C1 tangency breakpoints around the square tube, PGU still emits 12.9% fewer G1 blocks than recursive bisection.*</p>
+<p><em>Note: Even after inserting all 8 exact flat-to-fillet C1 tangency breakpoints around the square tube, PGU still emits 12.9% fewer G1 blocks than recursive bisection.</em></p>
 
 <p>What that means next to your plasma table:</p>
 
@@ -810,7 +810,7 @@ N       = clamp( max(1, N_tcp, N_surf, N_dist, N_ang, N_chord), 1, 1024 )</code>
 <h2 id="references">References</h2>
 
 <ul>
-  <li>Lu, Y., et al. (2026). <em>"Third-Order Peak Localization of Tool-Axis Orientation Error for NC Densification in A-C Five-Axis Machining."</em> <em>Machines</em> (MDPI), Vol. 14, Issue 11, Article 1263. <a href="https://doi.org/10.3390/machines14111263" target="_blank" rel="noopener noreferrer">doi:10.3390/machines14111263</a>.</li>
+  <li>Lu, Z., et al. (2026). <em>"Third-Order Peak Localization of Tool-Axis Orientation Error for NC Densification in A-C Five-Axis Machining."</em> <em>Machines</em> (MDPI), Vol. 14, Issue 11, Article 1263. <a href="https://doi.org/10.3390/machines14111263" target="_blank" rel="noopener noreferrer">doi:10.3390/machines14111263</a>.</li>
 </ul>
     </div>
 
