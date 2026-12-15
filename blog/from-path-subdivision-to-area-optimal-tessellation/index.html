@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>From Recursive Path Subdivision to Area-Optimal 2D Tessellation | RotaryCAM Blog</title>
-  <meta name="description" content="Why recursive midpoint Bezier subdivision creates hidden feedrate drops on plasma artwork like the Tree of Life, and how area-optimal curvature tessellation fixes it." />
+  <meta name="description" content="Why recursive midpoint Bezier subdivision distorts discrete curvature and cornering speed estimates on plasma artwork like the Tree of Life, and how area-optimal tessellation fixes it." />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
   <link rel="canonical" href="https://rotarycam.app/blog/from-path-subdivision-to-area-optimal-tessellation/" />
 
@@ -13,14 +13,14 @@
   <meta property="og:url" content="https://rotarycam.app/blog/from-path-subdivision-to-area-optimal-tessellation/" />
   <meta property="og:site_name" content="RotaryCAM" />
   <meta property="og:title" content="From Recursive Path Subdivision to Area-Optimal 2D Tessellation | RotaryCAM Blog" />
-  <meta property="og:description" content="Why recursive midpoint Bezier subdivision creates hidden feedrate drops on plasma artwork like the Tree of Life, and how area-optimal curvature tessellation fixes it." />
+  <meta property="og:description" content="Why recursive midpoint Bezier subdivision distorts discrete curvature and cornering speed estimates on plasma artwork like the Tree of Life, and how area-optimal tessellation fixes it." />
   <meta property="og:image" content="https://rotarycam.app/assets/og-cad-inspection.jpg" />
   <meta property="og:image:alt" content="From Recursive Path Subdivision to Area-Optimal 2D Tessellation" />
 
   <!-- Twitter / X -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="From Recursive Path Subdivision to Area-Optimal 2D Tessellation | RotaryCAM Blog" />
-  <meta name="twitter:description" content="Why recursive midpoint Bezier subdivision creates hidden feedrate drops on plasma artwork like the Tree of Life, and how area-optimal curvature tessellation fixes it." />
+  <meta name="twitter:description" content="Why recursive midpoint Bezier subdivision distorts discrete curvature and cornering speed estimates on plasma artwork like the Tree of Life, and how area-optimal tessellation fixes it." />
   <meta name="twitter:image" content="https://rotarycam.app/assets/og-cad-inspection.jpg" />
 
   <!-- Favicon -->
@@ -34,7 +34,7 @@
     "@context": "https://schema.org",
     "@type": "BlogPosting",
     "headline": "From Recursive Path Subdivision to Area-Optimal 2D Tessellation",
-    "description": "Why recursive midpoint Bezier subdivision creates hidden feedrate drops on plasma artwork like the Tree of Life, and how area-optimal curvature tessellation fixes it.",
+    "description": "Why recursive midpoint Bezier subdivision distorts discrete curvature and cornering speed estimates on plasma artwork like the Tree of Life, and how area-optimal tessellation fixes it.",
     "url": "https://rotarycam.app/blog/from-path-subdivision-to-area-optimal-tessellation/",
     "mainEntityOfPage": {
       "@type": "WebPage",
@@ -42,7 +42,7 @@
     },
     "datePublished": "2026-12-14",
     "dateModified": "2026-12-14",
-    "wordCount": 1422,
+    "wordCount": 1643,
     "keywords": "engineering, flat-sheet, kinematics, g-code",
     "author": {
       "@type": "Person",
@@ -672,13 +672,13 @@
 
     <header class="blog-article-header">
       <h1>From Recursive Path Subdivision to Area-Optimal 2D Tessellation</h1>
-      <p class="blog-article-lead">Why recursive midpoint Bezier subdivision creates hidden feedrate drops on plasma artwork like the Tree of Life, and how area-optimal curvature tessellation fixes it.</p>
+      <p class="blog-article-lead">Why recursive midpoint Bezier subdivision distorts discrete curvature and cornering speed estimates on plasma artwork like the Tree of Life, and how area-optimal tessellation fixes it.</p>
       <div class="blog-article-meta">
         <span>By <strong>Raphael Randschau</strong></span>
         <span>&bull;</span>
         <time datetime="2026-12-14">December 14, 2026</time>
         <span>&bull;</span>
-        <span>7 min read</span>
+        <span>8 min read</span>
       </div>
       <div class="blog-tag-strip">
         
@@ -694,15 +694,17 @@
     </header>
 
     <div class="blog-prose">
-      <p>Every 2D SVG or DXF spline eventually becomes a chain of <code class="mono">G1</code> line segments before your plasma table can cut it. For a long time, <a href="../../">RotaryCAM</a> converted cubic Beziers and NURBS curves using classic recursive midpoint subdivision. It is simple, fast, and hits a <code class="mono">0.025 mm</code> chord tolerance on paper.</p>
+      <p>When a CNC plasma CAM pipeline imports 2D SVG or DXF splines, it has to turn smooth Bezier and NURBS curves into something the rest of the pipeline can offset, nest, and cut. Many modern CAM systems (including <a href="../../">RotaryCAM</a>'s own biarc fitter) convert splines into <code class="mono">G2</code>/<code class="mono">G3</code> circular arcs for controllers that support them. Even so, polyline tessellation into <code class="mono">G1</code> chords still underpins kerf offsetting, planar-map healing, nesting, simulation, and any controller or mode that outputs linear moves.</p>
 
-<p>On real steel, though, hitting a geometric tolerance is only half the job. When you run a CNC velocity profiler or lookahead planner over that polyline, <strong>how</strong> you placed the vertices matters just as much as <strong>how close</strong> they sit to the original curve.</p>
+<p>For a long time, RotaryCAM tessellated 2D cubic Beziers and NURBS curves using classic recursive midpoint subdivision. It is simple, fast, and hits a <code class="mono">0.025 mm</code> chord tolerance on paper.</p>
 
-<p>Here is how recursive subdivision broke feedrate calculations on our Tree of Life artwork fixture, and how switching to area-optimal tessellation fixed it.</p>
+<p>On intricate variable-curvature artwork, though, hitting a geometric tolerance is only half the job. When a velocity profiler estimates local curvature and safe cornering speed from that polyline, <strong>how</strong> you distribute the vertices matters just as much as <strong>how close</strong> they sit to the original curve.</p>
+
+<p>Here is how recursive subdivision distorted feedrate calculations on our Tree of Life artwork fixture, and how switching to area-optimal tessellation fixed it.</p>
 
 <h2 id="how-the-old-algorithm-divided-the-tree-of-life">How the Old Algorithm Divided the Tree of Life</h2>
 
-<p>Our Tree of Life quick-CAD fixture (<code class="mono">artwork.svg</code>) contains 70 closed contours and 1,762 cubic Bezier curves. Scaled to a typical 24-inch (610 mm) wall-art sign at <code class="mono">0.025 mm</code> chord tolerance, the old algorithm ran recursive de Casteljau midpoint subdivision on every Bezier:</p>
+<p>Our Tree of Life quick-CAD fixture (<code class="mono">artwork.svg</code>) contains 70 closed contours and 1,762 cubic Bezier curves. Scaled to a 24-inch (610 mm) wall-art sign at <code class="mono">0.025 mm</code> chord tolerance, the old algorithm ran recursive de Casteljau midpoint subdivision on every Bezier:</p>
 
 <ol>
   <li>Measure the distance of the two interior control points (<code class="mono">P1</code>, <code class="mono">P2</code>) from the straight chord <code class="mono">P0 -&gt; P3</code>.</li>
@@ -710,86 +712,87 @@
   <li>Otherwise, split the curve at parameter <code class="mono">t = 0.5</code> and recurse on both halves.</li>
 </ol>
 
-<p>Because each branch splits independently at <code class="mono">t = 0.5</code>, adjacent halves of the same smooth curve often stop at different recursion depths. One side passes the flatness check at depth <code class="mono">d</code>, while its neighbor barely misses and splits one or two levels deeper.</p>
+<p>Because each branch splits independently at <code class="mono">t = 0.5</code>, adjacent halves of the same smooth curve often stop at different recursion depths. One side clears tolerance at depth <code class="mono">d</code>, while its neighbor barely misses and splits one or two levels deeper.</p>
 
-<p>The result is a <strong>dyadic depth cliff</strong>: a sudden 2x to 4x jump in chord length sitting right in the middle of a smooth curve. Across the Tree of Life sign, recursive subdivision produces <strong>526 chord-length cliffs of 3x or greater</strong>.</p>
+<p>The result is a <strong>dyadic depth cliff</strong>: an abrupt 3x to 7x jump in adjacent chord length sitting right on a smooth curve. Across the Tree of Life sign, recursive subdivision produces <strong>526 chord-length cliffs of 3x or greater</strong>.</p>
 
 <figure class="blog-figure">
-  <img src="../assets/2d-tessellation-old-subdivision.png" alt="Old recursive midpoint subdivision on the Tree of Life artwork showing 526 dyadic chord cliffs and a phantom 1,440 mm/min feedrate drop" loading="lazy" />
-  <figcaption>Old recursive midpoint subdivision on the 610 mm Tree of Life fixture. On the zoomed 37.4 mm canopy branch, micro-chords (0.20 mm, 0.31 mm) collide with longer chords (0.95 mm, 4.41 mm), triggering a phantom -52% feedrate drop right inside the 85% THC anti-dive lockout zone.</figcaption>
+  <img src="../assets/2d-tessellation-old-subdivision.png" alt="Old recursive midpoint subdivision on the Tree of Life artwork showing 526 dyadic chord cliffs and an +899 mm/min cornering speed overshoot" loading="lazy" />
+  <figcaption>Old recursive midpoint subdivision on the 610 mm Tree of Life fixture. On the zoomed 7.1 mm leaf bend, a 7.2x dyadic depth cliff (1.23 mm into 0.17 mm) biases discrete curvature low and overshoots the true physical centripetal speed limit by +899 mm/min.</figcaption>
 </figure>
 
-<p>Look at the zoomed 37.4 mm canopy branch in the figure above. Its 11 chords come out as:</p>
+<p>Look at the zoomed 7.1 mm leaf bend in the figure above. Its 8 chords come out as:</p>
 
 <pre><code class="language-text">Old chord lengths (mm):
-[0.20, 0.31, 0.95, 1.37, 1.74, 4.41, 5.34, 5.89, 6.06, 5.85, 5.26]</code></pre>
+[1.23, 0.17, 0.13, 0.12, 0.17, 0.60, 1.03, 3.69]</code></pre>
 
-<p>There are two sudden cliffs on one smooth curve: <code class="mono">0.31 mm -&gt; 0.95 mm</code> (a <code class="mono">3.06x</code> jump) and <code class="mono">1.74 mm -&gt; 4.41 mm</code> (a <code class="mono">2.53x</code> jump).</p>
+<p>Right as the path enters the tight bend, chord length plunges from <code class="mono">1.23 mm</code> to <code class="mono">0.17 mm</code> (a <code class="mono">7.2x</code> cliff). Leaving the bend, it jumps straight back from <code class="mono">0.17 mm</code> to <code class="mono">0.60 mm</code> (<code class="mono">3.5x</code>) and then <code class="mono">3.69 mm</code>.</p>
 
 <h2 id="what-this-breaks-in-feedrate-calculations">What This Breaks in Feedrate Calculations</h2>
 
-<p>A plasma velocity profiler (and most CNC motion planners) computes a safe corner speed at each vertex <code class="mono">i</code> between the incoming chord <code class="mono">L_prev</code> and outgoing chord <code class="mono">L_curr</code>:</p>
+<p>A velocity profiler estimates the safe cornering speed at vertex <code class="mono">i</code> between incoming chord <code class="mono">L_prev</code> and outgoing chord <code class="mono">L_curr</code> from the change in unit tangent vector <code class="mono">|dt|</code>:</p>
 
 <pre><code class="language-text">L_avg = (L_prev + L_curr) / 2
-dj_x  = |dx_curr / L_curr - dx_prev / L_prev|
-dj_y  = |dy_curr / L_curr - dy_prev / L_prev|
-v_j   = min(F_nom, sqrt(a_max_x * L_avg / dj_x), sqrt(a_max_y * L_avg / dj_y))</code></pre>
+k_est = |t_curr - t_prev| / L_avg
+v_j   = min(F_nom, sqrt(a_max / k_est)) = min(F_nom, sqrt(a_max * L_avg / |dt|))</code></pre>
 
-<p>Notice <code class="mono">L_avg</code> in the numerator. When recursive subdivision piles up tiny <code class="mono">0.20 mm</code> and <code class="mono">0.31 mm</code> micro-chords next to a longer chord:</p>
+<p>On a <strong>constant-curvature</strong> circular arc (<code class="mono">kappa = 1 / R</code>), the tangent change scales with chord length (<code class="mono">|dt| ≈ kappa * L_avg</code>), so <code class="mono">L_avg</code> cancels out and <code class="mono">v_j ≈ sqrt(a_max * R)</code> regardless of chord length.</p>
+
+<p>The trouble starts when <strong>curvature is changing rapidly</strong> across an asymmetric dyadic depth cliff, and when G-code hits real controller constraints:</p>
 
 <ul>
-  <li><strong>Phantom feedrate drops:</strong> Shrinking <code class="mono">L_avg</code> makes the profiler think the torch is whipping around a tight kink, even when the underlying spline is smooth. On the zoomed Tree of Life branch (nominal <code class="mono">3,000 mm/min</code>, <code class="mono">500 mm/s^2</code> accel), the first vertex slams down to <strong>1,440 mm/min (-52%)</strong> before snapping right back to <code class="mono">3,000 mm/min</code>.</li>
-  <li><strong>False THC anti-dive lockouts:</strong> Plasma height controllers lock the Z-axis whenever torch speed drops below roughly 85% of programmed feed (<code class="mono">2,550 mm/min</code> here). A phantom dip trips anti-dive on a smooth sweep, leaving dross or uneven kerf width on clean curves. Across the Tree of Life, 58 curves suffer phantom feedrate spikes above <code class="mono">300 mm/min</code> under the old algorithm.</li>
-  <li><strong>Wasteful power-of-2 G-code bloat:</strong> On clean circular arcs like the Tree of Life's outer ring, recursive bisection can only pick powers of two (<code class="mono">8, 16, 32</code>). When 16 chords barely miss <code class="mono">0.025 mm</code>, it jumps straight to <strong>32 chords</strong> where <strong>18 to 24 chords</strong> already clear tolerance, bloating G-code files and stressing older controller lookahead buffers.</li>
+  <li><strong>Curvature-sampling distortion across depth cliffs:</strong> On the zoomed Tree of Life leaf bend (<code class="mono">3,000 mm/min</code> nominal, <code class="mono">500 mm/s^2</code> accel), the first vertex sits right at the <code class="mono">1.23 mm -&gt; 0.17 mm</code> cliff. Because <code class="mono">L_avg = 0.70 mm</code> is dominated by the long <code class="mono">1.23 mm</code> chord from the flatter entry, <code class="mono">k_est = |dt| / L_avg</code> smears the tight bend across that long flat chord and underestimates true local curvature. The profiler commands <strong>2,418 mm/min</strong> where the true physical centripetal limit <code class="mono">sqrt(a_max / kappa)</code> is <strong>1,519 mm/min</strong>: a <strong>+899 mm/min (+59%) speed overshoot</strong>. Entering a tight leaf bend that far above the gantry's acceleration limit causes late braking, <code class="mono">G64</code> path-blending washout, or mechanical jerk. Across all 1,729 multi-chord curves in the Tree of Life, 218 curves suffer <code class="mono">&gt;200 mm/min</code> speed estimation errors that are more than 1.5x worse than area-optimal tessellation (90th-percentile error: <strong>256 mm/min</strong>).</li>
+  <li><strong>Coordinate quantization sensitivity on micro-chords:</strong> Recursive subdivision has no physical minimum segment floor beyond a hard recursion depth cap. When G-code coordinates are formatted to finite controller precision (such as <code class="mono">0.01 mm</code> or <code class="mono">0.001 in</code>), tiny unguarded micro-chords amplify rounding error into angular jitter in <code class="mono">|dt|</code>, injecting noise into the controller's own lookahead planner.</li>
+  <li><strong>Power-of-2 G-code bloat on clean arcs:</strong> On gentle circular arcs like the Tree of Life's outer ring, recursive bisection can only pick powers of two (<code class="mono">8, 16, 32</code>). When 16 chords barely miss <code class="mono">0.025 mm</code>, it jumps straight to <strong>32 chords</strong> where <strong>18 to 24 chords</strong> already clear tolerance. Across the outer ring alone, recursive subdivision emits <strong>352 chords</strong> where <strong>277</strong> suffice (<code class="mono">+27%</code> extra <code class="mono">G1</code> blocks), burning lookahead buffer slots on older controllers.</li>
 </ul>
 
 <h2 id="how-the-current-area-optimal-tessellation-works">How the Current Area-Optimal Tessellation Works</h2>
 
-<p>Instead of chopping curves blindly at <code class="mono">t = 0.5</code>, RotaryCAM now uses an <strong>area-optimal 2D parametric tessellator</strong> (implemented in <code class="mono">rotary-geom-core/src/area_spline_discretizer.rs</code>) that places vertices directly by curvature density.</p>
+<p>Instead of bisecting curves blindly at <code class="mono">t = 0.5</code>, RotaryCAM now uses an <strong>area-optimal 2D parametric tessellator</strong> (implemented in <code class="mono">rotary-geom-core/src/area_spline_discretizer.rs</code>) that places vertices directly by curvature density.</p>
 
 <p>For any smooth 2D spline <code class="mono">r(u) = (x(u), y(u))</code>, the piecewise-linear approximation that minimizes enclosed area error per chord distributes vertices evenly in the cumulative density:</p>
 
 <pre><code class="language-text">Phi(u) = integral_a^u ( |x&#x27;(t)*y&#x27;&#x27;(t) - y&#x27;(t)*x&#x27;&#x27;(t)|^(1/3) + kappa_reg^(1/3) * ||r&#x27;(t)|| ) dt</code></pre>
 
-<p>That cube-root curvature density <code class="mono">|kappa|^(1/3) ds</code> puts vertices closer together where curvature rises and lets them open up gradually where the curve flattens out. The small regularization term <code class="mono">kappa_reg = 1e-6 / mm</code> keeps inflection points and straight sections well behaved so spacing never degenerates.</p>
+<p>That cube-root curvature density <code class="mono">|kappa|^(1/3) ds</code> packs vertices smoothly as curvature rises and opens them up gradually as the curve straightens. The small regularization term <code class="mono">kappa_reg = 1e-6 / mm</code> keeps inflection points and flat spans well behaved so spacing never degenerates.</p>
 
 <p>Here is the pipeline on every smooth Bezier or NURBS span:</p>
 
 <ol>
   <li><strong>Integrate <code class="mono">Phi(u)</code> and arc length <code class="mono">L</code>:</strong> Evaluate 16 subintervals with 4-point Gauss-Legendre quadrature to build a cumulative lookup table <code class="mono">Phi(u)</code> and total integral <code class="mono">Phi_tot</code>.</li>
-  <li><strong>Pick the exact integer segment count <code class="mono">N</code>:</strong> Estimate <code class="mono">N = ceil(sqrt(Phi_tot^3 / (8 * L * tol)))</code>. Notice <code class="mono">N</code> can be any integer (<code class="mono">9</code>, <code class="mono">14</code>, <code class="mono">18</code>, <code class="mono">21</code>), never forced to jump from <code class="mono">16</code> to <code class="mono">32</code>.</li>
+  <li><strong>Pick the exact integer segment count <code class="mono">N</code>:</strong> Estimate <code class="mono">N = ceil(sqrt(Phi_tot^3 / (8 * L * tol)))</code>. Because <code class="mono">N</code> can be any integer (<code class="mono">9</code>, <code class="mono">14</code>, <code class="mono">18</code>, <code class="mono">21</code>), gentle arcs are never forced to jump from <code class="mono">16</code> to <code class="mono">32</code>.</li>
   <li><strong>Invert <code class="mono">Phi(u_k) = (k / N) * Phi_tot</code>:</strong> Binary-search the 16-bin table and run two iterations of bracketed Newton-Raphson to solve for each exact parameter <code class="mono">u_k</code>.</li>
-  <li><strong>Verify every chord with a micro-segment floor:</strong> Check actual sagitta at quarter, mid, and three-quarter points on each chord against <code class="mono">0.025 mm</code>. If a chord exceeds tolerance and is longer than the <code class="mono">0.05 mm</code> minimum segment floor, refine cleanly without creating microscopic chatter stubs.</li>
+  <li><strong>Verify every chord with a minimum-segment floor:</strong> Check actual sagitta at quarter, mid, and three-quarter points on each chord against <code class="mono">0.025 mm</code>. If a chord exceeds tolerance and is longer than the <code class="mono">0.05 mm</code> minimum segment floor, refine cleanly without emitting microscopic rounding-noise stubs.</li>
 </ol>
 
 <p>For quadratic Beziers, <code class="mono">det(B&#x27;(t), B&#x27;&#x27;(t))</code> is constant, so uniform <code class="mono">t_k = k / N</code> is already analytically area-optimal and solves in closed form without quadrature.</p>
 
 <h2 id="how-this-resolves-the-feedrate-issues">How This Resolves the Feedrate Issues</h2>
 
-<p>Running the exact same 610 mm Tree of Life fixture through the area-optimal tessellator transforms both the geometry and the velocity profile.</p>
+<p>Running the exact same 610 mm Tree of Life fixture through the area-optimal tessellator eliminates the dyadic cliffs and locks the discrete velocity profile onto the true physical curve.</p>
 
 <figure class="blog-figure">
-  <img src="../assets/2d-tessellation-new-area-optimal.png" alt="Current area-optimal tessellation on the Tree of Life artwork reducing chord cliffs by 99 percent and smoothing the feedrate profile" loading="lazy" />
-  <figcaption>Current area-optimal |kappa|^(1/3) ds tessellation on the same 610 mm Tree of Life fixture. Chord cliffs of 3x or more drop from 526 to 5 (-99%), chord lengths grade smoothly, and the feedrate floor rises by +991 mm/min.</figcaption>
+  <img src="../assets/2d-tessellation-new-area-optimal.png" alt="Current area-optimal tessellation on the Tree of Life artwork reducing chord cliffs by 99 percent and tracking true cornering speed within 23 mm/min" loading="lazy" />
+  <figcaption>Current area-optimal |kappa|^(1/3) ds tessellation on the same 610 mm Tree of Life fixture. Chord cliffs of 3x or more drop from 526 to 5 (-99%), and discrete profiler speed tracks the true analytical limit sqrt(a_max / kappa) within 23 mm/min max error.</figcaption>
 </figure>
 
-<p>Compare the chord lengths on that exact same 37.4 mm canopy branch:</p>
+<p>Compare the chord lengths on that exact same 7.1 mm leaf bend:</p>
 
-<pre><code class="language-text">Old (recursive midpoint, 11 chords):
-[0.20, 0.31, 0.95, 1.37, 1.74, 4.41, 5.34, 5.89, 6.06, 5.85, 5.26]
+<pre><code class="language-text">Old (recursive midpoint, 8 chords):
+[1.23, 0.17, 0.13, 0.12, 0.17, 0.60, 1.03, 3.69]
 
 New (area-optimal, 16 chords):
-[0.48, 0.91, 1.34, 1.75, 2.11, 2.43, 2.69, 2.89, 3.02, 3.09, 3.09, 3.03, 2.91, 2.76, 2.56, 2.34]</code></pre>
+[0.44, 0.50, 0.25, 0.17, 0.12, 0.10, 0.11, 0.15, 0.20, 0.27, 0.34, 0.44, 0.57, 0.78, 1.45, 1.25]</code></pre>
 
-<p>The practical shop-floor gains show up immediately:</p>
+<p>The improvements show up directly in the profiler numbers and on the table:</p>
 
 <ul>
-  <li><strong>99% fewer chord-length cliffs:</strong> Across the entire Tree of Life artwork, adjacent <code class="mono">&gt;=3x</code> chord jumps drop from <strong>526</strong> down to <strong>5</strong>, and the 95th-percentile within-curve length ratio falls from <strong>3.72x</strong> to <strong>2.27x</strong>.</li>
-  <li><strong>Steady torch speed and cleaner edges:</strong> On the zoomed branch, the minimum junction speed rises from <strong>1,440 mm/min</strong> to <strong>2,431 mm/min (+991 mm/min)</strong> and transitions straight to full <code class="mono">3,000 mm/min</code> cut speed with zero sawtooth chatter.</li>
-  <li><strong>No more power-of-2 waste on large arcs:</strong> On the Tree of Life's outer ring, each sweeping arc drops from <strong>32 chords</strong> down to <strong>18 to 24 chords</strong> at the exact same <code class="mono">0.025 mm</code> tolerance.</li>
+  <li><strong>39x lower speed error on the zoomed bend (and -57% p90 error artwork-wide):</strong> On the zoomed leaf bend, maximum error against the true analytical speed limit <code class="mono">sqrt(a_max / kappa)</code> drops from <strong>+899 mm/min</strong> down to <strong>23 mm/min</strong>. Across all 1,729 multi-chord curves in the Tree of Life, 90th-percentile speed estimation error drops from <strong>256 mm/min</strong> to <strong>111 mm/min (-57%)</strong>.</li>
+  <li><strong>99% fewer chord-length cliffs:</strong> Adjacent <code class="mono">&gt;=3x</code> chord jumps across the entire Tree of Life drop from <strong>526</strong> down to <strong>5</strong>, so discrete tangent differences stay well-conditioned through every bend entry and exit.</li>
+  <li><strong>21.3% fewer G1 blocks on the outer ring:</strong> Dropping the power-of-2 constraint cuts the Tree of Life's outer ring from <strong>352 chords</strong> to <strong>277 chords</strong> at the exact same <code class="mono">0.025 mm</code> chord tolerance, leaving more lookahead headroom for your CNC controller.</li>
 </ul>
 
-<p>If you cut intricate DXF or SVG wall art, signs, or organic brackets on a plasma table, smooth tessellation pays off before the torch even fires. Your velocity profiler sees the true shape of the curve instead of artifacts from a binary tree, your THC stays engaged through sweeping arcs, and your steel comes off the slats with far less dross to grind.</p>
+<p>Whether you finish with <code class="mono">G2</code>/<code class="mono">G3</code> biarc fitting or stream <code class="mono">G1</code> polylines straight to a table, starting from an area-optimal tessellation means every downstream step sees the true curvature of your part instead of artifacts from a binary subdivision tree.</p>
     </div>
 
     <aside class="blog-cta-box" aria-label="Try RotaryCAM">
