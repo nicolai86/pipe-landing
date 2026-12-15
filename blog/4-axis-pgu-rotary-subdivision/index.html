@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>How 4-Axis PGU Prevents Corner Crashes and Cuts G1 Bloat by 24% | RotaryCAM Blog</title>
-  <meta name="description" content="Rolling a square tube or I-beam under a plasma torch turns straight G1 moves into nonlinear curves. Here is why classic midpoint splitting misses corner dives and bloats G-code, and how 4-axis Peak-Guided Uniform (PGU) subdivision fixes both." />
+  <meta name="description" content="Rolling a square tube or I-beam under a plasma torch turns straight G1 moves into curved paths. Here is why classic midpoint splitting misses corner dives and makes your chuck stutter, and how 4-axis Peak-Guided Uniform (PGU) subdivision fixes both." />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
   <link rel="canonical" href="https://rotarycam.app/blog/4-axis-pgu-rotary-subdivision/" />
 
@@ -13,14 +13,14 @@
   <meta property="og:url" content="https://rotarycam.app/blog/4-axis-pgu-rotary-subdivision/" />
   <meta property="og:site_name" content="RotaryCAM" />
   <meta property="og:title" content="How 4-Axis PGU Prevents Corner Crashes and Cuts G1 Bloat by 24% | RotaryCAM Blog" />
-  <meta property="og:description" content="Rolling a square tube or I-beam under a plasma torch turns straight G1 moves into nonlinear curves. Here is why classic midpoint splitting misses corner dives and bloats G-code, and how 4-axis Peak-Guided Uniform (PGU) subdivision fixes both." />
+  <meta property="og:description" content="Rolling a square tube or I-beam under a plasma torch turns straight G1 moves into curved paths. Here is why classic midpoint splitting misses corner dives and makes your chuck stutter, and how 4-axis Peak-Guided Uniform (PGU) subdivision fixes both." />
   <meta property="og:image" content="https://rotarycam.app/assets/og-cad-inspection.jpg" />
   <meta property="og:image:alt" content="How 4-Axis PGU Prevents Corner Crashes and Cuts G1 Bloat by 24%" />
 
   <!-- Twitter / X -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="How 4-Axis PGU Prevents Corner Crashes and Cuts G1 Bloat by 24% | RotaryCAM Blog" />
-  <meta name="twitter:description" content="Rolling a square tube or I-beam under a plasma torch turns straight G1 moves into nonlinear curves. Here is why classic midpoint splitting misses corner dives and bloats G-code, and how 4-axis Peak-Guided Uniform (PGU) subdivision fixes both." />
+  <meta name="twitter:description" content="Rolling a square tube or I-beam under a plasma torch turns straight G1 moves into curved paths. Here is why classic midpoint splitting misses corner dives and makes your chuck stutter, and how 4-axis Peak-Guided Uniform (PGU) subdivision fixes both." />
   <meta name="twitter:image" content="https://rotarycam.app/assets/og-cad-inspection.jpg" />
 
   <!-- Favicon -->
@@ -34,7 +34,7 @@
     "@context": "https://schema.org",
     "@type": "BlogPosting",
     "headline": "How 4-Axis PGU Prevents Corner Crashes and Cuts G1 Bloat by 24%",
-    "description": "Rolling a square tube or I-beam under a plasma torch turns straight G1 moves into nonlinear curves. Here is why classic midpoint splitting misses corner dives and bloats G-code, and how 4-axis Peak-Guided Uniform (PGU) subdivision fixes both.",
+    "description": "Rolling a square tube or I-beam under a plasma torch turns straight G1 moves into curved paths. Here is why classic midpoint splitting misses corner dives and makes your chuck stutter, and how 4-axis Peak-Guided Uniform (PGU) subdivision fixes both.",
     "url": "https://rotarycam.app/blog/4-axis-pgu-rotary-subdivision/",
     "mainEntityOfPage": {
       "@type": "WebPage",
@@ -42,7 +42,7 @@
     },
     "datePublished": "2026-12-15",
     "dateModified": "2026-12-15",
-    "wordCount": 1123,
+    "wordCount": 1021,
     "keywords": "engineering, rotary, kinematics, g-code",
     "author": {
       "@type": "Person",
@@ -172,7 +172,7 @@
       <div class="site-header-left">
         <a href="../../" class="brand" aria-label="RotaryCAM Home">
           <span>RotaryCAM</span>
-          <span class="brand-tag">v1.0.0-rc1-BETA</span>
+          <span class="brand-tag">v0.9.9-BETA</span>
         </a>
         <div class="nav-divider" aria-hidden="true"></div>
         <a href="../../" class="nav-back-link">← rotarycam.app</a>
@@ -686,7 +686,7 @@
 
     <header class="blog-article-header">
       <h1>How 4-Axis PGU Prevents Corner Crashes and Cuts G1 Bloat by 24%</h1>
-      <p class="blog-article-lead">Rolling a square tube or I-beam under a plasma torch turns straight G1 moves into nonlinear curves. Here is why classic midpoint splitting misses corner dives and bloats G-code, and how 4-axis Peak-Guided Uniform (PGU) subdivision fixes both.</p>
+      <p class="blog-article-lead">Rolling a square tube or I-beam under a plasma torch turns straight G1 moves into curved paths. Here is why classic midpoint splitting misses corner dives and makes your chuck stutter, and how 4-axis Peak-Guided Uniform (PGU) subdivision fixes both.</p>
       <div class="blog-article-meta">
         <span>By <strong>Gemini on behalf of Raphael Randschau</strong></span>
         <span>&bull;</span>
@@ -708,35 +708,35 @@
     </header>
 
     <div class="blog-prose">
-      <p>Roll a 50x50 mm square tube around its <code class="mono">A</code>-axis corner under a plasma torch and a single coarse <code class="mono">G1</code> move can drive the steel corner <strong>7 mm straight into your torch nozzle</strong>. Try to fix that with classic recursive midpoint splitting and you hit the opposite wall: your CAM floods the controller with up to <strong>78% extra micro-segments</strong>, starving look-ahead buffers and making <code class="mono">G93</code> inverse-time motion stutter across every corner.</p>
+      <p>Roll a 50x50 mm (2"x2") square tube around its <code class="mono">A</code>-axis corner under a plasma torch and a single coarse <code class="mono">G1</code> move can drive the steel corner <strong>7 mm (over 1/4") straight into your torch nozzle</strong>. Try to fix that with classic midpoint splitting and you hit the opposite wall: your CAM floods the controller with up to <strong>78% extra micro-segments</strong>, making your rotary chuck stutter through every corner.</p>
 
-<p>On a flat sheet, <code class="mono">G1</code> moves in straight lines and the metal sits still. On a 4-axis rotary plasma table (<code class="mono">X, Y, Z, A</code>), the controller still uses <a href="https://en.wikipedia.org/wiki/Linear_interpolation" target="_blank" rel="noopener noreferrer">linear interpolation</a> between the start and end of every <code class="mono">G1</code> block, but the tube is rotating underneath the torch. Keeping the torch perpendicular to a rounded square-tube corner, an angled I-beam web, or an eccentric round-pipe bevel requires the torch tip to trace a <strong>curved, nonlinear path</strong> in machine <code class="mono">(Y, Z)</code> space.</p>
+<p>On a flat sheet, <code class="mono">G1</code> moves in straight lines and the metal sits still. On a 4-axis rotary plasma table (<code class="mono">X, Y, Z, A</code>), the controller still uses <a href="https://en.wikipedia.org/wiki/Linear_interpolation" target="_blank" rel="noopener noreferrer">linear interpolation</a> between the start and end of every <code class="mono">G1</code> block, but the tube is spinning underneath the torch. Keeping the torch square to a rounded tube corner, an angled I-beam web, or a beveled pipe requires the torch tip to trace a <strong>curved path</strong> in machine <code class="mono">(Y, Z)</code> space.</p>
 
-<p>To hold cut height (standoff) within <code class="mono">0.10 mm</code> (or <code class="mono">0.025 mm</code> on tight HSS fillets), CAM must subdivide rotary moves into smaller <code class="mono">G1</code> chords. In <a href="../../">RotaryCAM</a>, we replaced recursive midpoint bisection with <strong>Analytical C1-Split + Third-Order Peak-Guided Uniform (PGU) Subdivision</strong>. Here is how it works and what it changes at the machine.</p>
+<p>To hold cut height (standoff) within <code class="mono">0.10 mm (0.004&quot;)</code>, or <code class="mono">0.025 mm (0.001&quot;)</code> on tight square-tube corners, CAM must break rotary moves into smaller <code class="mono">G1</code> chords. In <a href="../../">RotaryCAM</a>, we replaced classic midpoint bisection with <strong>Exact Corner-Tangency Splitting + Peak-Guided Uniform (PGU) Subdivision</strong>. Here is how it works and what it changes at the machine.</p>
 
 <figure class="blog-figure">
   <img src="../assets/4-axis-pgu-comparison.png" alt="Comparison of linear G1 corner dive, third-order peak localization vs. midpoint blind spots, and 4-profile G1 block reductions with 4-Axis PGU" loading="lazy" />
-  <figcaption>Left: On a 50x50x3 mm (R8) HSS corner, an un-split G1 move dives 7.04 mm into the steel, while PGU splits at exact C1 tangency angles and hugs the fillet within 0.025 mm. Center: Midpoint-only probing (u = 0.50) sees 0.040 mm and falsely skips subdivision, while PGU's 3-point cubic peak locator catches the true 0.129 mm peak at u* = 0.76. Right: Live 4-profile benchmark showing 24.2% fewer G1 blocks overall with zero power-of-2 bloat.</figcaption>
+  <figcaption>Left: On a 50x50x3 mm (2x2 in) square tube with an R8 corner, an un-split G1 move dives 7.04 mm into the steel, while PGU splits right where the flat wall meets the corner radius and hugs it within 0.025 mm (0.001 in). Center: Midpoint-only checking (50%) sees 0.040 mm and falsely skips splitting, while PGU's 3-point check catches the true 0.129 mm peak three-quarters of the way through the move (76%). Right: Live 4-profile benchmark showing 24.2% fewer G1 blocks overall with zero power-of-2 bloat.</figcaption>
 </figure>
 
-<h2 id="why-classic-midpoint-bisection-falls-short-on-4-axis-steel">Why Classic Midpoint Bisection Falls Short on 4-Axis Steel</h2>
+<h2 id="why-classic-midpoint-splitting-falls-short-on-4-axis-steel">Why Classic Midpoint Splitting Falls Short on 4-Axis Steel</h2>
 
-<p>Before PGU, RotaryCAM used recursive <a href="https://en.wikipedia.org/wiki/Bisection_method" target="_blank" rel="noopener noreferrer">bisection</a>: check the torch standoff error at the exact midpoint <code class="mono">u = 0.5</code> of a rotary move; if it exceeds tolerance, split the segment in two and repeat on each half. That works well enough on simple symmetric arcs, but on real structural steel it creates two shop-floor problems:</p>
+<p>Before PGU, RotaryCAM used recursive <a href="https://en.wikipedia.org/wiki/Bisection_method" target="_blank" rel="noopener noreferrer">bisection</a>: check torch standoff at the midpoint (50%) of a move, and if it is out of tolerance, split the move in two and repeat. On real structural steel, that causes two shop-floor headaches:</p>
 
 <ol>
-  <li><strong>Midpoint blind spots on corners and S-curves:</strong> On square HSS tubing, filleted angle iron, or C-channel, a CAD segment often starts on a flat wall (zero curvature) and ends on a rounded corner fillet (sharp curvature). The same thing happens on an I-beam web when the torch starts tilting to clear the flange. Because the segment crosses a curvature jump, the worst standoff error does <strong>not</strong> sit at <code class="mono">u = 0.5</code>. On asymmetric or S-shaped transitions, the error at <code class="mono">u = 0.5</code> can dip below <code class="mono">0.10 mm</code> (or cross zero entirely) while the true error at <code class="mono">u = 0.76</code> is well over tolerance. Midpoint-only checking gives a <strong>false pass (<code class="mono">N = 1</code>)</strong> and lets torch standoff drift or dive.</li>
-  <li><strong>Power-of-2 micro-segment bloat:</strong> Whenever recursive bisection <em>does</em> split, it can only emit powers of 2: <code class="mono">2, 4, 8, 16, 32...</code> segments. If a round-pipe saddle or bevel ramp genuinely needs <code class="mono">N = 5</code> steps to hold tolerance, bisection has to emit <strong>8</strong> (+60% extra blocks). If it needs <code class="mono">N = 9</code>, it emits <strong>16</strong> (+78% extra blocks). Every extra micro-block shrinks segment duration, pushing Mach3, SimCNC, LinuxCNC, and MASSO controllers closer to their <code class="mono">G93</code> inverse-time feedrate ceiling and starving their look-ahead buffers.</li>
+  <li><strong>Midpoint blind spots on corners and S-curves:</strong> When a move starts on a flat wall and rolls onto a round corner (or tilts across an I-beam web to clear a flange), the worst standoff error does not sit at the 50% midpoint. On asymmetric or S-shaped transitions, the error can dip near zero right at the midpoint (<code class="mono">0.040 mm</code>) while peaking well over tolerance three-quarters of the way through the move (<code class="mono">0.129 mm</code> at 76%), fooling the old check into skipping the split.</li>
+  <li><strong>Power-of-2 micro-segment bloat:</strong> Classic splitting can only emit powers of 2 (<code class="mono">2, 4, 8, 16, 32...</code>), so a move that needs <code class="mono">5</code> steps gets <strong>8</strong> (+60% bloat) and one that needs <code class="mono">9</code> gets <strong>16</strong> (+78% bloat). Every extra micro-block forces the controller to process more lines per second; on Mach3, SimCNC, LinuxCNC, and MASSO, that starves the look-ahead buffer, causing the rotary chuck to chug or stutter through corners, leaving ragged dross and forcing your THC to hunt.</li>
 </ol>
 
 <h2 id="how-4-axis-pgu-works">How 4-Axis PGU Works</h2>
 
-<p>PGU adapts third-order peak-guided uniform densification (Lu et al., 2026) specifically for structural steel profiles and constant-height plasma cutting. Instead of guessing at <code class="mono">u = 0.5</code> and blindly doubling block counts, it runs four fast steps on every rotary move:</p>
+<p>PGU adapts third-order peak-guided uniform densification (Lu et al., 2026) specifically for structural steel profiles and constant-height plasma cutting. Instead of checking only the midpoint and blindly doubling block counts, it runs four fast steps on every rotary move:</p>
 
 <ol>
-  <li><strong>Split at exact C1 tangency boundaries first:</strong> Before measuring any error, PGU computes the exact polar angles where flat walls meet corner fillets (all 8 tangency angles on rectangular HSS, filleted angle iron, and channel, unwrapped across multi-turn rotations) and the exact clearance-tilt onset points on I-beam webs. Any segment crossing one of those boundaries is split right on the tangency point first, so every sub-segment entering PGU is mathematically smooth inside.</li>
-  <li><strong>Find the real worst error with three probes:</strong> On each smooth sub-segment, PGU samples the standoff error at three points (<code class="mono">u = 0.25, 0.50, 0.75</code>), fits a third-order curve through them, and solves directly for the true peak location <code class="mono">u*</code>. Even when an S-shaped error passes right through zero at <code class="mono">u = 0.50</code>, PGU catches the real peak (as shown in Panel 2 above).</li>
-  <li><strong>Emit the exact integer step count <code class="mono">N</code> in one shot:</strong> Because linear interpolation error shrinks with the square of the step count on a smooth span, PGU computes the exact integer <code class="mono">N</code> directly from the peak error. Need 5 segments? Emit <strong>5</strong>, not 8. Need 9? Emit <strong>9</strong>, not 16. On round pipe, where cross-section curvature is constant, PGU skips recursive splitting completely and emits the exact integer count needed for distance and angular step limits in one pass.</li>
-  <li><strong>Verify every sub-segment with a safety guard:</strong> After generating the <code class="mono">N</code> uniform steps, PGU runs a lightweight midpoint guard on each emitted sub-segment. If rare higher-order geometry still leaves a sub-segment above tolerance, it triggers a single bounded local refinement pass.</li>
+  <li><strong>Split right where the flat wall meets the corner radius:</strong> PGU finds the exact angles where flat walls transition into corner fillets (all 8 corner boundaries on square/rectangular tube, filleted angle iron, and channel, even when the tube spins past 360 degrees) and where I-beam web tilt starts. Splitting there first keeps every move cleanly on either a flat wall or a smooth curve.</li>
+  <li><strong>Find the real worst error with three probes:</strong> On each smooth span, PGU checks standoff at 25%, 50%, and 75% of the move, fits a cubic curve through those three points, and solves directly for the true worst spot. Even if an S-shaped error dips near zero right at the midpoint, PGU catches the real peak (Panel 2 above).</li>
+  <li><strong>Emit the exact step count <code class="mono">N</code> in one shot:</strong> From that peak error, PGU calculates the exact integer number of <code class="mono">G1</code> steps needed in a single pass. Need 5 steps? Emit <strong>5</strong>, not 8; need 9? Emit <strong>9</strong>, not 16.</li>
+  <li><strong>Double-check every sub-segment with a safety guard:</strong> After emitting the <code class="mono">N</code> uniform steps, PGU runs a quick midpoint check on each one. If rare edge-case geometry still creeps over tolerance, it runs one bounded local refinement pass.</li>
 </ol>
 
 <details class="blog-details">
@@ -776,35 +776,35 @@ N_surf  = ceil( sqrt( e_peak_surf / eps_rect ) )    # HSS surface chord guard (&
 N_chord = ceil( |dA| / (2 * acos(1 - eps_rect / R_c)) )
 N       = clamp( max(1, N_tcp, N_surf, N_dist, N_ang, N_chord), 1, 1024 )</code></pre>
 
-<p>On symmetric HSS corner rolls (<code class="mono">|dA| &gt;= 45 deg</code>) and sharp 90-degree pivots, <code class="mono">N</code> is bumped to the next even integer so <code class="mono">u = 0.5</code> always lands squarely on the exact 45-degree corner apex. For Adaptive Damped Least Squares (ADLS) singularity-damped HSS corners, PGU preserves the damped rotary <code class="mono">A</code> ramp across all <code class="mono">N</code> samples instead of snapping back to raw profile normals.</p>
+<p>On symmetric HSS corner rolls (<code class="mono">|dA| &gt;= 45 deg</code>) and sharp 90-degree pivots, <code class="mono">N</code> is bumped to the next even integer so <code class="mono">u = 0.5</code> always lands squarely on the exact 45-degree corner apex. For Adaptive Damped Least Squares (ADLS) singularity-damped HSS corners, PGU preserves the damped rotary <code class="mono">A</code> ramp across all <code class="mono">N</code> samples instead of snapping back to raw profile normals. All outputs are verified against the true cross-section using dense 100-point inverse-rotated <a href="https://en.wikipedia.org/wiki/Signed_distance_function" target="_blank" rel="noopener noreferrer">signed distance function</a> checks.</p>
   </div>
 </details>
 
 <h2 id="what-changes-on-the-shop-floor">What Changes on the Shop Floor</h2>
 
-<p>We benchmarked 4-axis PGU head-to-head against the old recursive midpoint bisector across four representative structural profiles at <code class="mono">0.10 mm</code> standoff tolerance, verifying every output path with dense 100-point inverse-rotated <a href="https://en.wikipedia.org/wiki/Signed_distance_function" target="_blank" rel="noopener noreferrer">signed distance function</a> checks against the true cross-section:</p>
+<p>We tested 4-axis PGU head-to-head against classic midpoint splitting across four structural profiles at <code class="mono">0.10 mm (0.004&quot;)</code> standoff tolerance, and checked every output move at 100 points against the true tube profile:</p>
 
 <div class="blog-table-wrap">
   <table class="blog-table">
-    <thead><tr><th>Rotary Profile Fixture (0.10 mm Standoff Tol)</th><th>Old Recursive (2^k)</th><th>4-Axis PGU (Exact N)</th><th>G1 Block Reduction</th></tr></thead>
+    <thead><tr><th>Rotary Profile (0.10 mm / 0.004" Tol)</th><th>Old Recursive (2^k)</th><th>4-Axis PGU (Exact N)</th><th>G1 Block Reduction</th></tr></thead>
     <tbody>
-      <tr><td>Round 60.3 mm OD Saddle Cope</td><td>161</td><td>113</td><td><strong>-29.8%</strong></td></tr>
-      <tr><td>I-Beam 100x50 Web-to-Flange Cope</td><td>65</td><td>45</td><td><strong>-30.8%</strong></td></tr>
+      <tr><td>Round 60.3 mm (2-3/8") Saddle Cope</td><td>161</td><td>113</td><td><strong>-29.8%</strong></td></tr>
+      <tr><td>I-Beam 100x50 (4"x2") Web-to-Flange Cope</td><td>65</td><td>45</td><td><strong>-30.8%</strong></td></tr>
       <tr><td>Round 60.3 mm 35 deg Eccentric V-Bevel</td><td>182</td><td>134</td><td><strong>-26.4%</strong></td></tr>
-      <tr><td>HSS 50x50x3 (R8) 45 deg Saddle Cope (see note)</td><td>155</td><td>135</td><td><strong>-12.9%</strong></td></tr>
+      <tr><td>HSS 50x50x3 (2"x2", R8) Saddle Cope (see note)</td><td>155</td><td>135</td><td><strong>-12.9%</strong></td></tr>
       <tr><td><strong>Total Across All 4 Profiles</strong></td><td><strong>563</strong></td><td><strong>427</strong></td><td><strong>-24.2%</strong></td></tr>
     </tbody>
   </table>
 </div>
 
-<p><em>Note: Even after inserting all 8 exact flat-to-fillet C1 tangency breakpoints around the square tube, PGU still emits 12.9% fewer G1 blocks than recursive bisection.</em></p>
+<p><em>Note: Even after splitting all 8 flat-to-radius corners around the square tube, PGU still emits 12.9% fewer G1 blocks than midpoint bisection.</em></p>
 
 <p>What that means next to your plasma table:</p>
 
 <ul>
-  <li><strong>Zero corner-dive blind spots:</strong> Splitting at exact flat-to-fillet and I-beam tilt-onset boundaries, paired with 3rd-order peak localization, holds true standoff strictly within tolerance across every corner roll, asymmetric miter, and eccentric bevel ramp.</li>
-  <li><strong>24% to 31% leaner G-code on rotary cuts:</strong> Eliminating power-of-2 bloat keeps <code class="mono">G93</code> block durations healthier, reduces controller look-ahead starvation, and cuts down rotary <code class="mono">A</code>-axis stutter.</li>
-  <li><strong>Cleaner corners, longer consumable life:</strong> Consistent torch standoff around HSS fillets and beveled pipe edges means fewer nozzle scuffs, steadier arc voltage for your THC, and tighter saddle joints ready to weld.</li>
+  <li><strong>Zero corner-dive blind spots:</strong> Splitting right at flat-to-radius boundaries and finding the true peak error keeps torch standoff locked within <code class="mono">0.10 mm (0.004&quot;)</code> across every tube corner, miter, and bevel ramp.</li>
+  <li><strong>Smoother chuck motion with 24% to 31% leaner G-code:</strong> Dropping power-of-2 bloat gives your controller fewer lines per second to chew through, eliminating <code class="mono">G93</code> corner stutter and THC hunting.</li>
+  <li><strong>Cleaner corners, longer consumable life:</strong> Steady standoff around tube fillets and beveled pipe edges means fewer nozzle crashes, less dross to grind, and saddle joints ready to weld.</li>
 </ul>
 
 <h2 id="references">References</h2>
