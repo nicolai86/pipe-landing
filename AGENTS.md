@@ -173,3 +173,12 @@ On `changelog.html`, **group releases by calendar week (Monday–Sunday) into a 
 - When cutting a new release in the same week as the latest card, merge its highlights into that week's existing card, update `id="vX.Y.Z"` to the latest tag, keep older versions from that week as inline `<span id="vA.B.C"></span>` anchors immediately inside `<article>`, and update the single pill to a range (e.g., `Week of November 23, 2026` with `v0.9.1 &ndash; v0.9.4 &bull; LATEST`).
 - Start a new weekly card only when a release falls in a new calendar week, moving `&bull; LATEST` and the cyan border highlight to the new top card.
 - Always remove any shipped capabilities from the `#roadmap` section of `changelog.html` when cutting the release that delivers them.
+
+---
+
+## 6. Blog Post Editorial & Citation Rules (`blog/posts/*.md`)
+
+Enforced via [`.agents/rules/blog-post-guidelines.md`](./.agents/rules/blog-post-guidelines.md) whenever modifying blog posts:
+- **Never cite internal file names or private code paths** (in prose or in rendered figures) — RotaryCAM's source code is not public.
+- **Link to Wikipedia** for standard algorithms and mathematical techniques so readers can read further.
+- **Cite source research papers in a References section** whenever an implementation was motivated by a paper referenced in the codebase.

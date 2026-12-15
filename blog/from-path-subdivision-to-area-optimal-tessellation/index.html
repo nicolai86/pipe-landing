@@ -42,7 +42,7 @@
     },
     "datePublished": "2026-12-14",
     "dateModified": "2026-12-14",
-    "wordCount": 1360,
+    "wordCount": 1395,
     "keywords": "engineering, flat-sheet, kinematics, g-code",
     "author": {
       "@type": "Person",
@@ -172,7 +172,7 @@
       <div class="site-header-left">
         <a href="../../" class="brand" aria-label="RotaryCAM Home">
           <span>RotaryCAM</span>
-          <span class="brand-tag">v0.9.9-BETA</span>
+          <span class="brand-tag">v1.0.0-rc1-BETA</span>
         </a>
         <div class="nav-divider" aria-hidden="true"></div>
         <a href="../../" class="nav-back-link">← rotarycam.app</a>
@@ -696,13 +696,13 @@
     <div class="blog-prose">
       <p>A 24-inch Tree of Life sign can pass a <code class="mono">0.025 mm</code> tolerance check on paper and still make your gantry slam into tight leaf bends 59% too fast. When a CNC velocity profiler estimates safe cornering speed from a discretized spline, <strong>how</strong> the vertices are spaced matters just as much as <strong>how close</strong> they sit to the original curve.</p>
 
-<p>Many modern CAM systems (including <a href="../../">RotaryCAM</a>'s own biarc fitter) convert 2D splines into <code class="mono">G2</code>/<code class="mono">G3</code> arcs for controllers that support them. Even then, polyline tessellation into <code class="mono">G1</code> chords still underpins kerf offsetting, planar-map healing, nesting, simulation, and any controller or mode that streams linear moves.</p>
+<p>Many modern CAM systems (including <a href="../../">RotaryCAM</a>'s own <a href="https://en.wikipedia.org/wiki/Biarc" target="_blank" rel="noopener noreferrer">biarc</a> fitter) convert 2D splines into <code class="mono">G2</code>/<code class="mono">G3</code> arcs for controllers that support them. Even then, polyline tessellation into <code class="mono">G1</code> chords still underpins kerf offsetting, planar-map healing, nesting, simulation, and any controller or mode that streams linear moves.</p>
 
-<p>Since its first public release, RotaryCAM tessellated 2D cubic Beziers and NURBS curves with classic recursive midpoint subdivision. Here is how that algorithm broke feedrate calculations on our Tree of Life fixture, and how switching to area-optimal tessellation fixed it.</p>
+<p>Since its first public release, RotaryCAM tessellated 2D cubic <a href="https://en.wikipedia.org/wiki/B%C3%A9zier_curve" target="_blank" rel="noopener noreferrer">Bezier curves</a> and <a href="https://en.wikipedia.org/wiki/Non-uniform_rational_B-spline" target="_blank" rel="noopener noreferrer">NURBS</a> curves with classic recursive midpoint subdivision. Here is how that algorithm broke feedrate calculations on our Tree of Life sample artwork, and how switching to area-optimal tessellation fixed it.</p>
 
 <h2 id="the-hidden-flaw-in-recursive-midpoint-subdivision">The Hidden Flaw in Recursive Midpoint Subdivision</h2>
 
-<p>Our Tree of Life fixture (<code class="mono">artwork.svg</code>) has 70 closed contours and 1,762 cubic Bezier curves. Scaled to a 24-inch (610 mm) wall-art sign at <code class="mono">0.025 mm</code> chord tolerance, the old recursive <a href="https://en.wikipedia.org/wiki/De_Casteljau%27s_algorithm" target="_blank" rel="noopener noreferrer">de Casteljau algorithm</a> checked whether a chord was flat enough; if not, it split the curve at parameter <code class="mono">t = 0.5</code> and recursed on both halves.</p>
+<p>Our Tree of Life sample artwork has 70 closed contours and 1,762 cubic Bezier curves. Scaled to a 24-inch (610 mm) wall-art sign at <code class="mono">0.025 mm</code> chord tolerance, the old recursive <a href="https://en.wikipedia.org/wiki/De_Casteljau%27s_algorithm" target="_blank" rel="noopener noreferrer">de Casteljau algorithm</a> checked whether a chord was flat enough; if not, it split the curve at parameter <code class="mono">t = 0.5</code> and recursed on both halves.</p>
 
 <p>Because each half splits independently, adjacent pieces of the same smooth curve often stop at different recursion depths. One side clears tolerance at depth <code class="mono">d</code>, while its neighbor barely misses and splits one or two levels deeper. That leaves a <strong>dyadic depth cliff</strong>: an abrupt 3x to 7x jump in adjacent chord length right on a smooth curve. Across the Tree of Life, recursive subdivision creates <strong>526 chord-length cliffs of 3x or greater</strong>.</p>
 
@@ -747,15 +747,15 @@ v_j   = min(F_nom, sqrt(a_max / k_est))</code></pre>
 <p>That cube-root curvature density <code class="mono">|kappa|^(1/3) ds</code> minimizes enclosed area error per chord, while the small regularization term <code class="mono">kappa_reg = 1e-6 / mm</code> keeps inflection points and flat spans well behaved.</p>
 
 <ol>
-  <li><strong>Integrate <code class="mono">Phi(u)</code> and arc length <code class="mono">L</code>:</strong> Evaluate 16 subintervals with 4-point Gauss-Legendre quadrature to build a cumulative lookup table <code class="mono">Phi(u)</code> and total integral <code class="mono">Phi_tot</code>.</li>
+  <li><strong>Integrate <code class="mono">Phi(u)</code> and arc length <code class="mono">L</code>:</strong> Evaluate 16 subintervals with 4-point <a href="https://en.wikipedia.org/wiki/Gauss%E2%80%93Legendre_quadrature" target="_blank" rel="noopener noreferrer">Gauss-Legendre quadrature</a> to build a cumulative lookup table <code class="mono">Phi(u)</code> and total integral <code class="mono">Phi_tot</code>.</li>
   <li><strong>Pick the exact integer segment count <code class="mono">N</code>:</strong> Estimate <code class="mono">N = ceil(sqrt(Phi_tot^3 / (8 * L * tol)))</code>. Any integer (<code class="mono">9</code>, <code class="mono">14</code>, <code class="mono">18</code>, <code class="mono">21</code>) is valid, eliminating power-of-2 jumps.</li>
-  <li><strong>Invert <code class="mono">Phi(u_k) = (k / N) * Phi_tot</code>:</strong> Binary-search the 16-bin table and run two iterations of bracketed Newton-Raphson for each parameter <code class="mono">u_k</code>.</li>
+  <li><strong>Invert <code class="mono">Phi(u_k) = (k / N) * Phi_tot</code>:</strong> Binary-search the 16-bin table and run two iterations of bracketed <a href="https://en.wikipedia.org/wiki/Newton%27s_method" target="_blank" rel="noopener noreferrer">Newton-Raphson</a> for each parameter <code class="mono">u_k</code>.</li>
   <li><strong>Verify every chord:</strong> Check sagitta at quarter, mid, and three-quarter points against <code class="mono">0.025 mm</code>, refining only when a chord also exceeds the <code class="mono">0.05 mm</code> minimum segment floor.</li>
 </ol>
 
 <p>For quadratic Beziers, <code class="mono">det(B&#x27;(t), B&#x27;&#x27;(t))</code> is constant, so uniform <code class="mono">t_k = k / N</code> is already analytically area-optimal (Pokutnyi, Salimov, and Stefanchuk, <a href="https://arxiv.org/abs/2607.24828" target="_blank" rel="noopener noreferrer">arXiv:2607.24828</a>) and solves in closed form without quadrature. For 2D rational and non-rational NURBS, exact 1st and 2nd derivatives <code class="mono">(C(u), C&#x27;(u), C&#x27;&#x27;(u))</code> come from Piegl and Tiller Algorithms A2.1, A2.3, and A4.2.</p>
 
-<p>Raw chord lengths on the zoomed 7.1 mm leaf bend (<code class="mono">sp=52, ci=33</code>):</p>
+<p>Raw chord lengths on the zoomed 7.1 mm leaf bend:</p>
 
 <pre><code class="language-text">Old (recursive midpoint, 8 chords, mm):
 [1.23, 0.17, 0.13, 0.12, 0.17, 0.60, 1.03, 3.69]
