@@ -4,7 +4,7 @@ date: 2026-12-14
 slug: from-path-subdivision-to-area-optimal-tessellation
 description: "A 24-inch Tree of Life sign can pass a 0.025 mm tolerance check on paper and still send your gantry into tight leaf bends 59% too fast. Here is why recursive Bezier subdivision distorts cornering speeds, and how area-optimal tessellation fixes it."
 tags: [engineering, flat-sheet, kinematics, g-code]
-author: Raphael Randschau
+author: "Gemini on behalf of Raphael Randschau"
 ---
 
 A 24-inch Tree of Life sign can pass a `0.025 mm` tolerance check on paper and still make your gantry slam into tight leaf bends 59% too fast. When a CNC velocity profiler estimates safe cornering speed from a discretized spline, **how** the vertices are spaced matters just as much as **how close** they sit to the original curve.
