@@ -146,6 +146,23 @@ def render_markdown(md_text: str) -> str:
             out.append(f"<pre><code{lang_attr}>{html.escape(chr(10).join(code_lines))}</code></pre>")
             continue
 
+        # Standalone Markdown image / figure: ![alt](src) or ![alt](src "caption")
+        img_match = re.match(
+            r'^!\[([^\]]*)\]\(([^)\s]+)(?:\s+"([^"]*)")?\)$',
+            stripped,
+        )
+        if img_match:
+            alt_txt = html.escape(img_match.group(1), quote=True)
+            src_url = html.escape(img_match.group(2), quote=True)
+            caption = img_match.group(3)
+            fig_html = f'<figure class="blog-figure">\n  <img src="{src_url}" alt="{alt_txt}" loading="lazy" />'
+            if caption:
+                fig_html += f"\n  <figcaption>{_format_inline(caption)}</figcaption>"
+            fig_html += "\n</figure>"
+            out.append(fig_html)
+            i += 1
+            continue
+
         # Horizontal rule
         if re.match(r"^([-*_])\1{2,}$", stripped):
             out.append("<hr />")
@@ -200,6 +217,7 @@ def render_markdown(md_text: str) -> str:
                 or cur.startswith("```")
                 or cur.startswith("#")
                 or cur.startswith(">")
+                or re.match(r'^!\[([^\]]*)\]\(([^)\s]+)(?:\s+"([^"]*)")?\)$', cur)
                 or re.match(r"^[-*]\s+", cur)
                 or re.match(r"^\d+\.\s+", cur)
                 or re.match(r"^([-*_])\1{2,}$", cur)
