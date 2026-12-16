@@ -1,6 +1,6 @@
 ---
 title: "Cutting Round Bolt Holes and Avoiding Tip-Ups: 3-Regime Hole Physics, Scrap-Pocket Lead-Ins, and Evolving-Stock Guardrails"
-date: 2026-12-23
+date: 2026-12-21
 slug: bolt-ready-hole-physics-scrap-pocket-solver-evolving-stock-guardrails
 description: "How RotaryCAM SmartCAM delivers round bolt-ready holes on standard air plasma using Vatti kerf offsetting, 3-regime hole physics, a scrap-pocket lead-in solver, and evolving-stock sequential guardrails."
 tags: [engineering, smart-cam, plasma, kerf, vatti, bolt-holes, rust]

@@ -128,6 +128,81 @@ def _slugify_heading(text: str) -> str:
     return re.sub(r"[\s-]+", "-", clean)
 
 
+_RUST_KEYWORDS = frozenset(
+    {
+        "as", "async", "await", "break", "const", "continue", "crate", "dyn", "else",
+        "enum", "extern", "false", "fn", "for", "if", "impl", "in", "let", "loop",
+        "match", "mod", "move", "mut", "pub", "ref", "return", "self", "Self",
+        "static", "struct", "super", "trait", "true", "type", "unsafe", "use",
+        "where", "while",
+    }
+)
+_RUST_PRIMITIVES = frozenset(
+    {
+        "bool", "char", "str", "i8", "i16", "i32", "i64", "i128", "isize",
+        "u8", "u16", "u32", "u64", "u128", "usize", "f32", "f64",
+        "Option", "Some", "None", "Result", "Ok", "Err", "Vec", "Arc", "Box",
+        "BTreeMap", "BTreeSet", "Copy", "Clone", "Debug", "PartialEq", "Eq",
+    }
+)
+_RUST_TOKEN_RE = re.compile(
+    r"(?P<comment>//[^\n]*)"
+    r"|(?P<attr>#!\[[^\]]*\]|#\[[^\]]*\])"
+    r"|(?P<string>\"(?:\\.|[^\"\\])*\")"
+    r"|(?P<number>\b\d+(?:_\d+)*(?:\.\d+(?:_\d+)*)?(?:[eE][+-]?\d+)?(?:_(?:f32|f64|u8|u16|u32|u64|u128|usize|i8|i16|i32|i64|i128|isize))?\b)"
+    r"|(?P<lifetime>'[a-zA-Z_][a-zA-Z0-9_]*\b)"
+    r"|(?P<ident>\b[A-Za-z_][A-Za-z0-9_]*\b)"
+)
+
+
+def _highlight_rust(code: str) -> str:
+    """Zero-dependency build-time Rust syntax highlighter returning safe HTML spans."""
+    parts: list[str] = []
+    pos = 0
+    for m in _RUST_TOKEN_RE.finditer(code):
+        if m.start() > pos:
+            parts.append(html.escape(code[pos : m.start()]))
+        kind = m.lastgroup
+        tok = m.group(0)
+        esc = html.escape(tok)
+        if kind == "comment":
+            parts.append(f'<span class="tok-cm">{esc}</span>')
+        elif kind == "attr":
+            parts.append(f'<span class="tok-attr">{esc}</span>')
+        elif kind == "string":
+            parts.append(f'<span class="tok-str">{esc}</span>')
+        elif kind == "number":
+            parts.append(f'<span class="tok-num">{esc}</span>')
+        elif kind == "lifetime":
+            parts.append(f'<span class="tok-lt">{esc}</span>')
+        elif kind == "ident":
+            if tok in _RUST_KEYWORDS:
+                parts.append(f'<span class="tok-kw">{esc}</span>')
+            elif tok in _RUST_PRIMITIVES or (tok[0].isupper() and any(c.islower() for c in tok)):
+                parts.append(f'<span class="tok-ty">{esc}</span>')
+            elif tok.isupper() and len(tok) > 1:
+                parts.append(f'<span class="tok-const">{esc}</span>')
+            else:
+                parts.append(esc)
+        else:
+            parts.append(esc)
+        pos = m.end()
+    if pos < len(code):
+        parts.append(html.escape(code[pos:]))
+    return "".join(parts)
+
+
+def _render_code_block(code_lines: list[str], lang: str) -> str:
+    raw = "\n".join(code_lines)
+    lang_norm = lang.strip().lower()
+    lang_attr = f' class="language-{html.escape(lang, quote=True)}"' if lang else ""
+    if lang_norm in ("rust", "rs"):
+        inner = _highlight_rust(raw)
+    else:
+        inner = html.escape(raw)
+    return f"<pre><code{lang_attr}>{inner}</code></pre>"
+
+
 def render_markdown(md_text: str) -> str:
     """Render a clean subset of Markdown to semantic HTML."""
     lines = md_text.splitlines()
@@ -152,8 +227,7 @@ def render_markdown(md_text: str) -> str:
                 code_lines.append(lines[i])
                 i += 1
             i += 1  # consume closing fence
-            lang_attr = f' class="language-{html.escape(lang, quote=True)}"' if lang else ""
-            out.append(f"<pre><code{lang_attr}>{html.escape(chr(10).join(code_lines))}</code></pre>")
+            out.append(_render_code_block(code_lines, lang))
             continue
 
         # Collapsible <details> block containing Markdown body

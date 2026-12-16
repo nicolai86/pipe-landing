@@ -1,6 +1,6 @@
 ---
 title: "Why I Built a 10 kHz Step-Interposing Hardware THC (And What Hypertherm's Patent Expiry Unlocked)"
-date: 2026-12-22
+date: 2026-12-28
 slug: why-i-built-a-10khz-step-interposing-hardware-thc
 description: "Why buffered CNC plasma THCs lag on warped plate, what Hypertherm's expired US 5,866,872 patent unlocked for small shops, and how an inline 10,000 Hz Step/Dir interposer stays synced with your DRO."
 tags: [hardware, thc, plasma, electronics, step-interposing, cnc]

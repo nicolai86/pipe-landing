@@ -1,6 +1,6 @@
 ---
 title: "Faster 2D True-Shape Nesting and Real-Time Magnetic Snapping on Remnant Sheets"
-date: 2026-12-20
+date: 2026-12-31
 slug: true-shape-plasma-nesting-remnant-magnetic-snapping
 description: "How RotaryCAM pairs multi-core true-shape nesting with plasma-aware physics, and runs the exact same collision math live on the canvas for 60 FPS kerf-safe snapping on remnants."
 tags: [engineering, nesting, remnants, sheet-metal, plasma, rust]

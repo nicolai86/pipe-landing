@@ -203,4 +203,4 @@ gzip -c blog/assets/dxf-healer-demo.wasm | wc -c
 ```
 
 - Requires the `wasm32-unknown-unknown` Rust target (`rustup target add wasm32-unknown-unknown`).
-- After copying, verify all 4 built-in presets (`bracket`, `curves`, `scribe`, `gusset`) in Node or a browser against `blog/assets/dxf-healer-demo.js`, and update the gzipped size callout in `blog/posts/2026-12-17-healing-dxf-curve-soup-without-cgal.md` if it changed meaningfully.
+- After copying, verify all 4 built-in presets (`bracket`, `curves`, `scribe`, `gusset`) in Node or a browser against `blog/assets/dxf-healer-demo.js`, and update the gzipped size callout in `blog/posts/2026-12-19-healing-dxf-curve-soup-without-cgal.md` if it changed meaningfully.
