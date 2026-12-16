@@ -57,7 +57,7 @@ M5                               ; m5.py: cleanup, re-arm THC (P0) & safe Z retr
 
 ![Two real air-plasma cut steel mounting tabs on a welding table showing clean, round, bolt-ready holes with zero exit divot straight off the plasma table.](../assets/bolt-ready-hole-cut-coupon.jpg "Real air-plasma cut steel tabs (1/4 in A36 mild steel, 45 A air plasma, straight off the slats; click to zoom). Combining center pierce, CCW tangent arc lead-in, speed scaling, locked THC, and contour overburn with synchronous early arc-off produces round, bolt-ready holes with zero exit divot.")
 
-> **Cutting bolt holes with THC still ON?** Standard THCs have to be locked (`M63 P0`) on small holes so speed slowdowns do not dive the torch into the plate. Our [10 kHz Step-Interposing Hardware THC](../../hardware-thc.html) can keep active height tracking enabled right through small bolt holes and tight corners without diving. Stay tuned for a dedicated deep-dive post explaining how that works under the hood.
+> **Cutting bolt holes with THC still ON?** Standard THCs have to be locked (`M63 P0`) on small holes so speed slowdowns do not dive the torch into the plate. Our [10 kHz Step-Interposing Hardware THC](../../hardware-thc.html) can keep active height tracking enabled right through small bolt holes and tight corners without diving. Read the full deep dive in [Keeping THC Live Through Tight Corners and Small Bolt Holes](../active-corner-and-small-hole-tracking-in-hardware-thc/) and explore the [10 kHz closed-loop verification oscilloscope](../closed-loop-verification-hardware-thc-rust-simulator-telemetry-replay/).
 
 ## 3. Scrap-Pocket Lead-In Solver, 6 Forbidden Zones & Thin-Gauge Micro-Tabs
 

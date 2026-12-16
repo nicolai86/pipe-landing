@@ -1,6 +1,6 @@
 ---
 title: "Catching Post-Processor Torch Crashes Before Cycle Start"
-date: 2026-12-16
+date: 2026-12-24
 slug: spatial-safety-linter-separation-logic
 description: "Most plasma and tube CAM tools check your toolpath before the post-processor runs, never the final .nc file going onto your USB drive. Here is how RotaryCAM verifies raw G-code across 19 controller dialects using continuous swept-envelope geometry and Separation Logic."
 tags: [engineering, safety, g-code, formal-verification]

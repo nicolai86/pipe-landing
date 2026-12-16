@@ -1,6 +1,6 @@
 ---
 title: "Skip the CAD Cleanup: Auto-Healing Dirty Plasma DXFs, Post-Kerf G2/G3 Arcs, and Smart Scribe Paths"
-date: 2026-12-17
+date: 2026-12-25
 slug: healing-dxf-curve-soup-without-cgal
 description: "Stop paying the AutoCAD OVERKILL and PEDIT tax on customer DXFs. Here is how RotaryCAM auto-heals dirty 2D files, preserves exact bolt holes, fits post-kerf G2/G3 arcs, and merges scribe paths in milliseconds."
 tags: [engineering, dxf, geometry, rust, plasma]
