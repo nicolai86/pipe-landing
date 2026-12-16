@@ -44,7 +44,7 @@
     },
     "datePublished": "2026-12-16",
     "dateModified": "2026-12-16",
-    "wordCount": 2146,
+    "wordCount": 2321,
     "keywords": "hardware, thc, plasma, control-theory, cbf, corners, holes",
     "author": {
       "@type": "Person",
@@ -694,7 +694,7 @@
         <span>&bull;</span>
         <time datetime="2026-12-16">December 16, 2026</time>
         <span>&bull;</span>
-        <span>10 min read</span>
+        <span>11 min read</span>
       </div>
       <div class="blog-tag-strip">
         
@@ -768,7 +768,7 @@
     <tbody>
       <tr><td><strong><code class="mono">100% -&gt; 50%</code> cruise</strong></td><td><code class="mono">100%</code> live (pre-tapered smoothly along <code class="mono">t_apex</code> near hard stops)</td><td><code class="mono">100%</code> live</td></tr>
       <tr><td><strong><code class="mono">50% -&gt; 35%</code> cruise</strong></td><td>Linear progressive taper from <code class="mono">100%</code> down to <code class="mono">0%</code></td><td><code class="mono">100%</code> live</td></tr>
-      <tr><td><strong><code class="mono">&lt; 35%</code> cruise or <code class="mono">&lt; 15 IPM (6.35 mm/s)</code></strong></td><td><code class="mono">0%</code> (apex hold; slope memory reset)</td><td><code class="mono">100%</code> live</td></tr>
+      <tr><td><strong><code class="mono">&lt; 35%</code> cruise or <code class="mono">&lt; 6 IPM (2.5 mm/s)</code></strong></td><td><code class="mono">0%</code> (apex hold; slope memory reset)</td><td><code class="mono">100%</code> live</td></tr>
     </tbody>
   </table>
 </div>
@@ -786,6 +786,8 @@
   <li><strong>Band 2 (Tight Bolt Holes, <code class="mono">R &lt; 8 mm</code> / <code class="mono">D &lt; 0.63 in</code>):</strong> <code class="mono">|sin(Δθ)| &gt; 0.125</code> unconditionally, even if the hole is the very first cut on the sheet. Because our hardware <code class="mono">V_sav</code> sampling locks cleanly in <code class="mono">~100 ms</code> after pierce-exit (well inside the first quarter-orbit, or immediately seeded from your cut-chart preset voltage in Hybrid/Target mode), protection is already active well before the <code class="mono">~396 ms</code> <code class="mono">360°</code> bore finishes. Band 2 caps downward Z slew rate to <strong><code class="mono">20%</code></strong> AND activates a <strong>ratcheting <code class="mono">0.40 mm (0.016 in)</code> downward drop allowance below the hole's Z high-water mark</strong> (leaving <code class="mono">~1.10 mm</code> of physical nozzle clearance from a <code class="mono">1.50 mm</code> cut height). Whenever the torch climbs a rising warp inside the hole, the high-water mark ratchets up with it; when the arc crosses the pierce blowhole and lead-in kerf during overburn, the <code class="mono">0.40 mm</code> high-water floor and <code class="mono">10 kHz</code> <code class="mono">dV/dt</code> anti-dive arrest the void-crossing dive cleanly.</li>
   <li><strong>Harmless on CAD relief fillets &amp; instant straight exit:</strong> Even if a wide <code class="mono">4 to 7 mm</code> CAD corner fillet traverses its mid-arc at steady centripetal speed and briefly latches Band 2, upward escape stays <code class="mono">100%</code> live, and a single straight <code class="mono">1.0 mm</code> chord (using hysteretic curvature release below Band 1) or two low-curvature chords release hole mode immediately upon exiting onto a straight wall.</li>
 </ul>
+
+<p><strong>What about <code class="mono">1/2 in</code> to <code class="mono">1 in</code> (<code class="mono">12.7 to 25.4 mm</code>) thick plate?</strong> Because the board reads live <code class="mono">X/Y</code> step speed directly, it separates slow heavy-plate cuts from thin-gauge sheet automatically with zero operator switches. Keeping the motion floor down at <code class="mono">6 IPM (2.5 mm/s)</code> (with isolated single-pulse EMI rejection on the M/T speed tracker so stationary pierces stay immune) keeps active hole tracking and spatial kerf protection live even on <code class="mono">3/4 in</code> and <code class="mono">1 in</code> bolt holes cut at <code class="mono">60%</code> speed. Sustained constant-curvature arcs on <code class="mono">5/8 in</code> to <code class="mono">1 in</code> (<code class="mono">16 to 25.4 mm</code>) bolt holes automatically promote onto the <code class="mono">0.40 mm</code> high-water floor even when cut first before the outer perimeter. Finally, whenever learned cruise speed falls in the heavy-plate regime, the firmware pairs fast <code class="mono">dV/dt</code> anti-dive with a macroscopic slow-speed kerf guard that averages out <code class="mono">50 to 500 Hz</code> thick-plate restrike ripple while catching the slower <code class="mono">50 to 250 V/s</code> self-kerf voltage ramps that slip underneath thin-sheet derivative thresholds.</p>
 
 <h3 id="5-closed-form-1d-backup-s-curve-control-barrier-function-cbf">5. Closed-Form 1D Backup-S-Curve Control Barrier Function (CBF)</h3>
 
