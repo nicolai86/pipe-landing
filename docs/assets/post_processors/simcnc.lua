@@ -361,7 +361,8 @@ function on_program(ctx)
         end
         ctx.emit("M5")
         ctx.emit("G0 Z" .. ctx.safe_z_str)
-        if ctx.scribe_hardware_mode == "pneumatic_offset"
+        if (not ctx.plate_skew_preserve_controller)
+            and ctx.scribe_hardware_mode == "pneumatic_offset"
             and (math.abs(ctx.scribe_offset_x_mm or 0.0) > 1e-6 or math.abs(ctx.scribe_offset_y_mm or 0.0) > 1e-6) then
             ctx.emit("G52 X0 Y0 ; ensure pneumatic scribe offset cancelled")
         end

@@ -184,7 +184,9 @@ function on_program(ctx)
         -- Starfire / Fangling strictly use G21 (mm) / G20 (in) — NEVER G70/G71.
         ctx.emit(ctx.is_imperial and "G20" or "G21")
         ctx.emit((opts.coordinate_mode == "absolute") and "G90" or "G91")
-        ctx.emit("G92 X0 Y0")
+        if not ctx.suppress_preamble_g92_xy then
+            ctx.emit("G92 X0 Y0")
+        end
         ctx.emit("G40")
         return {}
     elseif p == "footer" then

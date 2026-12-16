@@ -216,10 +216,23 @@ def render_markdown(md_text: str) -> str:
             while i < n and lines[i].strip().startswith("|"):
                 body_rows.append(_split_row(lines[i]))
                 i += 1
+            def _format_table_cell(cell_text: str, is_last_col: bool) -> str:
+                if is_last_col:
+                    badge_m = re.match(r"^`([A-Z0-9][A-Z0-9 /\-]+)`(\s+.*)$", cell_text)
+                    if badge_m:
+                        badge_txt = html.escape(badge_m.group(1))
+                        rest_html = _format_inline(badge_m.group(2).lstrip())
+                        return f'<code class="mono badge">{badge_txt}</code> {rest_html}'
+                return _format_inline(cell_text)
+
             thead = "".join(f"<th>{_format_inline(h)}</th>" for h in headers)
             tbody_lines = []
             for row in body_rows:
-                cells = "".join(f"<td>{_format_inline(c)}</td>" for c in row)
+                last_idx = len(row) - 1
+                cells = "".join(
+                    f"<td>{_format_table_cell(c, idx == last_idx)}</td>"
+                    for idx, c in enumerate(row)
+                )
                 tbody_lines.append(f"      <tr>{cells}</tr>")
             out.append(
                 '<div class="blog-table-wrap">\n'
@@ -244,7 +257,7 @@ def render_markdown(md_text: str) -> str:
             caption = img_match.group(3)
             fig_html = (
                 f'<figure class="blog-figure">\n'
-                f'  <a class="blog-figure-link" href="{src_url}" target="_blank" rel="noopener noreferrer" title="Click to open full-size diagram">\n'
+                f'  <a class="blog-figure-link" href="{src_url}" target="_blank" rel="noopener noreferrer" title="Click to open full-size image">\n'
                 f'    <img src="{src_url}" alt="{alt_txt}" loading="lazy" />\n'
                 f'  </a>'
             )
@@ -280,13 +293,38 @@ def render_markdown(md_text: str) -> str:
             out.append(f"<blockquote><p>{_format_inline(' '.join(quote_lines))}</p></blockquote>")
             continue
 
-        # Unordered list
+        # Unordered list (supports indented nested sub-lists inside <li>)
         if re.match(r"^[-*]\s+", stripped):
+            base_indent = len(line) - len(line.lstrip(" "))
             items: list[str] = []
-            while i < n and re.match(r"^[-*]\s+", lines[i].strip()):
-                item_text = re.sub(r"^[-*]\s+", "", lines[i].strip())
-                items.append(f"  <li>{_format_inline(item_text)}</li>")
+            while i < n:
+                cur = lines[i]
+                cur_s = cur.strip()
+                cur_indent = len(cur) - len(cur.lstrip(" "))
+                if not cur_s or cur_indent < base_indent or not re.match(r"^[-*]\s+", cur_s):
+                    break
+                if cur_indent > base_indent:
+                    break
+                item_text = re.sub(r"^[-*]\s+", "", cur_s)
                 i += 1
+                child_lines: list[str] = []
+                while i < n:
+                    nxt = lines[i]
+                    nxt_s = nxt.strip()
+                    if not nxt_s:
+                        break
+                    nxt_indent = len(nxt) - len(nxt.lstrip(" "))
+                    if nxt_indent > base_indent:
+                        dedent_by = min(nxt_indent, base_indent + 2)
+                        child_lines.append(nxt[dedent_by:])
+                        i += 1
+                        continue
+                    break
+                if child_lines:
+                    nested_html = render_markdown("\n".join(child_lines))
+                    items.append(f"  <li>{_format_inline(item_text)}\n{nested_html}\n  </li>")
+                else:
+                    items.append(f"  <li>{_format_inline(item_text)}</li>")
             out.append("<ul>\n" + "\n".join(items) + "\n</ul>")
             continue
 

@@ -179,7 +179,7 @@ On `changelog.html`, **group releases by calendar week (Monday–Sunday) into a 
 ## 6. Blog Post Editorial & Citation Rules (`blog/posts/*.md`)
 
 Enforced via [`.agents/rules/blog-post-guidelines.md`](./.agents/rules/blog-post-guidelines.md) whenever modifying blog posts:
-- **Never cite internal file names or private code paths** (in prose or in rendered figures) — RotaryCAM's source code is not public.
+- **Never cite internal file names, private code paths, or internal pipeline stage/layer labels** (like `Stage 4b`, `Stage 0`, or `Layer 3`) in prose or rendered figures — RotaryCAM's source code is not public, so use descriptive plain-English names instead.
 - **Link to Wikipedia** for standard algorithms and mathematical techniques so readers can read further.
 - **Cite source research papers in a References section** whenever an implementation was motivated by a paper referenced in the codebase.
 - **Clearly state clean-room independence** whenever discussing algorithms or architectures from academic papers or research repos: make clear that RotaryCAM's shipped code is an independent clean-room implementation from the published concepts/math, not a port or translation of external reference source code.
