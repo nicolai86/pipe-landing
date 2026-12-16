@@ -60,7 +60,7 @@ That cube-root curvature density `|kappa|^(1/3) ds` minimizes enclosed area erro
 3. **Invert `Phi(u_k) = (k / N) * Phi_tot`:** Binary-search the 16-bin table and run two iterations of bracketed [Newton-Raphson](https://en.wikipedia.org/wiki/Newton%27s_method) for each parameter `u_k`.
 4. **Verify every chord:** Check sagitta at quarter, mid, and three-quarter points against `0.025 mm`, refining only when a chord also exceeds the `0.05 mm` minimum segment floor.
 
-For quadratic Beziers, `det(B'(t), B''(t))` is constant, so uniform `t_k = k / N` is already analytically area-optimal (Pokutnyi, Salimov, and Stefanchuk, [arXiv:2607.24828](https://arxiv.org/abs/2607.24828)) and solves in closed form without quadrature. For 2D rational and non-rational NURBS, exact 1st and 2nd derivatives `(C(u), C'(u), C''(u))` come from Piegl and Tiller Algorithms A2.1, A2.3, and A4.2.
+For quadratic Beziers, `det(B'(t), B''(t))` is constant, so uniform `t_k = k / N` is already analytically area-optimal (Pokutnyi, Salimov, and Stefanchuk, [arXiv:2607.24828](https://arxiv.org/abs/2607.24828)) and solves in closed form without quadrature. For 2D rational and non-rational NURBS, exact 1st and 2nd derivatives `(C(u), C'(u), C''(u))` come from Piegl and Tiller Algorithms A2.1, A2.3, and A4.2. The entire discretizer is an independent clean-room implementation written from scratch in pure Rust directly from these published equations.
 
 Raw chord lengths on the zoomed 7.1 mm leaf bend:
 

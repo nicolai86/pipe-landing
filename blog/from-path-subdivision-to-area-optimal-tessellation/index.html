@@ -773,7 +773,7 @@ v_j   = min(F_nom, sqrt(a_max / k_est))</code></pre>
   <li><strong>Verify every chord:</strong> Check sagitta at quarter, mid, and three-quarter points against <code class="mono">0.025 mm</code>, refining only when a chord also exceeds the <code class="mono">0.05 mm</code> minimum segment floor.</li>
 </ol>
 
-<p>For quadratic Beziers, <code class="mono">det(B&#x27;(t), B&#x27;&#x27;(t))</code> is constant, so uniform <code class="mono">t_k = k / N</code> is already analytically area-optimal (Pokutnyi, Salimov, and Stefanchuk, <a href="https://arxiv.org/abs/2607.24828" target="_blank" rel="noopener noreferrer">arXiv:2607.24828</a>) and solves in closed form without quadrature. For 2D rational and non-rational NURBS, exact 1st and 2nd derivatives <code class="mono">(C(u), C&#x27;(u), C&#x27;&#x27;(u))</code> come from Piegl and Tiller Algorithms A2.1, A2.3, and A4.2.</p>
+<p>For quadratic Beziers, <code class="mono">det(B&#x27;(t), B&#x27;&#x27;(t))</code> is constant, so uniform <code class="mono">t_k = k / N</code> is already analytically area-optimal (Pokutnyi, Salimov, and Stefanchuk, <a href="https://arxiv.org/abs/2607.24828" target="_blank" rel="noopener noreferrer">arXiv:2607.24828</a>) and solves in closed form without quadrature. For 2D rational and non-rational NURBS, exact 1st and 2nd derivatives <code class="mono">(C(u), C&#x27;(u), C&#x27;&#x27;(u))</code> come from Piegl and Tiller Algorithms A2.1, A2.3, and A4.2. The entire discretizer is an independent clean-room implementation written from scratch in pure Rust directly from these published equations.</p>
 
 <p>Raw chord lengths on the zoomed 7.1 mm leaf bend:</p>
 

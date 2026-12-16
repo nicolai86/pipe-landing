@@ -24,7 +24,7 @@ Before PGU, RotaryCAM used recursive [bisection](https://en.wikipedia.org/wiki/B
 
 ## How 4-Axis PGU Works
 
-PGU adapts third-order peak-guided uniform densification (Lu et al., 2026) specifically for structural steel profiles and constant-height plasma cutting. Instead of checking only the midpoint and blindly doubling block counts, it runs four fast steps on every rotary move:
+Building on the published third-order peak-guided uniform densification math (Lu et al., 2026), we wrote an independent clean-room implementation in RotaryCAM specifically for structural steel profiles and constant-height plasma cutting. Instead of checking only the midpoint and blindly doubling block counts, it runs four fast steps on every rotary move:
 
 1. **Split right where the flat wall meets the corner radius:** PGU finds the exact angles where flat walls transition into corner fillets (all 8 corner boundaries on square/rectangular tube, filleted angle iron, and channel, even when the tube spins past 360 degrees) and where I-beam web tilt starts. Splitting there first keeps every move cleanly on either a flat wall or a smooth curve.
 2. **Find the real worst error with three probes:** On each smooth span, PGU checks standoff at 25%, 50%, and 75% of the move, fits a cubic curve through those three points, and solves directly for the true worst spot. Even if an S-shaped error dips near zero right at the midpoint, PGU catches the real peak (Panel 2 above).

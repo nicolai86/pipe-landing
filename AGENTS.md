@@ -182,3 +182,25 @@ Enforced via [`.agents/rules/blog-post-guidelines.md`](./.agents/rules/blog-post
 - **Never cite internal file names or private code paths** (in prose or in rendered figures) — RotaryCAM's source code is not public.
 - **Link to Wikipedia** for standard algorithms and mathematical techniques so readers can read further.
 - **Cite source research papers in a References section** whenever an implementation was motivated by a paper referenced in the codebase.
+- **Clearly state clean-room independence** whenever discussing algorithms or architectures from academic papers or research repos: make clear that RotaryCAM's shipped code is an independent clean-room implementation from the published concepts/math, not a port or translation of external reference source code.
+
+---
+
+## 7. Interactive Blog WASM Demo Rebuild (`blog/assets/dxf-healer-demo.wasm`)
+
+The live browser DXF/SVG auto-healer playground on the `healing-dxf-curve-soup-without-cgal` blog post runs a compiled `wasm32-unknown-unknown` binary (`blog/assets/dxf-healer-demo.wasm`) built from the standalone wrapper crate in the sibling `pipe-macos` repository (`../rust/tools/dxf-healer-demo-wasm/`).
+
+Whenever the 2D DXF/SVG importer, planar-map healer, biarc fitter, or Eulerian scribe optimizer changes in `../rust/crates/`, recompile and update the blog demo binary with:
+
+```bash
+cargo build --manifest-path ../rust/tools/dxf-healer-demo-wasm/Cargo.toml \
+    --target wasm32-unknown-unknown --release
+
+cp ../rust/tools/dxf-healer-demo-wasm/target/wasm32-unknown-unknown/release/dxf_healer_demo_wasm.wasm \
+    blog/assets/dxf-healer-demo.wasm
+
+gzip -c blog/assets/dxf-healer-demo.wasm | wc -c
+```
+
+- Requires the `wasm32-unknown-unknown` Rust target (`rustup target add wasm32-unknown-unknown`).
+- After copying, verify all 4 built-in presets (`bracket`, `curves`, `scribe`, `gusset`) in Node or a browser against `blog/assets/dxf-healer-demo.js`, and update the gzipped size callout in `blog/posts/2026-12-17-healing-dxf-curve-soup-without-cgal.md` if it changed meaningfully.

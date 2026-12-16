@@ -180,6 +180,25 @@ def render_markdown(md_text: str) -> str:
             )
             continue
 
+        # Raw HTML block passthrough (e.g., interactive <div> widgets, <script>, explicit <ol>/<ul>/<pre>)
+        raw_tag_m = re.match(r"^<(div|ol|ul|section|script|style)(?=[\s>/])", stripped, re.IGNORECASE)
+        if raw_tag_m:
+            tag = raw_tag_m.group(1).lower()
+            open_re = re.compile(rf"<{tag}(?=[\s>])", re.IGNORECASE)
+            close_re = re.compile(rf"</{tag}\s*>", re.IGNORECASE)
+            raw_lines: list[str] = []
+            depth = 0
+            while i < n:
+                cur_line = lines[i]
+                raw_lines.append(cur_line)
+                depth += len(open_re.findall(cur_line))
+                depth -= len(close_re.findall(cur_line))
+                i += 1
+                if depth <= 0:
+                    break
+            out.append("\n".join(raw_lines))
+            continue
+
         # Markdown pipe table (header row + | --- | separator row + body rows)
         if (
             stripped.startswith("|")

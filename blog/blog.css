@@ -572,3 +572,204 @@
     padding: 3.25rem 0 2rem;
   }
 }
+
+/* Interactive Pure-Rust WASM DXF Healer Playground */
+.dxf-demo {
+  margin: 1.75rem 0 2.1rem;
+  padding: 1.15rem;
+  background: #0f1622;
+  border: 1px solid #243247;
+  border-radius: 12px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+}
+
+.dxf-demo-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.9rem;
+}
+
+.dxf-demo-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.dxf-demo-btn {
+  appearance: none;
+  background: #162032;
+  color: #cbd5e1;
+  border: 1px solid #2b3c54;
+  border-radius: 6px;
+  padding: 0.42rem 0.72rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+}
+
+.dxf-demo-btn:hover {
+  border-color: var(--cyan-400);
+  color: #ffffff;
+}
+
+.dxf-demo-btn.is-active {
+  background: rgba(6, 182, 212, 0.16);
+  border-color: var(--cyan-400);
+  color: #e0f2fe;
+}
+
+.dxf-demo-dropzone {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.42rem 0.8rem;
+  border: 1px dashed #38bdf8;
+  border-radius: 6px;
+  background: rgba(6, 182, 212, 0.08);
+  color: #e0f2fe;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.dxf-demo-dropzone.is-dragover {
+  background: rgba(6, 182, 212, 0.22);
+  border-style: solid;
+}
+
+.dxf-demo-dropzone input[type="file"] {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.dxf-demo-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.1rem;
+  padding: 0.65rem 0.8rem;
+  background: #0b111a;
+  border: 1px solid #1e293b;
+  border-radius: 8px;
+  margin-bottom: 0.85rem;
+  font-size: 0.8rem;
+  color: #cbd5e1;
+}
+
+.dxf-demo-controls label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.dxf-demo-controls select {
+  background: #162032;
+  color: #f1f5f9;
+  border: 1px solid #334155;
+  border-radius: 5px;
+  padding: 0.25rem 0.5rem;
+  font-size: 0.78rem;
+}
+
+.dxf-demo-banner {
+  padding: 0.55rem 0.85rem;
+  border-radius: 7px;
+  background: rgba(6, 182, 212, 0.10);
+  border: 1px solid rgba(6, 182, 212, 0.4);
+  color: #e0f2fe;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  margin-bottom: 0.85rem;
+}
+
+.dxf-demo-canvases {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+  margin-bottom: 0.85rem;
+}
+
+.dxf-demo-pane {
+  background: #0b111a;
+  border: 1px solid #1e293b;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.dxf-demo-pane-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem 0.5rem;
+  padding: 0.45rem 0.75rem;
+  background: #131c2b;
+  border-bottom: 1px solid #1e293b;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #e2e8f0;
+}
+
+.dxf-demo-legend {
+  font-weight: 500;
+  font-size: 0.7rem;
+  color: #94a3b8;
+}
+
+.dxf-demo-pane canvas {
+  display: block;
+  width: 100%;
+  height: 260px;
+}
+
+.dxf-demo-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+
+.dxf-demo-metric {
+  background: #0b111a;
+  border: 1px solid #1e293b;
+  border-radius: 7px;
+  padding: 0.55rem 0.7rem;
+}
+
+.dxf-demo-metric-label {
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #94a3b8;
+  margin-bottom: 0.2rem;
+}
+
+.dxf-demo-metric-val {
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.dxf-demo-metric-sub {
+  font-size: 0.7rem;
+  color: #94a3b8;
+  margin-top: 0.15rem;
+  line-height: 1.35;
+}
+
+@media (max-width: 720px) {
+  .dxf-demo-canvases {
+    grid-template-columns: 1fr;
+  }
+  .dxf-demo-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
