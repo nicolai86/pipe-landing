@@ -1,6 +1,6 @@
 ---
 title: "Boring, Hard, and Worth It: Implementing a Parametric CAM Timeline in Rust"
-date: 2026-12-26
+date: 2026-12-28
 slug: implementing-a-parametric-cam-timeline-in-rust
 description: "How we built a deterministic, event-sourced parametric CAM timeline in Rust with zero-copy Arc checkpoints, fail-closed bijective TNP rebinding, and 0.1 µm FNV-1a replay verification."
 tags: [rust, architecture, cam, cad, tnp, determinism, event-sourcing]

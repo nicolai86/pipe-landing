@@ -1,7 +1,7 @@
 ---
 title: "Automatic Cut-and-Fold Tube CAM: Turning Multi-Body STEP Frames into Self-Fixturing Fold Bars"
 slug: "detecting-and-building-tube-origami-folding"
-date: 2026-12-29
+date: 2027-01-04
 author: "Raphael Randschau"
 description: "How RotaryCAM detects foldable mitered HSS and HSS-O weldment frames from multi-body STEP files, packs them onto 20 ft / 24 ft / 6 m mill sticks, synthesizes plasma-ready fold notches and heavy-wall stitch slits, and prevents rotary cantilever droop."
 tags: ["rust", "tube-origami", "hss", "plasma-cam", "fabrication", "algorithms"]

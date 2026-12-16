@@ -1,6 +1,6 @@
 ---
 title: "How We Stress-Test Every CNC Post-Processor: 39 Physics Oracles and Real Controller Shadow Runs"
-date: 2027-01-01
+date: 2027-01-11
 slug: stress-testing-cnc-post-processors-39-physics-oracles
 description: "How RotaryCAM verifies 110 real CAD parts across 21 machines using 39 cut-physics checks, swept-kerf geometric diffing, and containerized LinuxCNC, QTPlasmaC, and grblHAL shadow runs."
 tags: [engineering, testing, fuzzing, gcode, linuxcnc, grblhal, post-processor]

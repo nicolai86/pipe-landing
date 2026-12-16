@@ -1,6 +1,6 @@
 ---
 title: "Unfolding Real-World Sheet Metal STEP Parts: Louvers, Countersinks, and Beveled Bends"
-date: 2026-12-27
+date: 2026-12-30
 slug: unfolding-sheet-metal-forming-features-and-bevels
 description: "Skip suppressing features in CAD. How RotaryCAM unfolds customer STEP brackets offline with louvers, stiffening beads, dimples, countersinks, bend-zone chamfers, and live V-die press-brake checks."
 tags: [engineering, sheet-metal, unfolding, b-rep, rust, plasma, press-brake]

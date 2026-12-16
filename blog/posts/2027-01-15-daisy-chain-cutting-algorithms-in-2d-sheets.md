@@ -1,6 +1,6 @@
 ---
 title: "Designing Daisy-Chain & Bridge Cutting Algorithms in 2D Flat Sheets"
-date: 2027-01-03
+date: 2027-01-15
 slug: daisy-chain-cutting-algorithms-in-2d-sheets
 description: "Cut 70-90% fewer pierces on 1/4 in to 1/2 in plate without gouging neighbors, tipping small parts, or diving your THC, using serpentine scrap runners, Eulerian micro-bridges, and Matryoshka part-in-hole chaining."
 tags: [daisy-chain, micro-bridge, flat-sheet-nesting, cnc-plasma, consumable-life, plasma-cam]

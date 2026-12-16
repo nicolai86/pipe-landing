@@ -1,6 +1,6 @@
 ---
 title: "Designing Daisy-Chain & Common-Line Cutting Algorithms for 1D Rotary Sticks"
-date: 2026-12-30
+date: 2027-01-06
 slug: daisy-chain-cutting-algorithms-for-1d-sticks
 description: "Get more mitered and coped parts out of every 20 ft mill stick with half the sever pierces and zero loose wedge slugs, using exact 3D tube interlocking, kerf/cos(psi) projection, and chuck-safe sequencing."
 tags: [rotary-nesting, common-line, tube-cutting, cnc-plasma, hss, fabrication]

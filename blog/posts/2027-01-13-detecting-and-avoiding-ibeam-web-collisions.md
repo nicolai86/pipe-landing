@@ -1,6 +1,6 @@
 ---
 title: "Detecting and Avoiding I-Beam Web Collisions in Plasma Cut Path Generation"
-date: 2027-01-02
+date: 2027-01-13
 slug: detecting-and-avoiding-ibeam-web-collisions
 description: "Why cutting bolt holes and copes inside I-beam and C-channel webs snaps plasma torch bodies against overhanging flanges, and how RotaryCAM models conical torch reach, AISC k-zone root fillets, and physical web lead-in containment."
 tags: [ibeam, structural-steel, cnc-plasma, open-section, collision, plasma-cam]
