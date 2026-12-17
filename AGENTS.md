@@ -1,6 +1,6 @@
 # Pipe Landing & Documentation Agent Guide (`pipe-landing`)
 
-This repository (`pipe-landing/`) powers `rotarycam.app` — the main landing page (`index.html`), the hardware THC sales page (`hardware-thc.html`), the open-hardware machine build guide (`build-guide.html`), the changelog (`changelog.html`), and the visual operator documentation hub (`docs/*.html`).
+This repository (`pipe-landing/`) powers `rotarycam.app` — the main landing page (`index.html`), the plasma hardware THC sales page (`plasma-thc.html`), the open-hardware machine build guide (`build-guide.html`), the changelog (`changelog.html`), and the visual operator documentation hub (`docs/*.html`).
 
 Every documentation tutorial and screenshot added or updated in `docs/` **MUST** follow the exact visual, cropping, annotation, and layout specification below so that all iterations look 100% identical.
 
@@ -114,7 +114,7 @@ All `docs/*.html` pages (`docs/index.html` and every `docs/<slug>.html` tutorial
 
 ## 3. RotaryCAM Golden Rules of Copywriting & `pipe-copywriter` Subagent (MANDATORY)
 
-Every time documentation (`docs/`, `templates/docs/`), the build guide (`build-guide.html`), the hardware THC page (`hardware-thc.html`), the changelog (`changelog.html`), or the homepage (`index.html`) is updated or added, `pipe-landing` **MUST invoke the specialized `pipe-copywriter` subagent** to review and rewrite the content to match the **5 RotaryCAM Golden Rules of Copywriting**.
+Every time documentation (`docs/`, `templates/docs/`), the build guide (`build-guide.html`), the plasma hardware THC page (`plasma-thc.html`), the changelog (`changelog.html`), or the homepage (`index.html`) is updated or added, `pipe-landing` **MUST invoke the specialized `pipe-copywriter` subagent** to review and rewrite the content to match the **5 RotaryCAM Golden Rules of Copywriting**.
 
 ### The 5 Golden Rules:
 
@@ -152,7 +152,7 @@ Never use the AI-slop em-dash (`—` or `&mdash;`) anywhere on the site (titles,
 
 ## 4. 3D PCB STEP-to-WebGL Conversion Pipeline (`scripts/convert_pcb_step.py`)
 
-Whenever adding or updating an interactive 3D PCB viewer on `build-guide.html` or `hardware-thc.html`, convert the exported Fusion 360 / Eagle / KiCad `.step` assembly (and optional `.brd` XML for 2D silkscreen text decals) using [`scripts/convert_pcb_step.py`](./scripts/convert_pcb_step.py):
+Whenever adding or updating an interactive 3D PCB viewer on `build-guide.html` or `plasma-thc.html`, convert the exported Fusion 360 / Eagle / KiCad `.step` assembly (and optional `.brd` XML for 2D silkscreen text decals) using [`scripts/convert_pcb_step.py`](./scripts/convert_pcb_step.py):
 
 ```bash
 /opt/homebrew/Caskroom/miniconda/base/envs/fovnet_ml/bin/python scripts/convert_pcb_step.py \

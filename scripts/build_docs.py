@@ -1335,6 +1335,57 @@ TUTORIALS = [
         "hub_cta_right": "2 Annotated Screenshots",
         "has_lightbox": True,
     },
+    {
+        "category": "business",
+        "order": 5,
+        "slug": "diagnostics-and-bug-reports",
+        "filename": "diagnostics-and-bug-reports.html",
+        "nav_short": "Diagnostics",
+        "sidebar_label": "Diagnostics & Bug Reports",
+        "footer_label": "Diagnostics & Bug Reports",
+        "breadcrumb_title": "Diagnostics & Bug Reports (Debug Archive & IR Trace)",
+        "meta_title": "Diagnostics & Bug Reports (Debug Archive & IR Trace) | RotaryCAM Docs",
+        "meta_description": "When and how to export rotarycam-diagnostics.zip from About or rotarycam-ir-trace-*.json from G-Code Preview for fast shop-floor support.",
+        "hero_title_html": 'Diagnostics &amp; <span class="text-gradient-amber">Bug Reports</span>',
+        "hero_subtitle_html": 'Export <code class="mono">rotarycam-diagnostics.zip</code> from <code class="mono">ⓘ About</code> for crashes or UI errors, or <code class="mono">rotarycam-ir-trace-*.json</code> from G-Code Preview for cut-path, kerf, pierce, or G-code bugs. Both save strictly locally.',
+        "steps_count": 4,
+        "steps_label": "4 Steps • Support Guide",
+        "meta_pills": [
+            {"style": "cyan", "html": '<strong>Exports:</strong> <code class="mono">rotarycam-diagnostics.zip</code> &bull; <code class="mono">rotarycam-ir-trace-*.json</code>'},
+            {"style": "", "html": "<strong>Privacy:</strong> Saved Locally on Disk &bull; Zero Auto-Uploads"},
+        ],
+        "toc": [
+            {"id": "when-to-send", "badge": "01", "label": "Debug Archive vs. IR Trace"},
+            {"id": "debug-archive", "badge": "02", "label": "Option 1: Send Debug Archive"},
+            {"id": "ir-trace", "badge": "03", "label": "Option 2: Export IR Trace"},
+            {"id": "how-to-send", "badge": "04", "label": "How to Send Your Report"},
+        ],
+        "pagination_title": "Diagnostics & Bug Reports",
+        "pagination_desc": "Export Debug Archives (.zip) and IR Traces (.json) locally for fast cut-path and app troubleshooting",
+        "hub_thumb": None,
+        "hub_custom_thumb_html": """<div class="docs-hub-code-preview">
+              <div>
+                <div class="code-line-muted"># 1. App crashes, UI glitches, safety badges</div>
+                <div class="code-line-amber">ⓘ About &rarr; 📦 Send Debug Archive</div>
+                <div class="code-line-cyan">&rarr; rotarycam-diagnostics.zip</div>
+              </div>
+              <div>
+                <div class="code-line-muted"># 2. Cut-path, kerf, lead-in, G-code bugs</div>
+                <div class="code-line-emerald">G-Code Preview &rarr; 🔬 IR Trace</div>
+                <div class="code-line-cyan">&rarr; rotarycam-ir-trace-*.json</div>
+              </div>
+            </div>""",
+        "hub_title": "Diagnostics &amp; Bug Reports",
+        "hub_desc": "Know when to export <code class=\"mono\">rotarycam-diagnostics.zip</code> from <code class=\"mono\">ⓘ About</code> vs. <code class=\"mono\">rotarycam-ir-trace-*.json</code> from G-Code Preview so support can reproduce your exact issue locally.",
+        "hub_topics": [
+            "Quick decision table: Debug Archive vs. IR Trace",
+            "<code class=\"mono\">ⓘ About</code> &rarr; <code class=\"mono\">📦 Send Debug Archive</code> (logs, timings, safety alerts)",
+            "G-Code Preview &rarr; <code class=\"mono\">🔬 IR Trace</code> (geometry, cut chart, toolpaths)",
+            "100% local exports with zero automatic uploads",
+        ],
+        "hub_cta_right": "4-Step Support Guide",
+        "has_lightbox": False,
+    },
 ]
 
 # Authoritative Tutorial <-> Playwright E2E Spec map (relative to monorepo root).
@@ -1435,6 +1486,9 @@ TUTORIAL_E2E_MAP = {
             "pipe-web/e2e/timeline-bar.spec.mjs",
         ],
     },
+    "diagnostics-and-bug-reports": {
+        "specs": ["pipe-web/e2e/tutorial-05-about-changelog.spec.mjs"],
+    },
 }
 
 for _t in TUTORIALS:
@@ -1487,7 +1541,7 @@ def png_dimensions(png_path: Path):
 def generate_sitemap(controllers, blog_posts=None):
     entries = [
         (f"{SITE_BASE}/", ROOT_DIR / "index.html"),
-        (f"{SITE_BASE}/hardware-thc.html", ROOT_DIR / "hardware-thc.html"),
+        (f"{SITE_BASE}/plasma-thc.html", ROOT_DIR / "plasma-thc.html"),
         (f"{SITE_BASE}/hardware-ohmic.html", ROOT_DIR / "hardware-ohmic.html"),
         (f"{SITE_BASE}/build-guide.html", ROOT_DIR / "build-guide.html"),
         (f"{SITE_BASE}/changelog.html", ROOT_DIR / "changelog.html"),
@@ -1824,6 +1878,7 @@ def verify_links_and_assets(blog_posts=None):
             ROOT_DIR / "index.html",
             ROOT_DIR / "build-guide.html",
             ROOT_DIR / "changelog.html",
+            ROOT_DIR / "plasma-thc.html",
             ROOT_DIR / "hardware-thc.html",
             ROOT_DIR / "hardware-ohmic.html",
             DOCS_OUT_DIR / "index.html",
@@ -1864,6 +1919,7 @@ def verify_zero_em_dashes(blog_posts=None):
             ROOT_DIR / "index.html",
             ROOT_DIR / "build-guide.html",
             ROOT_DIR / "changelog.html",
+            ROOT_DIR / "plasma-thc.html",
             ROOT_DIR / "hardware-thc.html",
             ROOT_DIR / "hardware-ohmic.html",
             DOCS_OUT_DIR / "index.html",

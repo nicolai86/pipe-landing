@@ -410,36 +410,45 @@
       title: 'Build Information & Changelog',
       url: 'https://rotarycam.app/docs/changelog.html',
       description: 'Check your RotaryCAM version and Git commit hash, locate saved machine profiles and cut charts on macOS, Windows, and Linux, and copy diagnostics.'
+    },
+    {
+      code: '4.5',
+      category: 'business',
+      order: 5,
+      slug: 'diagnostics-and-bug-reports',
+      title: 'Diagnostics & Bug Reports (Debug Archive & IR Trace)',
+      url: 'https://rotarycam.app/docs/diagnostics-and-bug-reports.html',
+      description: 'When and how to export rotarycam-diagnostics.zip from About or rotarycam-ir-trace-*.json from G-Code Preview for fast shop-floor support.'
     }
   ];
 
   const LICENSE_TIERS = {
     pricingUrl: 'https://rotarycam.app/#pricing',
     downloadUrl: 'https://rotarycam.app/#download',
+    launchPricingNote: 'v1.0.0 is live. Introductory Founding Fabricator pricing ($199 Maker / $399 Pro Shop) ends January 4th, when prices rise to $249 Maker and $499 Pro Shop.',
     ownershipModel: 'Perpetual air-gapped offline desktop license (rotarycam.lic). No subscriptions, cloud logins, or internet checks.',
     tiers: [
       {
-        name: 'Public Beta',
-        offerName: 'Public Beta (30-Day Rolling Offline Evaluation)',
+        name: 'Restricted Trial (Guest Mode)',
+        offerName: 'Free Offline Evaluation (Restricted Trial)',
         price: 0,
         currency: 'USD',
-        cadence: '30-day rolling offline eval',
+        cadence: 'No time limit (Guest evaluation)',
         computers: 'Evaluation use (macOS, Windows, Linux)',
-        updates: 'Beta updates included during evaluation',
+        updates: 'Inspect any file and export full sample G-code offline',
         url: 'https://rotarycam.app/#download',
         keyFeatures: [
-          'Full 3D STEP assembly inspection & multi-file 2D DXF/SVG flat-sheet cutting with 2-point snap scaling',
-          'Round Pipe, Square/Rect HSS & 2D Flat Sheet G-code across 19 controller dialects (21 profiles) in native G20/G21',
-          'Zero-Bevel saddle/miter compensation & 60% small-hole speed',
-          '1,025 cut charts across 3 torch families + CSV import/export & ERW seam avoidance',
-          'Up to 5 parts/stick & 5 bends/file (Cut-and-Bend)'
+          'Load, nest, and 3D-simulate any 3D STEP assembly, open profile, or 2D DXF/SVG kit with zero account or time limit',
+          'Full .nc / .ngc / .tap G-code export on all built-in Quick CAD sample fixtures across 19 controller dialects (21 profiles)',
+          'View-only truncated G-code preview (up to 100 lines) on your own CAD and DXF/SVG files until activated',
+          '1,025 cut charts across 3 torch families + CSV import/export & ERW seam avoidance'
         ]
       },
       {
         name: 'Maker',
-        offerName: 'Maker Perpetual Offline License (Founding Fabricator)',
+        offerName: 'Maker Perpetual Offline License (Introductory Pricing Until Jan 4)',
         price: 199,
-        regularPriceAfterV1: 249,
+        regularPriceAfterJan4: 249,
         currency: 'USD',
         cadence: 'One-time purchase, own forever',
         computers: 2,
@@ -447,18 +456,18 @@
         updates: '1 full year of updates included ($59/yr optional thereafter; installed version runs forever at $0)',
         url: 'https://rotarycam.app/#pricing',
         keyFeatures: [
-          'Perpetual air-gapped offline license (rotarycam.lic) with 30-day clock removed forever',
-          'Everything in Public Beta across all 19 controller dialects (21 profiles) in native Imperial (G20) and Metric (G21)',
+          'Perpetual air-gapped offline license (rotarycam.lic) unlocking full G-code and healed DXF/SVG export on your own files forever',
+          'All 19 controller dialects (21 profiles) in native Imperial (G20) and Metric (G21)',
           'Round Pipe, Square/Rect HSS & multi-file 2D DXF/SVG flat-sheet cutting',
-          '1,025 cut charts + CSV import/export, Zero-Bevel, custom machines & up to 5 parts/stick',
+          '1,025 cut charts + CSV import/export, Zero-Bevel, custom machines & auto-nest up to 10 flat / 5 rotary parts (unlimited manual placement)',
           'Your shop name stamped in every G-code header'
         ]
       },
       {
         name: 'Pro Shop',
-        offerName: 'Pro Shop Perpetual Offline License (Founding Fabricator)',
+        offerName: 'Pro Shop Perpetual Offline License (Introductory Pricing Until Jan 4)',
         price: 399,
-        regularPriceAfterV1: 499,
+        regularPriceAfterJan4: 499,
         currency: 'USD',
         cadence: 'One-time purchase, own forever',
         computers: 3,
@@ -480,8 +489,8 @@
 
   const HARDWARE_THC_INFO = {
     name: 'RotaryCAM Smart Z-Axis Hardware THC & Motion Interceptor (Hardware v2)',
-    url: 'https://rotarycam.app/hardware-thc.html',
-    notifyUrl: 'https://rotarycam.app/hardware-thc.html#notify',
+    url: 'https://rotarycam.app/plasma-thc.html',
+    notifyUrl: 'https://rotarycam.app/plasma-thc.html#notify',
     demoVideoUrl: 'https://www.youtube.com/shorts/EhLByBKs1Us',
     price: 199,
     currency: 'CAD',
@@ -754,7 +763,7 @@
     },
     {
       name: 'rotarycam_compare_licenses',
-      description: 'Compare RotaryCAM license tiers (Public Beta, Maker $199, Pro Shop $399) including pricing, computer limits, update terms, and key feature differences.',
+      description: 'Compare RotaryCAM license tiers (Restricted Trial, Maker $199, Pro Shop $399, with introductory pricing ending January 4th) including computer limits, update terms, and key feature differences.',
       inputSchema: {
         type: 'object',
         properties: {}

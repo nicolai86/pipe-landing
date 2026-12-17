@@ -25,7 +25,7 @@ Cutting round pipe is straightforward until you load 3x3 square HSS or rectangul
 
 ### 2. Hypertherm SYNC & 10 kHz Hardware THC
 
-Good G-code is only half the cut. If your torch dives over a kerf crossing or your consumables are cooked halfway through a 24-foot stick, the parts end up in the scrap bin. I will share schematics, test logs, and firmware notes from our [10 kHz Hardware THC](../../hardware-thc.html) and upcoming RS-485 Smart-THC background agent:
+Good G-code is only half the cut. If your torch dives over a kerf crossing or your consumables are cooked halfway through a 24-foot stick, the parts end up in the scrap bin. I will share schematics, test logs, and firmware notes from our [10 kHz Hardware THC](../../plasma-thc.html) and upcoming RS-485 Smart-THC background agent:
 
 - Isolated voltage sampling at 10 kHz on STM32G431 and synchronous `M62`/`M63` THC anti-dive locking.
 - Reading live Hypertherm Powermax SYNC cartridge IDs, pierce counts, and wear telemetry before striking an arc.
@@ -44,5 +44,5 @@ Software specs do not pay the shop rent; finished frames do. Expect practical gu
 If you are setting up a table or evaluating RotaryCAM for your shop:
 
 - Browse the step-by-step [Documentation Hub](../../docs/) for controller setup, cut charts, and rotary/flat-sheet workflows.
-- Inspect the open specs on the [10 kHz Hardware THC](../../hardware-thc.html) page.
+- Inspect the open specs on the [10 kHz Hardware THC](../../plasma-thc.html) page.
 - Check the [Public Roadmap](../../changelog.html#roadmap) to see what is coming next, or subscribe to the [RSS feed](../feed.xml) to catch new engineering posts as they drop.

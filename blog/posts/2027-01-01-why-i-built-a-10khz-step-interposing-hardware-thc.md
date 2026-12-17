@@ -12,7 +12,7 @@ If you run a CNC plasma table in a real fab shop, you already know that cut qual
 
 Yet on almost every retrofit and mid-tier plasma table, the Torch Height Controller (THC) is bolted onto the slowest part of the machine: **a buffered `Up`/`Down` CNC software loop**. On Mach3, Mach4, UCCNC, MASSO, and USB hobby boards, routing voltage corrections through a `15 to 40 ms` motion queue means cutting `14 ga` mild steel at `250 to 300 IPM` carries the torch **`0.125 to 0.150 in (3.2 to 3.8 mm)` horizontally** during a `30 ms` delay before the Z motor even begins to move. Worse, that transport lag forces you to widen your voltage deadband to `±2.5 to 3.0 V` (`±0.3 to 0.5 mm` of standoff wander) just to keep Z from hunting and porpoising along the cut. (Even realtime `1 kHz` servo-thread systems like LinuxCNC `QtPlasmaC` + Mesa THCAD require dedicated FPGA/HAL wiring and lock you into one control ecosystem.)
 
-That frustration is why I designed the [RotaryCAM Smart Z-Axis Hardware THC v2](../../hardware-thc.html) as a standalone **10,000 Hz (100 µs) step-interposing hardware controller** (starting at `$249` USD) that brings deterministic, EtherCAT-class Z-offset injection to standard Step/Dir tables.
+That frustration is why I designed the [RotaryCAM Smart Z-Axis Hardware THC v2](../../plasma-thc.html) as a standalone **10,000 Hz (100 µs) step-interposing hardware controller** (starting at `$249` USD) that brings deterministic, EtherCAT-class Z-offset injection to standard Step/Dir tables.
 
 ![Side-by-side comparison of a traditional 15-40 ms software buffer THC loop versus RotaryCAM's 10 kHz step-interposing hardware THC sitting inline on Z Step/Dir with ~40 ns X/Y/A pass-through and 2.0 ms ohmic collision escape.](../assets/step-interposing-thc-architecture.png "Software buffer THC versus inline step-interposing hardware THC (click to zoom). Left: buffered software loops route voltage feedback through slow 15-40 ms CNC motion queues, causing nozzle clips on warped plate and requiring controller-specific corner macros. Right: intercepting Z Step/Dir directly in hardware runs a 100 µs closed loop with ~40 ns X/Y/A hardware logic pass-through and zero-drift Z DRO unwind at M5.")
 
@@ -99,9 +99,9 @@ A deterministic <a href="https://en.wikipedia.org/wiki/PID_controller" target="_
 
 </details>
 
-Want to explore the interactive 3D PCB model, wiring diagrams, and CLI scope? Visit the [Smart Z-Axis Hardware THC v2 page](../../hardware-thc.html).
+Want to explore the interactive 3D PCB model, wiring diagrams, and CLI scope? Visit the [Smart Z-Axis Hardware THC v2 page](../../plasma-thc.html).
 
 ## References
 
 1. Lu, Z., Sobr, J., LeBlanc, N., & Riemann, J. L. (1999, expired 2017). *Plasma arc torch position control*. U.S. Patent No. 5,866,872 (filed July 25, 1997; assigned to Hypertherm, Inc.).
-2. RotaryCAM Hardware Documentation (2026). [Smart Z-Axis Hardware THC v2 (10 kHz Step/Dir) Technical Specifications](../../hardware-thc.html) and [Smart Ohmic Sensor](../../hardware-ohmic.html).
+2. RotaryCAM Hardware Documentation (2026). [Smart Z-Axis Hardware THC v2 (10 kHz Step/Dir) Technical Specifications](../../plasma-thc.html) and [Smart Ohmic Sensor](../../hardware-ohmic.html).

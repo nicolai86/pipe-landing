@@ -174,7 +174,7 @@
       <div class="site-header-left">
         <a href="../../" class="brand" aria-label="RotaryCAM Home">
           <span>RotaryCAM</span>
-          <span class="brand-tag">v1.0.0rc4-BETA</span>
+          <span class="brand-tag">v1.0.0</span>
         </a>
         <div class="nav-divider" aria-hidden="true"></div>
         <a href="../../" class="nav-back-link">← rotarycam.app</a>
@@ -188,7 +188,7 @@
           <button type="button" class="nav-dropdown-trigger" aria-expanded="false" aria-haspopup="true">
             <span>Tutorials</span>
             
-            <span class="nav-count-badge">26</span>
+            <span class="nav-count-badge">27</span>
             
             <svg class="dropdown-caret" width="10" height="6" viewBox="0 0 10 6" fill="none" xmlns="http://www.w3.org/2000/svg">
               <path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
@@ -198,7 +198,7 @@
           <div class="nav-dropdown-menu" role="menu">
             <div class="nav-dropdown-header">
               <span>All Workflows &amp; Tutorials</span>
-              <span class="nav-dropdown-count">26 Guides</span>
+              <span class="nav-dropdown-count">27 Guides</span>
             </div>
             <div class="nav-dropdown-grid">
               
@@ -436,12 +436,21 @@
                 
               </a>
               
+              <a href="../../docs/diagnostics-and-bug-reports.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">4.5</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Diagnostics & Bug Reports</span>
+                  <span class="nav-dropdown-sub">SHOP • 4 Steps • Support Guide</span>
+                </span>
+                
+              </a>
+              
             </div>
           </div>
         </div>
 
         <a href="../../#pricing">Pricing</a>
-        <a href="../../hardware-thc.html">Hardware THC</a>
+        <a href="../../plasma-thc.html">Hardware THC</a>
         <a href="../../hardware-ohmic.html">Ohmic Sensor</a>
         <a href="../../build-guide.html">Machine Blueprint</a>
         <a href="../../changelog.html">Changelog</a>
@@ -449,7 +458,7 @@
       </div>
 
       <div class="site-header-right">
-        <a href="../../#download" class="nav-cta">Download Beta</a>
+        <a href="../../#download" class="nav-cta">Download v1.0.0</a>
         <button type="button" class="nav-mobile-toggle" id="navMobileToggle" aria-label="Toggle Mobile Menu" aria-expanded="false">
           <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path d="M3 5H17M3 10H17M3 15H17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
@@ -464,9 +473,9 @@
     <div class="docs-mobile-section-title">Navigation</div>
     <div class="docs-mobile-list">
       <a href="../../" class="docs-mobile-link">← Return to RotaryCAM Home</a>
-      <a href="../../#pricing" class="docs-mobile-link">Founding Pricing &amp; Offline Licenses</a>
+      <a href="../../#pricing" class="docs-mobile-link">Pricing &amp; Offline Licenses</a>
       <a href="../../docs/" class="docs-mobile-link">Documentation Hub Overview</a>
-      <a href="../../hardware-thc.html" class="docs-mobile-link">10 kHz Hardware THC ($249&ndash;$299 USD)</a>
+      <a href="../../plasma-thc.html" class="docs-mobile-link">10 kHz Hardware THC ($249&ndash;$299 USD)</a>
       <a href="../../hardware-ohmic.html" class="docs-mobile-link">Smart Ohmic Sensor</a>
       <a href="../../build-guide.html" class="docs-mobile-link">Machine Build Guide Blueprint</a>
       <a href="../../changelog.html" class="docs-mobile-link">Release Notes &amp; Downloads</a>
@@ -622,11 +631,16 @@
         <span>Build Info & Changelog</span>
       </a>
       
+      <a href="../../docs/diagnostics-and-bug-reports.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">4.5</span>
+        <span>Diagnostics & Bug Reports</span>
+      </a>
+      
     </div>
     
 
     <div style="margin-top: 1rem;">
-      <a href="../../#download" class="primary-btn" style="width: 100%; justify-content: center; text-decoration: none;">Download Beta ↗</a>
+      <a href="../../#download" class="primary-btn" style="width: 100%; justify-content: center; text-decoration: none;">Download v1.0.0 ↗</a>
     </div>
   </div>
 
@@ -720,7 +734,7 @@
 
 <p>On dead-flat <code class="mono">1/4 in (6.35 mm)</code> plate, freezing Z works fine. On warped <code class="mono">14 ga</code> or <code class="mono">16 ga</code> sheet metal, heat-bowed stainless, or a <code class="mono">250 to 350 IPM (106 to 148 mm/s)</code> nest of <code class="mono">2 in (50 mm)</code> brackets (as well as buckled <code class="mono">22 to 24 ga</code> HVAC duct sheets), <strong>blindly freezing Z turns your THC into a passenger right when the sheet slopes up into the nozzle</strong>. If the sheet rises <code class="mono">1.5 mm (0.060 in)</code> across a corner or a <code class="mono">1/2 in</code> bolt hole while Z is locked, your shield cap drags straight into the steel and trips your breakaway mount.</p>
 
-<p>In the <a href="../../hardware-thc.html">RotaryCAM Smart Z-Axis Hardware THC v2</a>, we replaced the binary <code class="mono">80%</code> corner freeze with a <strong>5-part active tracking architecture</strong> that runs at <code class="mono">10,000 Hz (100 µs)</code> on the STM32G431 microcontroller. Instead of giving up whenever the gantry slows down or orbits a bolt hole, the controller predicts the kerf-widening voltage rise ahead of Z motor lag, auto-detects small holes directly from <code class="mono">X/Y</code> step pulses (after a one-time <code class="mono">steps/mm</code> board setup, with zero CAM macros or post-processor edits), and keeps <strong>100% upward collision escape live at all times</strong> while enforcing a smooth, jerk-bounded downward floor.</p>
+<p>In the <a href="../../plasma-thc.html">RotaryCAM Smart Z-Axis Hardware THC v2</a>, we replaced the binary <code class="mono">80%</code> corner freeze with a <strong>5-part active tracking architecture</strong> that runs at <code class="mono">10,000 Hz (100 µs)</code> on the STM32G431 microcontroller. Instead of giving up whenever the gantry slows down or orbits a bolt hole, the controller predicts the kerf-widening voltage rise ahead of Z motor lag, auto-detects small holes directly from <code class="mono">X/Y</code> step pulses (after a one-time <code class="mono">steps/mm</code> board setup, with zero CAM macros or post-processor edits), and keeps <strong>100% upward collision escape live at all times</strong> while enforcing a smooth, jerk-bounded downward floor.</p>
 
 <figure class="blog-figure">
   <a class="blog-figure-link" href="../assets/active-corner-hole-thc-overview.png" target="_blank" rel="noopener noreferrer" title="Click to open full-size image">
@@ -835,9 +849,9 @@
       <h3>Put RotaryCAM on your own plasma table</h3>
       <p>Drop in 3D STEP sheet-metal parts, tube weldments, or 2D DXF/SVG sheets, simulate every pierce and rapid move, and export G-code for 19 CNC controllers offline.</p>
       <div class="blog-cta-links">
-        <a href="../../#download" class="blog-cta-primary">Start 30-Day Free Trial</a>
+        <a href="../../#download" class="blog-cta-primary">Download Free Trial</a>
         <a href="../../docs/" class="blog-cta-secondary">Browse Documentation</a>
-        <a href="../../hardware-thc.html" class="blog-cta-secondary">Explore 10 kHz Hardware THC</a>
+        <a href="../../plasma-thc.html" class="blog-cta-secondary">Explore 10 kHz Hardware THC</a>
       </div>
     </aside>
 
@@ -934,13 +948,15 @@
           
           <a href="../../docs/changelog.html">4.4 Build Info & Changelog</a>
           
+          <a href="../../docs/diagnostics-and-bug-reports.html">4.5 Diagnostics & Bug Reports</a>
+          
         </div>
         <div class="footer-col">
           <h4>Product</h4>
           <a href="../../#showcase">Showcase</a>
           <a href="../../#features">Capabilities</a>
           <a href="../../#kinematics">4-Axis Kinematics</a>
-          <a href="../../hardware-thc.html">10 kHz Hardware THC ($249&ndash;$299 USD)</a>
+          <a href="../../plasma-thc.html">10 kHz Hardware THC ($249&ndash;$299 USD)</a>
           <a href="../../hardware-ohmic.html">Smart Ohmic Sensor</a>
           <a href="../../build-guide.html">Build Your Own Table</a>
           <a href="../../changelog.html">Release Changelog &amp; Downloads</a>

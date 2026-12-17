@@ -67,7 +67,11 @@ def resolve_version(remote=MAIN_REMOTE):
 
 
 def beta_label(version):
-    return f"v{version}-BETA"
+    v = str(version).lstrip("v")
+    low = v.lower()
+    if v.startswith("0.") or any(tok in low for tok in ("rc", "beta", "alpha", "dev")):
+        return f"v{v}-BETA"
+    return f"v{v}"
 
 
 def _normalize_smart_thc_version(raw):
@@ -116,7 +120,7 @@ def write_js(path):
         f"window.SMART_THC_VERSION = \"{st}\";\n"
     )
     Path(path).write_text(content, encoding="utf-8")
-    print(f"[stamp] Wrote {path}: v{v}-BETA | smart-thc {st}")
+    print(f"[stamp] Wrote {path}: {beta_label(v)} | smart-thc {st}")
 
 
 def main() -> int:

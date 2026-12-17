@@ -3,7 +3,7 @@
 Convert a Fusion 360 / Eagle / KiCad 3D PCB STEP assembly (and optional Eagle/Fusion .brd XML)
 into the exact gzipped Three.js PBR mesh JSON (`*-mesh.json.gz`), gzipped STEP download (`*.step.gz`),
 and optional 2D top-silkscreen SVG decal (`*-silkscreen.svg`) used by `build-guide.html` and
-`hardware-thc.html`.
+`plasma-thc.html`.
 
 Usage:
   /opt/homebrew/Caskroom/miniconda/base/envs/fovnet_ml/bin/python scripts/convert_pcb_step.py \
