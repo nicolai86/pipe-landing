@@ -1,0 +1,9 @@
+# Blog Idea: Killing Smartphone Lens Bow on Scrap Plate Photos with ArUco Fiducials (`v1.2 #8`)
+
+- **Target audience:** Pro Shop flat-sheet plasma operators nesting parts onto irregular half-cut drops and skeletons with a smartphone or overhead shop camera.
+- **Core hook:** Print a free ArUco fiducial mat straight from RotaryCAM, snap a wide-angle phone photo of your scrap plate on the water table, and let pure-Rust radial-distortion homography, uncertainty-gated safety margins, and concave-void MergeDJD nesting turn irregular drops into billable parts with zero off-plate pierces.
+- **Key talking points:**
+  1. **Multi-scale printable ArUco fiducials (`DICT_4X4_50`):** Occlusion-tolerant 2-to-8 tag detection with optional mid-edge targets, gated recursive inner sub-markers, and perimeter (`OnSlats`) vs. interior (`OnPlateTop`) magnet classification.
+  2. **Joint radial-distortion homography `(H, lambda)` & overhead camera profiles:** Eliminates 5-15 mm mid-edge smartphone wide-angle barrel bow via a pure-Rust QR-reduced 5-point cubic pencil solver, plus optional multi-pose Brown-Conrady calibration saved per overhead camera.
+  3. **Uncertainty-gated adaptive safety margins & physical vs. usable separation:** Computes analytical 99% metric confidence radii and Z-parallax across the sheet, surfaces `Pass / Warn / Block` calibration gating before G-code export, and keeps margins strictly inside nestable `usable_islands` while feeding un-eroded `physical_boundary`, `physical_islands`, and `physical_voids` to edge-start IHS, THC void-rim locking, and guillotine harvest cuts.
+  4. **Concave voids, multi-island sheets & `MergeDJD` pocket nesting:** Stops collapsing L/C-shaped pre-cut voids to convex hulls, preserves split multi-island drops on a single sheet, pairs concave parts heterogeneously, and uses EDT-seeded pocket insertion to pack more parts into tight irregular drops.
