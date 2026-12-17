@@ -1,0 +1,9 @@
+# Blog Idea: Predicting Weld Distortion & Sequencing Frames Before You Strike an Arc (`v1.2 #6`)
+
+- **Target audience:** Pro Shop structural welders, chassis/trailer/roll-cage fabricators, and shop leads who fight post-weld bow, twist, and out-of-square scrap on closed tubular frames.
+- **Core hook:** RotaryCAM now runs a pure-Rust 12-DOF Timoshenko elastic frame solver, unilateral cold fit-up contact check, and Rank-6 Woodbury weld-out sequence optimizer directly on your CAD assembly, pre-cambering your egg-crate welding jigs and printing a welder-ready Phase A / Phase B Fit-Up Packet PDF.
+- **Key talking points:**
+  1. **12-DOF elastic compliance & through-thickness angular shrinkage:** Moves beyond 1D cut-length shrinkage to model Timoshenko beam bending/torsion, open-section shear-center twist (`AngleIron`/`Channel`), plasma kerf taper, and Satoh/Ueda restraint spring-back when clamps come off.
+  2. **Pre-cambered egg-crate welding jigs:** Feeds residual cubic Hermite pre-camber directly into Stage 4 egg-crate jig cradle elevations and lateral walls without double-counting rigid pre-weld poses, while still verifying post-weld extraction after spring-back.
+  3. **Unilateral cold fit-up contact SOCP:** Catches impossible dry fit-ups where weld-shrinkage pre-compensation would make mitered or saddled joints collide or rock before you ever cut a tube.
+  4. **Phase A (Fit-Up & Tack) vs Phase B (Full Weld-Out) Fit-Up Packet v2:** Integrates continuous local dihedral angles along real oblique saddle contours (with AWS D1.1 Z-loss on acute heels and radial-cut open-V fill on obtuse toes), computes multi-pass Root/Fill/Cap schedules across 6 alloys, and adds interactive 3D distortion overlays plus offline-persisted CIRP shop QA sign-offs on the tablet view and printable PDF.
