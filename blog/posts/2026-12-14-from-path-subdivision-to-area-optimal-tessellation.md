@@ -5,6 +5,7 @@ slug: from-path-subdivision-to-area-optimal-tessellation
 description: "A 24-inch Tree of Life sign can pass a 0.025 mm tolerance check on paper and still send your gantry into tight leaf bends 59% too fast. Here is why recursive Bezier subdivision distorts cornering speeds, and how area-optimal tessellation fixes it."
 tags: [engineering, flat-sheet, kinematics, g-code]
 author: "Raphael Randschau"
+image: /blog/assets/2d-tessellation-new-area-optimal.png
 ---
 
 A 24-inch Tree of Life sign can pass a `0.025 mm` tolerance check on paper and still make your gantry slam into tight leaf bends 59% too fast. When a CNC velocity profiler estimates safe cornering speed from a discretized spline, **how** the vertices are spaced matters just as much as **how close** they sit to the original curve.
@@ -83,7 +84,7 @@ New (area-optimal, 16 chords, mm):
 | 90th-percentile speed error (all 1,729 curves) | 256 mm/min | 111 mm/min | **-57%** |
 | Outer ring G1 blocks | 352 | 277 | **-21.3%** |
 
-On the shop floor, those numbers show up right on the steel: smoother gantry motion through tight organic curves, crisp leaf tips without `G64` corner washout, more lookahead headroom on sweeping rings, and far less dross to grind off the slats.
+On the shop floor, those numbers show up right on the steel: smoother gantry motion through tight organic curves, crisp leaf tips without `G64` corner washout, more lookahead headroom on sweeping rings, and far less dross to grind off the slats. Area-optimal tessellation runs across both [DXF/SVG flat-sheet CAM](../../docs/dxf-svg-flat-sheet.html) and [3D STEP cut-path configuration](../../docs/cut-path-configuration.html) in [RotaryCAM](../../) for rotary and flat-sheet CNC plasma jobs.
 
 ## References
 

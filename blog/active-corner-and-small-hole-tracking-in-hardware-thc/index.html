@@ -44,7 +44,7 @@
     },
     "datePublished": "2026-12-16",
     "dateModified": "2026-12-16",
-    "wordCount": 2321,
+    "wordCount": 2349,
     "keywords": "hardware, thc, plasma, control-theory, cbf, corners, holes",
     "author": {
       "@type": "Person",
@@ -827,9 +827,10 @@
 <p>All five active tracking bits (<code class="mono">VEL_FF</code>, <code class="mono">APEX_TAPER</code>, <code class="mono">HOLE_CLAMP</code>, <code class="mono">ONLINE_KSLOW</code>, and <code class="mono">ACCEL_KI_DAMP</code>, default bitmask <code class="mono">0x001F</code>) ship <strong>enabled by default</strong> alongside the <strong>always-on 1D CBF safety filter</strong> on every RotaryCAM Smart Z-Axis Hardware THC v2. On our FastCut Elite test table, that architecture tracked <strong><code class="mono">62 mm (2.44 in)</code> of total Z travel (<code class="mono">29.9 mm</code> up, <code class="mono">32.1 mm</code> down) across steeply bent <code class="mono">2 in x 2 in</code> squares in <code class="mono">1.45 seconds</code> at <code class="mono">350 IPM</code></strong> with zero corner-exit false anti-dive trips.</p>
 
 <ul>
-  <li><strong>Industrial-grade dive immunity on standard retrofits:</strong> Works out of the box with any G-code post-processor (RotaryCAM, SheetCam, Fusion 360, ProNest) on Mach3, Mach4, LinuxCNC, SimCNC, MASSO, UCCNC, Acorn, and grblHAL without a <code class="mono">$50,000+</code> integrated OEM console.</li>
+  <li><strong>Industrial-grade dive immunity on standard retrofits:</strong> Works out of the box with any G-code post-processor (<a href="../../">RotaryCAM</a>, SheetCam, Fusion 360, ProNest) on Mach3, Mach4, LinuxCNC, SimCNC, MASSO, UCCNC, Acorn, and grblHAL without a <code class="mono">$50,000+</code> integrated OEM console.</li>
   <li><strong>Survives warped thin-gauge nests:</strong> Cut <code class="mono">2 in</code> brackets and <code class="mono">1/2 in</code> bolt holes on buckled <code class="mono">14 ga</code> or <code class="mono">16 ga</code> sheet (and <code class="mono">22 to 24 ga</code> duct nests) at <code class="mono">250 to 350 IPM</code> without locked Z slamming into rising sheet crests.</li>
   <li><strong>Built-in compatibility with SmartCAM:</strong> When paired with <a href="../../docs/tutorial-smart-cam.html">RotaryCAM's SmartCAM</a>, standard controller THCs still receive clean motion-synced hole-lock outputs, while Hardware THC v2 tables can leave active hole tracking enabled right through the bore.</li>
+  <li><strong>Pairs with isolated ohmic sensing:</strong> Combine active in-cut Z tracking with the <a href="../../hardware-ohmic.html">RotaryCAM Industrial Plasma Ohmic Sensor</a> for 5 kVrms-isolated initial height sensing and 100 V mill-scale fritting.</li>
 </ul>
 
 <blockquote><p><strong>Continue the series:</strong> Read <a href="../index.html">Part 2 on the RotaryCAM Blog</a> to see how we compile the exact unmodified STM32 C firmware into a 10 kHz Rust simulator, replay real <code class="mono">350 IPM</code> shop-floor captures, and hunt edge cases with 96-cell Signal Temporal Logic falsification.</p></blockquote>

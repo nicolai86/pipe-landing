@@ -5,6 +5,7 @@ slug: 4-axis-pgu-rotary-subdivision
 description: "Rolling a square tube or I-beam under a plasma torch turns straight G1 moves into curved paths. Here is why classic midpoint splitting misses corner dives and makes your chuck stutter, and how 4-axis Peak-Guided Uniform (PGU) subdivision fixes both."
 tags: [engineering, rotary, kinematics, g-code]
 author: "Raphael Randschau"
+image: /blog/assets/4-axis-pgu-comparison.png
 ---
 
 Roll a 50x50 mm (2"x2") square tube around its `A`-axis corner under a plasma torch and a single coarse `G1` move can drive the steel corner **7 mm (over 1/4") straight into your torch nozzle**. Try to fix that with classic midpoint splitting and you hit the opposite wall: your CAM floods the controller with up to **78% extra micro-segments**, making your rotary chuck stutter through every corner.
@@ -93,8 +94,10 @@ We tested 4-axis PGU head-to-head against classic midpoint splitting across four
 What that means next to your plasma table:
 
 - **Zero corner-dive blind spots:** Splitting right at flat-to-radius boundaries and finding the true peak error keeps torch standoff locked within `0.10 mm (0.004")` across every tube corner, miter, and bevel ramp.
-- **Smoother chuck motion with 24% to 31% leaner G-code:** Dropping power-of-2 bloat gives your controller fewer lines per second to chew through, eliminating `G93` corner stutter and THC hunting.
+- **Smoother chuck motion with 24% to 31% leaner G-code:** Dropping power-of-2 bloat gives your controller fewer lines per second to chew through, eliminating [`G93` corner stutter](../../docs/rotary-and-sheet-feedrates.html) and THC hunting.
 - **Cleaner corners, longer consumable life:** Steady standoff around tube fillets and beveled pipe edges means fewer nozzle crashes, less dross to grind, and saddle joints ready to weld.
+
+See the [machine configuration docs](../../docs/machine-configuration.html) to pair 4-axis PGU with any of RotaryCAM's 19 CNC plasma controller post-processors.
 
 ## References
 

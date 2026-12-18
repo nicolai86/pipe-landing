@@ -14,7 +14,7 @@
   <meta property="og:site_name" content="RotaryCAM" />
   <meta property="og:title" content="How 4-Axis PGU Prevents Corner Crashes and Cuts G1 Bloat by 24% | RotaryCAM Blog" />
   <meta property="og:description" content="Rolling a square tube or I-beam under a plasma torch turns straight G1 moves into curved paths. Here is why classic midpoint splitting misses corner dives and makes your chuck stutter, and how 4-axis Peak-Guided Uniform (PGU) subdivision fixes both." />
-  <meta property="og:image" content="https://rotarycam.app/assets/og-cad-inspection.jpg" />
+  <meta property="og:image" content="https://rotarycam.app/blog/assets/4-axis-pgu-comparison.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="How 4-Axis PGU Prevents Corner Crashes and Cuts G1 Bloat by 24%" />
@@ -23,7 +23,7 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="How 4-Axis PGU Prevents Corner Crashes and Cuts G1 Bloat by 24% | RotaryCAM Blog" />
   <meta name="twitter:description" content="Rolling a square tube or I-beam under a plasma torch turns straight G1 moves into curved paths. Here is why classic midpoint splitting misses corner dives and makes your chuck stutter, and how 4-axis Peak-Guided Uniform (PGU) subdivision fixes both." />
-  <meta name="twitter:image" content="https://rotarycam.app/assets/og-cad-inspection.jpg" />
+  <meta name="twitter:image" content="https://rotarycam.app/blog/assets/4-axis-pgu-comparison.png" />
 
   <!-- Favicon -->
   <link rel="icon" href="../../favicon.ico" sizes="any" />
@@ -44,7 +44,7 @@
     },
     "datePublished": "2026-12-15",
     "dateModified": "2026-12-15",
-    "wordCount": 1032,
+    "wordCount": 1050,
     "keywords": "engineering, rotary, kinematics, g-code",
     "author": {
       "@type": "Person",
@@ -55,7 +55,7 @@
       "name": "RotaryCAM",
       "url": "https://rotarycam.app/"
     },
-    "image": "https://rotarycam.app/assets/og-cad-inspection.jpg"
+    "image": "https://rotarycam.app/blog/assets/4-axis-pgu-comparison.png"
   }
   </script>
   <script type="application/ld+json">
@@ -821,9 +821,11 @@ N       = clamp( max(1, N_tcp, N_surf, N_dist, N_ang, N_chord), 1, 1024 )</code>
 
 <ul>
   <li><strong>Zero corner-dive blind spots:</strong> Splitting right at flat-to-radius boundaries and finding the true peak error keeps torch standoff locked within <code class="mono">0.10 mm (0.004&quot;)</code> across every tube corner, miter, and bevel ramp.</li>
-  <li><strong>Smoother chuck motion with 24% to 31% leaner G-code:</strong> Dropping power-of-2 bloat gives your controller fewer lines per second to chew through, eliminating <code class="mono">G93</code> corner stutter and THC hunting.</li>
+  <li><strong>Smoother chuck motion with 24% to 31% leaner G-code:</strong> Dropping power-of-2 bloat gives your controller fewer lines per second to chew through, eliminating <a href="../../docs/rotary-and-sheet-feedrates.html"><code class="mono">G93</code> corner stutter</a> and THC hunting.</li>
   <li><strong>Cleaner corners, longer consumable life:</strong> Steady standoff around tube fillets and beveled pipe edges means fewer nozzle crashes, less dross to grind, and saddle joints ready to weld.</li>
 </ul>
+
+<p>See the <a href="../../docs/machine-configuration.html">machine configuration docs</a> to pair 4-axis PGU with any of RotaryCAM's 19 CNC plasma controller post-processors.</p>
 
 <h2 id="references">References</h2>
 

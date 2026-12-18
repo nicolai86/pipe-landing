@@ -1,0 +1,1056 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Teaching RotaryCAM to Recognize 3D Steel Stock Without Trusting AI Blindly | RotaryCAM Blog</title>
+  <meta name="description" content="How RotaryCAM pairs FOV-Net field-of-view ray casting, a 6,819-part multi-CAD dataset, and deterministic physical vetoes to classify 3D STEP stock profiles and cut features 100% offline." />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <link rel="canonical" href="https://rotarycam.app/blog/fovnet-3d-stock-profile-recognition/" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://rotarycam.app/blog/fovnet-3d-stock-profile-recognition/" />
+  <meta property="og:site_name" content="RotaryCAM" />
+  <meta property="og:title" content="Teaching RotaryCAM to Recognize 3D Steel Stock Without Trusting AI Blindly | RotaryCAM Blog" />
+  <meta property="og:description" content="How RotaryCAM pairs FOV-Net field-of-view ray casting, a 6,819-part multi-CAD dataset, and deterministic physical vetoes to classify 3D STEP stock profiles and cut features 100% offline." />
+  <meta property="og:image" content="https://rotarycam.app/blog/assets/fovnet-pipeline-og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Teaching RotaryCAM to Recognize 3D Steel Stock Without Trusting AI Blindly" />
+
+  <!-- Twitter / X -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Teaching RotaryCAM to Recognize 3D Steel Stock Without Trusting AI Blindly | RotaryCAM Blog" />
+  <meta name="twitter:description" content="How RotaryCAM pairs FOV-Net field-of-view ray casting, a 6,819-part multi-CAD dataset, and deterministic physical vetoes to classify 3D STEP stock profiles and cut features 100% offline." />
+  <meta name="twitter:image" content="https://rotarycam.app/blog/assets/fovnet-pipeline-og.png" />
+
+  <!-- Favicon -->
+  <link rel="icon" href="../../favicon.ico" sizes="any" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='14' fill='%2314171d' stroke='%23f59e0b' stroke-width='2'/><path d='M16 6v20M6 16h20' stroke='%2306b6d4' stroke-width='2' stroke-linecap='round'/><circle cx='16' cy='16' r='4' fill='%23f59e0b'/></svg>" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../../apple-touch-icon.png" />
+
+  
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": ["BlogPosting", "TechArticle"],
+    "headline": "Teaching RotaryCAM to Recognize 3D Steel Stock Without Trusting AI Blindly",
+    "description": "How RotaryCAM pairs FOV-Net field-of-view ray casting, a 6,819-part multi-CAD dataset, and deterministic physical vetoes to classify 3D STEP stock profiles and cut features 100% offline.",
+    "url": "https://rotarycam.app/blog/fovnet-3d-stock-profile-recognition/",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://rotarycam.app/blog/fovnet-3d-stock-profile-recognition/"
+    },
+    "datePublished": "2026-12-18",
+    "dateModified": "2026-12-18",
+    "wordCount": 2220,
+    "keywords": "engineering, 3d-cad, machine-learning, fovnet, rust, plasma",
+    "author": {
+      "@type": "Person",
+      "name": "Raphael Randschau"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "RotaryCAM",
+      "url": "https://rotarycam.app/"
+    },
+    "image": "https://rotarycam.app/blog/assets/fovnet-pipeline-og.png"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "RotaryCAM",
+        "item": "https://rotarycam.app/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Blog",
+        "item": "https://rotarycam.app/blog/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Teaching RotaryCAM to Recognize 3D Steel Stock Without Trusting AI Blindly",
+        "item": "https://rotarycam.app/blog/fovnet-3d-stock-profile-recognition/"
+      }
+    ]
+  }
+  </script>
+
+  
+  <link rel="alternate" type="application/rss+xml" title="RotaryCAM Blog RSS" href="https://rotarycam.app/blog/feed.xml" />
+  <link rel="stylesheet" href="../blog.css?v=20261216" />
+
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="../../docs/docs.css?v=20261216" />
+  <style>
+    .site-header { position: sticky; top: 0; z-index: 1000; background: rgba(13, 15, 18, 0.92); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid #232833; width: 100%; box-sizing: border-box; }
+    .site-header nav { max-width: 1240px; margin: 0 auto; padding: 0.85rem 1.5rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; box-sizing: border-box; min-width: 0; }
+    
+    .site-header-left { display: flex; align-items: center; gap: 0.85rem; flex-shrink: 0; }
+    .site-header .brand { display: inline-flex; align-items: center; gap: 0.45rem; font-size: 1.15rem; font-weight: 700; color: #fff; text-decoration: none; font-family: 'Space Grotesk', sans-serif; white-space: nowrap; }
+    .site-header .brand-tag { font-size: 0.65rem; background: rgba(245, 158, 11, 0.15); color: #f59e0b; border: 1px solid rgba(245, 158, 11, 0.3); padding: 2px 6px; border-radius: 4px; letter-spacing: 0.5px; white-space: nowrap; line-height: 1.2; font-family: 'JetBrains Mono', monospace; font-weight: 600; }
+    .site-header .nav-back-link { color: #94a3b8 !important; font-size: 0.78rem; text-decoration: none; display: inline-flex; align-items: center; gap: 0.25rem; transition: color 0.15s ease; white-space: nowrap; }
+    .site-header .nav-back-link:hover { color: #f59e0b !important; }
+    .site-header .nav-divider { width: 1px; height: 16px; background: #232833; }
+
+    .site-header .nav-links { display: flex; align-items: center; gap: 1.1rem; flex-shrink: 0; }
+    .site-header .nav-links > a { position: relative; color: #94a3b8; text-decoration: none; font-size: 0.82rem; line-height: 1.2; white-space: nowrap; transition: color 0.15s ease; padding: 0.35rem 0; font-weight: 500; }
+    .site-header .nav-links > a:hover { color: #fff; }
+    .site-header .nav-links > a.active { color: #fff; font-weight: 600; }
+    .site-header .nav-links > a.active::after { content: ''; position: absolute; bottom: -4px; left: 0; width: 100%; height: 2px; background: #f59e0b; border-radius: 2px; box-shadow: 0 0 8px rgba(245, 158, 11, 0.3); }
+
+    /* Interactive Tutorials Dropdown */
+    .nav-dropdown { position: relative; display: inline-flex; align-items: center; }
+    .nav-dropdown-trigger { background: transparent; border: none; color: #94a3b8; font-size: 0.82rem; font-family: inherit; font-weight: 500; display: inline-flex; align-items: center; gap: 0.4rem; cursor: pointer; padding: 0.35rem 0; transition: color 0.15s ease; }
+    .nav-dropdown-trigger:hover, .nav-dropdown:hover .nav-dropdown-trigger, .nav-dropdown-trigger.active { color: #fff; }
+    .nav-dropdown-trigger.active { font-weight: 600; }
+    .nav-dropdown-trigger .dropdown-caret { transition: transform 0.2s ease; opacity: 0.7; }
+    .nav-dropdown:hover .dropdown-caret, .nav-dropdown:focus-within .dropdown-caret { transform: rotate(180deg); opacity: 1; color: #f59e0b; }
+    .nav-active-badge { font-family: 'JetBrains Mono', monospace; font-size: 0.65rem; background: rgba(245, 158, 11, 0.15); color: #f59e0b; border: 1px solid rgba(245, 158, 11, 0.3); padding: 1px 5px; border-radius: 4px; font-weight: 700; line-height: 1.2; }
+    .nav-count-badge { font-family: 'JetBrains Mono', monospace; font-size: 0.65rem; background: rgba(255, 255, 255, 0.05); color: #94a3b8; border: 1px solid #232833; padding: 1px 5px; border-radius: 4px; font-weight: 600; line-height: 1.2; }
+
+    .nav-dropdown-menu { position: absolute; top: calc(100% + 0.65rem); left: 50%; transform: translateX(-50%) translateY(6px); background: rgba(18, 22, 29, 0.98); border: 1px solid #232833; border-radius: 10px; box-shadow: 0 16px 36px rgba(0,0,0,0.7), 0 0 0 1px rgba(255,255,255,0.05); padding: 0.75rem; width: 560px; max-width: calc(100vw - 2rem); opacity: 0; visibility: hidden; transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s ease; z-index: 1050; backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); pointer-events: none; }
+    .nav-dropdown:hover .nav-dropdown-menu, .nav-dropdown:focus-within .nav-dropdown-menu, .nav-dropdown.open .nav-dropdown-menu { opacity: 1; visibility: visible; transform: translateX(-50%) translateY(0); pointer-events: auto; }
+    .nav-dropdown-header { display: flex; align-items: center; justify-content: space-between; padding: 0.35rem 0.55rem 0.6rem; border-bottom: 1px solid rgba(255,255,255,0.06); margin-bottom: 0.45rem; font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.08em; color: #64748b; font-weight: 700; }
+    .nav-dropdown-count { color: #f59e0b; }
+    .nav-dropdown-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.3rem 0.5rem; max-height: 380px; }
+    .nav-dropdown-item { display: flex; align-items: center; gap: 0.65rem; padding: 0.45rem 0.6rem; border-radius: 6px; text-decoration: none; color: #cbd5e1; transition: background 0.15s ease, color 0.15s ease; position: relative; }
+    .nav-dropdown-item:hover { background: rgba(255, 255, 255, 0.05); color: #fff; }
+    .nav-dropdown-item.active { background: rgba(245, 158, 11, 0.1); color: #f59e0b; font-weight: 600; border: 1px solid rgba(245, 158, 11, 0.25); }
+    .nav-dropdown-num { font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; color: #64748b; background: rgba(255,255,255,0.04); padding: 2px 5px; border-radius: 4px; font-weight: 600; flex-shrink: 0; }
+    .nav-dropdown-item.active .nav-dropdown-num { color: #f59e0b; background: rgba(245, 158, 11, 0.18); }
+    .nav-dropdown-content { display: flex; flex-direction: column; gap: 0.1rem; flex: 1; min-width: 0; }
+    .nav-dropdown-title { font-size: 0.78rem; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .nav-dropdown-sub { font-size: 0.66rem; color: #64748b; line-height: 1.2; }
+    .nav-dropdown-dot { width: 6px; height: 6px; border-radius: 50%; background: #f59e0b; box-shadow: 0 0 6px #f59e0b; flex-shrink: 0; }
+
+    /* Right Section */
+    .site-header-right { display: flex; align-items: center; gap: 0.65rem; flex-shrink: 0; }
+    .site-header .nav-cta { display: inline-flex; align-items: center; background: #14171d; border: 1px solid #232833; color: #f1f5f9; padding: 0.42rem 0.85rem; border-radius: 8px; font-size: 0.8rem; line-height: 1.2; text-decoration: none; white-space: nowrap; transition: all 0.2s ease; font-weight: 500; }
+    .site-header .nav-cta:hover { border-color: #f59e0b; color: #fff; }
+    
+    .nav-mobile-toggle { display: none; background: #14171d; border: 1px solid #232833; color: #94a3b8; border-radius: 8px; width: 36px; height: 36px; align-items: center; justify-content: center; cursor: pointer; transition: all 0.15s ease; padding: 0; }
+    .nav-mobile-toggle:hover { color: #fff; border-color: #f59e0b; }
+
+    /* Mobile Drawer */
+    .docs-mobile-drawer { display: none; position: fixed; inset: 0; top: 57px; background: rgba(10, 12, 16, 0.95); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); z-index: 999; padding: 1.5rem; overflow-y: auto; flex-direction: column; gap: 1.25rem; }
+    .docs-mobile-drawer.open { display: flex; }
+    .docs-mobile-section-title { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: #64748b; font-weight: 700; margin-bottom: 0.5rem; }
+    .docs-mobile-list { display: flex; flex-direction: column; gap: 0.35rem; }
+    .docs-mobile-link { display: flex; align-items: center; gap: 0.75rem; padding: 0.65rem 0.85rem; border-radius: 8px; text-decoration: none; color: #cbd5e1; background: rgba(255,255,255,0.02); border: 1px solid #232833; font-size: 0.88rem; }
+    .docs-mobile-link:hover, .docs-mobile-link.active { background: rgba(245, 158, 11, 0.1); border-color: rgba(245, 158, 11, 0.3); color: #f59e0b; }
+
+    @media (max-width: 960px) {
+      .site-header .nav-links { display: none; }
+      .site-header .nav-divider { display: none; }
+      .nav-mobile-toggle { display: inline-flex; }
+    }
+  </style>
+  <script src="../../webmcp.js" defer></script>
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <!-- ========================================================================
+       NAVIGATION (Generated by scripts/build_docs.py)
+       ======================================================================== -->
+  <header class="site-header" id="navbar">
+    <nav aria-label="Documentation Navigation">
+      <div class="site-header-left">
+        <a href="../../" class="brand" aria-label="RotaryCAM Home">
+          <span>RotaryCAM</span>
+          <span class="brand-tag">v1.0.1</span>
+        </a>
+        <div class="nav-divider" aria-hidden="true"></div>
+        <a href="../../" class="nav-back-link">← rotarycam.app</a>
+      </div>
+
+      <div class="nav-links">
+        <a href="../../docs/">Overview</a>
+
+        <!-- Tutorials Dropdown -->
+        <div class="nav-dropdown">
+          <button type="button" class="nav-dropdown-trigger" aria-expanded="false" aria-haspopup="true">
+            <span>Tutorials</span>
+            
+            <span class="nav-count-badge">27</span>
+            
+            <svg class="dropdown-caret" width="10" height="6" viewBox="0 0 10 6" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+
+          <div class="nav-dropdown-menu" role="menu">
+            <div class="nav-dropdown-header">
+              <span>All Workflows &amp; Tutorials</span>
+              <span class="nav-dropdown-count">27 Guides</span>
+            </div>
+            <div class="nav-dropdown-grid">
+              
+              <a href="../../docs/machine-configuration.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">1.1</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Machine Configuration</span>
+                  <span class="nav-dropdown-sub">SETUP • 7 Steps</span>
+                </span>
+                
+              </a>
+              
+              <a href="../../docs/cut-charts-and-features.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">1.2</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Cut Charts & Feature Toggles</span>
+                  <span class="nav-dropdown-sub">SETUP • 7 Steps • Visual Guide</span>
+                </span>
+                
+              </a>
+              
+              <a href="../../docs/rotary-and-sheet-feedrates.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">1.3</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">G94, G93 & G20/G21 Feeds</span>
+                  <span class="nav-dropdown-sub">SETUP • 5 Sections</span>
+                </span>
+                
+              </a>
+              
+              <a href="../../docs/simcnc-motion-sync.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">1.4</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">SimCNC Motion-Sync & 3D Ramp</span>
+                  <span class="nav-dropdown-sub">SETUP • 12 Steps • Technical Guide</span>
+                </span>
+                
+              </a>
+              
+              <a href="../../docs/custom-post-processors.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">1.5</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Custom Post-Processors (Lua)</span>
+                  <span class="nav-dropdown-sub">SETUP • 6 Steps • Lua 5.4 Guide</span>
+                </span>
+                
+              </a>
+              
+              <a href="../../docs/kerf-taper-calibration-coupon.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">1.6</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Kerf & Taper Calibration</span>
+                  <span class="nav-dropdown-sub">SETUP • 5 Steps</span>
+                </span>
+                
+              </a>
+              
+              <a href="../../docs/parametric-timeline.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">1.7</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Parametric CAM Timeline</span>
+                  <span class="nav-dropdown-sub">SETUP • 4 Steps</span>
+                </span>
+                
+              </a>
+              
+              <a href="../../docs/dxf-svg-flat-sheet.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">2.1</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">DXF/SVG & Imperial Units</span>
+                  <span class="nav-dropdown-sub">FLAT SHEET • 5 Steps</span>
+                </span>
+                
+              </a>
+              
+              <a href="../../docs/flat-plate-pro-cutting.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">2.2</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Flat Pro Primitives</span>
+                  <span class="nav-dropdown-sub">FLAT SHEET • 4 Steps</span>
+                </span>
+                
+              </a>
+              
+              <a href="../../docs/sheet-indexing-and-g68-alignment.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">2.3</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Sheet Indexing & G68 Align</span>
+                  <span class="nav-dropdown-sub">FLAT SHEET • 5 Steps</span>
+                </span>
+                
+              </a>
+              
+              <a href="../../docs/interactive-canvas-controls.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">2.4</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Interactive Canvas Controls</span>
+                  <span class="nav-dropdown-sub">FLAT SHEET • 4 Steps</span>
+                </span>
+                
+              </a>
+              
+              <a href="../../docs/sheet-metal-unfolding.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">2.5</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Sheet Metal Unfolding (Pro)</span>
+                  <span class="nav-dropdown-sub">FLAT SHEET • 4 Steps</span>
+                </span>
+                
+              </a>
+              
+              <a href="../../docs/photo-remnant-nesting.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">2.6</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Photo-to-Remnant Nesting (Pro)</span>
+                  <span class="nav-dropdown-sub">FLAT SHEET • 4 Steps</span>
+                </span>
+                
+              </a>
+              
+              <a href="../../docs/cut-path-configuration.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">3.1</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">UI & Cut Path Config</span>
+                  <span class="nav-dropdown-sub">ROTARY • 8 Steps</span>
+                </span>
+                
+              </a>
+              
+              <a href="../../docs/ai-autodetection.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">3.2</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Fusion 360 & AI Autodetect</span>
+                  <span class="nav-dropdown-sub">ROTARY • 8 Steps • 11 Screenshots</span>
+                </span>
+                
+              </a>
+              
+              <a href="../../docs/no-cad-wizard-and-tube-frames.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">3.3</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">No-CAD & 3D Tube Frames</span>
+                  <span class="nav-dropdown-sub">ROTARY • 7 Steps</span>
+                </span>
+                
+              </a>
+              
+              <a href="../../docs/nesting.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">3.4</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Multi-Part Stick Nesting</span>
+                  <span class="nav-dropdown-sub">ROTARY • 6 Steps</span>
+                </span>
+                
+              </a>
+              
+              <a href="../../docs/bending.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">3.5</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Bending HSS & HSS-O</span>
+                  <span class="nav-dropdown-sub">ROTARY • 8 Steps</span>
+                </span>
+                
+              </a>
+              
+              <a href="../../docs/tube-wrap-and-open-profiles.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">3.6</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Tube Wrap & Open Beams</span>
+                  <span class="nav-dropdown-sub">ROTARY • 5 Steps</span>
+                </span>
+                
+              </a>
+              
+              <a href="../../docs/tutorial-smart-cam.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">3.7</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Fabrication-Aware Smart CAM</span>
+                  <span class="nav-dropdown-sub">ROTARY • 4 Steps • Pro Shop</span>
+                </span>
+                
+              </a>
+              
+              <a href="../../docs/tab-and-slot-joinery.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">3.8</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Auto Tab & Slot Joinery</span>
+                  <span class="nav-dropdown-sub">ROTARY • 5 Steps • Pro Shop</span>
+                </span>
+                
+              </a>
+              
+              <a href="../../docs/weldment-fabrication-synthesis.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">3.9</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Weldment Fab Synthesis & Fit-Up</span>
+                  <span class="nav-dropdown-sub">ROTARY • 10 Steps • Pro Shop</span>
+                </span>
+                
+              </a>
+              
+              <a href="../../docs/shop-suite-quoting-and-batch.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">4.1</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Shop Suite: Quote & Batch</span>
+                  <span class="nav-dropdown-sub">SHOP • 5 Steps</span>
+                </span>
+                
+              </a>
+              
+              <a href="../../docs/recent-search-and-metadata.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">4.2</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Recent Search & Metadata</span>
+                  <span class="nav-dropdown-sub">SHOP • 3 Steps</span>
+                </span>
+                
+              </a>
+              
+              <a href="../../docs/mcp-offline-workflows.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">4.3</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Offline MCP & AI Automation</span>
+                  <span class="nav-dropdown-sub">SHOP • 11 Steps • Integration Guide</span>
+                </span>
+                
+              </a>
+              
+              <a href="../../docs/changelog.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">4.4</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Build Info & Changelog</span>
+                  <span class="nav-dropdown-sub">SHOP • 3 Steps • Diagnostics & Storage</span>
+                </span>
+                
+              </a>
+              
+              <a href="../../docs/diagnostics-and-bug-reports.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">4.5</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Diagnostics & Bug Reports</span>
+                  <span class="nav-dropdown-sub">SHOP • 4 Steps • Support Guide</span>
+                </span>
+                
+              </a>
+              
+            </div>
+          </div>
+        </div>
+
+        <a href="../../#pricing">Pricing</a>
+        <a href="../../plasma-thc.html">Hardware THC</a>
+        <a href="../../hardware-ohmic.html">Ohmic Sensor</a>
+        <a href="../../build-guide.html">Machine Blueprint</a>
+        <a href="../../changelog.html">Changelog</a>
+        <a href="../../blog/" class="active">Blog</a>
+      </div>
+
+      <div class="site-header-right">
+        <a href="../../#download" class="nav-cta">Download v1.0.0</a>
+        <button type="button" class="nav-mobile-toggle" id="navMobileToggle" aria-label="Toggle Mobile Menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M3 5H17M3 10H17M3 15H17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="docs-mobile-drawer" id="docsMobileDrawer" aria-label="Mobile Navigation">
+    <div class="docs-mobile-section-title">Navigation</div>
+    <div class="docs-mobile-list">
+      <a href="../../" class="docs-mobile-link">← Return to RotaryCAM Home</a>
+      <a href="../../#pricing" class="docs-mobile-link">Pricing &amp; Offline Licenses</a>
+      <a href="../../docs/" class="docs-mobile-link">Documentation Hub Overview</a>
+      <a href="../../plasma-thc.html" class="docs-mobile-link">10 kHz Hardware THC ($249&ndash;$299 USD)</a>
+      <a href="../../hardware-ohmic.html" class="docs-mobile-link">Smart Ohmic Sensor</a>
+      <a href="../../build-guide.html" class="docs-mobile-link">Machine Build Guide Blueprint</a>
+      <a href="../../changelog.html" class="docs-mobile-link">Release Notes &amp; Downloads</a>
+      <a href="../../blog/" class="docs-mobile-link active">Engineering Blog</a>
+    </div>
+
+    
+    <div class="docs-mobile-section-title" style="margin-top: 1rem;">1. Machine Setup & G-Code</div>
+    <div class="docs-mobile-list">
+      
+      <a href="../../docs/machine-configuration.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">1.1</span>
+        <span>Machine Configuration</span>
+      </a>
+      
+      <a href="../../docs/cut-charts-and-features.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">1.2</span>
+        <span>Cut Charts & Feature Toggles</span>
+      </a>
+      
+      <a href="../../docs/rotary-and-sheet-feedrates.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">1.3</span>
+        <span>G94, G93 & G20/G21 Feeds</span>
+      </a>
+      
+      <a href="../../docs/simcnc-motion-sync.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">1.4</span>
+        <span>SimCNC Motion-Sync & 3D Ramp</span>
+      </a>
+      
+      <a href="../../docs/custom-post-processors.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">1.5</span>
+        <span>Custom Post-Processors (Lua)</span>
+      </a>
+      
+      <a href="../../docs/kerf-taper-calibration-coupon.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">1.6</span>
+        <span>Kerf & Taper Calibration</span>
+      </a>
+      
+      <a href="../../docs/parametric-timeline.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">1.7</span>
+        <span>Parametric CAM Timeline</span>
+      </a>
+      
+    </div>
+    
+    <div class="docs-mobile-section-title" style="margin-top: 1rem;">2. Flat Sheet Cutting</div>
+    <div class="docs-mobile-list">
+      
+      <a href="../../docs/dxf-svg-flat-sheet.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">2.1</span>
+        <span>DXF/SVG & Imperial Units</span>
+      </a>
+      
+      <a href="../../docs/flat-plate-pro-cutting.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">2.2</span>
+        <span>Flat Pro Primitives</span>
+      </a>
+      
+      <a href="../../docs/sheet-indexing-and-g68-alignment.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">2.3</span>
+        <span>Sheet Indexing & G68 Align</span>
+      </a>
+      
+      <a href="../../docs/interactive-canvas-controls.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">2.4</span>
+        <span>Interactive Canvas Controls</span>
+      </a>
+      
+      <a href="../../docs/sheet-metal-unfolding.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">2.5</span>
+        <span>Sheet Metal Unfolding (Pro)</span>
+      </a>
+      
+      <a href="../../docs/photo-remnant-nesting.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">2.6</span>
+        <span>Photo-to-Remnant Nesting (Pro)</span>
+      </a>
+      
+    </div>
+    
+    <div class="docs-mobile-section-title" style="margin-top: 1rem;">3. Rotary & 3D Tube Cutting</div>
+    <div class="docs-mobile-list">
+      
+      <a href="../../docs/cut-path-configuration.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">3.1</span>
+        <span>UI & Cut Path Config</span>
+      </a>
+      
+      <a href="../../docs/ai-autodetection.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">3.2</span>
+        <span>Fusion 360 & AI Autodetect</span>
+      </a>
+      
+      <a href="../../docs/no-cad-wizard-and-tube-frames.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">3.3</span>
+        <span>No-CAD & 3D Tube Frames</span>
+      </a>
+      
+      <a href="../../docs/nesting.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">3.4</span>
+        <span>Multi-Part Stick Nesting</span>
+      </a>
+      
+      <a href="../../docs/bending.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">3.5</span>
+        <span>Bending HSS & HSS-O</span>
+      </a>
+      
+      <a href="../../docs/tube-wrap-and-open-profiles.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">3.6</span>
+        <span>Tube Wrap & Open Beams</span>
+      </a>
+      
+      <a href="../../docs/tutorial-smart-cam.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">3.7</span>
+        <span>Fabrication-Aware Smart CAM</span>
+      </a>
+      
+      <a href="../../docs/tab-and-slot-joinery.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">3.8</span>
+        <span>Auto Tab & Slot Joinery</span>
+      </a>
+      
+      <a href="../../docs/weldment-fabrication-synthesis.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">3.9</span>
+        <span>Weldment Fab Synthesis & Fit-Up</span>
+      </a>
+      
+    </div>
+    
+    <div class="docs-mobile-section-title" style="margin-top: 1rem;">4. Shop Management & Automation</div>
+    <div class="docs-mobile-list">
+      
+      <a href="../../docs/shop-suite-quoting-and-batch.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">4.1</span>
+        <span>Shop Suite: Quote & Batch</span>
+      </a>
+      
+      <a href="../../docs/recent-search-and-metadata.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">4.2</span>
+        <span>Recent Search & Metadata</span>
+      </a>
+      
+      <a href="../../docs/mcp-offline-workflows.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">4.3</span>
+        <span>Offline MCP & AI Automation</span>
+      </a>
+      
+      <a href="../../docs/changelog.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">4.4</span>
+        <span>Build Info & Changelog</span>
+      </a>
+      
+      <a href="../../docs/diagnostics-and-bug-reports.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">4.5</span>
+        <span>Diagnostics & Bug Reports</span>
+      </a>
+      
+    </div>
+    
+
+    <div style="margin-top: 1rem;">
+      <a href="../../#download" class="primary-btn" style="width: 100%; justify-content: center; text-decoration: none;">Download v1.0.0 ↗</a>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      // Mobile drawer toggle
+      const toggle = document.getElementById('navMobileToggle');
+      const drawer = document.getElementById('docsMobileDrawer');
+      if (toggle && drawer) {
+        toggle.addEventListener('click', function () {
+          const isOpen = drawer.classList.toggle('open');
+          toggle.setAttribute('aria-expanded', isOpen);
+          document.body.style.overflow = isOpen ? 'hidden' : '';
+        });
+        drawer.addEventListener('click', function (e) {
+          if (e.target.tagName === 'A') {
+            drawer.classList.remove('open');
+            toggle.setAttribute('aria-expanded', 'false');
+            document.body.style.overflow = '';
+          }
+        });
+      }
+
+      // Desktop/tablet dropdown toggle on click
+      const ddTrigger = document.querySelector('.nav-dropdown-trigger');
+      const dd = document.querySelector('.nav-dropdown');
+      if (ddTrigger && dd) {
+        ddTrigger.addEventListener('click', function (e) {
+          e.stopPropagation();
+          const isOpen = dd.classList.toggle('open');
+          ddTrigger.setAttribute('aria-expanded', isOpen);
+        });
+        document.addEventListener('click', function (e) {
+          if (!dd.contains(e.target)) {
+            dd.classList.remove('open');
+            ddTrigger.setAttribute('aria-expanded', 'false');
+          }
+        });
+        window.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape') {
+            dd.classList.remove('open');
+            ddTrigger.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+    })();
+  </script>
+
+  <main>
+
+  <article class="blog-article-wrap">
+    <nav class="blog-breadcrumb" aria-label="Breadcrumb">
+      <a href="../../">RotaryCAM</a>
+      <span>/</span>
+      <a href="../">Blog</a>
+      <span>/</span>
+      <span>Teaching RotaryCAM to Recognize 3D Steel Stock Without Trusting AI Blindly</span>
+    </nav>
+
+    <header class="blog-article-header">
+      <h1>Teaching RotaryCAM to Recognize 3D Steel Stock Without Trusting AI Blindly</h1>
+      <p class="blog-article-lead">How RotaryCAM pairs FOV-Net field-of-view ray casting, a 6,819-part multi-CAD dataset, and deterministic physical vetoes to classify 3D STEP stock profiles and cut features 100% offline.</p>
+      <div class="blog-article-meta">
+        <span>By <strong>Raphael Randschau</strong></span>
+        <span>&bull;</span>
+        <time datetime="2026-12-18">December 18, 2026</time>
+        <span>&bull;</span>
+        <span>10 min read</span>
+      </div>
+      <div class="blog-tag-strip">
+        
+        <span class="blog-tag">#engineering</span>
+        
+        <span class="blog-tag">#3d-cad</span>
+        
+        <span class="blog-tag">#machine-learning</span>
+        
+        <span class="blog-tag">#fovnet</span>
+        
+        <span class="blog-tag">#rust</span>
+        
+        <span class="blog-tag">#plasma</span>
+        
+      </div>
+    </header>
+
+    <div class="blog-prose">
+      <p>Drop a 40-part 3D STEP chassis or structural frame into most plasma CAM packages, and your morning disappears into clicking through parts one by one. You have to tell the software which solid is <code class="mono">2&quot;x2&quot;</code> rectangular HSS, which one is <code class="mono">3&quot;</code> Schedule 40 pipe, which one is <code class="mono">4&quot;</code> C-channel, which one is a <code class="mono">1/2&quot;</code> gusset plate, and which parts are just Grade 8 bolts and bushings that should never touch a plasma table.</p>
+
+<p>Traditional rule-based CAD analyzers try to automate this with hardcoded checks: "four flat outer walls plus four inner walls equals square tube." That works fine on raw mill sticks. The moment a fabricator puts a deep 45-degree miter on one end, a fishmouth saddle on the other, and three lightening slots down the middle, barely 20% of the original outer walls survive. Rigid rules throw up their hands.</p>
+
+<p>On the other hand, dropping a raw neural network onto a shop floor is just as dangerous. As Volkswagen AG and Universität Osnabrück demonstrated in their <a href="https://arxiv.org/abs/2610.13466" target="_blank" rel="noopener noreferrer">2026 real-world CAD segmentation benchmark</a>, learning-based CAD models trained on clean synthetic parts suffer sharply under real-world domain shift. Hand an unguarded classifier a <code class="mono">50 mm (2&quot;)</code> heavy plasma plate with bolt holes and a rectangular access window, and it can happily output <strong>94% confidence: Rectangular HSS Tube</strong>. On a rotary plasma table, a silent misclassification like that does not just waste steel. It sends a 2-inch flat plate to the 4th-axis rotary workflow.</p>
+
+<p><a href="../../">RotaryCAM</a> solves both sides of this problem with a two-part offline architecture: <strong>FOV-Net</strong> (a compact, rotation-invariant 3D CAD neural network compiled to pure Rust) paired with <strong>Calibrated Physical Arbitration</strong>, a deterministic <a href="https://en.wikipedia.org/wiki/Boundary_representation" target="_blank" rel="noopener noreferrer">boundary representation (B-Rep)</a> guardrail that never lets a neural network override physical geometry.</p>
+
+<figure class="blog-figure">
+  <a class="blog-figure-link" href="../assets/fovnet-pipeline-overview.png" target="_blank" rel="noopener noreferrer" title="Click to open full-size image">
+    <img src="../assets/fovnet-pipeline-overview.png" alt="Three-panel overview showing FOV-Net dual-hemisphere ray casting per B-Rep face, the 6-layer pure-Rust Graph Attention Network, and Calibrated Physical Arbitration with deterministic Physical Veto on a 50 mm heavy plasma plate." loading="lazy" />
+  </a>
+  <figcaption>End-to-end 3D stock recognition in RotaryCAM (click to zoom). Panel 1: every B-Rep face probes its neighborhood with 72 outer and 72 inner hemisphere rays plus a 16x16 local UV grid. Panel 2: a 1.00M-parameter pure-Rust Graph Attention Network predicts both stock profile and 13 cut features offline. Panel 3: deterministic physical vetoes and calibrated log-odds fusion catch domain-shift traps before toolpaths are ever generated.</figcaption>
+</figure>
+
+<h2 id="how-fov-net-sees-a-3d-step-part">How FOV-Net "Sees" a 3D STEP Part</h2>
+
+<p>Most 3D machine learning models convert CAD files into triangle meshes or voxel point clouds, throwing away exact cylinders, planes, and fillets before the network even runs. Building on the field-of-view ray-casting concepts introduced in the CVPR 2026 <a href="https://arxiv.org/abs/2602.24084" target="_blank" rel="noopener noreferrer">FoV-Net</a> paper and hybrid B-Rep graph methods like PP-Brep (CVPR 2026), we built an independent pure-Rust implementation that operates directly on the native B-Rep faces and shared edges inside your <code class="mono">.step</code> file.</p>
+
+<p>For every face on a solid, RotaryCAM extracts three complementary geometric views (Panel 1 above):</p>
+
+<ol>
+  <li><strong>Outer and Inner Field-of-View Ray Casting:</strong> Standing at the center of each face, the engine casts 72 rays (<code class="mono">6</code> elevation rings by <code class="mono">12</code> azimuth angles) into the <strong>outer hemisphere</strong> above the face and 72 rays into the <strong>inner hemisphere</strong> inside the solid using exact B-Rep <a href="https://en.wikipedia.org/wiki/Ray_casting" target="_blank" rel="noopener noreferrer">ray casting</a>. Outer rays immediately see neighboring channel flanges, birdsmouth notches, and slots. Inner rays shoot straight across the steel wall and hollow bore, measuring wall thickness and distinguishing a hollow tube from a solid bar.</li>
+  <li><strong>Local 16x16 UV Surface Patch:</strong> Each face is sampled on a <code class="mono">16x16</code> grid expressed in its own local reference frame (surface positions, outward normals, and trim mask), plus 13 compact face attributes including surface type and normalized face area. Because everything is measured relative to the face itself, the representation is naturally invariant to how the part is rotated in 3D space.</li>
+  <li><strong>Face-Adjacency Graph Attention:</strong> Each face's ray grids and UV patches are encoded by lightweight <a href="https://en.wikipedia.org/wiki/Convolutional_neural_network" target="_blank" rel="noopener noreferrer">convolutional neural networks (CNNs)</a> and passed across 6 edge-conditioned <a href="https://en.wikipedia.org/wiki/Graph_neural_network" target="_blank" rel="noopener noreferrer">Graph Attention</a> (EGAT) layers, passing information across shared seams so the model sees how <code class="mono">90°</code> outer corners and concave inner fillets wrap around a closed tube.</li>
+</ol>
+
+<p>From that single graph pass, two output heads fire simultaneously:</p>
+
+<ul>
+  <li><strong>Head 1 (Stock Profile):</strong> Classifies the solid into one of <strong>6 structural profiles</strong>: Square/Rectangular HSS Tube, Round Pipe/Tube, C-Channel, I-Beam, Angle Iron, or Flat Plate.</li>
+  <li><strong>Head 2 (13 Cut Features):</strong> Multi-label detection of straight ends, start/end miters, round pipe saddles (fishmouths), square tube saddles, round through-holes, longitudinal slots, birdsmouth notches, weep/drain holes, tab-and-slot fit-up cutouts, and engraved text.</li>
+</ul>
+
+<h3 id="what-head-2s-13-cut-features-actually-automate-in-your-g-code">What Head 2's 13 Cut Features Actually Automate in Your G-Code</h3>
+
+<p>Detecting the base mill profile only tells CAM which machine axis to load. Identifying the cut features on that solid drives how the plasma torch cuts it:</p>
+
+<ul>
+  <li><strong>Engraved text and part marks</strong> route automatically to a low-amp plasma marking or pneumatic scribe operation instead of piercing clean through the tube wall.</li>
+  <li><strong>Weep holes and small bolt holes</strong> trigger hole-specific lead-ins, synchronous feedrate slowdowns, and THC voltage-lock rules so fastener holes stay round instead of cutting tapered ovals.</li>
+  <li><strong>Round saddles (fishmouths) and miters</strong> on 4-axis zero-bevel plasma trigger inner-wall interference compensation so the coped tube seats tightly against the mating member on the welding table without 15 minutes of angle-grinder fitting.</li>
+  <li><strong>Tab-and-slot cutouts and birdsmouth notches</strong> preserve crisp internal fit-up geometry and keep corner overburn from blowing out self-fixturing weldment joints.</li>
+</ul>
+
+<h3 id="zero-python-zero-cloud-38-mb-in-pure-rust">Zero Python, Zero Cloud, 3.8 MB in Pure Rust</h3>
+
+<p>Shop computers next to a plasma table should never need a Python environment, a 2 GB GPU runtime, or an internet connection. We implemented RotaryCAM's B-Rep feature extractor and fused CNN + EGAT inference engine from scratch in pure Rust using cache-friendly batched matrix multiplication (<code class="mono">im2col + SGEMM</code>).</p>
+
+<p>The entire trained model is <strong>1,001,025 parameters</strong> stored in a <code class="mono">3.8 MB</code> binary weight file, verified against our internal training pipeline within <strong><code class="mono">&lt; 1e-5</code></strong> across every golden test part. On multi-body weldment assemblies, RotaryCAM also fingerprints and deduplicates cloned solids before running inference, so if a 37-part truck rack has 7 identical <code class="mono">1.5&quot;x1.5&quot;</code> tubes or 12 identical bolts, it runs the network once per unique geometry and classifies the whole assembly locally on a shop CPU in a fraction of a second.</p>
+
+<figure class="blog-figure">
+  <a class="blog-figure-link" href="../../docs/assets/ai-cad-8-autodetect.png" target="_blank" rel="noopener noreferrer" title="Click to open full-size image">
+    <img src="../../docs/assets/ai-cad-8-autodetect.png" alt="RotaryCAM assembly import and stock nesting view showing a 37-part truck headache rack STEP assembly automatically grouped into 1.5 inch rectangular HSS tubes with AI profile detection in the G-code header and a live arbitration diagnostic flagging Solid 10." loading="lazy" />
+  </a>
+  <figcaption>Real 37-part STEP weldment imported into RotaryCAM (click to zoom). RotaryCAM auto-groups 7 matching 38.1 x 38.1 x 3.2 mm (1.5 x 1.5 x 1/8 in) rectangular tubes into 1D stick nesting, stamps (PROFILE DETECTION: AI) into the G-code header, and flags out-of-distribution Solid 10 in the diagnostics sidebar instead of guessing silently.</figcaption>
+</figure>
+
+<h2 id="handling-dirty-cad-sharp-corners-missing-fillets-and-nominal-pipe-confusion">Handling Dirty CAD: Sharp Corners, Missing Fillets, and Nominal Pipe Confusion</h2>
+
+<p>Real customer STEP files from <strong>SolidWorks Weldments</strong>, <strong>Autodesk Inventor Frame Generator</strong>, <strong>Tekla Structures</strong>, <strong>Advance Steel</strong>, <strong>Fusion 360</strong>, and <strong>Bend-Tech</strong> rarely look like textbook AISC drawings. Drafters routinely:</p>
+
+<ul>
+  <li>Extrude <code class="mono">2&quot;x2&quot;x1/4&quot;</code> rectangular HSS with <strong>dead-sharp <code class="mono">90°</code> corners (<code class="mono">R = 0</code>)</strong> instead of true ASTM A500 <code class="mono">2t</code> corner radii.</li>
+  <li>Model C-channels, I-beams, and angle iron with <strong>parallel sharp-root flanges</strong> and zero inner fillets.</li>
+  <li>Mix up <strong>nominal pipe size vs. actual OD</strong> (for example, drawing <code class="mono">3&quot;</code> pipe at <code class="mono">3.000&quot;</code> OD instead of <code class="mono">3.500&quot;</code> Schedule 40 OD) or add cosmetic weld-prep chamfers to tube ends.</li>
+</ul>
+
+<p>A pure rule engine that expects textbook inner fillets breaks immediately on sharp-cornered extrusions. In our training set, we specifically included <strong>1,000 imperfect-profile multi-CAD parts</strong> covering dead-sharp <code class="mono">R = 0</code> HSS tubes, sharp-root angle iron, parallel-flange channels, and sharp-root I-beams with flange copes. Downstream, RotaryCAM validates the recognized profile against consistent single-unit commercial cross-section bounds (within <code class="mono">±3%</code>) so real mill stock snaps cleanly into your stick-nesting library, while non-standard hardware or custom weldments surface a clear warning with a one-click manual override.</p>
+
+<h2 id="inside-our-6819-part-multi-cad-training-dataset">Inside Our 6,819-Part Multi-CAD Training Dataset</h2>
+
+<p>Another common reason CAD AI models fail in production is <strong>single-kernel bias</strong>. If you train exclusively on STEP files exported from one CAD package, the network accidentally memorizes that exporter's face ordering, UV parameter directions, or cylinder seam azimuths. Drop in a STEP file exported from a different CAD kernel, and accuracy drops off a cliff.</p>
+
+<p>To break single-kernel bias, we built a <strong>6,819-part multi-CAD structural fabrication dataset</strong> spanning 6 distinct generators, commercial AISC imperial and metric cross-sections, and deliberately ugly shop-floor edge cases.</p>
+
+<figure class="blog-figure">
+  <a class="blog-figure-link" href="../assets/fovnet-dataset-breakdown.png" target="_blank" rel="noopener noreferrer" title="Click to open full-size image">
+    <img src="../assets/fovnet-dataset-breakdown.png" alt="Three-panel chart showing the 6,819-part FOV-Net training dataset: 6 stock profile classes, 6 multi-CAD kernel sources, and top multi-label shop-floor cut features." loading="lazy" />
+  </a>
+  <figcaption>Breakdown of the 6,819-part fabrication dataset (click to zoom). Parts are split 80/20 by base part ID so rotated or augmented variants never leak between training and validation sets.</figcaption>
+</figure>
+
+<div class="blog-table-wrap">
+  <table class="blog-table">
+    <thead><tr><th>Dataset Dimension</th><th>Exact Breakdown</th><th>Why It Matters on the Shop Floor</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Stock Profiles (6,819 total)</strong></td><td>HSS Rect (<code class="mono">1,918</code>), C-Channel (<code class="mono">1,283</code>), I-Beam (<code class="mono">1,109</code>), Round Pipe (<code class="mono">1,058</code>), Angle Iron (<code class="mono">1,041</code>), Flat Plate (<code class="mono">410</code>)</td><td>Weighted during training so less-frequent gusset plates and small thin-wall HSS are not drowned out by heavy structural sections.</td></tr>
+      <tr><td><strong>Multi-CAD Generators (6 sources)</strong></td><td>Parametric OCCT (<code class="mono">2,800</code>), Autodesk Fusion 360 (<code class="mono">1,915</code>), Imperfect-Profile Sharp-Root Multi-CAD (<code class="mono">1,000</code>), Edge-Case Gap-Fill (<code class="mono">1,000</code>), Zoo KCL (<code class="mono">54</code>), Small HSS <code class="mono">1/2&quot;</code> to <code class="mono">1&quot;</code> (<code class="mono">50</code>)</td><td>Forces the network to learn true 3D steel geometry across different STEP exporters, fillet styles, and cylinder seam placements instead of one CAD kernel's quirks.</td></tr>
+      <tr><td><strong>Top Cut Features (multi-label)</strong></td><td>Straight Ends (<code class="mono">4,494</code> / <code class="mono">4,340</code>), Round Through-Holes (<code class="mono">2,490</code>), Longitudinal Slots (<code class="mono">1,998</code>), Miters (<code class="mono">1,895</code> / <code class="mono">1,697</code>), Weep Holes (<code class="mono">516</code>), Birdsmouths (<code class="mono">481</code>), Round Saddles (<code class="mono">475</code>), Tab-and-Slot (<code class="mono">458</code> / <code class="mono">103</code>), Square Saddles (<code class="mono">265</code>)</td><td>Real fab parts combine multiple cuts at once; training both heads together teaches the backbone how a mitered or saddled tube still relates to its base mill profile.</td></tr>
+      <tr><td><strong>Compound-Angle &amp; Tolerance Augmentation</strong></td><td>Arbitrary 3D rotations, flipped face UV orientations, random cylinder seam angles, and <code class="mono">±5%</code> scale jitter</td><td>Tested across arbitrary 3D compound angles, flipped face normals, and <code class="mono">±5%</code> mill-tolerance jitter so a compound-mitered roll-cage tube tilted at <code class="mono">37°</code> classifies identically to one drawn flat on the X-axis.</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<p>We enforce a strict <strong>grouped stratified 80/20 split</strong> by base part ID. Rotated or feature-shuffled variants derived from the same master CAD part never straddle the train and validation sets, so validation metrics measure genuine generalization to unseen parts.</p>
+
+<h2 id="why-ai-alone-is-not-enough-calibrated-arbitration-physical-veto">Why AI Alone Is Not Enough: Calibrated Arbitration &amp; Physical Veto</h2>
+
+<p>Even with 6,819 multi-CAD parts, no neural network will ever see every custom bracket, thick weldment plate, turned bushing, or molded plastic lens that shows up inside a customer's <code class="mono">.step</code> assembly.</p>
+
+<p>When FOV-Net meets something outside its training distribution, RotaryCAM never blindly trusts a neural network's raw confidence score. Instead, the prediction passes through <strong>Calibrated Physical Arbitration</strong> (Panel 3 in the first figure):</p>
+
+<div class="blog-table-wrap">
+  <table class="blog-table">
+    <thead><tr><th>Shop-Floor Trap</th><th>What a Raw Neural Network Might Guess</th><th>What RotaryCAM's Physical Veto &amp; Arbitration Does</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Heavy Plasma Plate (<code class="mono">50 mm / 2&quot;</code>) with Bolt Holes &amp; Access Window</strong></td><td><code class="mono">HSS Rect</code> (sees a 4-wall rectangular cutout) or <code class="mono">Round Pipe</code> (sees cylindrical holes)</td><td>Detects two antiparallel planar skins up to <code class="mono">75 mm (3&quot;)</code> thick with prismatic walls. Vetoes <code class="mono">HSS Rect</code> because the window axis is parallel to the plate normal, and vetoes <code class="mono">Round Pipe</code> because bolt holes are inward bores with no outward cylinder wall. <strong>Result: Flat Plate.</strong></td></tr>
+      <tr><td><strong>Solid Turned Shaft or Grade 8 Bolt</strong></td><td><code class="mono">Round Pipe</code> (dominant cylindrical surface)</td><td>Detects a convex coaxial cylinder with no hollow inner bore. Vetoes <code class="mono">Round Pipe</code> immediately so fasteners never enter the rotary cut list. <strong>Result: Unknown (skipped / flagged).</strong></td></tr>
+      <tr><td><strong>Commercial Size Mismatch (e.g. Mixed Imperial/Metric Angle Iron)</strong></td><td><code class="mono">Angle Iron</code> or <code class="mono">C-Channel</code></td><td>Checks cross-section dimensions against consistent single-unit commercial bounds (never mixing an imperial leg with a metric leg) and minimum aspect ratios. <strong>Result: Vetoed if non-structural.</strong></td></tr>
+      <tr><td><strong>Molded Housing / Tail-Light Lens / Cast Bracket</strong></td><td>Confident hallucination on the nearest structural class</td><td>Non-prismatic drafted or toroidal walls fail the two-skin plate check, while high <strong>Out-of-Distribution (OOD) distance</strong> drives the ML weight toward zero. <strong>Result: Unknown + structured warning.</strong></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<p>If a neural network's top guess is vetoed by B-Rep physics, RotaryCAM <strong>discounts the ML reliability weight</strong> by the surviving unvetoed probability mass. That way, an impossible ML guess can never drag a clean deterministic geometric match down into <code class="mono">Unknown</code>. And whenever an override or low-margin decision occurs, RotaryCAM logs a clear diagnostic warning instead of silently guessing, while keeping one-click manual profile selection available whenever you want to force a custom stock type.</p>
+
+<details class="blog-details">
+  <summary>Under the hood: training symmetries, temperature scaling, OOD distance, and conditioned log-odds fusion</summary>
+  <div class="blog-details-body">
+<p>During training, we apply inverse-square-root class weighting with Focal Loss alongside exact physical invariances: uniform random 3D <a href="https://en.wikipedia.org/wiki/3D_rotation_group" target="_blank" rel="noopener noreferrer">SO(3)</a> rotations, discrete local-frame azimuth rolls (<code class="mono">0°/90°/180°/270°</code>), and <a href="https://en.wikipedia.org/wiki/Dihedral_group" target="_blank" rel="noopener noreferrer">D4 dihedral</a> UV-grid flips.</p>
+
+<p>At inference time, every calibrated <code class="mono">FOVW v2</code> weight bundle embeds a 3,076-float calibration block learned on the held-out validation split and executed deterministically in pure Rust using <code class="mono">libm</code> (so native desktop and browser WebAssembly runs agree bit-for-bit):</p>
+
+<ol>
+  <li><strong>Post-Hoc Temperature Scaling (<a href="https://arxiv.org/abs/1706.04599">Guo et al., 2017</a>):</strong> Raw profile logits <code>z</code> are scaled by a learned positive temperature <code>T</code> before <a href="https://en.wikipedia.org/wiki/Softmax_function">softmax</a>, <code>p = softmax(z / T)</code>, reducing overconfident logits on borderline CAD geometries.</li>
+  <li><strong>Face-Count-Invariant OOD Distance:</strong> Instead of raw sum-pooled graph features (whose norm grows with face count), we L2-normalize the 256-dimensional mean-pooled graph embedding <code>u = mean_pool / (||mean_pool||_2 + 1e-6)</code> and compute the minimum regularized diagonal <a href="https://en.wikipedia.org/wiki/Mahalanobis_distance">Mahalanobis distance</a> <code>D_ood</code> across all 6 per-class validation centroids <code>(mu_k, inv_var_k)</code>:
+<pre><code>D_ood = min_k sqrt( (1 / 256) * sum_d (u_d - mu_{k,d})^2 * inv_var_{k,d} )</code></pre>
+Using mean pooling plus L2 normalization keeps <code>D_ood</code> stable whether a tube has 14 faces or 140 faces.</li>
+  <li><strong>Reliability Weighting <code>w_ml</code>:</strong> We combine normalized <a href="https://en.wikipedia.org/wiki/Entropy_(information_theory)">Shannon entropy</a> <code>H_norm = H(p) / ln(6)</code>, top-2 probability margin <code>m = p_(1) - p_(2)</code>, and a Gaussian OOD decay beyond knee <code>d_0</code>:
+<pre><code>ood_factor = exp( -max(0, D_ood - d_0)^2 / (2 * sigma_ood^2) )
+w_ml       = clamp( (1 - H_norm) * clamp(m / 0.25, 0, 1) * ood_factor, 0, 1 )</code></pre>
+  </li>
+  <li><strong>Physical Veto Conditioning &amp; <a href="https://en.wikipedia.org/wiki/Logit">Log-Odds</a> Fusion:</strong> Let <code>V</code> be the set of physically unvetoed classes and <code>p_valid = sum_{k in V} p_k</code>. We renormalize the ML posterior over valid classes, <code>P_cond(k) = p_k / p_valid</code>, discount the ML weight to <code>w_eff = w_ml * p_valid</code>, and fuse with normalized geometric evidence <code>E_geo(k)</code>:
+<pre><code>score(k) = exp( w_eff * ln(P_cond(k)) + (1 - w_eff) * ln(E_geo(k)) )   for k in V
+score(k) = 0                                                          for k not in V</code></pre>
+If no class survives veto, or if the winning normalized posterior falls below the dominance threshold, RotaryCAM cleanly returns <code>Unknown</code> with a structured diagnostic instead of guessing.</li>
+</ol>
+  </div>
+</details>
+
+<h2 id="what-this-means-at-the-plasma-table">What This Means at the Plasma Table</h2>
+
+<p>When you drop a multi-body STEP assembly into RotaryCAM today, you get the best of both worlds:</p>
+
+<ul>
+  <li><strong>Heavily coped, mitered, and sharp-cornered tubes</strong> that defeat rigid rule engines are recognized accurately by FOV-Net's ray-cast field of view and face-adjacency graph, with Head 2 driving hole slowdowns, scribe routing, and zero-bevel saddle compensation.</li>
+  <li><strong>Heavy plasma plates (up to <code class="mono">75 mm / 3&quot;</code>), bolt holes, rectangular cutouts, and solid fasteners</strong> are protected by hard B-Rep physical vetoes so domain shift never routes a part to the wrong machine axis.</li>
+  <li><strong>Everything runs 100% offline in pure Rust</strong>, with <code class="mono">3.8 MB</code> weights, cloned-solid deduplication, and transparent warnings whenever a part falls outside supported mill stock.</li>
+</ul>
+
+<h2 id="references">References</h2>
+
+<ol>
+  <li>Ballegeer, M., &amp; Benoit, D. F. (2026). <em>FoV-Net: Rotation-Invariant CAD B-rep Learning via Field-of-View Ray Casting</em>. arXiv:2602.24084 (CVPR 2026). <a href="https://arxiv.org/abs/2602.24084" target="_blank" rel="noopener noreferrer">https://arxiv.org/abs/2602.24084</a></li>
+  <li>Schütte, K., Heinert, E., &amp; Rottmann, M. (2026). <em>A Real-World CAD Segmentation Benchmark: Comparing Rule-Based and Learning-Based Approaches through Hole Detection</em>. arXiv:2610.13466. <a href="https://arxiv.org/abs/2610.13466" target="_blank" rel="noopener noreferrer">https://arxiv.org/abs/2610.13466</a></li>
+  <li>Hao, J., Liu, C., Guo, H., Wang, R., Gan, H., &amp; Shi, Y. (2026). <em>PP-Brep: Few-Shot B-rep Classification with Hybrid Graph Representation</em>. IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR 2026).</li>
+  <li>Guo, C., Pleiss, G., Sun, Y., &amp; Weinberger, K. Q. (2017). <em>On Calibration of Modern Neural Networks</em>. Proceedings of the 34th International Conference on Machine Learning (ICML 2017), arXiv:1706.04599. <a href="https://arxiv.org/abs/1706.04599" target="_blank" rel="noopener noreferrer">https://arxiv.org/abs/1706.04599</a></li>
+</ol>
+    </div>
+
+    <aside class="blog-cta-box" aria-label="Try RotaryCAM">
+      <h3>Put RotaryCAM on your own plasma table</h3>
+      <p>Drop in 3D STEP sheet-metal parts, tube weldments, or 2D DXF/SVG sheets, simulate every pierce and rapid move, and export G-code for 19 CNC controllers offline.</p>
+      <div class="blog-cta-links">
+        <a href="../../#download" class="blog-cta-primary">Download Free Trial</a>
+        <a href="../../docs/" class="blog-cta-secondary">Browse Documentation</a>
+        <a href="../../plasma-thc.html" class="blog-cta-secondary">Explore 10 kHz Hardware THC</a>
+      </div>
+    </aside>
+
+    <nav class="blog-post-nav" aria-label="Post navigation">
+      
+      
+      <a href="../closed-loop-verification-hardware-thc-rust-simulator-telemetry-replay/" class="blog-post-nav-card">
+        <span class="blog-post-nav-label">Older Post &rarr;</span>
+        <span class="blog-post-nav-title">Testing a 10 kHz Plasma THC Before Cutting a Single Sheet: Real Firmware vs. Warped Plate, Tipped Slugs, and 350 IPM Corners</span>
+      </a>
+      
+      <a href="../" class="blog-post-nav-card">
+        <span class="blog-post-nav-label">Archive</span>
+        <span class="blog-post-nav-title">All Blog Posts &amp; RSS Feed</span>
+      </a>
+    </nav>
+  </article>
+
+  </main>
+
+
+
+  <!-- ========================================================================
+       FOOTER (Generated by scripts/build_docs.py)
+       ======================================================================== -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a href="../../" class="brand">
+          <span class="brand-icon">R</span>
+          <span class="brand-name">RotaryCAM</span>
+          <span class="brand-badge">XYZA</span>
+        </a>
+        <p class="footer-tagline">
+          4-Axis Rotary Tube &amp; Pipe CNC Plasma CAM System.<br />
+          From STEP assembly to shop-ready G-code in seconds.
+        </p>
+      </div>
+
+      <div class="footer-links">
+        <div class="footer-col">
+          <h4>Documentation</h4>
+          <a href="../../docs/">Documentation Overview</a>
+          
+          <a href="../../docs/machine-configuration.html">1.1 Machine Configuration</a>
+          
+          <a href="../../docs/cut-charts-and-features.html">1.2 Cut Charts & Feature Toggles</a>
+          
+          <a href="../../docs/rotary-and-sheet-feedrates.html">1.3 Rotary & Sheet Feedrates</a>
+          
+          <a href="../../docs/simcnc-motion-sync.html">1.4 SimCNC Motion-Sync & Ramp</a>
+          
+          <a href="../../docs/custom-post-processors.html">1.5 Custom Post-Processors (Lua)</a>
+          
+          <a href="../../docs/kerf-taper-calibration-coupon.html">1.6 Kerf & Taper Calibration</a>
+          
+          <a href="../../docs/parametric-timeline.html">1.7 Parametric CAM Timeline</a>
+          
+          <a href="../../docs/dxf-svg-flat-sheet.html">2.1 DXF/SVG Flat-Sheet CAM</a>
+          
+          <a href="../../docs/flat-plate-pro-cutting.html">2.2 Flat Pro Primitives</a>
+          
+          <a href="../../docs/sheet-indexing-and-g68-alignment.html">2.3 Sheet Indexing & G68 Align</a>
+          
+          <a href="../../docs/interactive-canvas-controls.html">2.4 Interactive Canvas Controls</a>
+          
+          <a href="../../docs/sheet-metal-unfolding.html">2.5 Sheet Metal Unfolding</a>
+          
+          <a href="../../docs/photo-remnant-nesting.html">2.6 Photo-to-Remnant Nesting</a>
+          
+          <a href="../../docs/cut-path-configuration.html">3.1 Cut Path Configuration</a>
+          
+          <a href="../../docs/ai-autodetection.html">3.2 Fusion 360 & AI Autodetect</a>
+          
+          <a href="../../docs/no-cad-wizard-and-tube-frames.html">3.3 No-CAD & 3D Tube Frames</a>
+          
+          <a href="../../docs/nesting.html">3.4 Multi-Part Nesting</a>
+          
+          <a href="../../docs/bending.html">3.5 Bending HSS & HSS-O</a>
+          
+          <a href="../../docs/tube-wrap-and-open-profiles.html">3.6 Tube Wrap & Open Beams</a>
+          
+          <a href="../../docs/tutorial-smart-cam.html">3.7 Fabrication-Aware Smart CAM</a>
+          
+          <a href="../../docs/tab-and-slot-joinery.html">3.8 Auto Tab & Slot Joinery</a>
+          
+          <a href="../../docs/weldment-fabrication-synthesis.html">3.9 Weldment Fab Synthesis & Fit-Up</a>
+          
+          <a href="../../docs/shop-suite-quoting-and-batch.html">4.1 Shop Suite: Quote & Batch</a>
+          
+          <a href="../../docs/recent-search-and-metadata.html">4.2 Recent Search & Metadata</a>
+          
+          <a href="../../docs/mcp-offline-workflows.html">4.3 Offline MCP & AI Automation</a>
+          
+          <a href="../../docs/changelog.html">4.4 Build Info & Changelog</a>
+          
+          <a href="../../docs/diagnostics-and-bug-reports.html">4.5 Diagnostics & Bug Reports</a>
+          
+        </div>
+        <div class="footer-col">
+          <h4>Product</h4>
+          <a href="../../#showcase">Showcase</a>
+          <a href="../../#features">Capabilities</a>
+          <a href="../../#kinematics">4-Axis Kinematics</a>
+          <a href="../../plasma-thc.html">10 kHz Hardware THC ($249&ndash;$299 USD)</a>
+          <a href="../../hardware-ohmic.html">Smart Ohmic Sensor</a>
+          <a href="../../build-guide.html">Build Your Own Table</a>
+          <a href="../../changelog.html">Release Changelog &amp; Downloads</a>
+          <a href="../../blog/">Engineering Blog</a>
+        </div>
+        <div class="footer-col">
+          <h4>Compare</h4>
+          
+          <a href="../../compare/sheetcam/">RotaryCAM vs. SheetCAM</a>
+          
+          <a href="../../compare/pronest/">RotaryCAM vs. ProNest</a>
+          
+          <a href="../../compare/rotary-tube-pro/">RotaryCAM vs. Rotary Tube Pro</a>
+          
+          <a href="../../compare/fusion-360/">RotaryCAM vs. Fusion 360</a>
+          
+          <a href="../../compare/gc-maker/">RotaryCAM vs. GCmaker</a>
+          
+          <a href="../../compare/gcnester/">RotaryCAM vs. GCnester</a>
+          
+          <a href="../../compare/bend-tech-dragon/">RotaryCAM vs. Bend-Tech Dragon</a>
+          
+          <a href="../../compare/sigmatube/">RotaryCAM vs. SigmaTUBE</a>
+          
+          <a href="../../compare/tubest/">RotaryCAM vs. TubesT</a>
+          
+          <a href="../../compare/flashcut/">RotaryCAM vs. FlashCut</a>
+          
+          <a href="../../compare/lantek-flex3d/">RotaryCAM vs. Lantek Flex3d</a>
+          
+          <a href="../../compare/fastcam/">RotaryCAM vs. FastCAM</a>
+          
+          <a href="../../compare/almacam-tube/">RotaryCAM vs. AlmaCAM Tube</a>
+          
+        </div>
+        <div class="footer-col">
+          <h4>Application</h4>
+          <a href="https://rotarycam.app/#download">Download Desktop App</a>
+          <a href="https://rotarycam.app/#pricing">Maker &amp; Pro Shop Pricing</a>
+          <a href="https://rotarycam.app/docs/">Documentation Hub</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <span>&copy; 2026 RotaryCAM. Dedicated 4-axis rotary CNC plasma CAM.</span>
+      <span class="mono">G93 + G94 • G20/G21 • ZERO-BEVEL • CUT-AND-BEND • 1D STICK & 2D DXF/SVG NESTING</span>
+    </div>
+  </footer>
+
+
+</body>
+</html>

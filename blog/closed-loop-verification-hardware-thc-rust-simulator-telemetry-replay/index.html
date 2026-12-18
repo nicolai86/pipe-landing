@@ -44,7 +44,7 @@
     },
     "datePublished": "2026-12-17",
     "dateModified": "2026-12-17",
-    "wordCount": 1961,
+    "wordCount": 1981,
     "keywords": "hardware, thc, verification, rust, simulation, stl, plasma",
     "author": {
       "@type": "Person",
@@ -764,7 +764,7 @@
 <ul>
   <li><strong>Nonlinear standoff voltage curve:</strong> Models consumable-dependent arc sensitivity (<code class="mono">V/mm</code> from standard mechanized tips up to high-gradient FineCut / thin-gauge arcs), high-standoff air-entrainment stiffening, near-contact double-arcing pulses, elastic sheet deflection, and breakaway-mount tilt voltage inversion after nozzle contact.</li>
   <li><strong>Realistic arc noise &amp; front-end filtering:</strong> Models turbulent shop-air fluctuations, mill-scale spatter spikes, and high-frequency arc-root jumping along the cut front (anodic-restrike sawtooth, multi-band <a href="https://en.wikipedia.org/wiki/Ornstein%E2%80%93Uhlenbeck_process" target="_blank" rel="noopener noreferrer">Ornstein-Uhlenbeck</a> noise, and stochastic spatter micro-glitches) through the board's matched analog anti-aliasing RC front-end.</li>
-  <li><strong>Full cut transients, CAM handoffs &amp; 4-axis rotary tubes:</strong> Simulates high-voltage OCV strike, pilot-arc transfer, keyhole punch-through, asymmetric corner kerf lag (<code class="mono">τ_decel &gt; τ_accel</code>), tipped-up slugs triggering physical ohmic contact, pre-cut kerf voids, 2D triangulated bent steel sheets, and live mid-cut Feedrate Overrides or motion-synced <code class="mono">M62</code>/<code class="mono">M63</code> THC handoffs from RotaryCAM G-code. For 4-axis tube shops, the simulator also drives a full <strong>34-cut <code class="mono">1&quot; x 1&quot; x 16 ga</code> (<code class="mono">25.4 x 1.65 mm</code>) square HSS rotary tube program</strong> (<code class="mono">1/8 in / 3.175 mm</code> outer corner radius, plus chuck runout and tube bow) at <code class="mono">10 kHz</code> so rotary corner roll-overs are verified before cutting a single stick.</li>
+  <li><strong>Full cut transients, CAM handoffs &amp; 4-axis rotary tubes:</strong> Simulates high-voltage OCV strike, pilot-arc transfer, keyhole punch-through, asymmetric corner kerf lag (<code class="mono">τ_decel &gt; τ_accel</code>), tipped-up slugs triggering physical ohmic contact, pre-cut kerf voids, 2D triangulated bent steel sheets, and live mid-cut Feedrate Overrides or motion-synced <code class="mono">M62</code>/<code class="mono">M63</code> THC handoffs from <a href="../../">RotaryCAM</a> G-code. For 4-axis tube shops, the simulator also drives a full <strong>34-cut <code class="mono">1&quot; x 1&quot; x 16 ga</code> (<code class="mono">25.4 x 1.65 mm</code>) square HSS rotary tube program</strong> (<code class="mono">1/8 in / 3.175 mm</code> outer corner radius, plus chuck runout and tube bow) at <code class="mono">10 kHz</code> so rotary corner roll-overs are verified before cutting a single stick.</li>
   <li><strong>Realistic Z actuators:</strong> Distinct machine profiles spanning fast ClearPath servos (low-millisecond lag, <code class="mono">295 IPM / 125 mm/s</code> retract) to higher-lag stock steppers, mechanical backlash deadband, and drive transport dead-time.</li>
 </ul>
 
@@ -839,6 +839,8 @@
 
 <p>A plasma THC lives on the harshest, loudest axis in a fabrication shop: <code class="mono">150+ V</code> arcs, high-frequency noise, flying dross, and buckled sheet metal moving at <code class="mono">350 IPM</code>. Compiling the real production C firmware into a <code class="mono">10 kHz</code> closed-loop simulator, validating it against real shop-floor cuts, and letting an automated CMA-ME torture tester try to break it <code class="mono">24/7</code> means <strong>firmware regressions get caught on a developer laptop instead of on your <code class="mono">$400</code> sheet of stainless</strong>.</p>
 
+<p>For the open-hardware mechanical and ClearPath servo testbed architecture, see the <a href="../../build-guide.html">6m 4-axis rotary CNC plasma build guide and BOM</a>.</p>
+
 <h2 id="references">References</h2>
 
 <ol>
@@ -861,6 +863,11 @@
     </aside>
 
     <nav class="blog-post-nav" aria-label="Post navigation">
+      
+      <a href="../fovnet-3d-stock-profile-recognition/" class="blog-post-nav-card">
+        <span class="blog-post-nav-label">&larr; Newer Post</span>
+        <span class="blog-post-nav-title">Teaching RotaryCAM to Recognize 3D Steel Stock Without Trusting AI Blindly</span>
+      </a>
       
       
       <a href="../active-corner-and-small-hole-tracking-in-hardware-thc/" class="blog-post-nav-card">

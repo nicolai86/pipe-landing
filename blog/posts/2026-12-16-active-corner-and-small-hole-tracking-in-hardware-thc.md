@@ -90,9 +90,10 @@ RotaryCAM's hardware THC firmware is an independent, clean-room C implementation
 
 All five active tracking bits (`VEL_FF`, `APEX_TAPER`, `HOLE_CLAMP`, `ONLINE_KSLOW`, and `ACCEL_KI_DAMP`, default bitmask `0x001F`) ship **enabled by default** alongside the **always-on 1D CBF safety filter** on every RotaryCAM Smart Z-Axis Hardware THC v2. On our FastCut Elite test table, that architecture tracked **`62 mm (2.44 in)` of total Z travel (`29.9 mm` up, `32.1 mm` down) across steeply bent `2 in x 2 in` squares in `1.45 seconds` at `350 IPM`** with zero corner-exit false anti-dive trips.
 
-- **Industrial-grade dive immunity on standard retrofits:** Works out of the box with any G-code post-processor (RotaryCAM, SheetCam, Fusion 360, ProNest) on Mach3, Mach4, LinuxCNC, SimCNC, MASSO, UCCNC, Acorn, and grblHAL without a `$50,000+` integrated OEM console.
+- **Industrial-grade dive immunity on standard retrofits:** Works out of the box with any G-code post-processor ([RotaryCAM](../../), SheetCam, Fusion 360, ProNest) on Mach3, Mach4, LinuxCNC, SimCNC, MASSO, UCCNC, Acorn, and grblHAL without a `$50,000+` integrated OEM console.
 - **Survives warped thin-gauge nests:** Cut `2 in` brackets and `1/2 in` bolt holes on buckled `14 ga` or `16 ga` sheet (and `22 to 24 ga` duct nests) at `250 to 350 IPM` without locked Z slamming into rising sheet crests.
 - **Built-in compatibility with SmartCAM:** When paired with [RotaryCAM's SmartCAM](../../docs/tutorial-smart-cam.html), standard controller THCs still receive clean motion-synced hole-lock outputs, while Hardware THC v2 tables can leave active hole tracking enabled right through the bore.
+- **Pairs with isolated ohmic sensing:** Combine active in-cut Z tracking with the [RotaryCAM Industrial Plasma Ohmic Sensor](../../hardware-ohmic.html) for 5 kVrms-isolated initial height sensing and 100 V mill-scale fritting.
 
 > **Continue the series:** Read [Part 2 on the RotaryCAM Blog](../index.html) to see how we compile the exact unmodified STM32 C firmware into a 10 kHz Rust simulator, replay real `350 IPM` shop-floor captures, and hunt edge cases with 96-cell Signal Temporal Logic falsification.
 
