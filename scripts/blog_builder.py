@@ -16,6 +16,7 @@ import math
 import re
 import sys
 import xml.etree.ElementTree as ET
+from collections import Counter
 from datetime import date, datetime, timezone
 from email.utils import format_datetime
 from pathlib import Path
@@ -643,8 +644,12 @@ def build_blog(
     blog_dir = root_dir / "blog"
     blog_dir.mkdir(parents=True, exist_ok=True)
 
-    # Collect unique tags in frequency/alphabetical order
-    all_tags = sorted({tag for p in posts for tag in p["tags"]})
+    # Collect top-10 tags by descending frequency, then alphabetically
+    tag_counts = Counter(tag for p in posts for tag in p["tags"])
+    all_tags = [
+        tag
+        for tag, _ in sorted(tag_counts.items(), key=lambda kv: (-kv[1], kv[0]))[:10]
+    ]
 
     # 1. Render blog/index.html
     index_tmpl = env.get_template("blog/index.html.j2")
