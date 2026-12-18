@@ -249,7 +249,7 @@ function on_pierce(ctx)
         ctx.emit(macro .. " ; Touch-off macro")
         ctx.emit("G92 Z" .. fmt_u(ctx, z_origin + ctx.pierce_surface_z + post_probe_offset_mm))
         local fire_h = ctx.has_edge_start_move and s.cut_height or s.pierce_height
-        local fire_z = z_origin + ctx.pierce_surface_z + fire_h
+        local fire_z = z_origin + (ctx.fire_surface_z or ctx.pierce_surface_z) + fire_h
         ctx.emit("G0 Z" .. fmt_u(ctx, fire_z))
         ctx.set_state("emitted_z", fire_z)
         if ctx.has_edge_start_move then

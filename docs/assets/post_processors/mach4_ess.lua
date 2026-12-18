@@ -386,7 +386,7 @@ function on_pierce(ctx)
         local torch_mode = effective_torch_control_mode(s)
         local pin = torch_pin(s)
         local fire_h = is_mark and mark_h or (ctx.has_edge_start_move and s.cut_height or s.pierce_height)
-        local pierce_z = ctx.pierce_surface_z + fire_h
+        local pierce_z = (ctx.fire_surface_z or ctx.pierce_surface_z) + fire_h
 
         if torch_mode == "m62_m63" then
             local pre_pierce_bump = (is_mark or ctx.has_edge_start_move)

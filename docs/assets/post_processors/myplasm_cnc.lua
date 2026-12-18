@@ -338,7 +338,7 @@ function on_pierce(ctx)
         local s = ctx.settings
         emit_myplasm_probe(ctx, ctx.pierce_surface_z)
         local fire_h = ctx.has_edge_start_move and s.cut_height or s.pierce_height
-        local fire_z = ctx.pierce_surface_z + fire_h
+        local fire_z = (ctx.fire_surface_z or ctx.pierce_surface_z) + fire_h
         ctx.emit("G0 Z" .. fmt_u(ctx, fire_z))
         ctx.set_state("emitted_z", fire_z)
 

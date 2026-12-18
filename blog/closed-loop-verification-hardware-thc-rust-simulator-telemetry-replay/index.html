@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Testing a 10 kHz Plasma THC Before Cutting a Single Sheet: Real Firmware vs. Warped Plate, Tipped Slugs, and 350 IPM Corners | RotaryCAM Blog</title>
+  <meta name="description" content="How we test unmodified STM32 hardware THC firmware at 10 kHz against warped steel, tipped slugs, 350 IPM shop-floor replays, and automated STL torture tests." />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <link rel="canonical" href="https://rotarycam.app/blog/closed-loop-verification-hardware-thc-rust-simulator-telemetry-replay/" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://rotarycam.app/blog/closed-loop-verification-hardware-thc-rust-simulator-telemetry-replay/" />
+  <meta property="og:site_name" content="RotaryCAM" />
+  <meta property="og:title" content="Testing a 10 kHz Plasma THC Before Cutting a Single Sheet: Real Firmware vs. Warped Plate, Tipped Slugs, and 350 IPM Corners | RotaryCAM Blog" />
+  <meta property="og:description" content="How we test unmodified STM32 hardware THC firmware at 10 kHz against warped steel, tipped slugs, 350 IPM shop-floor replays, and automated STL torture tests." />
+  <meta property="og:image" content="https://rotarycam.app/blog/assets/thc-closed-loop-sil-og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Testing a 10 kHz Plasma THC Before Cutting a Single Sheet: Real Firmware vs. Warped Plate, Tipped Slugs, and 350 IPM Corners" />
+
+  <!-- Twitter / X -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Testing a 10 kHz Plasma THC Before Cutting a Single Sheet: Real Firmware vs. Warped Plate, Tipped Slugs, and 350 IPM Corners | RotaryCAM Blog" />
+  <meta name="twitter:description" content="How we test unmodified STM32 hardware THC firmware at 10 kHz against warped steel, tipped slugs, 350 IPM shop-floor replays, and automated STL torture tests." />
+  <meta name="twitter:image" content="https://rotarycam.app/blog/assets/thc-closed-loop-sil-og.png" />
+
+  <!-- Favicon -->
+  <link rel="icon" href="../../favicon.ico" sizes="any" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='14' fill='%2314171d' stroke='%23f59e0b' stroke-width='2'/><path d='M16 6v20M6 16h20' stroke='%2306b6d4' stroke-width='2' stroke-linecap='round'/><circle cx='16' cy='16' r='4' fill='%23f59e0b'/></svg>" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../../apple-touch-icon.png" />
+
+  
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": ["BlogPosting", "TechArticle"],
+    "headline": "Testing a 10 kHz Plasma THC Before Cutting a Single Sheet: Real Firmware vs. Warped Plate, Tipped Slugs, and 350 IPM Corners",
+    "description": "How we test unmodified STM32 hardware THC firmware at 10 kHz against warped steel, tipped slugs, 350 IPM shop-floor replays, and automated STL torture tests.",
+    "url": "https://rotarycam.app/blog/closed-loop-verification-hardware-thc-rust-simulator-telemetry-replay/",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://rotarycam.app/blog/closed-loop-verification-hardware-thc-rust-simulator-telemetry-replay/"
+    },
+    "datePublished": "2026-12-17",
+    "dateModified": "2026-12-17",
+    "wordCount": 1961,
+    "keywords": "hardware, thc, verification, rust, simulation, stl, plasma",
+    "author": {
+      "@type": "Person",
+      "name": "Raphael Randschau"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "RotaryCAM",
+      "url": "https://rotarycam.app/"
+    },
+    "image": "https://rotarycam.app/blog/assets/thc-closed-loop-sil-og.png"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "RotaryCAM",
+        "item": "https://rotarycam.app/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Blog",
+        "item": "https://rotarycam.app/blog/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Testing a 10 kHz Plasma THC Before Cutting a Single Sheet: Real Firmware vs. Warped Plate, Tipped Slugs, and 350 IPM Corners",
+        "item": "https://rotarycam.app/blog/closed-loop-verification-hardware-thc-rust-simulator-telemetry-replay/"
+      }
+    ]
+  }
+  </script>
+
+  
+  <link rel="alternate" type="application/rss+xml" title="RotaryCAM Blog RSS" href="https://rotarycam.app/blog/feed.xml" />
+  <link rel="stylesheet" href="../blog.css?v=20261216" />
+
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="../../docs/docs.css?v=20261216" />
+  <style>
+    .site-header { position: sticky; top: 0; z-index: 1000; background: rgba(13, 15, 18, 0.92); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid #232833; width: 100%; box-sizing: border-box; }
+    .site-header nav { max-width: 1240px; margin: 0 auto; padding: 0.85rem 1.5rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; box-sizing: border-box; min-width: 0; }
+    
+    .site-header-left { display: flex; align-items: center; gap: 0.85rem; flex-shrink: 0; }
+    .site-header .brand { display: inline-flex; align-items: center; gap: 0.45rem; font-size: 1.15rem; font-weight: 700; color: #fff; text-decoration: none; font-family: 'Space Grotesk', sans-serif; white-space: nowrap; }
+    .site-header .brand-tag { font-size: 0.65rem; background: rgba(245, 158, 11, 0.15); color: #f59e0b; border: 1px solid rgba(245, 158, 11, 0.3); padding: 2px 6px; border-radius: 4px; letter-spacing: 0.5px; white-space: nowrap; line-height: 1.2; font-family: 'JetBrains Mono', monospace; font-weight: 600; }
+    .site-header .nav-back-link { color: #94a3b8 !important; font-size: 0.78rem; text-decoration: none; display: inline-flex; align-items: center; gap: 0.25rem; transition: color 0.15s ease; white-space: nowrap; }
+    .site-header .nav-back-link:hover { color: #f59e0b !important; }
+    .site-header .nav-divider { width: 1px; height: 16px; background: #232833; }
+
+    .site-header .nav-links { display: flex; align-items: center; gap: 1.1rem; flex-shrink: 0; }
+    .site-header .nav-links > a { position: relative; color: #94a3b8; text-decoration: none; font-size: 0.82rem; line-height: 1.2; white-space: nowrap; transition: color 0.15s ease; padding: 0.35rem 0; font-weight: 500; }
+    .site-header .nav-links > a:hover { color: #fff; }
+    .site-header .nav-links > a.active { color: #fff; font-weight: 600; }
+    .site-header .nav-links > a.active::after { content: ''; position: absolute; bottom: -4px; left: 0; width: 100%; height: 2px; background: #f59e0b; border-radius: 2px; box-shadow: 0 0 8px rgba(245, 158, 11, 0.3); }
+
+    /* Interactive Tutorials Dropdown */
+    .nav-dropdown { position: relative; display: inline-flex; align-items: center; }
+    .nav-dropdown-trigger { background: transparent; border: none; color: #94a3b8; font-size: 0.82rem; font-family: inherit; font-weight: 500; display: inline-flex; align-items: center; gap: 0.4rem; cursor: pointer; padding: 0.35rem 0; transition: color 0.15s ease; }
+    .nav-dropdown-trigger:hover, .nav-dropdown:hover .nav-dropdown-trigger, .nav-dropdown-trigger.active { color: #fff; }
+    .nav-dropdown-trigger.active { font-weight: 600; }
+    .nav-dropdown-trigger .dropdown-caret { transition: transform 0.2s ease; opacity: 0.7; }
+    .nav-dropdown:hover .dropdown-caret, .nav-dropdown:focus-within .dropdown-caret { transform: rotate(180deg); opacity: 1; color: #f59e0b; }
+    .nav-active-badge { font-family: 'JetBrains Mono', monospace; font-size: 0.65rem; background: rgba(245, 158, 11, 0.15); color: #f59e0b; border: 1px solid rgba(245, 158, 11, 0.3); padding: 1px 5px; border-radius: 4px; font-weight: 700; line-height: 1.2; }
+    .nav-count-badge { font-family: 'JetBrains Mono', monospace; font-size: 0.65rem; background: rgba(255, 255, 255, 0.05); color: #94a3b8; border: 1px solid #232833; padding: 1px 5px; border-radius: 4px; font-weight: 600; line-height: 1.2; }
+
+    .nav-dropdown-menu { position: absolute; top: calc(100% + 0.65rem); left: 50%; transform: translateX(-50%) translateY(6px); background: rgba(18, 22, 29, 0.98); border: 1px solid #232833; border-radius: 10px; box-shadow: 0 16px 36px rgba(0,0,0,0.7), 0 0 0 1px rgba(255,255,255,0.05); padding: 0.75rem; width: 560px; max-width: calc(100vw - 2rem); opacity: 0; visibility: hidden; transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s ease; z-index: 1050; backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); pointer-events: none; }
+    .nav-dropdown:hover .nav-dropdown-menu, .nav-dropdown:focus-within .nav-dropdown-menu, .nav-dropdown.open .nav-dropdown-menu { opacity: 1; visibility: visible; transform: translateX(-50%) translateY(0); pointer-events: auto; }
+    .nav-dropdown-header { display: flex; align-items: center; justify-content: space-between; padding: 0.35rem 0.55rem 0.6rem; border-bottom: 1px solid rgba(255,255,255,0.06); margin-bottom: 0.45rem; font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.08em; color: #64748b; font-weight: 700; }
+    .nav-dropdown-count { color: #f59e0b; }
+    .nav-dropdown-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.3rem 0.5rem; max-height: 380px; }
+    .nav-dropdown-item { display: flex; align-items: center; gap: 0.65rem; padding: 0.45rem 0.6rem; border-radius: 6px; text-decoration: none; color: #cbd5e1; transition: background 0.15s ease, color 0.15s ease; position: relative; }
+    .nav-dropdown-item:hover { background: rgba(255, 255, 255, 0.05); color: #fff; }
+    .nav-dropdown-item.active { background: rgba(245, 158, 11, 0.1); color: #f59e0b; font-weight: 600; border: 1px solid rgba(245, 158, 11, 0.25); }
+    .nav-dropdown-num { font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; color: #64748b; background: rgba(255,255,255,0.04); padding: 2px 5px; border-radius: 4px; font-weight: 600; flex-shrink: 0; }
+    .nav-dropdown-item.active .nav-dropdown-num { color: #f59e0b; background: rgba(245, 158, 11, 0.18); }
+    .nav-dropdown-content { display: flex; flex-direction: column; gap: 0.1rem; flex: 1; min-width: 0; }
+    .nav-dropdown-title { font-size: 0.78rem; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .nav-dropdown-sub { font-size: 0.66rem; color: #64748b; line-height: 1.2; }
+    .nav-dropdown-dot { width: 6px; height: 6px; border-radius: 50%; background: #f59e0b; box-shadow: 0 0 6px #f59e0b; flex-shrink: 0; }
+
+    /* Right Section */
+    .site-header-right { display: flex; align-items: center; gap: 0.65rem; flex-shrink: 0; }
+    .site-header .nav-cta { display: inline-flex; align-items: center; background: #14171d; border: 1px solid #232833; color: #f1f5f9; padding: 0.42rem 0.85rem; border-radius: 8px; font-size: 0.8rem; line-height: 1.2; text-decoration: none; white-space: nowrap; transition: all 0.2s ease; font-weight: 500; }
+    .site-header .nav-cta:hover { border-color: #f59e0b; color: #fff; }
+    
+    .nav-mobile-toggle { display: none; background: #14171d; border: 1px solid #232833; color: #94a3b8; border-radius: 8px; width: 36px; height: 36px; align-items: center; justify-content: center; cursor: pointer; transition: all 0.15s ease; padding: 0; }
+    .nav-mobile-toggle:hover { color: #fff; border-color: #f59e0b; }
+
+    /* Mobile Drawer */
+    .docs-mobile-drawer { display: none; position: fixed; inset: 0; top: 57px; background: rgba(10, 12, 16, 0.95); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); z-index: 999; padding: 1.5rem; overflow-y: auto; flex-direction: column; gap: 1.25rem; }
+    .docs-mobile-drawer.open { display: flex; }
+    .docs-mobile-section-title { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: #64748b; font-weight: 700; margin-bottom: 0.5rem; }
+    .docs-mobile-list { display: flex; flex-direction: column; gap: 0.35rem; }
+    .docs-mobile-link { display: flex; align-items: center; gap: 0.75rem; padding: 0.65rem 0.85rem; border-radius: 8px; text-decoration: none; color: #cbd5e1; background: rgba(255,255,255,0.02); border: 1px solid #232833; font-size: 0.88rem; }
+    .docs-mobile-link:hover, .docs-mobile-link.active { background: rgba(245, 158, 11, 0.1); border-color: rgba(245, 158, 11, 0.3); color: #f59e0b; }
+
+    @media (max-width: 960px) {
+      .site-header .nav-links { display: none; }
+      .site-header .nav-divider { display: none; }
+      .nav-mobile-toggle { display: inline-flex; }
+    }
+  </style>
+  <script src="../../webmcp.js" defer></script>
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <!-- ========================================================================
+       NAVIGATION (Generated by scripts/build_docs.py)
+       ======================================================================== -->
+  <header class="site-header" id="navbar">
+    <nav aria-label="Documentation Navigation">
+      <div class="site-header-left">
+        <a href="../../" class="brand" aria-label="RotaryCAM Home">
+          <span>RotaryCAM</span>
+          <span class="brand-tag">v1.0.1</span>
+        </a>
+        <div class="nav-divider" aria-hidden="true"></div>
+        <a href="../../" class="nav-back-link">← rotarycam.app</a>
+      </div>
+
+      <div class="nav-links">
+        <a href="../../docs/">Overview</a>
+
+        <!-- Tutorials Dropdown -->
+        <div class="nav-dropdown">
+          <button type="button" class="nav-dropdown-trigger" aria-expanded="false" aria-haspopup="true">
+            <span>Tutorials</span>
+            
+            <span class="nav-count-badge">27</span>
+            
+            <svg class="dropdown-caret" width="10" height="6" viewBox="0 0 10 6" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+
+          <div class="nav-dropdown-menu" role="menu">
+            <div class="nav-dropdown-header">
+              <span>All Workflows &amp; Tutorials</span>
+              <span class="nav-dropdown-count">27 Guides</span>
+            </div>
+            <div class="nav-dropdown-grid">
+              
+              <a href="../../docs/machine-configuration.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">1.1</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Machine Configuration</span>
+                  <span class="nav-dropdown-sub">SETUP • 7 Steps</span>
+                </span>
+                
+              </a>
+              
+              <a href="../../docs/cut-charts-and-features.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">1.2</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Cut Charts & Feature Toggles</span>
+                  <span class="nav-dropdown-sub">SETUP • 7 Steps • Visual Guide</span>
+                </span>
+                
+              </a>
+              
+              <a href="../../docs/rotary-and-sheet-feedrates.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">1.3</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">G94, G93 & G20/G21 Feeds</span>
+                  <span class="nav-dropdown-sub">SETUP • 5 Sections</span>
+                </span>
+                
+              </a>
+              
+              <a href="../../docs/simcnc-motion-sync.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">1.4</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">SimCNC Motion-Sync & 3D Ramp</span>
+                  <span class="nav-dropdown-sub">SETUP • 12 Steps • Technical Guide</span>
+                </span>
+                
+              </a>
+              
+              <a href="../../docs/custom-post-processors.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">1.5</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Custom Post-Processors (Lua)</span>
+                  <span class="nav-dropdown-sub">SETUP • 6 Steps • Lua 5.4 Guide</span>
+                </span>
+                
+              </a>
+              
+              <a href="../../docs/kerf-taper-calibration-coupon.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">1.6</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Kerf & Taper Calibration</span>
+                  <span class="nav-dropdown-sub">SETUP • 5 Steps</span>
+                </span>
+                
+              </a>
+              
+              <a href="../../docs/parametric-timeline.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">1.7</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Parametric CAM Timeline</span>
+                  <span class="nav-dropdown-sub">SETUP • 4 Steps</span>
+                </span>
+                
+              </a>
+              
+              <a href="../../docs/dxf-svg-flat-sheet.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">2.1</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">DXF/SVG & Imperial Units</span>
+                  <span class="nav-dropdown-sub">FLAT SHEET • 5 Steps</span>
+                </span>
+                
+              </a>
+              
+              <a href="../../docs/flat-plate-pro-cutting.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">2.2</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Flat Pro Primitives</span>
+                  <span class="nav-dropdown-sub">FLAT SHEET • 4 Steps</span>
+                </span>
+                
+              </a>
+              
+              <a href="../../docs/sheet-indexing-and-g68-alignment.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">2.3</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Sheet Indexing & G68 Align</span>
+                  <span class="nav-dropdown-sub">FLAT SHEET • 5 Steps</span>
+                </span>
+                
+              </a>
+              
+              <a href="../../docs/interactive-canvas-controls.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">2.4</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Interactive Canvas Controls</span>
+                  <span class="nav-dropdown-sub">FLAT SHEET • 4 Steps</span>
+                </span>
+                
+              </a>
+              
+              <a href="../../docs/sheet-metal-unfolding.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">2.5</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Sheet Metal Unfolding (Pro)</span>
+                  <span class="nav-dropdown-sub">FLAT SHEET • 4 Steps</span>
+                </span>
+                
+              </a>
+              
+              <a href="../../docs/photo-remnant-nesting.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">2.6</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Photo-to-Remnant Nesting (Pro)</span>
+                  <span class="nav-dropdown-sub">FLAT SHEET • 4 Steps</span>
+                </span>
+                
+              </a>
+              
+              <a href="../../docs/cut-path-configuration.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">3.1</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">UI & Cut Path Config</span>
+                  <span class="nav-dropdown-sub">ROTARY • 8 Steps</span>
+                </span>
+                
+              </a>
+              
+              <a href="../../docs/ai-autodetection.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">3.2</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Fusion 360 & AI Autodetect</span>
+                  <span class="nav-dropdown-sub">ROTARY • 8 Steps • 11 Screenshots</span>
+                </span>
+                
+              </a>
+              
+              <a href="../../docs/no-cad-wizard-and-tube-frames.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">3.3</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">No-CAD & 3D Tube Frames</span>
+                  <span class="nav-dropdown-sub">ROTARY • 7 Steps</span>
+                </span>
+                
+              </a>
+              
+              <a href="../../docs/nesting.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">3.4</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Multi-Part Stick Nesting</span>
+                  <span class="nav-dropdown-sub">ROTARY • 6 Steps</span>
+                </span>
+                
+              </a>
+              
+              <a href="../../docs/bending.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">3.5</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Bending HSS & HSS-O</span>
+                  <span class="nav-dropdown-sub">ROTARY • 8 Steps</span>
+                </span>
+                
+              </a>
+              
+              <a href="../../docs/tube-wrap-and-open-profiles.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">3.6</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Tube Wrap & Open Beams</span>
+                  <span class="nav-dropdown-sub">ROTARY • 5 Steps</span>
+                </span>
+                
+              </a>
+              
+              <a href="../../docs/tutorial-smart-cam.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">3.7</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Fabrication-Aware Smart CAM</span>
+                  <span class="nav-dropdown-sub">ROTARY • 4 Steps • Pro Shop</span>
+                </span>
+                
+              </a>
+              
+              <a href="../../docs/tab-and-slot-joinery.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">3.8</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Auto Tab & Slot Joinery</span>
+                  <span class="nav-dropdown-sub">ROTARY • 5 Steps • Pro Shop</span>
+                </span>
+                
+              </a>
+              
+              <a href="../../docs/weldment-fabrication-synthesis.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">3.9</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Weldment Fab Synthesis & Fit-Up</span>
+                  <span class="nav-dropdown-sub">ROTARY • 10 Steps • Pro Shop</span>
+                </span>
+                
+              </a>
+              
+              <a href="../../docs/shop-suite-quoting-and-batch.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">4.1</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Shop Suite: Quote & Batch</span>
+                  <span class="nav-dropdown-sub">SHOP • 5 Steps</span>
+                </span>
+                
+              </a>
+              
+              <a href="../../docs/recent-search-and-metadata.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">4.2</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Recent Search & Metadata</span>
+                  <span class="nav-dropdown-sub">SHOP • 3 Steps</span>
+                </span>
+                
+              </a>
+              
+              <a href="../../docs/mcp-offline-workflows.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">4.3</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Offline MCP & AI Automation</span>
+                  <span class="nav-dropdown-sub">SHOP • 11 Steps • Integration Guide</span>
+                </span>
+                
+              </a>
+              
+              <a href="../../docs/changelog.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">4.4</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Build Info & Changelog</span>
+                  <span class="nav-dropdown-sub">SHOP • 3 Steps • Diagnostics & Storage</span>
+                </span>
+                
+              </a>
+              
+              <a href="../../docs/diagnostics-and-bug-reports.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">4.5</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Diagnostics & Bug Reports</span>
+                  <span class="nav-dropdown-sub">SHOP • 4 Steps • Support Guide</span>
+                </span>
+                
+              </a>
+              
+            </div>
+          </div>
+        </div>
+
+        <a href="../../#pricing">Pricing</a>
+        <a href="../../plasma-thc.html">Hardware THC</a>
+        <a href="../../hardware-ohmic.html">Ohmic Sensor</a>
+        <a href="../../build-guide.html">Machine Blueprint</a>
+        <a href="../../changelog.html">Changelog</a>
+        <a href="../../blog/" class="active">Blog</a>
+      </div>
+
+      <div class="site-header-right">
+        <a href="../../#download" class="nav-cta">Download v1.0.0</a>
+        <button type="button" class="nav-mobile-toggle" id="navMobileToggle" aria-label="Toggle Mobile Menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M3 5H17M3 10H17M3 15H17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="docs-mobile-drawer" id="docsMobileDrawer" aria-label="Mobile Navigation">
+    <div class="docs-mobile-section-title">Navigation</div>
+    <div class="docs-mobile-list">
+      <a href="../../" class="docs-mobile-link">← Return to RotaryCAM Home</a>
+      <a href="../../#pricing" class="docs-mobile-link">Pricing &amp; Offline Licenses</a>
+      <a href="../../docs/" class="docs-mobile-link">Documentation Hub Overview</a>
+      <a href="../../plasma-thc.html" class="docs-mobile-link">10 kHz Hardware THC ($249&ndash;$299 USD)</a>
+      <a href="../../hardware-ohmic.html" class="docs-mobile-link">Smart Ohmic Sensor</a>
+      <a href="../../build-guide.html" class="docs-mobile-link">Machine Build Guide Blueprint</a>
+      <a href="../../changelog.html" class="docs-mobile-link">Release Notes &amp; Downloads</a>
+      <a href="../../blog/" class="docs-mobile-link active">Engineering Blog</a>
+    </div>
+
+    
+    <div class="docs-mobile-section-title" style="margin-top: 1rem;">1. Machine Setup & G-Code</div>
+    <div class="docs-mobile-list">
+      
+      <a href="../../docs/machine-configuration.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">1.1</span>
+        <span>Machine Configuration</span>
+      </a>
+      
+      <a href="../../docs/cut-charts-and-features.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">1.2</span>
+        <span>Cut Charts & Feature Toggles</span>
+      </a>
+      
+      <a href="../../docs/rotary-and-sheet-feedrates.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">1.3</span>
+        <span>G94, G93 & G20/G21 Feeds</span>
+      </a>
+      
+      <a href="../../docs/simcnc-motion-sync.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">1.4</span>
+        <span>SimCNC Motion-Sync & 3D Ramp</span>
+      </a>
+      
+      <a href="../../docs/custom-post-processors.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">1.5</span>
+        <span>Custom Post-Processors (Lua)</span>
+      </a>
+      
+      <a href="../../docs/kerf-taper-calibration-coupon.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">1.6</span>
+        <span>Kerf & Taper Calibration</span>
+      </a>
+      
+      <a href="../../docs/parametric-timeline.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">1.7</span>
+        <span>Parametric CAM Timeline</span>
+      </a>
+      
+    </div>
+    
+    <div class="docs-mobile-section-title" style="margin-top: 1rem;">2. Flat Sheet Cutting</div>
+    <div class="docs-mobile-list">
+      
+      <a href="../../docs/dxf-svg-flat-sheet.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">2.1</span>
+        <span>DXF/SVG & Imperial Units</span>
+      </a>
+      
+      <a href="../../docs/flat-plate-pro-cutting.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">2.2</span>
+        <span>Flat Pro Primitives</span>
+      </a>
+      
+      <a href="../../docs/sheet-indexing-and-g68-alignment.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">2.3</span>
+        <span>Sheet Indexing & G68 Align</span>
+      </a>
+      
+      <a href="../../docs/interactive-canvas-controls.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">2.4</span>
+        <span>Interactive Canvas Controls</span>
+      </a>
+      
+      <a href="../../docs/sheet-metal-unfolding.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">2.5</span>
+        <span>Sheet Metal Unfolding (Pro)</span>
+      </a>
+      
+      <a href="../../docs/photo-remnant-nesting.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">2.6</span>
+        <span>Photo-to-Remnant Nesting (Pro)</span>
+      </a>
+      
+    </div>
+    
+    <div class="docs-mobile-section-title" style="margin-top: 1rem;">3. Rotary & 3D Tube Cutting</div>
+    <div class="docs-mobile-list">
+      
+      <a href="../../docs/cut-path-configuration.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">3.1</span>
+        <span>UI & Cut Path Config</span>
+      </a>
+      
+      <a href="../../docs/ai-autodetection.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">3.2</span>
+        <span>Fusion 360 & AI Autodetect</span>
+      </a>
+      
+      <a href="../../docs/no-cad-wizard-and-tube-frames.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">3.3</span>
+        <span>No-CAD & 3D Tube Frames</span>
+      </a>
+      
+      <a href="../../docs/nesting.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">3.4</span>
+        <span>Multi-Part Stick Nesting</span>
+      </a>
+      
+      <a href="../../docs/bending.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">3.5</span>
+        <span>Bending HSS & HSS-O</span>
+      </a>
+      
+      <a href="../../docs/tube-wrap-and-open-profiles.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">3.6</span>
+        <span>Tube Wrap & Open Beams</span>
+      </a>
+      
+      <a href="../../docs/tutorial-smart-cam.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">3.7</span>
+        <span>Fabrication-Aware Smart CAM</span>
+      </a>
+      
+      <a href="../../docs/tab-and-slot-joinery.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">3.8</span>
+        <span>Auto Tab & Slot Joinery</span>
+      </a>
+      
+      <a href="../../docs/weldment-fabrication-synthesis.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">3.9</span>
+        <span>Weldment Fab Synthesis & Fit-Up</span>
+      </a>
+      
+    </div>
+    
+    <div class="docs-mobile-section-title" style="margin-top: 1rem;">4. Shop Management & Automation</div>
+    <div class="docs-mobile-list">
+      
+      <a href="../../docs/shop-suite-quoting-and-batch.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">4.1</span>
+        <span>Shop Suite: Quote & Batch</span>
+      </a>
+      
+      <a href="../../docs/recent-search-and-metadata.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">4.2</span>
+        <span>Recent Search & Metadata</span>
+      </a>
+      
+      <a href="../../docs/mcp-offline-workflows.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">4.3</span>
+        <span>Offline MCP & AI Automation</span>
+      </a>
+      
+      <a href="../../docs/changelog.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">4.4</span>
+        <span>Build Info & Changelog</span>
+      </a>
+      
+      <a href="../../docs/diagnostics-and-bug-reports.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">4.5</span>
+        <span>Diagnostics & Bug Reports</span>
+      </a>
+      
+    </div>
+    
+
+    <div style="margin-top: 1rem;">
+      <a href="../../#download" class="primary-btn" style="width: 100%; justify-content: center; text-decoration: none;">Download v1.0.0 ↗</a>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      // Mobile drawer toggle
+      const toggle = document.getElementById('navMobileToggle');
+      const drawer = document.getElementById('docsMobileDrawer');
+      if (toggle && drawer) {
+        toggle.addEventListener('click', function () {
+          const isOpen = drawer.classList.toggle('open');
+          toggle.setAttribute('aria-expanded', isOpen);
+          document.body.style.overflow = isOpen ? 'hidden' : '';
+        });
+        drawer.addEventListener('click', function (e) {
+          if (e.target.tagName === 'A') {
+            drawer.classList.remove('open');
+            toggle.setAttribute('aria-expanded', 'false');
+            document.body.style.overflow = '';
+          }
+        });
+      }
+
+      // Desktop/tablet dropdown toggle on click
+      const ddTrigger = document.querySelector('.nav-dropdown-trigger');
+      const dd = document.querySelector('.nav-dropdown');
+      if (ddTrigger && dd) {
+        ddTrigger.addEventListener('click', function (e) {
+          e.stopPropagation();
+          const isOpen = dd.classList.toggle('open');
+          ddTrigger.setAttribute('aria-expanded', isOpen);
+        });
+        document.addEventListener('click', function (e) {
+          if (!dd.contains(e.target)) {
+            dd.classList.remove('open');
+            ddTrigger.setAttribute('aria-expanded', 'false');
+          }
+        });
+        window.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape') {
+            dd.classList.remove('open');
+            ddTrigger.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+    })();
+  </script>
+
+  <main>
+
+  <article class="blog-article-wrap">
+    <nav class="blog-breadcrumb" aria-label="Breadcrumb">
+      <a href="../../">RotaryCAM</a>
+      <span>/</span>
+      <a href="../">Blog</a>
+      <span>/</span>
+      <span>Testing a 10 kHz Plasma THC Before Cutting a Single Sheet: Real Firmware vs. Warped Plate, Tipped Slugs, and 350 IPM Corners</span>
+    </nav>
+
+    <header class="blog-article-header">
+      <h1>Testing a 10 kHz Plasma THC Before Cutting a Single Sheet: Real Firmware vs. Warped Plate, Tipped Slugs, and 350 IPM Corners</h1>
+      <p class="blog-article-lead">How we test unmodified STM32 hardware THC firmware at 10 kHz against warped steel, tipped slugs, 350 IPM shop-floor replays, and automated STL torture tests.</p>
+      <div class="blog-article-meta">
+        <span>By <strong>Raphael Randschau</strong></span>
+        <span>&bull;</span>
+        <time datetime="2026-12-17">December 17, 2026</time>
+        <span>&bull;</span>
+        <span>9 min read</span>
+      </div>
+      <div class="blog-tag-strip">
+        
+        <span class="blog-tag">#hardware</span>
+        
+        <span class="blog-tag">#thc</span>
+        
+        <span class="blog-tag">#verification</span>
+        
+        <span class="blog-tag">#rust</span>
+        
+        <span class="blog-tag">#simulation</span>
+        
+        <span class="blog-tag">#stl</span>
+        
+        <span class="blog-tag">#plasma</span>
+        
+      </div>
+    </header>
+
+    <div class="blog-prose">
+      <p>Testing plasma Torch Height Controller (THC) firmware strictly on real steel is slow, loud, and brutally expensive. A single corner-exit bug at <code class="mono">350 IPM (148 mm/s)</code> on buckled thin-gauge sheet lasts <code class="mono">150 milliseconds</code>, blows out the arc, scars a <code class="mono">$12</code> shield cap (or ruins a <code class="mono">$55</code> cartridge), and leaves you staring at a burned scrap coupon wondering what happened inside the microcontroller.</p>
+
+<p>On the other hand, traditional software unit tests that feed a mock <code class="mono">133.0 V</code> sine wave into a desktop prototype miss almost every failure mode that actually kills consumables on a shop floor: tens of milliseconds of power-supply filter lag, thin-sheet pierce-crater blowouts, <code class="mono">1 ms</code> CNC servo step bursts, concurrent RS-485 Modbus polling, and Flash parameter overrides.</p>
+
+<p>To ship deterministic, crash-free firmware for the <a href="../../plasma-thc.html">RotaryCAM Smart Z-Axis Hardware THC v2</a>, we built a <strong>closed-loop 10 kHz Software-in-the-Loop (SIL) verification stack</strong> that compiles the <strong>exact unmodified production STM32 C firmware</strong> natively inside a Rust plasma-physics simulator, replays real <code class="mono">350 IPM</code> shop-floor table captures back through it, and runs an automated torture-test falsifier to hunt down worst-case crashes before a single line of firmware is released.</p>
+
+<figure class="blog-figure">
+  <a class="blog-figure-link" href="../assets/thc-closed-loop-sil-overview.png" target="_blank" rel="noopener noreferrer" title="Click to open full-size image">
+    <img src="../assets/thc-closed-loop-sil-overview.png" alt="Three-panel overview of closed-loop 10 kHz THC verification: unmodified STM32 C firmware compiled into the Rust SIL harness, live 350 IPM shop-floor capture replay with Nelder-Mead plant calibration, and 96-cell QD-STL CMA-ME adversarial falsification archive." loading="lazy" />
+  </a>
+  <figcaption>Closed-loop 10 kHz hardware THC verification pipeline (click to zoom). Left: unmodified STM32 C firmware runs natively at 10,000 Hz against a Rust plasma plant through a cycle-accurate peripheral shim. Center: real 350 IPM bent-steel captures replay directly through the compiled C firmware to score Sim-to-Real conformance and calibrate plant parameters. Right: a 96-cell CMA-ME archive searches a high-dimensional adversarial parameter space against 7 quantitative Signal Temporal Logic safety formulas.</figcaption>
+</figure>
+
+<h2 id="1-compiling-the-real-unmodified-c-firmware-at-10000-hz">1. Compiling the Real Unmodified C Firmware at 10,000 Hz</h2>
+
+<p>The biggest trap in embedded control simulation is <strong>model drift</strong>: simulating a simplified Python or MATLAB replica of your controller, then hand-porting it to C and hoping the fixed-point math, timer wraps, and state transitions behave the same way.</p>
+
+<p>Our verification harness eliminates model drift completely. It compiles the <strong>exact production C firmware</strong> (control loop, RS-485 Modbus stack, and OTA bootstub) natively on macOS and Linux against a cycle-accurate peripheral shim, and links it directly into a Rust closed-loop simulator running at <strong><code class="mono">10,000 Hz (100 µs/tick)</code></strong>.</p>
+
+<p>The peripheral shim reproduces the actual STM32G431 hardware timing that causes real-world shop bugs:</p>
+
+<ul>
+  <li><strong>Oversampled hardware-triggered ADC + linear-phase FIR decimation:</strong> Places deep spectral nulls across plasma-inverter and servo-drive PWM switching bands so high-frequency switching noise is stripped out before it can trick the Z axis, paired with a <strong>microsecond-scale hardware analog watchdog</strong> for instant OCV/flameout trip.</li>
+  <li><strong>Exact <code class="mono">[0..99] µs</code> sub-tick step-edge timestamps:</strong> Models <code class="mono">1 ms</code> CNC servo step-burst clustering (matching real CSMIO/IP-M and LinuxCNC Mesa motion-frame timing) plus direction-reversal interrupt storm guards.</li>
+  <li><strong>Concurrent RS-485 Modbus traffic and framing-error fuzzing:</strong> Injects live telemetry polling, wire corruption, and multi-millisecond background-loop starvation while the <code class="mono">10 kHz</code> timer interrupts keep preempting cleanly underneath.</li>
+</ul>
+
+<h2 id="2-a-physics-calibrated-plasma-plant-across-198-closed-loop-runs">2. A Physics-Calibrated Plasma Plant Across 198 Closed-Loop Runs</h2>
+
+<p>Driving unmodified firmware only helps if the virtual plasma arc behaves like real molten steel. A real plasma arc is never a smooth DC voltage: the arc root constantly jumps along the cut face while turbulent shop-air fluctuations and mill-scale spatter create erratic voltage spikes. Our Rust plant model is calibrated directly against real Hypertherm Powermax table logs and simulates the full cut lifecycle at <code class="mono">10 kHz</code>:</p>
+
+<ul>
+  <li><strong>Nonlinear standoff voltage curve:</strong> Models consumable-dependent arc sensitivity (<code class="mono">V/mm</code> from standard mechanized tips up to high-gradient FineCut / thin-gauge arcs), high-standoff air-entrainment stiffening, near-contact double-arcing pulses, elastic sheet deflection, and breakaway-mount tilt voltage inversion after nozzle contact.</li>
+  <li><strong>Realistic arc noise &amp; front-end filtering:</strong> Models turbulent shop-air fluctuations, mill-scale spatter spikes, and high-frequency arc-root jumping along the cut front (anodic-restrike sawtooth, multi-band <a href="https://en.wikipedia.org/wiki/Ornstein%E2%80%93Uhlenbeck_process" target="_blank" rel="noopener noreferrer">Ornstein-Uhlenbeck</a> noise, and stochastic spatter micro-glitches) through the board's matched analog anti-aliasing RC front-end.</li>
+  <li><strong>Full cut transients, CAM handoffs &amp; 4-axis rotary tubes:</strong> Simulates high-voltage OCV strike, pilot-arc transfer, keyhole punch-through, asymmetric corner kerf lag (<code class="mono">τ_decel &gt; τ_accel</code>), tipped-up slugs triggering physical ohmic contact, pre-cut kerf voids, 2D triangulated bent steel sheets, and live mid-cut Feedrate Overrides or motion-synced <code class="mono">M62</code>/<code class="mono">M63</code> THC handoffs from RotaryCAM G-code. For 4-axis tube shops, the simulator also drives a full <strong>34-cut <code class="mono">1&quot; x 1&quot; x 16 ga</code> (<code class="mono">25.4 x 1.65 mm</code>) square HSS rotary tube program</strong> (<code class="mono">1/8 in / 3.175 mm</code> outer corner radius, plus chuck runout and tube bow) at <code class="mono">10 kHz</code> so rotary corner roll-overs are verified before cutting a single stick.</li>
+  <li><strong>Realistic Z actuators:</strong> Distinct machine profiles spanning fast ClearPath servos (low-millisecond lag, <code class="mono">295 IPM / 125 mm/s</code> retract) to higher-lag stock steppers, mechanical backlash deadband, and drive transport dead-time.</li>
+</ul>
+
+<p>Every firmware change runs through <strong>66 multi-machine closed-loop scenarios across 3 feature-flag passes = 198 full 10 kHz cut simulations</strong> (default production flags, full v2.1 feature stack, and experimental next-gen stack), plus firmware unit tests, OTA bootstub fault-injection tests, and randomized cold-boot Monte Carlo fuzzing.</p>
+
+<h2 id="3-live-shop-floor-telemetry-replays-nelder-mead-plant-calibration">3. Live Shop-Floor Telemetry Replays &amp; Nelder-Mead Plant Calibration</h2>
+
+<p>Simulation alone is never the final judge. Whenever we cut real steel on our FastCut Elite test table (Hypertherm Powermax85 SYNC, ClearPath SD Z servo, <code class="mono">350 IPM / 148 mm/s</code> on steeply bent thin-gauge sheet), we record multi-variable hardware telemetry captures directly from the STM32 board. Our growing shop-floor capture corpus spans kerf crossings, steep <code class="mono">28°</code> climbs, <code class="mono">62 mm (2.44 in)</code> Z-travel bent squares, and <code class="mono">151 mm (5.94 in)</code> total-travel steep zig-zags.</p>
+
+<p>Two tools close the loop between the real plasma table and the simulator:</p>
+
+<ol>
+  <li><strong>Deterministic Sim-to-Real Replay:</strong> Feeds recorded arc voltage, <code class="mono">X/Y/Z/A</code> host steps, <code class="mono">ARC OK</code>, <code class="mono">THC_ENA</code>, and ohmic contact signals directly into the compiled C firmware at <code class="mono">10 kHz</code>, scoring <strong>state-machine match percentage</strong>, <strong>Z velocity RMSE and correlation</strong>, and <strong>Z offset RMSE</strong> against what the physical PCB did on the table.</li>
+  <li><strong>Nelder-Mead Plant System Identification:</strong> Runs a deterministic <a href="https://en.wikipedia.org/wiki/Nelder%E2%80%93Mead_method" target="_blank" rel="noopener noreferrer">Nelder-Mead simplex optimizer</a> (Nelder &amp; Mead, 1965) over any field log to estimate the real table's physical arc sensitivity (<code class="mono">E_0</code> in <code class="mono">V/mm</code>), nominal voltage (<code class="mono">V_nom</code>), corner slowdown gain (<code class="mono">K_slow</code>), arc thermal lag (<code class="mono">τ_arc</code>), Z actuator lag, plasma jitter floor, and inferred plate warp, emitting ready-to-run simulator flags.</li>
+</ol>
+
+<h3 id="real-shop-floor-bugs-caught-by-captures-and-locked-into-ci">Real Shop-Floor Bugs Caught by Captures and Locked Into CI</h3>
+
+<p>Replaying live <code class="mono">350 IPM</code> captures caught subtle physical interactions that synthetic flat-plate tests would never have imagined:</p>
+
+<ul>
+  <li><strong>Corner-exit false anti-dive latch on <code class="mono">26°</code> bent squares:</strong> On a steep bent <code class="mono">2 in x 2 in (50 x 50 mm)</code> square at <code class="mono">350 IPM</code>, host-CNC velocity-only lockouts fail because the gantry <em>must</em> accelerate out of the corner right as the plate drops away. In an early capture, rapid re-acceleration out of Corner #1 (<code class="mono">+4,975 mm/s²</code>) tripped derivative anti-dive and pinned downward Z for <code class="mono">465 ms</code> until a <code class="mono">223 V</code> flameout. After reproducing it in replay and fixing the corner-exit blanking, the very next live shop run tracked <strong><code class="mono">62 mm (2.44 in)</code> of total Z travel (<code class="mono">29.9 mm</code> up, <code class="mono">32.1 mm</code> down) in <code class="mono">1.45 seconds</code> at <code class="mono">350 IPM</code> with <code class="mono">0 ms</code> false anti-dive</strong>.</li>
+  <li><strong>Cross-cut spatial kerf-map reset &amp; Hybrid Sampled Arc Voltage (<code class="mono">HYBRID_SAV</code>) A/B regression:</strong> Beyond our <a href="../active-corner-and-small-hole-tracking-in-hardware-thc/">active corner and hole tracking</a>, our upcoming v2.1 firmware (queued as a free OTA update for all Hardware THC v2 boards once field validation wraps) passively reconstructs cut-kerf geometry in RAM from <code class="mono">X/Y</code> step pulses to pre-arm void-crossing protection whenever the torch approaches an existing kerf, requiring zero CAM hints. A live A/B capture comparing experimental v2.1 flags ON vs. OFF across consecutive <code class="mono">350 IPM</code> bent rectangles exposed two compounding edge cases: steep downhill starts fell outside the <code class="mono">HYBRID_SAV</code> validation window and reverted to a lower preset voltage target, while un-cleared segments in the spatial kerf map from the prior coupon false-confirmed on a small downhill voltage rise, holding downward Z for <code class="mono">33.5%</code> of active tracking and tripling voltage RMS error. Scoping kerf-map invalidation cleanly across cut/reference boundaries and widening slope-aware <code class="mono">HYBRID_SAV</code> lock resolved both issues and became permanent scenarios in our 66-scenario SIL regression suite.</li>
+</ul>
+
+<h3 id="interactive-4-channel-hardware-oscilloscope-real-fastcut-elite-captures">Interactive 4-Channel Hardware Oscilloscope (Real FastCut Elite Captures)</h3>
+
+<p>Toggle between the unedited <code class="mono">BEFORE</code> capture (corner-exit false anti-dive pinning Z for <code class="mono">465 ms</code> until <code class="mono">223 V</code> flameout) and the <code class="mono">AFTER</code> capture (<code class="mono">62 mm / 2.44 in</code> of total Z travel at <code class="mono">350 IPM</code> with <code class="mono">0 ms</code> false anti-dive). Hover to inspect exact millisecond telemetry across all four STM32 channels, or drag horizontally to box-zoom into the corner transition:</p>
+
+<div id="thc-scope-demo" class="thc-scope-demo" data-src="../assets/thc-oscilloscope-data.json"></div>
+
+<script src="../assets/thc-oscilloscope-demo.js" defer></script>
+
+<h2 id="4-automated-torture-testing-hunting-worst-case-crashes-with-stl-cma-me">4. Automated Torture Testing: Hunting Worst-Case Crashes with STL &amp; CMA-ME</h2>
+
+<p>Human engineers are biased: we write regression tests for the bugs we <em>already</em> know about. To find the bugs we have <em>not</em> thought of yet, our simulator runs an <strong>automated evolutionary torture tester</strong> that actively tries to invent the nastiest combination of plate warp, stepper lag, backlash, kerf crossings, and noise that can crash the torch.</p>
+
+<p>Under the hood, every simulated cut is graded by <strong>7 continuous quantitative <a href="https://en.wikipedia.org/wiki/Temporal_logic" target="_blank" rel="noopener noreferrer">Signal Temporal Logic (STL)</a> safety formulas</strong> (Maler &amp; Nickovic, 2004; Donzé &amp; Maler, 2010), where <code class="mono">h(t)</code> is <strong>true physical nozzle-to-sheet clearance</strong> (around a nominal <code class="mono">1.5 mm / 0.060 in</code> cut height), positive robustness (<code class="mono">ρ &gt; 0</code>) measures physical safety margin in millimeters or milliseconds, and negative robustness (<code class="mono">ρ &lt; 0</code>) flags a broken spec:</p>
+
+<div class="blog-table-wrap">
+  <table class="blog-table">
+    <thead><tr><th>Safety Property</th><th>Quantitative STL Formula</th><th>What It Protects On Your Table</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Minimum Clearance</strong></td><td><code class="mono">G(h(t) &gt;= 0.25 mm)</code> (<code class="mono">0.010 in</code>)</td><td>Never lets the nozzle graze the plate</td></tr>
+      <tr><td><strong>Max Arc Stretch</strong></td><td><code class="mono">G(h(t) &lt;= 6.50 mm)</code> (<code class="mono">0.256 in</code>)</td><td>Prevents runaway upward climb &amp; arc flameout</td></tr>
+      <tr><td><strong>Tracking Accuracy</strong></td><td><code class="mono">RMS(h_err) &lt;= 1.25 mm</code> (<code class="mono">0.049 in</code>)</td><td>Keeps bevel angle tight across warped sheet</td></tr>
+      <tr><td><strong>Corner / Kerf Dive</strong></td><td><code class="mono">G((Corner OR AntiDive) -&gt; G_{0..T_post}(h &gt;= 0.45 mm))</code> (<code class="mono">0.018 in</code>)</td><td>Blocks delayed plunges out of corners and kerfs</td></tr>
+      <tr><td><strong>Ohmic Escape Recovery</strong></td><td><code class="mono">G(OhmicEscape -&gt; F_{0..T_escape}(h &gt;= 0.80 mm))</code> (<code class="mono">0.031 in</code>)</td><td>Guarantees rapid upward clearance off tipped slugs</td></tr>
+      <tr><td><strong>Anti-Deadlock</strong></td><td><code class="mono">G(high_deadlock &lt;= T_deadlock)</code></td><td>Prevents Z from getting stuck high after a blowout</td></tr>
+      <tr><td><strong>Zero Hard Faults</strong></td><td>No NaN/Inf, dir-setup violation, or timer stall</td><td>Protects hardware timing and stepper/servo drives</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<p>Instead of collapsing onto one single failure mode, our falsifier searches a <strong>high-dimensional adversarial parameter space</strong> using <strong>Quality-Diversity <a href="https://en.wikipedia.org/wiki/CMA-ES" target="_blank" rel="noopener noreferrer">CMA-ME</a></strong> (Fontaine et al., 2020; Hansen &amp; Ostermeier, 2001) alongside full-covariance CMA-ES and <a href="https://en.wikipedia.org/wiki/Differential_evolution" target="_blank" rel="noopener noreferrer">Differential Evolution</a>. That illuminates <em>distinct</em> families of near-misses across low-lag servos, high-lag steppers, tight corners, and ohmic slug strikes so we can harden every corner of the operating envelope before flashing a single customer board.</p>
+
+<details class="blog-details">
+  <summary>Under the hood: 96-cell QD-STL archive, passive spatial kerf mapping, and clean-room architecture</summary>
+  <div class="blog-details-body">
+<p>The entire verification stack (the 10 kHz Rust plasma plant, cycle-accurate C peripheral shim, STL robustness monitor, Nelder-Mead plant calibrator, and CMA-ME / CMA-ES / DE falsifiers) is an independent, clean-room implementation written from scratch based on the published algorithms cited below:</p>
+
+<ol>
+<li><strong>96-cell implication-lattice archive &amp; smooth masked routing (<code>softmin</code>):</strong> Standard STL takes a hard <code>min</code> across all 7 clauses, which masks gradient information from secondary clauses once a single constraint dominates. Inside each CMA-ME emitter, a smooth Log-Sum-Exp <code>softmin</code> focuses mutation pressure on a target clause while partitioning elites across a <code>96-cell</code> behavioral and implication-lattice archive.</li>
+<li><strong>Deterministic replay verification:</strong> Every falsified genome logs its adversarial parameter vector and PRNG seed, writes a JSON report and 4-panel interactive HTML/SVG oscilloscope trace, and replays deterministically through the exact same compiled C firmware so any discovered counterexample becomes a permanent CI regression test in minutes.</li>
+<li><strong>Virtual RS-485 TCP bridge:</strong> The simulator also exposes a live virtual Modbus TCP bridge backed by the compiled C firmware (plus an optional simulated Hypertherm SYNC power supply), letting our desktop diagnostic CLI and CNC macros test against real firmware responses without even plugging in a PCB.</li>
+<li><strong>Passive Step/Dir spatial kerf-history map &amp; two-factor void gating (v2.1 OTA):</strong> Conventional THCs either rely on voltage-rate (<code>dV/dt</code>) spikes alone (which false-trip on steep downhill warp or air turbulence) or require CAM/CNC lookahead macros to flag kerf crossings. Inside the v2.1 STM32 firmware, the THC passively integrates tapped <code>X/Y</code> (and 4-axis <code>A</code> surface) step pulses while <code>ARC OK</code> is active into a bounded fixed-RAM spatial kerf map (supporting both per-cut lead-in/overburn self-intersection scope and multi-cut sheet-kerf scope invalidated on unreferenced jogs, homing, or coordinate resets). At run time, the controller queries whether the live or velocity-projected torch position <code>p(t) + v(t) * dt_look</code> enters a kerf-width halo of prior cut segments, excluding the contiguous trailing arc-length tail immediately behind the torch. Rather than blindly freezing Z on geometry alone, spatial proximity <em>pre-arms</em> void protection (lowering electrical confirmation thresholds) and latches downward Z hold / <a href="../active-corner-and-small-hole-tracking-in-hardware-thc/">CBF high-water floor protection</a> only when corroborated by a positive voltage-error or <code>dV/dt</code> void signature, keeping <code>100%</code> upward Z collision escape live across warped steel. On sloped pierces, <code>HYBRID_SAV</code> bounds live sampled arc voltage against nominal cut-chart targets so uphill/downhill starts cannot corrupt the baseline voltage reference.</li>
+</ol>
+  </div>
+</details>
+
+<h2 id="why-this-matters-when-you-hit-cycle-start">Why This Matters When You Hit Cycle Start</h2>
+
+<p>A plasma THC lives on the harshest, loudest axis in a fabrication shop: <code class="mono">150+ V</code> arcs, high-frequency noise, flying dross, and buckled sheet metal moving at <code class="mono">350 IPM</code>. Compiling the real production C firmware into a <code class="mono">10 kHz</code> closed-loop simulator, validating it against real shop-floor cuts, and letting an automated CMA-ME torture tester try to break it <code class="mono">24/7</code> means <strong>firmware regressions get caught on a developer laptop instead of on your <code class="mono">$400</code> sheet of stainless</strong>.</p>
+
+<h2 id="references">References</h2>
+
+<ol>
+  <li><strong>Maler, O., &amp; Nickovic, D. (2004).</strong> <em>Monitoring Temporal Properties of Continuous Signals.</em> Formal Techniques, Modelling and Analysis of Timed and Fault-Tolerant Systems (FORMATS/FTRTFT 2004), LNCS 3253, pp. 152-166. <a href="https://doi.org/10.1007/978-3-540-30206-3_12" target="_blank" rel="noopener noreferrer">DOI: 10.1007/978-3-540-30206-3_12</a></li>
+  <li><strong>Donzé, A., &amp; Maler, O. (2010).</strong> <em>Robust Satisfaction of Temporal Logic over Real-Valued Signals.</em> Formal Modeling and Analysis of Timed Systems (FORMATS 2010), LNCS 6246, pp. 92-106. <a href="https://doi.org/10.1007/978-3-642-15297-9_9" target="_blank" rel="noopener noreferrer">DOI: 10.1007/978-3-642-15297-9_9</a></li>
+  <li><strong>Fontaine, M. C., Togelius, J., Nikolaidis, S., &amp; Hoover, A. K. (2020).</strong> <em>Covariance Matrix Adaptation for the Rapid Illumination of Behavior Space (CMA-ME).</em> Proceedings of the 2020 Genetic and Evolutionary Computation Conference (GECCO 2020), pp. 94-102. <a href="https://doi.org/10.1145/3377930.3390232" target="_blank" rel="noopener noreferrer">DOI: 10.1145/3377930.3390232</a></li>
+  <li><strong>Hansen, N., &amp; Ostermeier, A. (2001).</strong> <em>Completely Derandomized Self-Adaptation in Evolution Strategies.</em> Evolutionary Computation, 9(2), 159-195. <a href="https://doi.org/10.1162/106365601750190398" target="_blank" rel="noopener noreferrer">DOI: 10.1162/106365601750190398</a></li>
+  <li><strong>Nelder, J. A., &amp; Mead, R. (1965).</strong> <em>A Simplex Method for Function Minimization.</em> The Computer Journal, 7(4), 308-313. <a href="https://doi.org/10.1093/comjnl/7.4.308" target="_blank" rel="noopener noreferrer">DOI: 10.1093/comjnl/7.4.308</a></li>
+</ol>
+    </div>
+
+    <aside class="blog-cta-box" aria-label="Try RotaryCAM">
+      <h3>Put RotaryCAM on your own plasma table</h3>
+      <p>Drop in 3D STEP sheet-metal parts, tube weldments, or 2D DXF/SVG sheets, simulate every pierce and rapid move, and export G-code for 19 CNC controllers offline.</p>
+      <div class="blog-cta-links">
+        <a href="../../#download" class="blog-cta-primary">Download Free Trial</a>
+        <a href="../../docs/" class="blog-cta-secondary">Browse Documentation</a>
+        <a href="../../plasma-thc.html" class="blog-cta-secondary">Explore 10 kHz Hardware THC</a>
+      </div>
+    </aside>
+
+    <nav class="blog-post-nav" aria-label="Post navigation">
+      
+      
+      <a href="../active-corner-and-small-hole-tracking-in-hardware-thc/" class="blog-post-nav-card">
+        <span class="blog-post-nav-label">Older Post &rarr;</span>
+        <span class="blog-post-nav-title">Keeping THC Live Through Tight Corners and Small Bolt Holes (No Blind Corner Freeze)</span>
+      </a>
+      
+      <a href="../" class="blog-post-nav-card">
+        <span class="blog-post-nav-label">Archive</span>
+        <span class="blog-post-nav-title">All Blog Posts &amp; RSS Feed</span>
+      </a>
+    </nav>
+  </article>
+
+  </main>
+
+
+
+  <!-- ========================================================================
+       FOOTER (Generated by scripts/build_docs.py)
+       ======================================================================== -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a href="../../" class="brand">
+          <span class="brand-icon">R</span>
+          <span class="brand-name">RotaryCAM</span>
+          <span class="brand-badge">XYZA</span>
+        </a>
+        <p class="footer-tagline">
+          4-Axis Rotary Tube &amp; Pipe CNC Plasma CAM System.<br />
+          From STEP assembly to shop-ready G-code in seconds.
+        </p>
+      </div>
+
+      <div class="footer-links">
+        <div class="footer-col">
+          <h4>Documentation</h4>
+          <a href="../../docs/">Documentation Overview</a>
+          
+          <a href="../../docs/machine-configuration.html">1.1 Machine Configuration</a>
+          
+          <a href="../../docs/cut-charts-and-features.html">1.2 Cut Charts & Feature Toggles</a>
+          
+          <a href="../../docs/rotary-and-sheet-feedrates.html">1.3 Rotary & Sheet Feedrates</a>
+          
+          <a href="../../docs/simcnc-motion-sync.html">1.4 SimCNC Motion-Sync & Ramp</a>
+          
+          <a href="../../docs/custom-post-processors.html">1.5 Custom Post-Processors (Lua)</a>
+          
+          <a href="../../docs/kerf-taper-calibration-coupon.html">1.6 Kerf & Taper Calibration</a>
+          
+          <a href="../../docs/parametric-timeline.html">1.7 Parametric CAM Timeline</a>
+          
+          <a href="../../docs/dxf-svg-flat-sheet.html">2.1 DXF/SVG Flat-Sheet CAM</a>
+          
+          <a href="../../docs/flat-plate-pro-cutting.html">2.2 Flat Pro Primitives</a>
+          
+          <a href="../../docs/sheet-indexing-and-g68-alignment.html">2.3 Sheet Indexing & G68 Align</a>
+          
+          <a href="../../docs/interactive-canvas-controls.html">2.4 Interactive Canvas Controls</a>
+          
+          <a href="../../docs/sheet-metal-unfolding.html">2.5 Sheet Metal Unfolding</a>
+          
+          <a href="../../docs/photo-remnant-nesting.html">2.6 Photo-to-Remnant Nesting</a>
+          
+          <a href="../../docs/cut-path-configuration.html">3.1 Cut Path Configuration</a>
+          
+          <a href="../../docs/ai-autodetection.html">3.2 Fusion 360 & AI Autodetect</a>
+          
+          <a href="../../docs/no-cad-wizard-and-tube-frames.html">3.3 No-CAD & 3D Tube Frames</a>
+          
+          <a href="../../docs/nesting.html">3.4 Multi-Part Nesting</a>
+          
+          <a href="../../docs/bending.html">3.5 Bending HSS & HSS-O</a>
+          
+          <a href="../../docs/tube-wrap-and-open-profiles.html">3.6 Tube Wrap & Open Beams</a>
+          
+          <a href="../../docs/tutorial-smart-cam.html">3.7 Fabrication-Aware Smart CAM</a>
+          
+          <a href="../../docs/tab-and-slot-joinery.html">3.8 Auto Tab & Slot Joinery</a>
+          
+          <a href="../../docs/weldment-fabrication-synthesis.html">3.9 Weldment Fab Synthesis & Fit-Up</a>
+          
+          <a href="../../docs/shop-suite-quoting-and-batch.html">4.1 Shop Suite: Quote & Batch</a>
+          
+          <a href="../../docs/recent-search-and-metadata.html">4.2 Recent Search & Metadata</a>
+          
+          <a href="../../docs/mcp-offline-workflows.html">4.3 Offline MCP & AI Automation</a>
+          
+          <a href="../../docs/changelog.html">4.4 Build Info & Changelog</a>
+          
+          <a href="../../docs/diagnostics-and-bug-reports.html">4.5 Diagnostics & Bug Reports</a>
+          
+        </div>
+        <div class="footer-col">
+          <h4>Product</h4>
+          <a href="../../#showcase">Showcase</a>
+          <a href="../../#features">Capabilities</a>
+          <a href="../../#kinematics">4-Axis Kinematics</a>
+          <a href="../../plasma-thc.html">10 kHz Hardware THC ($249&ndash;$299 USD)</a>
+          <a href="../../hardware-ohmic.html">Smart Ohmic Sensor</a>
+          <a href="../../build-guide.html">Build Your Own Table</a>
+          <a href="../../changelog.html">Release Changelog &amp; Downloads</a>
+          <a href="../../blog/">Engineering Blog</a>
+        </div>
+        <div class="footer-col">
+          <h4>Compare</h4>
+          
+          <a href="../../compare/sheetcam/">RotaryCAM vs. SheetCAM</a>
+          
+          <a href="../../compare/pronest/">RotaryCAM vs. ProNest</a>
+          
+          <a href="../../compare/rotary-tube-pro/">RotaryCAM vs. Rotary Tube Pro</a>
+          
+          <a href="../../compare/fusion-360/">RotaryCAM vs. Fusion 360</a>
+          
+          <a href="../../compare/gc-maker/">RotaryCAM vs. GCmaker</a>
+          
+          <a href="../../compare/gcnester/">RotaryCAM vs. GCnester</a>
+          
+          <a href="../../compare/bend-tech-dragon/">RotaryCAM vs. Bend-Tech Dragon</a>
+          
+          <a href="../../compare/sigmatube/">RotaryCAM vs. SigmaTUBE</a>
+          
+          <a href="../../compare/tubest/">RotaryCAM vs. TubesT</a>
+          
+          <a href="../../compare/flashcut/">RotaryCAM vs. FlashCut</a>
+          
+          <a href="../../compare/lantek-flex3d/">RotaryCAM vs. Lantek Flex3d</a>
+          
+          <a href="../../compare/fastcam/">RotaryCAM vs. FastCAM</a>
+          
+          <a href="../../compare/almacam-tube/">RotaryCAM vs. AlmaCAM Tube</a>
+          
+        </div>
+        <div class="footer-col">
+          <h4>Application</h4>
+          <a href="https://rotarycam.app/#download">Download Desktop App</a>
+          <a href="https://rotarycam.app/#pricing">Maker &amp; Pro Shop Pricing</a>
+          <a href="https://rotarycam.app/docs/">Documentation Hub</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <span>&copy; 2026 RotaryCAM. Dedicated 4-axis rotary CNC plasma CAM.</span>
+      <span class="mono">G93 + G94 • G20/G21 • ZERO-BEVEL • CUT-AND-BEND • 1D STICK & 2D DXF/SVG NESTING</span>
+    </div>
+  </footer>
+
+
+</body>
+</html>

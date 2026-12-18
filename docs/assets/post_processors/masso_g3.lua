@@ -329,7 +329,7 @@ function on_pierce(ctx)
         if uses_bare_g200(ctx) then
             ctx.emit_explicit_probe(ctx.pierce_surface_z)
             local fire_h = is_mark and mark_h or (ctx.has_edge_start_move and s.cut_height or s.pierce_height)
-            ctx.emit("G0 Z" .. fmt_u(ctx, ctx.pierce_surface_z + fire_h))
+            ctx.emit("G0 Z" .. fmt_u(ctx, (ctx.fire_surface_z or ctx.pierce_surface_z) + fire_h))
             if ctx.has_edge_start_move then
                 ctx.emit_edge_start_move()
             end

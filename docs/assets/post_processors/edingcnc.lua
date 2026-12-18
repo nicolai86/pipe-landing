@@ -277,7 +277,7 @@ function on_pierce(ctx)
         emit_edingcnc_surface_probe(ctx, datum_zm)
 
         local fire_h = ctx.has_edge_start_move and s.cut_height or s.pierce_height
-        local pierce_z = datum_zm + fire_h
+        local pierce_z = z_origin + (ctx.fire_surface_z or ctx.pierce_surface_z) + fire_h
         ctx.emit("G0 Z" .. fmt_u(ctx, pierce_z))
         ctx.set_state("emitted_z", pierce_z)
         if ctx.has_edge_start_move then

@@ -249,7 +249,7 @@ function on_pierce(ctx)
             -- Mode 2: Explicit Dynamic-Z (G631/G630 + G602/G603 + G605 + explicit Z + M50/M51)
             local surf_z = ctx.pierce_surface_z or 0.0
             local fire_h = ctx.has_edge_start_move and s.cut_height or s.pierce_height
-            local pierce_z = surf_z + fire_h
+            local pierce_z = (ctx.fire_surface_z or surf_z) + fire_h
             if ctx.is_rotary_g93 then
                 ctx.emit("G94")
                 ctx.set_state("active_feed_is_g93", false)

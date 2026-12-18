@@ -294,7 +294,7 @@ function on_pierce(ctx)
             if ctx.has_edge_start_move then
                 local z_origin = z_origin_offset_mm(ctx.stock, s)
                 emit_tube_cut_surface_probe(ctx, ctx.pierce_surface_z)
-                local fire_z = z_origin + ctx.pierce_surface_z + (is_mark and mark_h or s.cut_height)
+                local fire_z = z_origin + (ctx.fire_surface_z or ctx.pierce_surface_z) + (is_mark and mark_h or s.cut_height)
                 ctx.emit("G0 Z" .. fmt_u(ctx, fire_z))
                 ctx.set_state("emitted_z", fire_z)
                 ctx.emit_edge_start_move()
@@ -339,7 +339,7 @@ function on_pierce(ctx)
         emit_tube_cut_surface_probe(ctx, ctx.pierce_surface_z)
 
         local fire_h = is_mark and mark_h or (ctx.has_edge_start_move and s.cut_height or s.pierce_height)
-        local fire_z = z_origin + ctx.pierce_surface_z + fire_h
+        local fire_z = z_origin + (ctx.fire_surface_z or ctx.pierce_surface_z) + fire_h
         ctx.emit("G0 Z" .. fmt_u(ctx, fire_z))
         ctx.set_state("emitted_z", fire_z)
         if ctx.has_edge_start_move then
