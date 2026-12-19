@@ -638,10 +638,38 @@
   <main class="conv-wrap">
     <section class="conv-card" aria-live="polite">
       <p class="conv-kicker">RotaryCAM license</p>
-      <div id="pt-ok">
-        <h1>Payment received, preparing your license...</h1>
-        <p class="conv-lead">Hang on a second. Your license key loads on the next screen.</p>
+
+      <div id="pt-loading">
+        <h1>Payment received, signing your license...</h1>
+        <p class="conv-lead">Confirming your order and stamping your offline <code class="mono">rotarycam.lic</code> key. This takes a few seconds.</p>
       </div>
+
+      <div id="pt-ready" hidden>
+        <h1 id="pt-headline">Your offline license is ready</h1>
+        <p class="conv-lead">Save a backup copy to a USB drive. This file activates your shop computers offline, for good. A copy is also on its way to your email.</p>
+        <div class="blog-cta-links">
+          <button type="button" id="pt-download-btn" class="blog-cta-primary conv-btn conv-btn-solid">Download rotarycam.lic</button>
+          <button type="button" id="pt-copy-btn" class="blog-cta-secondary conv-btn">Copy license key</button>
+        </div>
+        <div id="pt-token" class="conv-token mono"></div>
+        <h2 class="conv-h2">Activate at your plasma table in 3 steps</h2>
+        <ol class="conv-activate">
+          <li><strong>Save <code class="mono">rotarycam.lic</code> to a USB drive</strong> next to your machine backups.</li>
+          <li><strong>Drop it into RotaryCAM:</strong> next to the app, or into <code class="mono">%APPDATA%\RotaryCAM\</code> (Windows), <code class="mono">~/Library/Application Support/RotaryCAM/</code> (macOS), or <code class="mono">~/.config/RotaryCAM/</code> (Linux). You can also paste the key on the RotaryCAM license screen.</li>
+          <li><strong>Relaunch RotaryCAM.</strong> Your shop name and license unlock right away, no Wi-Fi needed.</li>
+        </ol>
+        <p class="conv-lead conv-links">Need the installer? <a href="../download/thanks.html">Download RotaryCAM</a> &bull; <a href="../docs/">Tutorials</a></p>
+      </div>
+
+      <div id="pt-error" hidden>
+        <h1>We could not load your license yet</h1>
+        <p class="conv-lead">Your payment went through, but the license server did not answer (<span id="pt-error-detail"></span>). Try again, or email us your session ID and we will send your <code class="mono">rotarycam.lic</code> by hand.</p>
+        <div class="blog-cta-links">
+          <button type="button" id="pt-retry-btn" class="blog-cta-primary conv-btn conv-btn-solid">Try again</button>
+          <a id="pt-error-mail" href="mailto:support@rotarycam.app" class="blog-cta-secondary">Email support with session ID</a>
+        </div>
+      </div>
+
       <div id="pt-bad" hidden>
         <h1>We could not find your checkout session</h1>
         <p class="conv-lead">If you were charged, email us and we will send your license key by hand.</p>
@@ -654,15 +682,104 @@
   </main>
   <script>
     (function () {
-      var search = window.location.search;
-      var sessionId = new URLSearchParams(search).get('claim_session_id') || '';
+      var params = new URLSearchParams(window.location.search);
+      var sessionId = (params.get('claim_session_id') || '').trim();
+      var apiBase = params.get('stripe_env') === 'test'
+        ? 'https://license-test.rotarycam.app'
+        : 'https://license.rotarycam.app';
+      var token = '';
+
+      function show(id) {
+        ['pt-loading', 'pt-ready', 'pt-error', 'pt-bad'].forEach(function (k) {
+          document.getElementById(k).hidden = k !== id;
+        });
+      }
+
       if (!/^cs_[A-Za-z0-9_]+$/.test(sessionId)) {
-        document.getElementById('pt-ok').hidden = true;
-        document.getElementById('pt-bad').hidden = false;
+        show('pt-bad');
         return;
       }
-      // Short pause so the analytics beacon records this page before the claim flow runs on /.
-      setTimeout(function () { window.location.replace('/' + search + '#pricing'); }, 800);
+
+      function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+
+      function showError(detail) {
+        if (window.RotaryErrors && typeof window.RotaryErrors.push === 'function') {
+          window.RotaryErrors.push({ source: 'purchase-claim', message: detail });
+        }
+        document.getElementById('pt-error-detail').textContent = detail;
+        document.getElementById('pt-error-mail').href = 'mailto:support@rotarycam.app?subject=' +
+          encodeURIComponent('Claim rotarycam.lic: Session ' + sessionId) + '&body=' +
+          encodeURIComponent('I completed Stripe checkout (session: ' + sessionId + '). Could you send my signed rotarycam.lic file?');
+        show('pt-error');
+      }
+
+      async function claim() {
+        show('pt-loading');
+        var lastErr = '';
+        // Payment confirmation can lag a few seconds behind the redirect; poll while Stripe reports pending.
+        for (var attempt = 0; attempt < 8; attempt++) {
+          try {
+            var res = await fetch(apiBase + '/claim?session_id=' + encodeURIComponent(sessionId), {
+              headers: { 'Accept': 'application/json' }
+            });
+            var data = null;
+            try { data = await res.json(); } catch (parseErr) { lastErr = 'Unreadable response (HTTP ' + res.status + ')'; break; }
+            if (res.status === 202 || (data && data.status === 'pending')) {
+              lastErr = 'Payment still processing';
+              await sleep(1500);
+              continue;
+            }
+            var t = data && (data.token || data.licenseKey);
+            if (res.ok && t) {
+              token = String(t).trim();
+              var p = (data && data.payload) || {};
+              var tier = String(p.tier || 'Perpetual').toUpperCase();
+              var who = p.name || p.email || '';
+              document.getElementById('pt-headline').textContent = who
+                ? tier + ' license ready, stamped for ' + who
+                : 'Your ' + tier + ' offline license is ready';
+              document.getElementById('pt-token').textContent = token;
+              show('pt-ready');
+              return;
+            }
+            lastErr = (data && (data.error || data.message)) || ('HTTP ' + res.status);
+            break;
+          } catch (err) {
+            lastErr = (err && err.message) || 'Network unreachable';
+            break;
+          }
+        }
+        showError(lastErr);
+      }
+
+      document.getElementById('pt-download-btn').addEventListener('click', function () {
+        if (!token) return;
+        var url = URL.createObjectURL(new Blob([token + '\n'], { type: 'text/plain;charset=utf-8' }));
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = 'rotarycam.lic';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
+      });
+
+      document.getElementById('pt-copy-btn').addEventListener('click', function () {
+        if (!token) return;
+        var btn = this;
+        navigator.clipboard.writeText(token).then(function () {
+          btn.textContent = 'Copied';
+          setTimeout(function () { btn.textContent = 'Copy license key'; }, 2500);
+        }, function (err) {
+          if (window.RotaryErrors && typeof window.RotaryErrors.push === 'function') {
+            window.RotaryErrors.push({ source: 'purchase-copy', message: String((err && err.message) || err) });
+          }
+          btn.textContent = 'Copy blocked: select the key below';
+        });
+      });
+
+      document.getElementById('pt-retry-btn').addEventListener('click', claim);
+      claim();
     })();
   </script>
 
