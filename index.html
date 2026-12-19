@@ -1839,7 +1839,7 @@
       <div class="cta-group" id="download">
         <div style="display: flex; gap: 0.7rem; flex-wrap: wrap; align-items: center;">
           <div class="split-download" id="hero-split-download">
-            <a href="https://rotarycam.app/releases/v1.0.1/RotaryCam-Windows-v1.0.1.zip" class="primary-btn" id="hero-download-btn">
+            <a href="download/thanks.html?os=windows" class="primary-btn" id="hero-download-btn">
               <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
               </svg>
@@ -1850,13 +1850,13 @@
               <span aria-hidden="true">▾</span>
             </button>
             <div class="os-picker-menu" id="os-picker-menu" role="menu">
-              <a href="https://rotarycam.app/releases/v1.0.1/RotaryCam-Windows-v1.0.1.zip" class="platform-chip active" id="chip-windows" onclick="selectPlatform('windows', event)" style="padding: 0.6rem 0.85rem; justify-content: space-between;">
+              <a href="download/thanks.html?os=windows" class="platform-chip active" id="chip-windows" onclick="selectPlatform('windows', event)" style="padding: 0.6rem 0.85rem; justify-content: space-between;">
                 <span>🪟 Windows (64-bit)</span><span style="color: var(--text-dim);">.zip</span>
               </a>
-              <a href="https://rotarycam.app/releases/v1.0.1/RotaryCam-macOS-v1.0.1.dmg" class="platform-chip" id="chip-macos" onclick="selectPlatform('macos', event)" style="padding: 0.6rem 0.85rem; justify-content: space-between;">
+              <a href="download/thanks.html?os=macos" class="platform-chip" id="chip-macos" onclick="selectPlatform('macos', event)" style="padding: 0.6rem 0.85rem; justify-content: space-between;">
                 <span>🍎 macOS (Apple Silicon)</span><span style="color: var(--text-dim);">.dmg</span>
               </a>
-              <a href="https://rotarycam.app/releases/v1.0.1/RotaryCam-Linux-v1.0.1.zip" class="platform-chip" id="chip-linux" onclick="selectPlatform('linux', event)" style="padding: 0.6rem 0.85rem; justify-content: space-between;">
+              <a href="download/thanks.html?os=linux" class="platform-chip" id="chip-linux" onclick="selectPlatform('linux', event)" style="padding: 0.6rem 0.85rem; justify-content: space-between;">
                 <span>🐧 Linux (64-bit)</span><span style="color: var(--text-dim);">.zip</span>
               </a>
               <div class="platform-notes-box" id="platform-run-notes" style="margin-top: 0.2rem;">
@@ -3649,7 +3649,7 @@
       };
       ['macos', 'windows', 'linux'].forEach(c => {
         const chip = document.getElementById('chip-' + c);
-        if (chip) chip.href = downloadUrls[c];
+        if (chip) chip.href = 'download/thanks.html?os=' + c;
       });
 
       const splitDownload = document.getElementById('hero-split-download');
@@ -3681,7 +3681,7 @@
         const chips = ['macos', 'windows', 'linux'];
 
         if (downloadUrls[os] && btn && text) {
-          btn.href = downloadUrls[os];
+          btn.href = 'download/thanks.html?os=' + os;
           const osName = os === 'macos' ? 'macOS' : (os === 'windows' ? 'Windows' : 'Linux');
           text.textContent = 'Download Free Trial';
           if (pickerLabel) pickerLabel.textContent = osName;
@@ -4204,7 +4204,7 @@
           email: email,
           existingLicense: meta.needsExisting ? existingLic : undefined,
           existingToken: meta.needsExisting ? existingLic : undefined,
-          successUrl: pageBase + successQuery,
+          successUrl: window.location.origin + '/purchase/thanks.html' + successQuery,
           cancelUrl: pageBase + cancelQuery + '#pricing'
         };
 

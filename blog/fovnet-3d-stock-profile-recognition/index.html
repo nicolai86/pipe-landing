@@ -87,7 +87,7 @@
 
   
   <link rel="alternate" type="application/rss+xml" title="RotaryCAM Blog RSS" href="https://rotarycam.app/blog/feed.xml" />
-  <link rel="stylesheet" href="../blog.css?v=20261216" />
+  <link rel="stylesheet" href="../blog.css?v=20261219" />
 
 
   <!-- Fonts -->
@@ -96,7 +96,7 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
 
   <!-- Styles -->
-  <link rel="stylesheet" href="../../docs/docs.css?v=20261216" />
+  <link rel="stylesheet" href="../../docs/docs.css?v=20261219" />
   <style>
     .site-header { position: sticky; top: 0; z-index: 1000; background: rgba(13, 15, 18, 0.92); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid #232833; width: 100%; box-sizing: border-box; }
     .site-header nav { max-width: 1240px; margin: 0 auto; padding: 0.85rem 1.5rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; box-sizing: border-box; min-width: 0; }
@@ -743,6 +743,18 @@
   <figcaption>End-to-end 3D stock recognition in RotaryCAM (click to zoom). Panel 1: every B-Rep face probes its neighborhood with 72 outer and 72 inner hemisphere rays plus a 16x16 local UV grid. Panel 2: a 1.00M-parameter pure-Rust Graph Attention Network predicts both stock profile and 13 cut features offline. Panel 3: deterministic physical vetoes and calibrated log-odds fusion catch domain-shift traps before toolpaths are ever generated.</figcaption>
 </figure>
 
+<aside class="blog-inline-cta blog-inline-cta--rotary" aria-label="Download the Free Trial">
+  <p class="blog-inline-cta-price"><a href="../../#pricing">RotaryCAM intro pricing: $199 Maker / $399 Pro until Jan 4. Then $249 / $499.</a></p>
+  <div class="blog-inline-cta-row">
+    <div class="blog-inline-cta-copy">
+      <span class="blog-inline-cta-kicker">Tube, pipe, and STEP</span>
+      <strong class="blog-inline-cta-title">Cut parts straight from your STEP file</strong>
+      <span class="blog-inline-cta-text">Load a STEP tube weldment or sheet-metal part, check every cut in the simulator, post rotary or flat G-code. Runs offline.</span>
+    </div>
+    <a href="../../download/thanks.html" class="blog-cta-primary blog-inline-cta-btn">Download the Free Trial</a>
+  </div>
+</aside>
+
 <h2 id="how-fov-net-sees-a-3d-step-part">How FOV-Net "Sees" a 3D STEP Part</h2>
 
 <p>Most 3D machine learning models convert CAD files into triangle meshes or voxel point clouds, throwing away exact cylinders, planes, and fillets before the network even runs. Building on the field-of-view ray-casting concepts introduced in the CVPR 2026 <a href="https://arxiv.org/abs/2602.24084" target="_blank" rel="noopener noreferrer">FoV-Net</a> paper and hybrid B-Rep graph methods like PP-Brep (CVPR 2026), we built an independent pure-Rust implementation that operates directly on the native B-Rep faces and shared edges inside your <code class="mono">.step</code> file.</p>
@@ -893,9 +905,9 @@ If no class survives veto, or if the winning normalized posterior falls below th
       <h3>Put RotaryCAM on your own plasma table</h3>
       <p>Drop in 3D STEP sheet-metal parts, tube weldments, or 2D DXF/SVG sheets, simulate every pierce and rapid move, and export G-code for 19 CNC controllers offline.</p>
       <div class="blog-cta-links">
-        <a href="../../#download" class="blog-cta-primary">Download Free Trial</a>
-        <a href="../../docs/" class="blog-cta-secondary">Browse Documentation</a>
+        <a href="../../download/thanks.html" class="blog-cta-primary">Download the Free Trial</a>
         <a href="../../plasma-thc.html" class="blog-cta-secondary">Explore 10 kHz Hardware THC</a>
+        <a href="../../docs/" class="blog-cta-secondary">Browse Documentation</a>
       </div>
     </aside>
 

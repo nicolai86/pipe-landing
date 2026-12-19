@@ -1,0 +1,41 @@
+{% extends "base.html.j2" %}
+
+{% block robots %}noindex, nofollow{% endblock %}
+
+{% block head_extra %}
+  <link rel="stylesheet" href="{{ blog_prefix }}blog.css?v={{ css_version }}" />
+  <link rel="stylesheet" href="{{ root_prefix }}assets/conversion.css?v={{ css_version }}" />
+{% endblock %}
+
+{% block main %}
+  <main class="conv-wrap">
+    <section class="conv-card" aria-live="polite">
+      <p class="conv-kicker">RotaryCAM license</p>
+      <div id="pt-ok">
+        <h1>Payment received, preparing your license...</h1>
+        <p class="conv-lead">Hang on a second. Your license key loads on the next screen.</p>
+      </div>
+      <div id="pt-bad" hidden>
+        <h1>We could not find your checkout session</h1>
+        <p class="conv-lead">If you were charged, email us and we will send your license key by hand.</p>
+        <div class="blog-cta-links">
+          <a href="mailto:support@rotarycam.app?subject=License%20after%20checkout" class="blog-cta-primary">Email support@rotarycam.app</a>
+          <a href="{{ root_prefix }}" class="blog-cta-secondary">Back to rotarycam.app</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script>
+    (function () {
+      var search = window.location.search;
+      var sessionId = new URLSearchParams(search).get('claim_session_id') || '';
+      if (!/^cs_[A-Za-z0-9_]+$/.test(sessionId)) {
+        document.getElementById('pt-ok').hidden = true;
+        document.getElementById('pt-bad').hidden = false;
+        return;
+      }
+      // Short pause so the analytics beacon records this page before the claim flow runs on /.
+      setTimeout(function () { window.location.replace('/' + search + '#pricing'); }, 800);
+    })();
+  </script>
+{% endblock %}

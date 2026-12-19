@@ -40,11 +40,12 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import version
 import controllers_data
 import blog_builder
+import conversion_pages
 TEMPLATES_DIR = ROOT_DIR / "templates" / "docs"
 PAGES_TEMPLATE_DIR = TEMPLATES_DIR / "pages"
 DOCS_OUT_DIR = ROOT_DIR / "docs"
 
-CSS_VERSION = "20261216"
+CSS_VERSION = "20261219"
 VERSION = version.resolve_version()
 BETA_LABEL = version.beta_label(VERSION)
 FOOTER_TECH_STRIP = "G93 + G94 • G20/G21 • ZERO-BEVEL • CUT-AND-BEND • 1D STICK & 2D DXF/SVG NESTING"
@@ -1853,6 +1854,7 @@ def build_all_docs(include_future: bool = False):
         default_og_alt=DEFAULT_OG_ALT,
         include_future=include_future,
     )
+    conversion_pages.build_conversion_pages(env, ROOT_DIR, blog_common_ctx, SITE_BASE, DEFAULT_OG_IMAGE, DEFAULT_OG_ALT)
 
     # 4. Generate sitemap.xml covering all pages
     generate_sitemap(controllers, blog_posts)
@@ -1873,22 +1875,21 @@ def compare_page_paths():
     ]
 
 
-def verify_links_and_assets(blog_posts=None):
-    html_files = (
-        [
-            ROOT_DIR / "index.html",
-            ROOT_DIR / "build-guide.html",
-            ROOT_DIR / "changelog.html",
-            ROOT_DIR / "plasma-thc.html",
-            ROOT_DIR / "hardware-thc.html",
-            ROOT_DIR / "hardware-ohmic.html",
-            DOCS_OUT_DIR / "index.html",
-        ]
+def site_html_files(blog_posts=None):
+    top = ["index.html", "build-guide.html", "changelog.html", "plasma-thc.html", "hardware-thc.html", "hardware-ohmic.html"]
+    return (
+        [ROOT_DIR / name for name in top]
+        + [DOCS_OUT_DIR / "index.html"]
         + [DOCS_OUT_DIR / t["filename"] for t in TUTORIALS]
         + controller_subpage_paths()
         + compare_page_paths()
+        + conversion_pages.conversion_page_paths(ROOT_DIR)
         + blog_builder.blog_html_paths(ROOT_DIR, blog_posts or [])
     )
+
+
+def verify_links_and_assets(blog_posts=None):
+    html_files = site_html_files(blog_posts)
 
     missing = []
     checked = 0
@@ -1915,25 +1916,8 @@ def verify_links_and_assets(blog_posts=None):
 
 
 def verify_zero_em_dashes(blog_posts=None):
-    html_files = (
-        [
-            ROOT_DIR / "index.html",
-            ROOT_DIR / "build-guide.html",
-            ROOT_DIR / "changelog.html",
-            ROOT_DIR / "plasma-thc.html",
-            ROOT_DIR / "hardware-thc.html",
-            ROOT_DIR / "hardware-ohmic.html",
-            DOCS_OUT_DIR / "index.html",
-            DOCS_OUT_DIR / "docs.css",
-            ROOT_DIR / "blog" / "blog.css",
-            ROOT_DIR / "blog" / "feed.xml",
-        ]
-        + [DOCS_OUT_DIR / t["filename"] for t in TUTORIALS]
-        + controller_subpage_paths()
-        + compare_page_paths()
-        + blog_builder.blog_html_paths(ROOT_DIR, blog_posts or [])
-        + sorted((ROOT_DIR / "blog" / "posts").glob("*.md"))
-    )
+    extra = [DOCS_OUT_DIR / "docs.css", ROOT_DIR / "blog" / "blog.css", ROOT_DIR / "blog" / "feed.xml", ROOT_DIR / "assets" / "conversion.css"]
+    html_files = site_html_files(blog_posts) + extra + sorted((ROOT_DIR / "blog" / "posts").glob("*.md"))
 
     # Copywriting Rule #5: strictly ban em-dashes
     em_dash_pattern = re.compile(rf"([{chr(8212)}]|&{'md' + 'ash'};|&{'#82' + '12'};|&{'#x20' + '14'};)")

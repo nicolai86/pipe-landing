@@ -1,0 +1,120 @@
+{% extends "base.html.j2" %}
+
+{% block robots %}noindex, follow{% endblock %}
+
+{% block head_extra %}
+  <link rel="stylesheet" href="{{ blog_prefix }}blog.css?v={{ css_version }}" />
+  <link rel="stylesheet" href="{{ root_prefix }}assets/conversion.css?v={{ css_version }}" />
+{% endblock %}
+
+{% block main %}
+  <main class="conv-wrap">
+    <section class="conv-card" aria-live="polite">
+      <p class="conv-kicker">RotaryCAM free trial</p>
+      <h1 id="dl-heading">Your download should start shortly</h1>
+      <p class="conv-lead" id="dl-status">Getting the <strong id="dl-os-name">Windows</strong> build (v<span class="dl-ver">{{ version }}</span>). If nothing happens, pick your system below.</p>
+
+      <div class="conv-mobile" id="dl-mobile" hidden>
+        <p>On a phone? RotaryCAM runs on a Windows, Mac, or Linux computer. Send yourself the link and grab it at the shop.</p>
+        <div class="blog-cta-links">
+          <a href="mailto:" class="blog-cta-primary" id="dl-email">Email me the download link</a>
+          <button type="button" class="blog-cta-secondary" id="dl-copy">Copy link</button>
+        </div>
+      </div>
+
+      <div class="conv-os-grid" role="list">
+        <a role="listitem" class="conv-os" id="dl-windows" data-os="windows" href="https://rotarycam.app/releases/v{{ version }}/RotaryCam-Windows-v{{ version }}.zip">
+          <span class="conv-os-name">Windows (64-bit)</span><span class="conv-os-ext">.zip</span>
+        </a>
+        <a role="listitem" class="conv-os" id="dl-macos" data-os="macos" href="https://rotarycam.app/releases/v{{ version }}/RotaryCam-macOS-v{{ version }}.dmg">
+          <span class="conv-os-name">macOS (Apple Silicon)</span><span class="conv-os-ext">.dmg</span>
+        </a>
+        <a role="listitem" class="conv-os" id="dl-linux" data-os="linux" href="https://rotarycam.app/releases/v{{ version }}/RotaryCam-Linux-v{{ version }}.zip">
+          <span class="conv-os-name">Linux (64-bit)</span><span class="conv-os-ext">.zip</span>
+        </a>
+      </div>
+
+      <h2>Install</h2>
+      <ul class="conv-steps">
+        <li data-os="windows"><strong>Windows:</strong> Extract the <code>.zip</code> and launch <code>RotaryCAM.exe</code> (Authenticode signed).</li>
+        <li data-os="macos"><strong>Mac install:</strong> Drag <code>RotaryCAM.app</code> to Applications, then Right-click &rarr; Open on first launch.</li>
+        <li data-os="linux"><strong>Linux:</strong> Extract archive and run <code>chmod +x RotaryCAM</code>.</li>
+      </ul>
+
+      <h2>Next</h2>
+      <div class="blog-cta-links">
+        <a href="{{ docs_prefix }}{{ first_tutorial.filename }}" class="blog-cta-primary">First tutorial: {{ first_tutorial.sidebar_label }}</a>
+        <a href="{{ root_prefix }}#pricing" class="blog-cta-secondary">See pricing</a>
+        <a href="{{ root_prefix }}changelog.html#downloads" class="blog-cta-secondary">All builds &amp; release notes</a>
+      </div>
+    </section>
+  </main>
+  <script src="{{ root_prefix }}version.js"></script>
+  <script>
+    (function () {
+      var ver = String(window.ROTARYCAM_VERSION || '{{ version }}').replace(/^v/, '');
+      var base = 'https://rotarycam.app/releases/v' + ver;
+      var urls = {
+        windows: base + '/RotaryCam-Windows-v' + ver + '.zip',
+        macos: base + '/RotaryCam-macOS-v' + ver + '.dmg',
+        linux: base + '/RotaryCam-Linux-v' + ver + '.zip'
+      };
+      var names = { windows: 'Windows', macos: 'macOS', linux: 'Linux' };
+      var ua = navigator.userAgent.toLowerCase();
+      var plat = ((navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || '').toLowerCase();
+      var isMobile = (navigator.userAgentData && navigator.userAgentData.mobile) ||
+        /android|iphone|ipad|ipod|mobile/.test(ua) ||
+        (plat.indexOf('mac') !== -1 && navigator.maxTouchPoints > 1);
+
+      function detectOs() {
+        if (plat.indexOf('mac') !== -1 || ua.indexOf('mac os') !== -1) return 'macos';
+        if (plat.indexOf('linux') !== -1 || (ua.indexOf('linux') !== -1 && ua.indexOf('android') === -1)) return 'linux';
+        return 'windows';
+      }
+
+      var requested = new URLSearchParams(window.location.search).get('os');
+      var os = Object.prototype.hasOwnProperty.call(urls, requested) ? requested : detectOs();
+      window.RotaryDownload = { os: os, url: urls[os], mobile: !!isMobile };
+
+      document.querySelectorAll('.dl-ver').forEach(function (el) { el.textContent = ver; });
+      Object.keys(urls).forEach(function (key) {
+        var link = document.getElementById('dl-' + key);
+        if (link) {
+          link.href = urls[key];
+          link.classList.toggle('active', key === os);
+        }
+      });
+      document.querySelectorAll('.conv-steps li').forEach(function (li) {
+        li.classList.toggle('active', li.getAttribute('data-os') === os);
+      });
+      document.getElementById('dl-os-name').textContent = names[os];
+
+      if (isMobile) {
+        document.getElementById('dl-heading').textContent = 'Send the download to your computer';
+        document.getElementById('dl-status').hidden = true;
+        document.getElementById('dl-mobile').hidden = false;
+        var body = 'RotaryCAM v' + ver + ' free trial\n\n' +
+          'Windows (64-bit): ' + urls.windows + '\n' +
+          'macOS (Apple Silicon): ' + urls.macos + '\n' +
+          'Linux (64-bit): ' + urls.linux + '\n\n' +
+          'Tutorials: https://rotarycam.app/docs/\n';
+        document.getElementById('dl-email').href = 'mailto:?subject=' +
+          encodeURIComponent('RotaryCAM v' + ver + ' download') + '&body=' + encodeURIComponent(body);
+        var copyBtn = document.getElementById('dl-copy');
+        copyBtn.addEventListener('click', function () {
+          var link = 'https://rotarycam.app/download/thanks.html';
+          if (!navigator.clipboard) { copyBtn.textContent = link; return; }
+          navigator.clipboard.writeText(link).then(function () {
+            copyBtn.textContent = 'Link copied';
+          }, function (err) {
+            copyBtn.textContent = link;
+            if (window.RotaryErrors && window.RotaryErrors.push) window.RotaryErrors.push(err);
+          });
+        });
+        return;
+      }
+
+      setTimeout(function () { window.location.href = urls[os]; }, 1200);
+    })();
+  </script>
+{% endblock %}

@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import html
 import math
+import os
 import re
 import sys
 import xml.etree.ElementTree as ET
@@ -22,6 +23,9 @@ from email.utils import format_datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import blog_cta  # noqa: E402
+
 REQUIRED_FRONTMATTER = ("title", "date", "slug", "description", "tags", "author")
 SLUG_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
@@ -29,7 +33,13 @@ PUBLISH_TIMEZONE = "America/Denver"
 
 
 def _current_publish_date() -> date:
-    """Return today's date in the blog publish timezone (fallback to UTC)."""
+    """Return today's date in the blog publish timezone (fallback to UTC).
+
+    Set `ROTARYCAM_BLOG_AS_OF=YYYY-MM-DD` to preview a build as of another day.
+    """
+    override = os.environ.get("ROTARYCAM_BLOG_AS_OF", "").strip()
+    if override:
+        return datetime.strptime(override, "%Y-%m-%d").date()
     try:
         return datetime.now(ZoneInfo(PUBLISH_TIMEZONE)).date()
     except ZoneInfoNotFoundError:
@@ -679,7 +689,12 @@ def build_blog(
 
     # 2. Render each blog/<slug>/index.html
     post_tmpl = env.get_template("blog/post.html.j2")
+    inline_cta_tmpl = env.get_template("blog/cta_inline.html.j2")
+    pricing_banner = blog_cta.intro_pricing_banner(cutoff)
     for idx, post in enumerate(posts):
+        cta = blog_cta.cta_for_tags(post["tags"])
+        callout_html = inline_cta_tmpl.render(cta=cta, pricing_banner=pricing_banner, root_prefix="../../")
+        post_body_html = blog_cta.insert_after_intro(post["body_html"], callout_html.strip())
         newer_post = posts[idx - 1] if idx > 0 else None
         older_post = posts[idx + 1] if idx + 1 < len(posts) else None
         post_page = {
@@ -693,6 +708,8 @@ def build_blog(
             **common_ctx,
             page=post_page,
             post=post,
+            post_body_html=post_body_html,
+            cta=cta,
             newer_post=newer_post,
             older_post=older_post,
             docs_prefix="../../docs/",
