@@ -49,9 +49,9 @@ VARIANTS: dict[str, dict[str, str]] = {
         "href": THC_PATH,
     },
     "rotary": {
-        "kicker": "Tube, pipe, and STEP",
-        "title": "Cut parts straight from your STEP file",
-        "text": "Load a STEP tube weldment or sheet-metal part, check every cut in the simulator, post rotary or flat G-code. Runs offline.",
+        "kicker": "4-Axis Rotary & Flat Sheet CAM",
+        "title": "Cut tube, pipe, and plate straight from your STEP file",
+        "text": "Load a weldment or sheet-metal part, verify torch standoff in the 3D simulator, and post clean G-code offline.",
         "button": "Download the Free Trial",
         "href": DOWNLOAD_PATH,
     },
@@ -90,11 +90,10 @@ def intro_pricing_banner(as_of: date) -> str | None:
     """Return the intro-pricing line for a build date, or None once it has ended."""
     if as_of > INTRO_PRICING_ENDS:
         return None
-    prices = "$199 Maker / $399 Pro"
-    later = "Then $249 / $499."
+    prices = "$199 Maker / $399 Pro (reg. $249 / $499)"
     if as_of == INTRO_PRICING_ENDS:
-        return f"RotaryCAM intro pricing ends today: {prices}. {later}"
-    return f"RotaryCAM intro pricing: {prices} until Jan 4. {later}"
+        return f"Intro pricing ends today: {prices}"
+    return f"Intro pricing through Jan 4: {prices}"
 
 
 _TAG_RE = re.compile(r"<(/?)([a-zA-Z][a-zA-Z0-9]*)\b[^>]*?(/?)>")

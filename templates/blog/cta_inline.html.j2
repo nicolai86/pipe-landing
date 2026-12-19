@@ -1,11 +1,12 @@
 <aside class="blog-inline-cta blog-inline-cta--{{ cta.key }}" aria-label="{{ cta.button }}">
-  {% if pricing_banner %}<p class="blog-inline-cta-price"><a href="{{ root_prefix }}#pricing">{{ pricing_banner }}</a></p>{% endif %}
-  <div class="blog-inline-cta-row">
-    <div class="blog-inline-cta-copy">
-      <span class="blog-inline-cta-kicker">{{ cta.kicker }}</span>
-      <strong class="blog-inline-cta-title">{{ cta.title }}</strong>
-      <span class="blog-inline-cta-text">{{ cta.text }}</span>
-    </div>
+  <div class="blog-inline-cta-copy">
+    <span class="blog-inline-cta-kicker">{{ cta.kicker }}</span>
+    <strong class="blog-inline-cta-title">{{ cta.title }}</strong>
+    <span class="blog-inline-cta-text">{{ cta.text }}</span>
+  </div>
+  <div class="blog-inline-cta-footer">
     <a href="{{ root_prefix }}{{ cta.href }}" class="blog-cta-primary blog-inline-cta-btn">{{ cta.button }}</a>
+    {# Software intro pricing only pairs with the free-trial button, never the hardware THC button. #}
+    {% if pricing_banner and cta.key != 'thc' %}<a href="{{ root_prefix }}#pricing" class="blog-inline-cta-price">{{ pricing_banner }}</a>{% endif %}
   </div>
 </aside>

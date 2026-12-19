@@ -16,8 +16,7 @@ CALLOUT = '<aside class="blog-inline-cta">X</aside>'
 class IntroPricingBannerTest(unittest.TestCase):
     def test_shown_before_deadline(self):
         text = blog_cta.intro_pricing_banner(date(2026, 12, 20))
-        self.assertIn("$199 Maker / $399 Pro until Jan 4", text)
-        self.assertIn("$249 / $499", text)
+        self.assertEqual("Intro pricing through Jan 4: $199 Maker / $399 Pro (reg. $249 / $499)", text)
 
     def test_ends_today_on_deadline(self):
         text = blog_cta.intro_pricing_banner(date(2027, 1, 4))
