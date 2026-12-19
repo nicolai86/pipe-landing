@@ -106,7 +106,10 @@
             if (res.ok && t) {
               token = String(t).trim();
               var p = (data && data.payload) || {};
-              var tier = String(p.tier || 'Perpetual').toUpperCase();
+              // Worker tier ids are internal ('starter' is the Maker SKU); show the product names buyers paid for.
+              var tierNames = { starter: 'Maker', maker: 'Maker', pro: 'Pro Shop' };
+              var rawTier = String(p.tier || '').toLowerCase();
+              var tier = tierNames[rawTier] || 'Perpetual';
               var who = p.name || p.email || '';
               document.getElementById('pt-headline').textContent = who
                 ? tier + ' license ready, stamped for ' + who
