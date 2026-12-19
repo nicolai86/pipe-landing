@@ -6,6 +6,9 @@ description: "How we test unmodified STM32 hardware THC firmware at 10 kHz again
 tags: [hardware, thc, verification, rust, simulation, stl, plasma]
 author: "Raphael Randschau"
 image: /blog/assets/thc-closed-loop-sil-og.png
+cta_kicker: "SMART Z-AXIS HARDWARE THC v2"
+cta_title: "Height control crash-tested in simulation before it hits your table"
+cta_text: "The real firmware runs against warped sheet, tipped slugs, and 350 IPM shop captures. Get notified when Batch 1 opens, no deposit."
 ---
 
 Testing plasma Torch Height Controller (THC) firmware strictly on real steel is slow, loud, and brutally expensive. A single corner-exit bug at `350 IPM (148 mm/s)` on buckled thin-gauge sheet lasts `150 milliseconds`, blows out the arc, scars a `$12` shield cap (or ruins a `$55` cartridge), and leaves you staring at a burned scrap coupon wondering what happened inside the microcontroller.

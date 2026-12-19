@@ -6,6 +6,9 @@ description: "How RotaryCAM pairs FOV-Net field-of-view ray casting, a 6,819-par
 tags: [engineering, 3d-cad, machine-learning, fovnet, rust, plasma]
 author: "Raphael Randschau"
 image: /blog/assets/fovnet-pipeline-og.png
+cta_kicker: "STOCK AUTO-DETECTION IN ROTARYCAM v1.0"
+cta_title: "Drop in your 40-part frame and check what it calls each solid"
+cta_text: "Load a multi-body STEP assembly, review every pipe, HSS, channel, and plate call in 3D, and override any part in one click."
 ---
 
 Drop a 40-part 3D STEP chassis or structural frame into most plasma CAM packages, and your morning disappears into clicking through parts one by one. You have to tell the software which solid is `2"x2"` rectangular HSS, which one is `3"` Schedule 40 pipe, which one is `4"` C-channel, which one is a `1/2"` gusset plate, and which parts are just Grade 8 bolts and bushings that should never touch a plasma table.

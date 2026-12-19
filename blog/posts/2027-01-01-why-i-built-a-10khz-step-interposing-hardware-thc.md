@@ -6,6 +6,9 @@ description: "Why buffered CNC plasma THCs lag on warped plate, what Hypertherm'
 tags: [hardware, thc, plasma, electronics, step-interposing, cnc]
 author: "Raphael Randschau"
 image: /blog/assets/step-interposing-thc-og.png
+cta_kicker: "SMART Z-AXIS HARDWARE THC v2"
+cta_title: "Put 10 kHz height control inline on your Step/Dir table"
+cta_text: "It sits between your controller and Z driver and keeps your DRO synced. From $249. Get notified when Batch 1 opens, no deposit."
 ---
 
 If you run a CNC plasma table in a real fab shop, you already know that cut quality and consumable life live and die on one number: **torch standoff height**. Run `0.5 mm (0.020 in)` too high and your bevel angle widens; run `0.5 mm` too low mid-cut and you get negative bevel, nozzle double-arcing, or a shield cap clipping warped plate.

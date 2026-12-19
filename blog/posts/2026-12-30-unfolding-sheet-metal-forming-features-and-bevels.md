@@ -6,6 +6,9 @@ description: "Skip suppressing features in CAD. How RotaryCAM unfolds customer S
 tags: [engineering, sheet-metal, unfolding, b-rep, rust, plasma, press-brake]
 author: "Raphael Randschau"
 image: /blog/assets/sheet-metal-forming-unfold-og.png
+cta_kicker: "SHEET METAL UNFOLDING IN ROTARYCAM v1.0"
+cta_title: "Unfold a louvered, countersunk bracket straight from STEP"
+cta_text: "Drop in the 3D part, check the flat blank and V-die warnings, and nest the blank for plasma offline."
 ---
 
 Drop a customer's 14-gauge (`2.0 mm / 0.075 in`) electrical enclosure or skid-steer battery box STEP file into most plasma CAM unfolders, and you hit the same brick wall: **"Non-developable surface: cannot unfold."**

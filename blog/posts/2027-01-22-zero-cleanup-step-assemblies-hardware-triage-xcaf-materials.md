@@ -5,6 +5,9 @@ slug: zero-cleanup-step-assemblies-hardware-triage-xcaf-materials
 description: "A Road to v1.1 sneak peek at multi-material STEP routing and evidence-based hardware quarantine: avoiding SolidWorks' 1.0 g/cm³ water-density trap, scribing weld-bung alignment marks without tattooing bolt holes, and separating left/right-hand hinges safely."
 tags: [road-to-v1-1, step, cad, welding, fabrication, bom]
 author: "Raphael Randschau"
+cta_kicker: "HARDWARE QUARANTINE: COMING IN v1.1"
+cta_title: "Load your own STEP assembly and see today's auto-detection"
+cta_text: "Hardware and material sorting is planned for v1.1. Today it sorts tube, plate, and channel and skips threaded rods."
 ---
 
 *This post is part of our **Road to v1.1** series, a behind-the-scenes sneak peek at the engineering work heading into RotaryCAM v1.1 ahead of the `v1.1rc1` release.*

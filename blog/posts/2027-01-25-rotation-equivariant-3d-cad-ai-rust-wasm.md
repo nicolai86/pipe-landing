@@ -5,6 +5,9 @@ slug: rotation-equivariant-3d-cad-ai-rust-wasm
 description: "A Road to v1.1 sneak peek at RotaryCAM's SO(3)-equivariant B-Rep neural network: eliminating 5 hidden coordinate-frame leaks, preserving left/right-hand chirality, and shipping Wigner-D and Clebsch-Gordan tensor products in a 3.37 MiB binary weights payload with a dependency-free, WebAssembly-portable Rust kernel."
 tags: [road-to-v1-1, machine-learning, rust, wasm, 3d-cad, geometry]
 author: "Raphael Randschau"
+cta_kicker: "TILT-PROOF 3D AI: COMING IN v1.1"
+cta_title: "Test today's profile detection on your angled weldment"
+cta_text: "The rotation-proof model is planned for v1.1. Today, load a STEP frame, check each detected profile in 3D, and override any part."
 ---
 
 *This post is part of our **Road to v1.1** series, a behind-the-scenes sneak peek at the engineering work heading into RotaryCAM v1.1 ahead of the `v1.1rc1` release.*

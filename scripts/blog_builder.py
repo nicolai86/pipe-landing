@@ -97,8 +97,16 @@ def parse_frontmatter(text: str, source_path: Path) -> tuple[dict, str]:
 
 
 def _unquote(val: str) -> str:
-    if len(val) >= 2 and val[0] == val[-1] and val[0] in ("'", '"'):
-        return val[1:-1]
+    """Strip one pair of matching outer quotes, YAML-style.
+
+    Double-quoted values honour backslash-escaped quotes and backslashes;
+    single-quoted values honour `''` for a literal apostrophe. Unquoted values (which may contain
+    colons, `$`, and inner quotes) are returned as-is.
+    """
+    if len(val) >= 2 and val[0] == val[-1] == '"':
+        return re.sub(r'\\(["\\])', r"\1", val[1:-1])
+    if len(val) >= 2 and val[0] == val[-1] == "'":
+        return val[1:-1].replace("''", "'")
     return val
 
 
@@ -555,6 +563,7 @@ def load_blog_posts(root_dir: Path, site_base: str) -> list[dict]:
                 "word_count": word_count,
                 "read_minutes": read_minutes,
                 "body_html": body_html,
+                "cta_overrides": blog_cta.cta_overrides(meta),
                 "url": f"{site_base}/blog/{slug}/",
                 "output_path": root_dir / "blog" / slug / "index.html",
             }
@@ -692,7 +701,7 @@ def build_blog(
     inline_cta_tmpl = env.get_template("blog/cta_inline.html.j2")
     pricing_banner = blog_cta.intro_pricing_banner(cutoff)
     for idx, post in enumerate(posts):
-        cta = blog_cta.cta_for_tags(post["tags"])
+        cta = blog_cta.cta_for_tags(post["tags"], post["cta_overrides"])
         callout_html = inline_cta_tmpl.render(cta=cta, pricing_banner=pricing_banner, root_prefix="../../")
         post_body_html = blog_cta.insert_after_intro(post["body_html"], callout_html.strip())
         newer_post = posts[idx - 1] if idx > 0 else None
@@ -735,6 +744,20 @@ def build_blog(
 
 def blog_html_paths(root_dir: Path, posts: list[dict]) -> list[Path]:
     return [root_dir / "blog" / "index.html"] + [p["output_path"] for p in posts]
+
+
+def warn_blog_ctas(all_posts: list[dict]) -> int:
+    """Print a WARNING for every post (published or scheduled) with missing or oversized `cta_*` copy.
+
+    Never fails the build: the daily deploy runs `--verify`, and a hard failure here
+    would block scheduled posts from publishing. Returns the warning count.
+    """
+    count = 0
+    for post in all_posts:
+        for problem in blog_cta.cta_warnings(post["cta_overrides"]):
+            print(f"[WARNING] Blog CTA {post['source_path'].name}: {problem}", file=sys.stderr)
+            count += 1
+    return count
 
 
 def verify_blog(root_dir: Path, posts: list[dict], site_base: str) -> None:
@@ -780,6 +803,8 @@ def verify_blog(root_dir: Path, posts: list[dict], site_base: str) -> None:
     for p in posts:
         if not p["output_path"].is_file():
             errors.append(f"Missing generated post HTML: {p['output_path'].relative_to(root_dir)}")
+
+    warn_blog_ctas(load_blog_posts(root_dir, site_base))
 
     if errors:
         for err in errors:

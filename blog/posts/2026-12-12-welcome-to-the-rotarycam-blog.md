@@ -5,6 +5,9 @@ slug: welcome-to-the-rotarycam-blog
 description: "What I publish here: 4-axis rotary plasma kinematics, Hypertherm SYNC and 10 kHz Hardware THC engineering, CAD-to-G-code notes, and real shop-floor cutting workflows."
 tags: [engineering, rotary-plasma, hardware-thc, shop-floor]
 author: Raphael Randschau
+cta_kicker: "ROTARYCAM v1.0: TUBE, BEAM & PLATE"
+cta_title: "Load your next shop job and simulate every cut"
+cta_text: "Drop in a STEP, DXF, or SVG file, check every cut in the 3D simulator, and post G-code for 19 controllers offline."
 ---
 
 Most CNC plasma software blogs are filled with press releases. This one is for fabricators, machine builders, and CAM engineers who care about what happens when the arc transfers on real steel.

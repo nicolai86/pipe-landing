@@ -6,6 +6,9 @@ description: "Why rounded ASTM A500 HSS tube corners make self-closing fold-over
 tags: [hss, tube-cutting, cnc-plasma, fabrication, sheet-metal, fold-over-caps]
 author: "Raphael Randschau"
 image: /blog/assets/fold-over-end-caps-og.png
+cta_kicker: "FOLD-OVER END CAPS IN ROTARYCAM v1.0"
+cta_title: "Cap your own HSS frame ends without cutting a loose plate"
+cta_text: "Load a STEP weldment, check every flared end-cap flap in the 3D simulator, and post the tube G-code offline."
 ---
 
 Closing the open end of a `2" x 2"` (`50.8 x 50.8 mm`) HSS square tube sounds trivial: cut a flat square plate, hold it flush against the open end, tack it, and weld all four sides. Except now you have an extra loose part to nest, track, deburr, and hold in place with welding magnets while trying not to burn your gloves.

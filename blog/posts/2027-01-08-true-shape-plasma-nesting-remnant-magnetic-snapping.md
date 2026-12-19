@@ -6,6 +6,9 @@ description: "How RotaryCAM pairs multi-core true-shape nesting with plasma-awar
 tags: [engineering, nesting, remnants, sheet-metal, plasma, rust]
 author: "Raphael Randschau"
 image: /blog/assets/nesting-cde-wasm-og.png
+cta_kicker: "TRUE-SHAPE NESTING IN ROTARYCAM v1.0"
+cta_title: "Nest your own gussets on a remnant and drag them by hand"
+cta_text: "Drop in DXF parts, auto-nest on a full sheet or photo-traced drop, nudge parts with kerf-safe snapping, and post offline."
 ---
 
 Drop 40 irregular gussets, frame tabs, and shock mounts onto a `4x8 ft (2438 x 1219 mm)` sheet of `1/4 in (6.35 mm)` steel, hit **Auto-Nest**, and watch what happens in most shop CAM packages. Either the nester stalls for 45 seconds trying to squeeze another 2% out of the drop, or it finishes quickly by packing rectangular bounding boxes that waste half the sheet. Then, when you grab one bracket by hand to tuck it into a corner on a concave remnant drop, the canvas stutters at 8 frames per second or lets you silently overlap a neighbor's kerf zone.

@@ -2,9 +2,14 @@
 Topic-matched blog CTAs (`scripts/blog_cta.py`)
 ===============================================
 Picks a call-to-action variant for each blog post from its frontmatter tags,
-decides whether the intro-pricing line is shown for a given build date, and
-inserts the inline callout right after the post intro at the top level of the
-rendered body HTML.
+applies optional per-post copy overrides (`cta_kicker`, `cta_title`,
+`cta_text`), decides whether the intro-pricing line is shown for a given build
+date, and inserts the inline callout right after the post intro at the top
+level of the rendered body HTML.
+
+The tag-based variant always owns the button label, the button link, and
+whether the price note is allowed (never on `thc`). Overrides only replace the
+kicker, title, and body copy.
 """
 
 from __future__ import annotations
@@ -42,28 +47,28 @@ VARIANT_TAGS: tuple[tuple[str, frozenset[str]], ...] = (
 
 VARIANTS: dict[str, dict[str, str]] = {
     "thc": {
-        "kicker": "Hardware THC",
+        "kicker": "HARDWARE THC",
         "title": "Hold torch height on warped plate",
         "text": "10 kHz step/dir height control that plugs in next to the controller you already run.",
         "button": "See the 10 kHz Plasma THC",
         "href": THC_PATH,
     },
     "rotary": {
-        "kicker": "4-Axis Rotary & Flat Sheet CAM",
+        "kicker": "4-AXIS ROTARY & FLAT SHEET CAM",
         "title": "Cut tube, pipe, and plate straight from your STEP file",
         "text": "Load a weldment or sheet-metal part, verify torch standoff in the 3D simulator, and post clean G-code offline.",
         "button": "Download the Free Trial",
         "href": DOWNLOAD_PATH,
     },
     "flat": {
-        "kicker": "Plate and nesting",
+        "kicker": "PLATE AND NESTING",
         "title": "Nest your DXF parts on plate",
         "text": "Drop in DXF or SVG, true-shape nest on your sheet, post G-code for your controller. Runs offline.",
         "button": "Download the Free Trial",
         "href": DOWNLOAD_PATH,
     },
     "default": {
-        "kicker": "RotaryCAM",
+        "kicker": "ROTARYCAM",
         "title": "Try it on your own table",
         "text": "STEP, DXF, or SVG in. Simulated G-code out for 19 controllers. Runs offline.",
         "button": "Download the Free Trial",
@@ -81,19 +86,50 @@ def variant_for_tags(tags: list[str]) -> str:
     return "default"
 
 
-def cta_for_tags(tags: list[str]) -> dict[str, str]:
+# Per-post frontmatter field -> CTA copy slot, with the max length that still
+# fits the box at 390 px without wrapping into a tall card.
+OVERRIDE_FIELDS: dict[str, str] = {"cta_kicker": "kicker", "cta_title": "title", "cta_text": "text"}
+OVERRIDE_LIMITS: dict[str, int] = {"cta_kicker": 40, "cta_title": 70, "cta_text": 150}
+
+
+def cta_overrides(meta: dict) -> dict[str, object]:
+    """Return the raw `cta_*` frontmatter values present in a post's metadata."""
+    return {field: meta[field] for field in OVERRIDE_FIELDS if field in meta}
+
+
+def cta_for_tags(tags: list[str], overrides: dict[str, object] | None = None) -> dict[str, str]:
+    """Return the CTA for a post: tag variant defaults plus valid per-post copy overrides."""
     key = variant_for_tags(tags)
-    return {"key": key, **VARIANTS[key]}
+    cta = {"key": key, **VARIANTS[key]}
+    for field, value in (overrides or {}).items():
+        slot = OVERRIDE_FIELDS.get(field)
+        if slot and isinstance(value, str) and value.strip():
+            cta[slot] = value.strip()
+    return cta
+
+
+def cta_warnings(overrides: dict[str, object]) -> list[str]:
+    """Return non-fatal problems with a post's `cta_*` fields (missing, wrong type, too long)."""
+    problems: list[str] = []
+    for field, limit in OVERRIDE_LIMITS.items():
+        value = overrides.get(field)
+        if value is None:
+            problems.append(f"missing '{field}' (falling back to the variant default)")
+        elif not isinstance(value, str) or not value.strip():
+            problems.append(f"'{field}' must be a non-empty string (falling back to the variant default)")
+        elif len(value.strip()) > limit:
+            problems.append(f"'{field}' is {len(value.strip())} chars (max {limit}); the box may overflow")
+    return problems
 
 
 def intro_pricing_banner(as_of: date) -> str | None:
     """Return the intro-pricing line for a build date, or None once it has ended."""
     if as_of > INTRO_PRICING_ENDS:
         return None
-    prices = "$199 Maker / $399 Pro (reg. $249 / $499)"
+    prices = "$199 Maker / $399 Pro (then $249 / $499)."
     if as_of == INTRO_PRICING_ENDS:
-        return f"Intro pricing ends today: {prices}"
-    return f"Intro pricing through Jan 4: {prices}"
+        return f"Launch pricing ends today: {prices}"
+    return f"Launch pricing until Jan 4: {prices}"
 
 
 _TAG_RE = re.compile(r"<(/?)([a-zA-Z][a-zA-Z0-9]*)\b[^>]*?(/?)>")

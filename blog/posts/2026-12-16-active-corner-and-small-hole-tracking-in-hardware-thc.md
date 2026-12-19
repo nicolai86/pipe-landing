@@ -6,6 +6,9 @@ description: "Stop CNC plasma THC corner and bolt-hole diving without blind 80% 
 tags: [hardware, thc, plasma, control-theory, cbf, corners, holes]
 author: "Raphael Randschau"
 image: /blog/assets/active-corner-hole-thc-og.png
+cta_kicker: "SMART Z-AXIS HARDWARE THC v2"
+cta_title: "Keep height control live through corners and 1/2 in bolt holes"
+cta_text: "10 kHz tracking spots small holes from your step pulses, no CAM macros. Get notified when Batch 1 boards open, no deposit."
 ---
 
 Every CNC plasma operator knows the standard rule for tight corners and small bolt holes: **turn the THC off**. Conventional controllers either hard-freeze Z the moment your gantry slows below `80%` of cut speed, or rely on CAM to emit motion-synced THC lock macros (such as `M62`/`M63`, `M10`/`M11`, or `M666`) before every `1/2 in (12.7 mm)` bolt hole.

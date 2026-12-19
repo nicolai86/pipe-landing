@@ -5,6 +5,9 @@ slug: interactive-nesting-canvas-wasm-tipup-live-pack
 description: "A Road to v1.1 sneak peek at RotaryCAM's interactive nesting canvas: sharing one pure-Rust plasma physics kernel across native G-code and WebAssembly, 3 mm slat-warpage tip-up margins, instant-cancel live compaction, and safe diagonal scrap cuts."
 tags: [road-to-v1-1, wasm, rust, nesting, plasma-physics, cnc-plasma]
 author: "Raphael Randschau"
+cta_kicker: "LIVE TIP-UP CHECKS: COMING IN v1.1"
+cta_title: "Drag and snap your own parts on today's nesting canvas"
+cta_text: "Tip-up checks and live packing are planned for v1.1. Today, drag, rotate, and snap DXF parts on your sheet and post offline."
 ---
 
 *This post is part of our **Road to v1.1** series, a behind-the-scenes sneak peek at the engineering work heading into RotaryCAM v1.1 ahead of the `v1.1rc1` release.*

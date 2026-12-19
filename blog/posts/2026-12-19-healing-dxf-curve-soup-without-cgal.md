@@ -6,6 +6,9 @@ description: "Stop paying the AutoCAD OVERKILL and PEDIT tax on customer DXFs. H
 tags: [engineering, dxf, geometry, rust, plasma]
 author: "Raphael Randschau"
 image: /blog/assets/healing-dxf-curve-soup-og.png
+cta_kicker: "DXF/SVG AUTO-HEAL IN ROTARYCAM v1.0"
+cta_title: "Drop your dirtiest customer DXF in and skip the CAD cleanup"
+cta_text: "Import a messy DXF or SVG, let it close gaps and strip double lines, and post smooth G2/G3 arcs offline."
 ---
 
 Every CNC plasma, laser, and waterjet operator knows the pain of opening a customer-supplied DXF (or an Illustrator or CorelDRAW export) and watching a five-minute bracket turn into a twenty-minute cleanup job. One double-drawn line forces your plasma torch to fire a second time over an open kerf, lose arc transfer, and dive straight into the plate. A `0.04 mm (0.0016")` gap at a T-junction stops your CAM software from closing the loop. A tiny self-intersecting bowtie flips the loop area negative and puts kerf compensation on the wrong side of the line, scrapping the part.

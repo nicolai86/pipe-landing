@@ -6,6 +6,9 @@ description: "How we built a deterministic, event-sourced parametric CAM timelin
 tags: [rust, architecture, cam, cad, tnp, determinism, event-sourcing]
 author: "Raphael Randschau"
 image: /blog/assets/parametric-timeline-rust-og.png
+cta_kicker: "PARAMETRIC TIMELINE IN ROTARYCAM v1.0"
+cta_title: "Change an early setting without losing your later edits"
+cta_text: "Load a job, tweak lead-ins and nests, then roll back, suppress, or undo any step while your G-code stays in sync."
 ---
 
 Most CAM blog posts are about flashy geometry: 4-axis rotary tube kinematics, AI feature recognition, or 10 kHz plasma hardware. This one is about the **boring** infrastructure underneath that quietly makes a CAM app feel rock-solid instead of fragile: **a parametric history timeline**.

@@ -6,6 +6,9 @@ description: "Cut 70-90% fewer pierces on 1/4 in to 1/2 in plate without gouging
 tags: [daisy-chain, micro-bridge, flat-sheet-nesting, cnc-plasma, consumable-life, plasma-cam]
 author: "Raphael Randschau"
 image: /blog/assets/daisy-chain-2d-sheets-og.png
+cta_kicker: "CHAIN & BRIDGE CUTTING IN ROTARYCAM v1.0"
+cta_title: "Run one pierce through a row of your own gussets"
+cta_text: "Drop in DXF parts, link them with daisy-chain or micro-bridge cuts (Pro Shop), check every link in 3D, and post offline."
 ---
 
 On `1/4 in` (`6.35 mm`) to `1/2 in` (`12.7 mm`) steel plate, **piercing is what kills your plasma consumables**. Every time the torch fires cold into solid steel, molten blowout blasts back onto the shield cap, erodes the hafnium electrode emitter, and burns `0.5` to `1.5 seconds` of pierce delay plus IHS touch-off overhead. On a `4x8 ft` sheet packed with 80 gussets and washers, 80 separate outer pierces burn more electrode life than the entire rest of the cut path combined.

@@ -6,6 +6,9 @@ description: "How RotaryCAM SmartCAM delivers round bolt-ready holes on standard
 tags: [engineering, smart-cam, plasma, kerf, vatti, bolt-holes, rust]
 author: "Raphael Randschau"
 image: /blog/assets/smartcam-vatti-evolving-stock-og.png
+cta_kicker: "SMARTCAM HOLE PHYSICS IN ROTARYCAM v1.0"
+cta_title: "Check your 1/2 in bolt holes and lead-ins before you pierce"
+cta_text: "Load your plate or tube part, see every lead-in, micro-tab, and cut-order call in the 3D simulator, and post G-code offline."
 ---
 
 Ask any plasma operator what separates a clean `1/4 in (6.35 mm)` structural plate from an hour of rework with a die grinder, and they will name the exact same three problems:

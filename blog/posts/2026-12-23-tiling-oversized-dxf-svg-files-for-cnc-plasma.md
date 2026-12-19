@@ -6,6 +6,9 @@ description: "Cut 10 ft+ ranch signs, trailer rails, and privacy panels on a 4x4
 tags: [sheet-indexing, g68, cnc-plasma, dxf, svg, tiling]
 author: "Raphael Randschau"
 image: /blog/assets/tiling-oversized-dxf-svg-og.png
+cta_kicker: "SHEET INDEXING IN ROTARYCAM v1.0"
+cta_title: "Cut your 10 ft sign on the 4x8 table you already own"
+cta_text: "Drop in the full-size DXF or SVG, pick serpentine indexing, and export per-station G-code with registration marks."
 ---
 
 Every job shop with a `2x2 ft` (`610 x 610 mm`), `4x4 ft` (`1220 x 1220 mm`), or `4x8 ft` (`1220 x 2440 mm`) CNC plasma table eventually gets asked to cut a `10 ft` (`3048 mm`) ranch sign, trailer side rail, or architectural privacy panel.

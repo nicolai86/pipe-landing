@@ -7,6 +7,9 @@ description: "How RotaryCAM detects foldable mitered HSS and HSS-O weldment fram
 tags: ["rust", "tube-origami", "hss", "plasma-cam", "fabrication", "algorithms"]
 image: /blog/assets/tube-origami-folding-og.png
 read_time_min: 7
+cta_kicker: "TUBE CUT-AND-FOLD IN ROTARYCAM v1.0"
+cta_title: "Turn your 4-piece mitered frame into one folding stick"
+cta_text: "Load a multi-body STEP frame, check the fold notches and stitch slits in 3D, and post the stick G-code offline."
 ---
 
 Take a simple four-bar rectangular frame built from `2" x 2" x 1/8"` (`50.8 x 50.8 x 3.18 mm`) HSS square tube. Cut it the traditional way and you get four loose sticks, eight `45 deg` miter cuts, a welding table covered in squares and clamps, and four full-perimeter corners that want to pull out of square the moment you strike an arc.

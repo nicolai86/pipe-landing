@@ -6,6 +6,9 @@ description: "Most plasma and tube CAM tools check your toolpath before the post
 tags: [engineering, safety, g-code, formal-verification]
 author: "Raphael Randschau"
 image: /blog/assets/spatial-safety-linter-og.png
+cta_kicker: "SPATIAL SAFETY LINTER IN ROTARYCAM v1.0"
+cta_title: "Check the final .nc file for crashes before Cycle Start"
+cta_text: "Post G-code for your controller and every export gets checked line by line, with any failing line flagged in 3D."
 ---
 
 One missing `G0 Z` retract before spinning a 50x50 mm (2"x2") square tube can drive a steel corner **7 mm (over 1/4") straight into your torch shield** and snap a magnetic breakaway mount. Worse yet, a post-processor glitch that leaves a plasma torch live during a `G0` rapid will drag an arc right across a 20 ft stick of steel or straight into a hold-down clamp.

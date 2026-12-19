@@ -6,6 +6,9 @@ description: "How RotaryCAM verifies 110 real CAD parts across 21 machines using
 tags: [engineering, testing, fuzzing, gcode, linuxcnc, grblhal, post-processor]
 author: "Raphael Randschau"
 image: /blog/assets/physics-oracles-fuzzing-og.png
+cta_kicker: "19 CONTROLLER POSTS IN ROTARYCAM v1.0"
+cta_title: "Post your own part for your controller and dry-run it"
+cta_text: "Pick from 21 built-in machine profiles, simulate in 3D, and post from code tested against 39 cut-physics checks each release."
 ---
 
 Every CNC shop owner has been burned by a "minor" CAM update. The release notes say *"Fixed a lead-in bug on Mach4,"* you update on Tuesday morning, and five minutes later your LinuxCNC or grblHAL plasma table throws an arc-endpoint alarm halfway through a `$400` stick of `3" x 3"` HSS tube, or worse, skips a torch-off command before a rapid move.

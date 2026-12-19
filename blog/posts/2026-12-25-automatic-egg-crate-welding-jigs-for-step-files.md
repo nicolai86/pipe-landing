@@ -6,6 +6,9 @@ description: "How RotaryCAM synthesizes flat-pack egg-crate welding jigs from an
 tags: [rust, welding-jigs, step, fabrication, cad, algorithms]
 author: "Raphael Randschau"
 image: /blog/assets/egg-crate-welding-jigs-og.png
+cta_kicker: "EGG-CRATE WELD JIGS IN ROTARYCAM v1.0"
+cta_title: "Build a weld jig for your next frame without opening CAD"
+cta_text: "Load the STEP weldment, check the rib slots and lift-out in 3D, and nest the jig plates for your plasma table."
 ---
 
 Building a custom fixture table for a one-off or small-batch tube weldment usually takes longer than cutting the parts themselves. A fabricator opens CAD, projects half a dozen cross-sections onto flat plate sketches, manually trims U-notches around bent tubes, adds half-lap egg-crate slots, forgets to shift one rib clear of a weld joint, cuts the fixture on the plasma table, and discovers *after* welding the frame that thermal shrinkage locked the assembly tightly inside the jig.

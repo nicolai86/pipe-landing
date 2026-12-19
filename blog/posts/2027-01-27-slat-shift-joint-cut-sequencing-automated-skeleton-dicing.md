@@ -5,6 +5,9 @@ slug: slat-shift-joint-cut-sequencing-automated-skeleton-dicing
 description: "A Road to v1.1 sneak peek at three flat-sheet plasma optimizers: O(M log M) slat-avoidance nest shifting, joint pierce-entry and thermal cut sequencing built to a 250 ms WASM-safe budget, and planar cell-dual spanning-tree skeleton dicing that never severs your work-clamp ground."
 tags: [road-to-v1-1, nesting, plasma-physics, algorithms, rust, wasm]
 author: "Raphael Randschau"
+cta_kicker: "SKELETON DICING: COMING IN v1.1"
+cta_title: "Try today's true-shape nesting on your own plate"
+cta_text: "Slat shifting and skeleton dicing are planned for v1.1. Today, nest DXF parts with grip tabs that keep the skeleton rigid."
 ---
 
 *This post is part of our **Road to v1.1** series, a behind-the-scenes sneak peek at the engineering work heading into RotaryCAM v1.1 ahead of the `v1.1rc1` release.*

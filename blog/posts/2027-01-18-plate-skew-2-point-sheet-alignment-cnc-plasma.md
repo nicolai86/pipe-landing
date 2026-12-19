@@ -5,6 +5,9 @@ slug: plate-skew-2-point-sheet-alignment-cnc-plasma
 description: "A Road to v1.1 sneak peek at 2-point plate skew alignment for CNC plasma tables: why G68 collides with floating-head touch-off on 16 of 19 controllers, how rotated G2/G3 arcs trigger RS274NGC alarms, and why atan2 lies when you jog right-to-left."
 tags: [road-to-v1-1, sheet-indexing, g68, cnc-plasma, post-processors, geometry]
 author: "Raphael Randschau"
+cta_kicker: "2-POINT PLATE SKEW: COMING IN v1.1"
+cta_title: "Try today's nesting and sheet indexing on your own plate"
+cta_text: "Plate skew is planned for v1.1 (end of January). Today, drop in DXF parts, nest them on your sheet, and post G-code offline."
 ---
 
 *This post is part of our **Road to v1.1** series, a behind-the-scenes sneak peek at the engineering work heading into RotaryCAM v1.1 ahead of the `v1.1rc1` release.*

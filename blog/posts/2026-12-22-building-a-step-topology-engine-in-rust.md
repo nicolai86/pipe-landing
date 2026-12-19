@@ -7,6 +7,9 @@ description: "How RotaryCAM isolates OpenCASCADE behind a memory-capped subproce
 tags: ["rust", "step", "b-rep", "topology", "cad", "architecture"]
 image: /blog/assets/step-topology-engine-og.png
 read_time_min: 7
+cta_kicker: "CRASH-ISOLATED STEP IMPORT IN v1.0"
+cta_title: "Throw your worst customer STEP file at it"
+cta_text: "Load a messy multi-solid weldment, inspect exact holes and cut loops in 3D, and post tube and plate G-code offline."
 ---
 
 Drop a 40-part customer [STEP](https://en.wikipedia.org/wiki/ISO_10303-21) weldment from SolidWorks, Inventor, or Rhino into a CNC plasma CAM package and you immediately collide with three ugly realities of real-world CAD files:

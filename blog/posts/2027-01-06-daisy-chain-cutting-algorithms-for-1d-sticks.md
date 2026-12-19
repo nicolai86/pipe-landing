@@ -6,6 +6,9 @@ description: "Get more mitered and coped parts out of every 20 ft mill stick wit
 tags: [rotary-nesting, common-line, tube-cutting, cnc-plasma, hss, fabrication]
 author: "Raphael Randschau"
 image: /blog/assets/daisy-chain-1d-sticks-og.png
+cta_kicker: "1D STICK COMMON-LINE IN ROTARYCAM v1.0"
+cta_title: "Nest your mitered pickets and count the sever cuts you save"
+cta_text: "Load your tube parts, let them flip and share sever cuts on a 20 ft stick, and post chuck-safe G-code offline."
 ---
 
 Suppose you are cutting twenty `30 in` (`762 mm`) handrail pickets with 45° miters on both ends out of `2" x 2"` (`50.8 x 50.8 mm`) HSS tube on `20 ft` (`6,096 mm`) mill sticks.

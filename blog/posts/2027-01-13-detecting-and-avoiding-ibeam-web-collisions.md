@@ -6,6 +6,9 @@ description: "Why cutting bolt holes and copes inside I-beam and C-channel webs 
 tags: [ibeam, structural-steel, cnc-plasma, open-section, collision, plasma-cam]
 author: "Raphael Randschau"
 image: /blog/assets/ibeam-web-collisions-og.png
+cta_kicker: "I-BEAM WEB SAFETY IN ROTARYCAM v1.0"
+cta_title: "Check your W-beam web holes for flange crashes before you cut"
+cta_text: "Load the beam STEP, see torch clearance warnings on web holes in 3D, and post 4-axis G-code offline."
 ---
 
 Ask any structural steel fabricator who cuts `W`-beams or `C`-channel on a 4-axis rotary plasma table what breaks the most magnetic torch breakaways, and they will give you the exact same answer: **web holes placed too close to an overhanging flange**.

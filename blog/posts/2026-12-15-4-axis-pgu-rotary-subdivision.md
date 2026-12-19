@@ -6,6 +6,9 @@ description: "Rolling a square tube or I-beam under a plasma torch turns straigh
 tags: [engineering, rotary, kinematics, g-code]
 author: "Raphael Randschau"
 image: /blog/assets/4-axis-pgu-comparison.png
+cta_kicker: "4-AXIS PGU IN ROTARYCAM v1.0"
+cta_title: "Test your toughest square-tube cope on your own controller"
+cta_text: "Drop in a STEP weldment, inspect every corner roll in the 3D simulator, and post stutter-free G-code offline."
 ---
 
 Roll a 50x50 mm (2"x2") square tube around its `A`-axis corner under a plasma torch and a single coarse `G1` move can drive the steel corner **7 mm (over 1/4") straight into your torch nozzle**. Try to fix that with classic midpoint splitting and you hit the opposite wall: your CAM floods the controller with up to **78% extra micro-segments**, making your rotary chuck stutter through every corner.

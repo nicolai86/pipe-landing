@@ -6,6 +6,9 @@ description: "A 24-inch Tree of Life sign can pass a 0.025 mm tolerance check on
 tags: [engineering, flat-sheet, kinematics, g-code]
 author: "Raphael Randschau"
 image: /blog/assets/2d-tessellation-new-area-optimal.png
+cta_kicker: "AREA-OPTIMAL CURVES IN ROTARYCAM v1.0"
+cta_title: "Test your curviest sign art before it hits the steel"
+cta_text: "Drop in a DXF or SVG sign, check every tight bend in the 3D simulator, and post smooth G-code offline."
 ---
 
 A 24-inch Tree of Life sign can pass a `0.025 mm` tolerance check on paper and still make your gantry slam into tight leaf bends 59% too fast. When a CNC velocity profiler estimates safe cornering speed from a discretized spline, **how** the vertices are spaced matters just as much as **how close** they sit to the original curve.
