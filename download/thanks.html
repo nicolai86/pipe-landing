@@ -720,10 +720,12 @@
         document.getElementById('dl-heading').textContent = 'Send the download to your computer';
         document.getElementById('dl-status').hidden = true;
         document.getElementById('dl-mobile').hidden = false;
+        // Emailed links point back at this page (not the raw installer) so the eventual desktop download is counted.
+        var page = 'https://rotarycam.app/download/thanks.html?os=';
         var body = 'RotaryCAM v' + ver + ' free trial\n\n' +
-          'Windows (64-bit): ' + urls.windows + '\n' +
-          'macOS (Apple Silicon): ' + urls.macos + '\n' +
-          'Linux (64-bit): ' + urls.linux + '\n\n' +
+          'Windows (64-bit): ' + page + 'windows\n' +
+          'macOS (Apple Silicon): ' + page + 'macos\n' +
+          'Linux (64-bit): ' + page + 'linux\n\n' +
           'Tutorials: https://rotarycam.app/docs/\n';
         document.getElementById('dl-email').href = 'mailto:?subject=' +
           encodeURIComponent('RotaryCAM v' + ver + ' download') + '&body=' + encodeURIComponent(body);
