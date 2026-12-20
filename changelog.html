@@ -658,6 +658,14 @@
       opacity: 0.7;
     }
 
+    .roadmap-card.upcoming::before {
+      background: linear-gradient(90deg, var(--plasma-amber), var(--cyan-arc));
+    }
+
+    .roadmap-card.planned::before {
+      background: linear-gradient(90deg, var(--cyan-arc), #38bdf8);
+    }
+
     .roadmap-card.horizon {
       grid-column: 1 / -1;
     }
@@ -688,10 +696,11 @@
       letter-spacing: 0.03em;
     }
 
+    .roadmap-card.planned .roadmap-milestone-tag,
     .roadmap-card.horizon .roadmap-milestone-tag {
-      color: var(--emerald-cut);
-      background: rgba(16, 185, 129, 0.12);
-      border-color: rgba(16, 185, 129, 0.3);
+      color: var(--cyan-arc);
+      background: rgba(6, 182, 212, 0.12);
+      border-color: rgba(6, 182, 212, 0.3);
     }
 
     .roadmap-status-pill {
@@ -703,6 +712,19 @@
       padding: 2px 7px;
       border-radius: 4px;
       white-space: nowrap;
+    }
+
+    .roadmap-card.upcoming .roadmap-status-pill {
+      color: var(--plasma-amber);
+      background: rgba(245, 158, 11, 0.1);
+      border-color: rgba(245, 158, 11, 0.28);
+    }
+
+    .roadmap-card.planned .roadmap-status-pill,
+    .roadmap-card.horizon .roadmap-status-pill {
+      color: var(--cyan-arc);
+      background: rgba(6, 182, 212, 0.1);
+      border-color: rgba(6, 182, 212, 0.25);
     }
 
     .roadmap-card-title {
@@ -1252,117 +1274,97 @@
     <div class="roadmap-header">
       <div class="roadmap-badge mono">
         <span class="roadmap-badge-dot"></span>
-        V1.1 TARGETING END OF JAN 2027 &bull; V1.2 PLANNED &bull; LONGER-TERM UNPLANNED
+        V1.1 TO V2.0 PLANNED &bull; PLASMA &amp; FIBER LASER ROADMAP
       </div>
       <h2>Public <span>Roadmap</span></h2>
       <p class="roadmap-lead">
-        Here is what is slated for the upcoming <strong>v1.1</strong> (targeting <strong>end of January 2027</strong>) and <strong>v1.2</strong> releases, followed by longer-term shop ideas we are exploring with no fixed dates or version numbers.
+        Here is what is planned across upcoming RotaryCAM releases for <strong>Plasma and Fiber Laser</strong> shops. Only v1.0 is shipped today. No dates are promised until each release passes testing on real steel.
       </p>
     </div>
 
     <div class="roadmap-grid">
-      <!-- v1.1 Card 1: Plate Alignment, Nesting & Remnants -->
-      <div class="roadmap-card">
+      <!-- v1.1 Card: Upcoming -->
+      <div class="roadmap-card upcoming">
         <div class="roadmap-card-header">
           <div>
-            <span class="roadmap-milestone-tag">v1.1 &bull; Plate &amp; Nesting</span>
-            <div class="roadmap-card-title">Alignment, Nesting &amp; Remnants</div>
+            <span class="roadmap-milestone-tag">v1.1 &bull; Flat Sheet &amp; Controls</span>
+            <div class="roadmap-card-title">Alignment, Sequencing &amp; Remnants</div>
           </div>
-          <span class="roadmap-status-pill">v1.1 &bull; End of Jan 2027</span>
+          <span class="roadmap-status-pill">Upcoming &bull; v1.1</span>
         </div>
         <div class="roadmap-features">
           <div class="roadmap-feat-item">
             <div class="roadmap-feat-num">01</div>
             <div class="roadmap-feat-body">
-              <h3>2-Point Plate Skew &amp; Sheet Alignment</h3>
-              <p>Touch off two points along a crooked plate edge so your cut job lines up cleanly without wrestling heavy steel square to the rails.</p>
+              <h3>2-Point Plate Skew Alignment</h3>
+              <p>Touch off two points along a crooked sheet edge to square up cuts with baked XY rotation or <code>G68</code> without wrestling heavy plate.</p>
             </div>
           </div>
           <div class="roadmap-feat-item">
             <div class="roadmap-feat-num">02</div>
             <div class="roadmap-feat-body">
-              <h3>Photo Remnant Tracing &amp; Shop Remnant Rack</h3>
-              <p>Snap a phone photo of a scrap drop, trace it, scribe drop IDs before cropping, and nest new parts directly onto saved shop drops.</p>
+              <h3>Interactive Nesting: Micro-Bridges &amp; Scrap Cuts</h3>
+              <p>Draw manual bridge links and scrap chop lines straight on the sheet canvas to cut pierce counts and simplify skeleton cleanup.</p>
             </div>
           </div>
           <div class="roadmap-feat-item">
             <div class="roadmap-feat-num">03</div>
             <div class="roadmap-feat-body">
-              <h3>Bridge, Chain &amp; Common-Line Cutting</h3>
-              <p>Connect parts with bridge cuts, chain cuts, and shared common-line edges (including rounded-corner parts) to dramatically cut pierce counts and consumable wear.</p>
+              <h3>Hardware Triage &amp; Multi-Material Sorting</h3>
+              <p>Keep bolts, casters, and non-cuttable STEP parts out of your nests while routing mild steel, stainless, and aluminum to separate cut charts.</p>
             </div>
           </div>
           <div class="roadmap-feat-item">
             <div class="roadmap-feat-num">04</div>
             <div class="roadmap-feat-body">
-              <h3>Automated Scrap Skeleton Dicing</h3>
-              <p>Chop leftover plate skeletons into manageable pieces for easy cleanup while protecting usable remnants and keeping parts clear of slat bars.</p>
+              <h3>Flat-Sheet Sequencing, Slat-Shift &amp; Skeleton Dicing</h3>
+              <p>Shorter rapid travel cuts cycle time, slat-shift keeps kerfs off table bars, and skeleton dicing chops scrap into easy-to-lift pieces.</p>
             </div>
           </div>
           <div class="roadmap-feat-item">
             <div class="roadmap-feat-num">05</div>
             <div class="roadmap-feat-body">
-              <h3>Faster 2D DXF/SVG Loading &amp; Plate Nesting</h3>
-              <p>Large 600-part DXF and SVG flat-sheet jobs load up to 8.8x faster with 41% faster 2D plate nesting.</p>
+              <h3>Tip-Up Avoidance</h3>
+              <p>Flags tilted slug hazards before you cut so rising steel never knocks off your torch shield or laser nozzle.</p>
             </div>
           </div>
-        </div>
-      </div>
-
-      <!-- v1.1 Card 2: Press Brake, Hardware Triage, Auto-Cope & Cut Charts -->
-      <div class="roadmap-card">
-        <div class="roadmap-card-header">
-          <div>
-            <span class="roadmap-milestone-tag">v1.1 &bull; Brakes, Assembly &amp; Charts</span>
-            <div class="roadmap-card-title">Bend Lines, Auto-Cope &amp; Cut Charts</div>
-          </div>
-          <span class="roadmap-status-pill">v1.1 &bull; End of Jan 2027</span>
-        </div>
-        <div class="roadmap-features">
           <div class="roadmap-feat-item">
             <div class="roadmap-feat-num">06</div>
             <div class="roadmap-feat-body">
-              <h3>DXF/SVG 2D Bend Lines &amp; Press-Brake Intelligence</h3>
-              <p>Read bend lines on imported 2D DXF and SVG flat patterns with press-brake V-die checks, dross-side flip guidance, and printable UP/DN bend sequence tables.</p>
+              <h3>DXF 2D Bend Intelligence &amp; Flip Dross Side</h3>
+              <p>Reads bend lines on 2D DXF flat patterns with press-brake V-die checks, dross-side flip guidance, and printable UP/DN bend tables.</p>
             </div>
           </div>
           <div class="roadmap-feat-item">
             <div class="roadmap-feat-num">07</div>
             <div class="roadmap-feat-body">
-              <h3>Structural Profile &amp; Fastener Auto-Quarantine</h3>
-              <p>Keep bolts, casters, and purchased hardware out of the steel nest and in your BOM, scribe weld-on hardware marks, and route mild steel, stainless, and aluminum to separate cut charts.</p>
+              <h3>Tracked Harvested Remnants &amp; Stencils</h3>
+              <p>Scribes remnant IDs and dimensions before guillotine cropping, then logs each usable drop straight into your shop rack.</p>
             </div>
           </div>
           <div class="roadmap-feat-item">
             <div class="roadmap-feat-num">08</div>
             <div class="roadmap-feat-body">
-              <h3>Dross Sweep Coupon, Budget Cut Charts &amp; Maker Upgrades</h3>
-              <p>Burn a variable-speed dross sweep calibration coupon, pull built-in cut charts for Razorweld, Everlast, PrimeWeld, and YesWelder machines, and get expanded Maker-tier nesting and micro-tab allowances.</p>
+              <h3>Parametric Timeline Undo/Redo &amp; <code>&#8942;</code> Preferences</h3>
+              <p>Step backward or forward through any CAM change and save your own default value on every setting from the <code>&#8942;</code> menu.</p>
             </div>
           </div>
           <div class="roadmap-feat-item">
             <div class="roadmap-feat-num">09</div>
             <div class="roadmap-feat-body">
-              <h3>Auto-Cope &amp; Intersect (Pro Shop)</h3>
-              <p>Automatically detect overlapping or uncoped tube intersections in multi-body STEP assemblies and generate clean saddle and pass-through cutouts in one click.</p>
-            </div>
-          </div>
-          <div class="roadmap-feat-item">
-            <div class="roadmap-feat-num">10</div>
-            <div class="roadmap-feat-body">
-              <h3>Faster 3D STEP Assembly Loading</h3>
-              <p>Complex multi-body STEP assemblies extract across all CPU cores with lower memory overhead, especially on Windows workstations.</p>
+              <h3>Dross-Sweep Calibration Coupon</h3>
+              <p>Burn one variable-speed test coupon to dial in clean, dross-free cut speeds for any torch, nozzle, or plate thickness.</p>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- v1.2 Card: Maker & Shop Floor -->
-      <div class="roadmap-card">
+      <!-- v1.2 Card: Planned -->
+      <div class="roadmap-card planned">
         <div class="roadmap-card-header">
           <div>
-            <span class="roadmap-milestone-tag">v1.2 &bull; Maker &amp; Shop Floor</span>
-            <div class="roadmap-card-title">Signs, Recovery, Hand-Bends &amp; DSTV</div>
+            <span class="roadmap-milestone-tag">v1.2 &bull; Shop Floor &amp; Laser Beta</span>
+            <div class="roadmap-card-title">Remnants, Quoting, Signs &amp; Recovery</div>
           </div>
           <span class="roadmap-status-pill">Planned for v1.2</span>
         </div>
@@ -1370,84 +1372,325 @@
           <div class="roadmap-feat-item">
             <div class="roadmap-feat-num">01</div>
             <div class="roadmap-feat-body">
-              <h3>In-App Text-to-Steel Sign &amp; Monogram Builder</h3>
-              <p>Build custom steel signs and monograms right in the app with auto-welded script lettering and stencil bridges.</p>
+              <h3>Photo-to-Remnant v2 (ArUco &amp; Rusty Plate)</h3>
+              <p>Snap a phone photo of rusty scrap drops using ArUco calibration markers and flat top-mounted magnets to trace usable outlines accurately.</p>
             </div>
           </div>
           <div class="roadmap-feat-item">
             <div class="roadmap-feat-num">02</div>
             <div class="roadmap-feat-body">
-              <h3>2D Mid-Cut Recovery (&ldquo;Start from Cut #N&rdquo;)</h3>
-              <p>Pick up a sheet job cleanly from any cut number after a consumable swap, flameout, or pause.</p>
+              <h3>Remnant Inventory &amp; Harvest/Reserve</h3>
+              <p>Track drops on your shop rack, reserve steel for queued jobs, and harvest cropped leftovers straight back into stock.</p>
             </div>
           </div>
           <div class="roadmap-feat-item">
             <div class="roadmap-feat-num">03</div>
             <div class="roadmap-feat-body">
-              <h3>Hand-Bend Stitch-Bend Kerf-Relief Slot Generator</h3>
-              <p>Generate stitch-bend kerf-relief slots so you can fold and weld brackets cleanly by hand without a press brake.</p>
+              <h3>Cutout Drop-Partitioning</h3>
+              <p>Splits oversized interior slugs into smaller drop-through chunks before cutting the outer contour to stop tip-ups before they start.</p>
             </div>
           </div>
           <div class="roadmap-feat-item">
             <div class="roadmap-feat-num">04</div>
             <div class="roadmap-feat-body">
-              <h3>Structural Steel DSTV (<code>.nc1</code>) Import &amp; Drop Partitioning</h3>
-              <p>Import structural steel DSTV (<code>.nc1</code>) files directly and split oversized cutout slugs into easier-to-handle drops.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Unplanned / Exploring (No version numbers) -->
-      <div class="roadmap-card horizon">
-        <div class="roadmap-card-header">
-          <div>
-            <span class="roadmap-milestone-tag">Unplanned &bull; Exploring</span>
-            <div class="roadmap-card-title">Longer-Term Ideas</div>
-          </div>
-          <span class="roadmap-status-pill">Unplanned</span>
-        </div>
-        <div class="roadmap-features two-col">
-          <div class="roadmap-feat-item">
-            <div class="roadmap-feat-num">01</div>
-            <div class="roadmap-feat-body">
-              <h3>Multi-Job Batch Nesting &amp; LAN 3D Weld Traveler</h3>
-              <p>Pool parts from multiple customer jobs onto shared sheets and mill sticks with automatic job-ID scribing, split costing, and an offline tablet 3D fit-up view on the shop floor.</p>
-            </div>
-          </div>
-          <div class="roadmap-feat-item">
-            <div class="roadmap-feat-num">02</div>
-            <div class="roadmap-feat-body">
-              <h3>Live As-Cut Kerf &amp; Gouge Pre-Flight Simulator</h3>
-              <p>Preview real kerf removal directly in the 3D simulator with automatic gouge, overcut, and controller-grammar checks before steel ever hits the table.</p>
-            </div>
-          </div>
-          <div class="roadmap-feat-item">
-            <div class="roadmap-feat-num">03</div>
-            <div class="roadmap-feat-body">
-              <h3>Shop Bend Deduction Tables &amp; 3D Brake Collision Checks</h3>
-              <p>Store your own calibrated shop bend tables for mild steel, stainless, and AR400, with 3D punch and die bend-sequence collision warnings and snap-off backgauge tabs.</p>
-            </div>
-          </div>
-          <div class="roadmap-feat-item">
-            <div class="roadmap-feat-num">04</div>
-            <div class="roadmap-feat-body">
-              <h3>Rotary Pass-Through Indexing &amp; Support-Drop Sequencing</h3>
-              <p>Feed 20 ft rails through compact 4 to 8 ft rotary tables with scribed alignment marks, tail-to-chuck CoG sever ordering, and automatic support-drop pauses.</p>
+              <h3>Quoting v2, QR Travelers &amp; Rev-B Delta ZIP</h3>
+              <p>Rolls weld and remnant costs into quotes, prints QR shop travelers, exports CSV BOMs, and bundles only changed parts on Rev-B updates.</p>
             </div>
           </div>
           <div class="roadmap-feat-item">
             <div class="roadmap-feat-num">05</div>
             <div class="roadmap-feat-body">
-              <h3>Custom Shop Fonts for Sign &amp; Monogram Builder</h3>
-              <p>Upload your own <code>.ttf</code> and <code>.otf</code> fonts into your local shop library with automatic letter welding, thin-stroke warnings, and draggable stencil bridges.</p>
+              <h3>Signage &amp; Stencil Bridge Mode</h3>
+              <p>Turn text or artwork into cuttable steel signs with automatic letter welding and stencil bridges so inner cutouts stay put.</p>
             </div>
           </div>
           <div class="roadmap-feat-item">
             <div class="roadmap-feat-num">06</div>
             <div class="roadmap-feat-body">
-              <h3>Over-Length Tube Splice &amp; Multi-Bar Remnant Solver</h3>
-              <p>Automatically place interlocking tube splices and backing sleeves to maximize material yield across full mill sticks and saved shop remnants.</p>
+              <h3>Stitch-Bend Kerf-Relief Slots</h3>
+              <p>Converts fold lines into dashed kerf-relief slots so you can fold 14ga to 3/16&Prime; brackets in a vise without a press brake.</p>
+            </div>
+          </div>
+          <div class="roadmap-feat-item">
+            <div class="roadmap-feat-num">07</div>
+            <div class="roadmap-feat-body">
+              <h3>Fiber Laser Beta &amp; Fly-Cutting</h3>
+              <p>Initial fiber laser mode adds continuous fly-cutting across aligned hole and slot grids with synced shutter control.</p>
+            </div>
+          </div>
+          <div class="roadmap-feat-item">
+            <div class="roadmap-feat-num">08</div>
+            <div class="roadmap-feat-body">
+              <h3>Flat 2D Mid-Cut Recovery</h3>
+              <p>Click any contour on your sheet preview to restart cleanly from Cut #N after a flameout, pause, or consumable swap.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- v1.3 Card: Planned -->
+      <div class="roadmap-card planned">
+        <div class="roadmap-card-header">
+          <div>
+            <span class="roadmap-milestone-tag">v1.3 &bull; Brakes &amp; Production Rotary</span>
+            <div class="roadmap-card-title">CAD Upgrade, Press-Brake v2 &amp; Splices</div>
+          </div>
+          <span class="roadmap-status-pill">Planned for v1.3</span>
+        </div>
+        <div class="roadmap-features">
+          <div class="roadmap-feat-item">
+            <div class="roadmap-feat-num">01</div>
+            <div class="roadmap-feat-body">
+              <h3>OpenCASCADE 8.0.2 CAD Engine</h3>
+              <p>Upgraded 3D STEP importer with faster edge and face indexing delivers cleaner multi-body weldment loads.</p>
+            </div>
+          </div>
+          <div class="roadmap-feat-item">
+            <div class="roadmap-feat-num">02</div>
+            <div class="roadmap-feat-body">
+              <h3>ArUco N-Polygon Remnants &amp; 20-Puck <code>.3mf</code></h3>
+              <p>Trace multi-corner scrap drops with single-magnet ArUco markers, complete with a printable 20-puck <code>.3mf</code> shop kit.</p>
+            </div>
+          </div>
+          <div class="roadmap-feat-item">
+            <div class="roadmap-feat-num">03</div>
+            <div class="roadmap-feat-body">
+              <h3>Fiber Laser 7-Dialect Beta</h3>
+              <p>Brings laser output to seven controller dialects with fly-cutting, PVC film vaporization, same-head <code>LaserEtch</code> marking, and micro-joints.</p>
+            </div>
+          </div>
+          <div class="roadmap-feat-item">
+            <div class="roadmap-feat-num">04</div>
+            <div class="roadmap-feat-body">
+              <h3>Press-Brake v2 &amp; 3D Fold Collision</h3>
+              <p>Stores shop-calibrated bend deduction tables, catches 3D punch and die collisions, and adds snap-off backgauge alignment tabs.</p>
+            </div>
+          </div>
+          <div class="roadmap-feat-item">
+            <div class="roadmap-feat-num">05</div>
+            <div class="roadmap-feat-body">
+              <h3>Rotary CoG Sever &amp; Pass-Through Indexing</h3>
+              <p>Sequences tube severs tail-to-chuck with center-of-gravity drop pauses and feeds 20 ft rails across compact rotary beds with scribed alignment marks.</p>
+            </div>
+          </div>
+          <div class="roadmap-feat-item">
+            <div class="roadmap-feat-num">06</div>
+            <div class="roadmap-feat-body">
+              <h3>Coupled Multi-Bar Splice &amp; 1D Remnants</h3>
+              <p>Places interlocking tube splices and backing sleeves while packing parts across full mill sticks and saved shop remnants.</p>
+            </div>
+          </div>
+          <div class="roadmap-feat-item">
+            <div class="roadmap-feat-num">07</div>
+            <div class="roadmap-feat-body">
+              <h3>Tab-and-Slot, Auto-Cope &amp; Weldment Synthesis</h3>
+              <p>Generates self-fixturing tab-and-slot joints, auto-copes intersecting tubes, and creates weldment fit-up plans straight from 3D assemblies.</p>
+            </div>
+          </div>
+          <div class="roadmap-feat-item">
+            <div class="roadmap-feat-num">08</div>
+            <div class="roadmap-feat-body">
+              <h3>Rotary Mid-Cut Recovery &amp; Consumable Pauses</h3>
+              <p>Resume rotary tube jobs mid-part after a trip and insert automatic <code>M00</code> consumable-check pauses by pierce count or arc time.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- v1.4 Card: Planned -->
+      <div class="roadmap-card planned">
+        <div class="roadmap-card-header">
+          <div>
+            <span class="roadmap-milestone-tag">v1.4 &bull; Laser GA &amp; Shop Automation</span>
+            <div class="roadmap-card-title">Fiber Laser GA, SYNC &amp; Traceability</div>
+          </div>
+          <span class="roadmap-status-pill">Planned for v1.4</span>
+        </div>
+        <div class="roadmap-features">
+          <div class="roadmap-feat-item">
+            <div class="roadmap-feat-num">01</div>
+            <div class="roadmap-feat-body">
+              <h3>Stable Fiber Laser GA (7 Certified Dialects)</h3>
+              <p>Ships 1.5 to 12 kW cut charts, dynamic frog-leap jumps, progressive bay chopping, capacitive halo void-locks, and a 1-click Dialect Qualification Lab.</p>
+            </div>
+          </div>
+          <div class="roadmap-feat-item">
+            <div class="roadmap-feat-num">02</div>
+            <div class="roadmap-feat-body">
+              <h3>Hypertherm SYNC RS485 &amp; THC Heatmap</h3>
+              <p>Reads cartridge amperage and life over RS485/Ethernet, groups batch runs by cartridge, and overlays THC cut-quality heatmaps on your nest.</p>
+            </div>
+          </div>
+          <div class="roadmap-feat-item">
+            <div class="roadmap-feat-num">03</div>
+            <div class="roadmap-feat-body">
+              <h3>Bowed &amp; Twisted Stick Probing &amp; Zero-Tailing</h3>
+              <p>Probes cambered 20 to 24 ft mill sticks for bow and twist, with 3- and 4-chuck push-to-pull handoff dropping tail scrap to 0 to 15 mm.</p>
+            </div>
+          </div>
+          <div class="roadmap-feat-item">
+            <div class="roadmap-feat-num">04</div>
+            <div class="roadmap-feat-body">
+              <h3>Watch-Folder Recipes &amp; Signed MTR Dossiers</h3>
+              <p>Runs saved shop recipes from a drop folder with geometric BOM checks, heat-ID remnant inheritance, and signed (Ed25519 / AAS v3.2) MTR traceability PDFs.</p>
+            </div>
+          </div>
+          <div class="roadmap-feat-item">
+            <div class="roadmap-feat-num">05</div>
+            <div class="roadmap-feat-body">
+              <h3>Offline Localized Shop PDFs (<code>en</code> / <code>fr</code> / <code>de</code>)</h3>
+              <p>Exports quotes, shop travelers, bend tables, fit-up packets, and MTR dossiers in English, French, or German with zero internet required.</p>
+            </div>
+          </div>
+          <div class="roadmap-feat-item">
+            <div class="roadmap-feat-num">06</div>
+            <div class="roadmap-feat-body">
+              <h3>Laser-Only Internal Cutout Slug Destruction</h3>
+              <p>Shreds trapped internal laser cutout slugs before the outer cut with zero-gouge wall clearance, slat-pitch grids, and capacitive halo locks.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- v1.5 Card: Planned -->
+      <div class="roadmap-card planned">
+        <div class="roadmap-card-header">
+          <div>
+            <span class="roadmap-milestone-tag">v1.5 &bull; Bevel &amp; Live Sidecar</span>
+            <div class="roadmap-card-title">5-Axis Bevel Heads &amp; Closed-Loop THC</div>
+          </div>
+          <span class="roadmap-status-pill">Planned for v1.5</span>
+        </div>
+        <div class="roadmap-features">
+          <div class="roadmap-feat-item">
+            <div class="roadmap-feat-num">01</div>
+            <div class="roadmap-feat-body">
+              <h3>5-Axis Plasma &amp; Fiber Laser Bevel Head Support</h3>
+              <p>Reads V, Y, X, and K weld-prep edges from 3D STEP files with tilted-kerf and effective-thickness compensation, smooth head motion, and RTCP or pivot-offset output.</p>
+            </div>
+          </div>
+          <div class="roadmap-feat-item">
+            <div class="roadmap-feat-num">02</div>
+            <div class="roadmap-feat-body">
+              <h3><code>rotary-agent</code> Closed-Loop THC/SYNC Sidecar</h3>
+              <p>Local background agent buffers cut data offline, flags voltage drift or tip-up clusters before parts scrap, and offers 1-click cut-chart updates.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- v1.6 Card: Planned -->
+      <div class="roadmap-card planned">
+        <div class="roadmap-card-header">
+          <div>
+            <span class="roadmap-milestone-tag">v1.6 &bull; Metallurgy, Laser &amp; Piping</span>
+            <div class="roadmap-card-title">Smart Guardrails &amp; Piping Foundations</div>
+          </div>
+          <span class="roadmap-status-pill">Planned for v1.6</span>
+        </div>
+        <div class="roadmap-features">
+          <div class="roadmap-feat-item">
+            <div class="roadmap-feat-num">01</div>
+            <div class="roadmap-feat-body">
+              <h3>Alloy Metallurgy &amp; ISO 9013 Guardrails</h3>
+              <p>Adds heat and crack guardrails for AR400, S700MC, 304/316 stainless, and 6061-T6 aluminum with ISO 9013 Class 1/2 cut-speed windows.</p>
+            </div>
+          </div>
+          <div class="roadmap-feat-item">
+            <div class="roadmap-feat-num">02</div>
+            <div class="roadmap-feat-body">
+              <h3>Distortion-Aware Heat-Spreading Sequencing</h3>
+              <p>Spreads heat intelligently across slender flat parts and dense nests to reduce oil-canning and bowing.</p>
+            </div>
+          </div>
+          <div class="roadmap-feat-item">
+            <div class="roadmap-feat-num">03</div>
+            <div class="roadmap-feat-body">
+              <h3>2D Scrap-Corridor Mapping &amp; Lead-Ins</h3>
+              <p>Steers lead-ins into open scrap steel, flags narrow burn-through webs, and places cleaner skeleton chop cuts.</p>
+            </div>
+          </div>
+          <div class="roadmap-feat-item">
+            <div class="roadmap-feat-num">04</div>
+            <div class="roadmap-feat-body">
+              <h3>12 to 30 kW ARM Ring-Mode &amp; Wobble Laser</h3>
+              <p>Adds core-to-ring power ratios, circular and figure-8 beam wobble patterns, and heavy-plate 12 to 30 kW cut charts.</p>
+            </div>
+          </div>
+          <div class="roadmap-feat-item">
+            <div class="roadmap-feat-num">05</div>
+            <div class="roadmap-feat-body">
+              <h3>Closed-Loop Adaptive SmartCAM</h3>
+              <p>Feeds real THC drift and tip-up history back into SmartCAM defaults for frog-leap height, tabs, and cut-speed derating.</p>
+            </div>
+          </div>
+          <div class="roadmap-feat-item">
+            <div class="roadmap-feat-num">06</div>
+            <div class="roadmap-feat-body">
+              <h3>In-App Studio UI Localization (<code>en</code> / <code>fr</code> / <code>de</code>)</h3>
+              <p>Brings offline English, French, and German support from shop PDFs to the full app interface, modals, and tooltips.</p>
+            </div>
+          </div>
+          <div class="roadmap-feat-item">
+            <div class="roadmap-feat-num">07</div>
+            <div class="roadmap-feat-body">
+              <h3>ASME Piping &amp; 2D Flange/Repad Catalog</h3>
+              <p>Offline ASME B36.10M/B16.5/B16.9 tables plus 1-click plate flanges, unrolled saddle repads with 1/4&Prime; NPT weep holes, and pipe saddles.</p>
+            </div>
+          </div>
+          <div class="roadmap-feat-item">
+            <div class="roadmap-feat-num">08</div>
+            <div class="roadmap-feat-body">
+              <h3>Flange Two-Holing Clock Angles &amp; Witness Scribes</h3>
+              <p>Detects bolt-circle clock angles on STEP pipe assemblies and scribes <code>TOP / 2H</code> alignment ticks onto the mating pipe end.</p>
+            </div>
+          </div>
+          <div class="roadmap-feat-item">
+            <div class="roadmap-feat-num">09</div>
+            <div class="roadmap-feat-body">
+              <h3>Pure-Rust PCF &amp; IDF Piping Importer</h3>
+              <p>Imports <code>.pcf</code> and <code>.idf</code> piping files directly, deducts fitting take-outs and weld root gaps, and sends beveled ends to 1D stick nesting.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- v2.0 Card: Planned Full-Width Horizon -->
+      <div class="roadmap-card horizon">
+        <div class="roadmap-card-header">
+          <div>
+            <span class="roadmap-milestone-tag">v2.0 &bull; Industrial Piping &amp; Next-Gen Viewer</span>
+            <div class="roadmap-card-title">Local-First Spool Fabrication &amp; WebGPU Simulation</div>
+          </div>
+          <span class="roadmap-status-pill">Planned for v2.0</span>
+        </div>
+        <div class="roadmap-features two-col">
+          <div class="roadmap-feat-item">
+            <div class="roadmap-feat-num">01</div>
+            <div class="roadmap-feat-body">
+              <h3>STEP Fitting Recognition</h3>
+              <p>Detects forged elbows, tees, reducers, olets, caps, and weld-neck, slip-on, blind, or lap-joint flanges directly inside 3D STEP piping assemblies.</p>
+            </div>
+          </div>
+          <div class="roadmap-feat-item">
+            <div class="roadmap-feat-num">02</div>
+            <div class="roadmap-feat-body">
+              <h3>Compound 3D Rolled-Offset Spools</h3>
+              <p>Carries rolled-offset planes across non-coplanar elbows so cut lengths, eccentric reducer orientation (<code>FOB</code> / <code>FOT</code>), and flange clocking stay true.</p>
+            </div>
+          </div>
+          <div class="roadmap-feat-item">
+            <div class="roadmap-feat-num">03</div>
+            <div class="roadmap-feat-body">
+              <h3>Pipe-Fitting Shop Travelers &amp; LAN 3D Spool Viewer</h3>
+              <p>Prints spool covers with weld bubbles, take-out cut sheets, and two-holing dials QR-linked to an offline 3D spool viewer on the shop LAN.</p>
+            </div>
+          </div>
+          <div class="roadmap-feat-item">
+            <div class="roadmap-feat-num">04</div>
+            <div class="roadmap-feat-body">
+              <h3>WebGPU Real-Time 3D Kerf &amp; Collision Viewer</h3>
+              <p>Hardware-accelerated 3D simulation renders live swept-kerf removal, slug drop-off, and exact torch, chuck, and tube collision clearances before cutting.</p>
             </div>
           </div>
         </div>
