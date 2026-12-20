@@ -204,6 +204,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/email-capture.css?v=20261220" />
   <style>
     :root {
       --bg: #0d0f12;
@@ -1712,72 +1713,7 @@
       color: inherit;
       text-decoration: underline;
     }
-    .mobile-send-link {
-      display: none;
-      margin-top: 0.35rem;
-      padding: 0.75rem 0.9rem;
-      background: rgba(20, 23, 29, 0.9);
-      border: 1px solid var(--surface-border);
-      border-radius: var(--radius);
-      flex-direction: column;
-      gap: 0.55rem;
-    }
-    .mobile-send-title {
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      line-height: 1.35;
-    }
-    .mobile-send-actions {
-      display: flex;
-      gap: 0.5rem;
-      flex-wrap: wrap;
-      align-items: center;
-    }
-    .mobile-send-btn {
-      flex: 1 1 auto;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.45rem;
-      padding: 0.55rem 0.85rem;
-      border-radius: 6px;
-      background: rgba(6, 182, 212, 0.14);
-      border: 1px solid rgba(6, 182, 212, 0.45);
-      color: #fff;
-      font-size: 0.82rem;
-      font-weight: 600;
-      text-decoration: none;
-      text-align: center;
-      transition: background 0.15s ease, border-color 0.15s ease;
-    }
-    .mobile-send-btn:hover {
-      background: rgba(6, 182, 212, 0.24);
-      border-color: var(--cyan-arc);
-    }
-    .mobile-copy-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 0.55rem 0.85rem;
-      border-radius: 6px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid var(--surface-border);
-      color: var(--text);
-      font-size: 0.8rem;
-      font-weight: 600;
-      font-family: 'JetBrains Mono', monospace;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: border-color 0.15s ease, color 0.15s ease;
-    }
-    .mobile-copy-btn:hover {
-      border-color: var(--plasma-amber);
-      color: #fff;
-    }
     @media (max-width: 768px) {
-      .mobile-send-link {
-        display: flex;
-      }
       .os-picker-menu {
         min-width: min(340px, calc(100vw - 3rem));
       }
@@ -1879,15 +1815,7 @@
 
         <div class="sub-cta mono" style="text-align: left; margin-top: 0.2rem;">v1.0.1 is live &bull; Free offline evaluation (full sample G-code) &bull; $199 Maker / $399 Pro until Jan 4</div>
 
-        <div class="mobile-send-link" id="mobile-send-link">
-          <div class="mobile-send-title">Browsing on your phone? Save the installer for your shop PC:</div>
-          <div class="mobile-send-actions">
-            <a href="mailto:?subject=RotaryCAM%20v1.0.1%20Download%20%2B%20Sample%20G-Code&body=RotaryCAM%20v1.0.1%3A%20100%25%20Offline%20CNC%20Plasma%20CAM%0A%0ADownload%20for%20your%20shop%20PC%3A%0AWindows%20(64-bit)%3A%20https%3A%2F%2Frotarycam.app%2Fdownload%2Fthanks.html%3Fos%3Dwindows%0AmacOS%20(Apple%20Silicon)%3A%20https%3A%2F%2Frotarycam.app%2Fdownload%2Fthanks.html%3Fos%3Dmacos%0ALinux%20(64-bit)%3A%20https%3A%2F%2Frotarycam.app%2Fdownload%2Fthanks.html%3Fos%3Dlinux%0A%0ASample%20G-Code%20%26%20Controller%20Guides%3A%20https%3A%2F%2Frotarycam.app%2Fdocs%2Fmachine-configuration.html%0ADocs%20%26%20Tutorials%3A%20https%3A%2F%2Frotarycam.app%2Fdocs%2F%0A" class="mobile-send-btn" id="mobile-email-link">
-              ✉️ Email Yourself the Download Link + Sample G-Code
-            </a>
-            <button type="button" class="mobile-copy-btn" id="mobile-copy-link">Copy Link</button>
-          </div>
-        </div>
+        <div data-email-capture="home-mobile" data-copy-url="https://rotarycam.app/#download"></div>
       </div>
     </div>
 
@@ -2785,6 +2713,7 @@
         <button type="button" class="pricing-inline-btn" onclick="openLicenseCheckout('renew_pro')">Renew Pro Updates ($99/yr)</button>
       </div>
     </div>
+    <div data-email-capture="pricing"></div>
 
     <!-- Software Comparisons Strip -->
     <div class="compare-strip" aria-label="Compare RotaryCAM with other plasma CAM software">
@@ -3718,60 +3647,6 @@
         updateHeroPlatform('windows');
       }
 
-      // 4. Mobile Email / Copy Download Link + Sample G-Code
-      const mobileEmailLink = document.getElementById('mobile-email-link');
-      if (mobileEmailLink) {
-        const mailSubject = 'RotaryCAM v1.0.1 Download + Sample G-Code';
-        const mailBody = [
-          `RotaryCAM v${releaseVer}: 100% Offline CNC Plasma CAM`,
-          '',
-          'Download for your shop PC:',
-          'Windows (64-bit): https://rotarycam.app/download/thanks.html?os=windows',
-          'macOS (Apple Silicon): https://rotarycam.app/download/thanks.html?os=macos',
-          'Linux (64-bit): https://rotarycam.app/download/thanks.html?os=linux',
-          '',
-          'Sample G-Code & Controller Setup Guides: https://rotarycam.app/docs/machine-configuration.html',
-          'Full Docs & Tutorials: https://rotarycam.app/docs/',
-          'Landing Page: https://rotarycam.app/#download'
-        ].join('\n');
-        mobileEmailLink.href = `mailto:?subject=${encodeURIComponent(mailSubject)}&body=${encodeURIComponent(mailBody)}`;
-      }
-
-      const mobileCopyBtn = document.getElementById('mobile-copy-link');
-      if (mobileCopyBtn) {
-        mobileCopyBtn.addEventListener('click', async () => {
-          const copyTarget = 'https://rotarycam.app/#download';
-          const originalText = mobileCopyBtn.textContent;
-          let copied = false;
-          if (navigator.clipboard && window.isSecureContext) {
-            try {
-              await navigator.clipboard.writeText(copyTarget);
-              copied = true;
-            } catch (_) {
-              copied = false;
-            }
-          }
-          if (!copied) {
-            const tmp = document.createElement('textarea');
-            tmp.value = copyTarget;
-            tmp.setAttribute('readonly', '');
-            tmp.style.position = 'fixed';
-            tmp.style.opacity = '0';
-            document.body.appendChild(tmp);
-            tmp.select();
-            try {
-              copied = document.execCommand('copy');
-            } catch (_) {
-              copied = false;
-            }
-            document.body.removeChild(tmp);
-          }
-          mobileCopyBtn.textContent = copied ? '✓ Link Copied' : copyTarget;
-          setTimeout(() => {
-            mobileCopyBtn.textContent = originalText;
-          }, 2200);
-        });
-      }
     });
   </script>
 
@@ -4367,6 +4242,7 @@
       });
     })();
   </script>
+<script src="assets/email-capture.js?v=20261220" defer></script>
 <script src="version.js"></script>
 <script>
   (function () {

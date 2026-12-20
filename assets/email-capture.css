@@ -1,0 +1,195 @@
+/* Email capture form (assets/email-capture.js). Works on index.html and the conversion pages. */
+.ec-box {
+  margin-top: 0.9rem;
+  padding: 0.9rem 1rem;
+  background: rgba(20, 23, 29, 0.9);
+  border: 1px solid var(--surface-border, #232833);
+  border-radius: 8px;
+  color: var(--text-muted, #94a3b8);
+  font-size: 0.85rem;
+  line-height: 1.45;
+  text-align: left;
+}
+
+.ec-box p.ec-title {
+  margin: 0 0 0.55rem;
+  max-width: none;
+  color: #ffffff;
+  font-size: 0.92rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.ec-form {
+  margin: 0;
+}
+
+.ec-label {
+  display: block;
+  margin-bottom: 0.3rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--text-muted, #94a3b8);
+}
+
+.ec-row {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.ec-input {
+  flex: 1 1 220px;
+  min-width: 0;
+  padding: 0.6rem 0.75rem;
+  background: #0b0e13;
+  border: 1px solid var(--surface-border, #232833);
+  border-radius: 6px;
+  color: #ffffff;
+  font: inherit;
+  font-size: 16px; /* 16px stops iOS Safari from zooming on focus */
+}
+
+.ec-input:focus {
+  outline: none;
+  border-color: #06b6d4;
+  box-shadow: 0 0 0 2px rgba(6, 182, 212, 0.25);
+}
+
+.ec-input[aria-invalid="true"] {
+  border-color: #f87171;
+}
+
+.ec-submit {
+  flex: 0 0 auto;
+  padding: 0.6rem 1.1rem;
+  background: #f59e0b;
+  border: 1px solid #f59e0b;
+  border-radius: 6px;
+  color: #0b0f17;
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s ease, opacity 0.15s ease;
+}
+
+.ec-submit:hover {
+  background: #fbbf24;
+}
+
+.ec-submit:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.ec-consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  margin-top: 0.65rem;
+  color: var(--text, #e2e8f0);
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+
+.ec-consent input {
+  flex: 0 0 auto;
+  width: 1.05rem;
+  height: 1.05rem;
+  margin: 0.12rem 0 0;
+  accent-color: #f59e0b;
+}
+
+.ec-hp {
+  position: absolute;
+  left: -10000px;
+  top: auto;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.ec-box p.ec-msg {
+  max-width: none;
+  margin: 0.5rem 0 0;
+  font-size: 0.84rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.ec-box p.ec-msg:empty {
+  display: none;
+}
+
+.ec-box p.ec-msg-ok {
+  color: #10b981;
+}
+
+.ec-box p.ec-msg-error {
+  color: #f87171;
+}
+
+.ec-box p.ec-note {
+  max-width: none;
+  margin: 0.5rem 0 0;
+  font-size: 0.74rem;
+  line-height: 1.45;
+  color: var(--text-dim, #64748b);
+}
+
+.ec-copy-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-top: 0.65rem;
+  padding-top: 0.6rem;
+  border-top: 1px solid var(--surface-border, #232833);
+  font-size: 0.78rem;
+}
+
+.ec-copy {
+  padding: 0.45rem 0.8rem;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--surface-border, #232833);
+  border-radius: 6px;
+  color: var(--text, #e2e8f0);
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.ec-copy:hover {
+  border-color: #f59e0b;
+  color: #ffffff;
+}
+
+/* Homepage phone flow: only visible on small screens (replaces the old mailto block). */
+.ec-home-mobile {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .ec-home-mobile {
+    display: block;
+  }
+}
+
+/* Under the homepage pricing cards. */
+.ec-pricing {
+  max-width: 640px;
+  margin: 1.25rem auto 0;
+  padding: 1rem 1.2rem;
+  border-color: rgba(245, 158, 11, 0.35);
+}
+
+@media (max-width: 480px) {
+  .ec-submit {
+    flex: 1 1 100%;
+  }
+}

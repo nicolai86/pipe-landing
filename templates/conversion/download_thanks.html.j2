@@ -5,6 +5,7 @@
 {% block head_extra %}
   <link rel="stylesheet" href="{{ blog_prefix }}blog.css?v={{ css_version }}" />
   <link rel="stylesheet" href="{{ root_prefix }}assets/conversion.css?v={{ css_version }}" />
+  <link rel="stylesheet" href="{{ root_prefix }}assets/email-capture.css?v={{ css_version }}" />
 {% endblock %}
 
 {% block main %}
@@ -16,10 +17,7 @@
 
       <div class="conv-mobile" id="dl-mobile" hidden>
         <p>On a phone? RotaryCAM runs on a Windows, Mac, or Linux computer. Send yourself the link and grab it at the shop.</p>
-        <div class="blog-cta-links">
-          <a href="mailto:" class="blog-cta-primary" id="dl-email">Email me the download link</a>
-          <button type="button" class="blog-cta-secondary" id="dl-copy">Copy link</button>
-        </div>
+        <div data-email-capture="download-mobile" data-copy-url="https://rotarycam.app/download/thanks.html"></div>
       </div>
 
       <div class="conv-os-grid" role="list">
@@ -40,6 +38,8 @@
         <li data-os="macos"><strong>Mac install:</strong> Drag <code>RotaryCAM.app</code> to Applications, then Right-click &rarr; Open on first launch.</li>
         <li data-os="linux"><strong>Linux:</strong> Extract archive and run <code>chmod +x RotaryCAM</code>.</li>
       </ul>
+
+      <div id="dl-desktop-capture" data-email-capture="download-desktop"></div>
 
       <h2>Next</h2>
       <div class="blog-cta-links">
@@ -93,30 +93,12 @@
         document.getElementById('dl-heading').textContent = 'Send the download to your computer';
         document.getElementById('dl-status').hidden = true;
         document.getElementById('dl-mobile').hidden = false;
-        // Emailed links point back at this page (not the raw installer) so the eventual desktop download is counted.
-        var page = 'https://rotarycam.app/download/thanks.html?os=';
-        var body = 'RotaryCAM v' + ver + ' free trial\n\n' +
-          'Windows (64-bit): ' + page + 'windows\n' +
-          'macOS (Apple Silicon): ' + page + 'macos\n' +
-          'Linux (64-bit): ' + page + 'linux\n\n' +
-          'Tutorials: https://rotarycam.app/docs/\n';
-        document.getElementById('dl-email').href = 'mailto:?subject=' +
-          encodeURIComponent('RotaryCAM v' + ver + ' download') + '&body=' + encodeURIComponent(body);
-        var copyBtn = document.getElementById('dl-copy');
-        copyBtn.addEventListener('click', function () {
-          var link = 'https://rotarycam.app/download/thanks.html';
-          if (!navigator.clipboard) { copyBtn.textContent = link; return; }
-          navigator.clipboard.writeText(link).then(function () {
-            copyBtn.textContent = 'Link copied';
-          }, function (err) {
-            copyBtn.textContent = link;
-            if (window.RotaryErrors && window.RotaryErrors.push) window.RotaryErrors.push(err);
-          });
-        });
+        document.getElementById('dl-desktop-capture').hidden = true;
         return;
       }
 
       setTimeout(function () { window.location.href = urls[os]; }, 1200);
     })();
   </script>
+  <script src="{{ root_prefix }}assets/email-capture.js?v={{ css_version }}" defer></script>
 {% endblock %}
