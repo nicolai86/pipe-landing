@@ -122,13 +122,16 @@
       'aria-describedby': id + '-msg'
     });
     var button = el('button', { class: 'ec-submit', type: 'submit' }, cfg.button);
-    row.appendChild(input);
-    row.appendChild(button);
 
     var consentWrap = el('label', { class: 'ec-consent', for: id + '-consent' });
     var consent = el('input', { type: 'checkbox', id: id + '-consent', name: 'consent', value: 'yes' });
     consentWrap.appendChild(consent);
     consentWrap.appendChild(el('span', {}, CONSENT_LABEL));
+
+    // Consent sits between the email field and the button so visitors see it before they submit.
+    row.appendChild(input);
+    row.appendChild(consentWrap);
+    row.appendChild(button);
 
     // Honeypot: off-screen, never focused by keyboard users, ignored by password managers.
     var trap = el('div', { class: 'ec-hp', 'aria-hidden': 'true' });
@@ -142,7 +145,6 @@
 
     form.appendChild(label);
     form.appendChild(row);
-    form.appendChild(consentWrap);
     form.appendChild(trap);
     form.appendChild(msg);
     form.appendChild(note);
