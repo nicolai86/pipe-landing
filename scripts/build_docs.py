@@ -72,7 +72,7 @@ COMPARE_PAGES = [
         "sidebar_label": "Rotary Tube Pro",
         "footer_label": "RotaryCAM vs. Rotary Tube Pro",
         "meta_title": "Rotary Tube Pro Alternative: RotaryCAM vs. Rotary Tube Pro",
-        "meta_description": "Factual comparison of RotaryCAM and Hypertherm Rotary Tube Pro: parametric tube design and SureCut integration vs. 3D STEP/IGES CAD import, 19 controller dialects (21 profiles), and offline perpetual pricing.",
+        "meta_description": "Factual comparison of RotaryCAM and Hypertherm Rotary Tube Pro: parametric tube design and SureCut integration vs. 3D STEP CAD import, 19 controller dialects (21 profiles), and offline perpetual pricing.",
         "has_lightbox": False,
     },
     {
@@ -96,7 +96,7 @@ COMPARE_PAGES = [
         "sidebar_label": "GCnester (2D Sheet)",
         "footer_label": "RotaryCAM vs. GCnester",
         "meta_title": "GCnester Nesting Alternative: RotaryCAM vs. GCnester",
-        "meta_description": "Factual comparison of RotaryCAM and GCnester: 2D DXF/SVG Matryoshka nesting, Flat-Plate Pro Cuts, THC Auto-Lock, and $199/$399 perpetual keys vs. GCnester tiers.",
+        "meta_description": "Factual comparison of RotaryCAM and GCnester: 2D DXF/SVG Matryoshka nesting, Flat-Plate Pro Cuts, THC Auto-Lock, and $199/$399 perpetual keys (intro pricing until Jan 4, 2027) vs. GCnester tiers.",
         "has_lightbox": False,
     },
     {
@@ -104,7 +104,7 @@ COMPARE_PAGES = [
         "sidebar_label": "Bend-Tech Dragon",
         "footer_label": "RotaryCAM vs. Bend-Tech Dragon",
         "meta_title": "Bend-Tech Dragon Alternative: RotaryCAM vs. Bend-Tech",
-        "meta_description": "Factual comparison of RotaryCAM and Bend-Tech Dragon: standalone $199/$399 CAM for any 4-axis rotary plasma build vs. turnkey proprietary tube plasma machines.",
+        "meta_description": "Factual comparison of RotaryCAM and Bend-Tech Dragon: standalone CAM for any 4-axis rotary plasma build ($199/$399 intro pricing until Jan 4, 2027) vs. turnkey proprietary tube plasma machines.",
         "has_lightbox": False,
     },
     {
@@ -112,7 +112,7 @@ COMPARE_PAGES = [
         "sidebar_label": "SigmaTUBE",
         "footer_label": "RotaryCAM vs. SigmaTUBE",
         "meta_title": "SigmaTUBE Tube CAM Alternative: RotaryCAM vs. SigmaTUBE",
-        "meta_description": "Factual comparison of RotaryCAM and SigmaTUBE: standalone STEP/DXF plasma CAM at $199/$399 perpetual vs. enterprise SOLIDWORKS-integrated 5-axis OEM tube CAM.",
+        "meta_description": "Factual comparison of RotaryCAM and SigmaTUBE: standalone STEP/DXF plasma CAM at $199/$399 perpetual (intro pricing until Jan 4, 2027) vs. enterprise SOLIDWORKS-integrated 5-axis OEM tube CAM.",
         "has_lightbox": False,
     },
     {
@@ -128,7 +128,7 @@ COMPARE_PAGES = [
         "sidebar_label": "FlashCut Pipe CAD/CAM",
         "footer_label": "RotaryCAM vs. FlashCut",
         "meta_title": "FlashCut Pipe CAD/CAM Alternative: RotaryCAM vs. FlashCut",
-        "meta_description": "Factual comparison of RotaryCAM and FlashCut Pipe CAD/CAM: wizard single-joint pipe cutting and hardware lock-in vs. 3D multi-body STEP assemblies, weldment synthesis, and 19 open dialects at $199/$399 perpetual.",
+        "meta_description": "Factual comparison of RotaryCAM and FlashCut Pipe CAD/CAM: wizard single-joint pipe cutting and hardware lock-in vs. 3D multi-body STEP assemblies, weldment synthesis, and 19 open dialects at $199/$399 perpetual (intro pricing until Jan 4, 2027).",
         "has_lightbox": False,
     },
     {
@@ -136,7 +136,7 @@ COMPARE_PAGES = [
         "sidebar_label": "Lantek Flex3d",
         "footer_label": "RotaryCAM vs. Lantek Flex3d",
         "meta_title": "Lantek Flex3d Alternative: RotaryCAM vs. Lantek Flex3d",
-        "meta_description": "Factual comparison of RotaryCAM and Lantek Flex3d / Lantek Expert: enterprise quote-based multi-module suite vs. automated weldment synthesis and unified flat/rotary CAM at $399 perpetual.",
+        "meta_description": "Factual comparison of RotaryCAM and Lantek Flex3d / Lantek Expert: enterprise quote-based multi-module suite vs. automated weldment synthesis and unified flat/rotary CAM at $399 perpetual (intro pricing until Jan 4, 2027).",
         "has_lightbox": False,
     },
     {
@@ -152,7 +152,7 @@ COMPARE_PAGES = [
         "sidebar_label": "AlmaCAM Tube",
         "footer_label": "RotaryCAM vs. AlmaCAM Tube",
         "meta_title": "AlmaCAM Tube Alternative: RotaryCAM vs. AlmaCAM Tube",
-        "meta_description": "Factual comparison of RotaryCAM and AlmaCAM Tube (Almacam PASS): quote-only tiered industrial subscription vs. automated weldment synthesis, jigs, origami, and $399 perpetual Pro Shop CAM.",
+        "meta_description": "Factual comparison of RotaryCAM and AlmaCAM Tube (Almacam PASS): quote-only tiered industrial subscription vs. automated weldment synthesis, jigs, origami, and $399 perpetual Pro Shop CAM (intro pricing until Jan 4, 2027).",
         "has_lightbox": False,
     },
 ]
