@@ -98,7 +98,7 @@ All five active tracking bits (`VEL_FF`, `APEX_TAPER`, `HOLE_CLAMP`, `ONLINE_KSL
 - **Built-in compatibility with SmartCAM:** When paired with [RotaryCAM's SmartCAM](../../docs/tutorial-smart-cam.html), standard controller THCs still receive clean motion-synced hole-lock outputs, while Hardware THC v2 tables can leave active hole tracking enabled right through the bore.
 - **Pairs with isolated ohmic sensing:** Combine active in-cut Z tracking with the [RotaryCAM Industrial Plasma Ohmic Sensor](../../hardware-ohmic.html) for 5 kVrms-isolated initial height sensing and 100 V mill-scale fritting.
 
-> **Continue the series:** Read [Part 2 on the RotaryCAM Blog](../index.html) to see how we compile the exact unmodified STM32 C firmware into a 10 kHz Rust simulator, replay real `350 IPM` shop-floor captures, and hunt edge cases with 96-cell Signal Temporal Logic falsification.
+> **Continue the series:** Read [Part 2 on the RotaryCAM Blog](../closed-loop-verification-hardware-thc-rust-simulator-telemetry-replay/) to see how we compile the exact unmodified STM32 C firmware into a 10 kHz Rust simulator, replay real `350 IPM` shop-floor captures, and hunt edge cases with 96-cell Signal Temporal Logic falsification.
 
 ## References
 

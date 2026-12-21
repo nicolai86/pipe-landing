@@ -1892,16 +1892,27 @@ def verify_links_and_assets(blog_posts=None):
     html_files = site_html_files(blog_posts)
 
     missing = []
+    non_canonical_index = []
     checked = 0
     for f in html_files:
         text = f.read_text(encoding="utf-8")
         for attr, val in re.findall(r'(href|src|srcset)="([^"]+)"', text):
             candidates = [part.strip().split()[0] for part in val.split(",")] if attr == "srcset" else [val]
             for item in candidates:
-                if not item or item.startswith(("http://", "https://", "mailto:", "#", "javascript:", "data:")):
+                if not item or item.startswith(("mailto:", "#", "javascript:", "data:")):
                     continue
                 clean = item.split("#")[0].split("?")[0]
                 if not clean:
+                    continue
+                if attr == "href" and (
+                    clean == "index.html"
+                    or clean.endswith("/index.html")
+                ) and (
+                    not clean.startswith(("http://", "https://"))
+                    or clean.startswith(f"{SITE_BASE}/")
+                ):
+                    non_canonical_index.append((f.relative_to(ROOT_DIR), item))
+                if item.startswith(("http://", "https://")):
                     continue
                 target = (f.parent / clean).resolve()
                 checked += 1
@@ -1912,7 +1923,15 @@ def verify_links_and_assets(blog_posts=None):
         for src_file, attr, val, target in missing:
             print(f"[ERROR] Broken {attr}=\"{val}\" in {src_file} -> {target}", file=sys.stderr)
         sys.exit(1)
-    print(f"[verify] Verified {checked} internal href/src/srcset references across {len(html_files)} HTML files: 0 broken links!")
+    if non_canonical_index:
+        for src_file, val in non_canonical_index:
+            print(
+                f"[ERROR] Non-canonical index.html link href=\"{val}\" in {src_file} "
+                f"(use trailing-slash directory URL instead, e.g. './', '../', or '/docs/')",
+                file=sys.stderr,
+            )
+        sys.exit(1)
+    print(f"[verify] Verified {checked} internal href/src/srcset references across {len(html_files)} HTML files: 0 broken links, 0 non-canonical index.html links!")
 
 
 def verify_zero_em_dashes(blog_posts=None):
