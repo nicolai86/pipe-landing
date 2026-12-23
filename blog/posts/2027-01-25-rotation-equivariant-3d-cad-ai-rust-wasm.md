@@ -1,9 +1,10 @@
 ---
-title: "Road to v1.1: Why CAD Neural Networks Break at 37 Degrees (Exact SO(3)-Equivariant B-Rep AI in Pure, WASM-Portable Rust)"
+title: "Why CAD Neural Networks Break at 37 Degrees (Exact SO(3)-Equivariant B-Rep AI in Pure, WASM-Portable Rust)"
 date: 2027-01-25
 slug: rotation-equivariant-3d-cad-ai-rust-wasm
-description: "A Road to v1.1 sneak peek at RotaryCAM's SO(3)-equivariant B-Rep neural network: eliminating 5 hidden coordinate-frame leaks, preserving left/right-hand chirality, and shipping Wigner-D and Clebsch-Gordan tensor products in a 3.37 MiB binary weights payload with a dependency-free, WebAssembly-portable Rust kernel."
-tags: [road-to-v1-1, machine-learning, rust, wasm, 3d-cad, geometry]
+image: /blog/assets/rotation-equivariant-3d-cad-ai-rust-wasm-og.png
+description: "A Road to v1.1 sneak peek at RotaryCAM's SO(3)-equivariant B-Rep neural network: eliminating 5 hidden coordinate-frame leaks, preserving left/right-hand chirality, and shipping Wigner-D and Clebsch-Gordan tensor products in a 3.37 MiB weights payload with a WebAssembly-portable Rust kernel."
+tags: [v1.1, machine-learning, rust, wasm, 3d-cad, geometry]
 author: "Raphael Randschau"
 cta_kicker: "TILT-PROOF 3D AI: COMING IN v1.1"
 cta_title: "Test today's profile detection on your angled weldment"
@@ -18,7 +19,9 @@ Inside a real customer weldment exported from SolidWorks or Inventor, almost not
 
 The textbook fix is random-rotation [data augmentation](https://en.wikipedia.org/wiki/Data_augmentation): spin every training part to random angles and hope the network learns to ignore orientation. In practice, augmentation only buys approximate invariance. The model burns half its capacity memorizing rotated copies of identical parts, wobbles on compound angles it never saw, and still classifies five identical braces in a 37-part assembly differently depending on which corner of the frame they sit in.
 
-For RotaryCAM v1.1, we eliminated every world-frame and bounding-box leak from our 3D stock-recognition pipeline (introduced in our [FOV-Net architecture post](../fovnet-3d-stock-profile-recognition/)) and built an exact [SO(3)](https://en.wikipedia.org/wiki/3D_rotation_group)-equivariant [boundary representation (B-Rep)](https://en.wikipedia.org/wiki/Boundary_representation) Graph Neural Network as an independent, clean-room implementation in PyTorch and dependency-free, `libm`-backed pure Rust engineered with [WebAssembly](https://en.wikipedia.org/wiki/WebAssembly) portability. Instead of trusting statistical rotation augmentation, mathematical symmetry guarantees that a tilted tube produces the same geometric signature at `37°` as it does flat on X, running offline during STEP import via a compact `3.37 MiB` binary weights payload (`882,359` floats plus header) with zero PyTorch, LibTorch, DGL, `e3nn`, or host BLAS runtime dependencies and verified `< 1e-5` worst-case CPU parity across Python, C++ OpenCASCADE, and Rust.
+For RotaryCAM v1.1, we eliminated every world-frame and bounding-box leak from our 3D stock-recognition pipeline (introduced in our [FOV-Net architecture post](../fovnet-3d-stock-profile-recognition/)) and built an exact [SO(3)](https://en.wikipedia.org/wiki/3D_rotation_group)-equivariant [boundary representation (B-Rep)](https://en.wikipedia.org/wiki/Boundary_representation) Graph Neural Network as an independent, clean-room implementation in PyTorch and `libm`-backed pure Rust engineered with [WebAssembly](https://en.wikipedia.org/wiki/WebAssembly) portability. Instead of trusting statistical rotation augmentation, mathematical symmetry guarantees that a tilted tube produces the same geometric signature at `37°` as it does flat on X, running offline during STEP import via a compact `3.37 MiB` binary weights payload (`882,359` floats plus header) with zero Python, PyTorch, LibTorch, DGL, or `e3nn` runtime dependencies (using a pure-Rust tiled GEMM microkernel on Linux, Windows, and `wasm32-unknown-unknown`, with macOS host builds routing GEMM through Apple's built-in `Accelerate` framework) and verified `< 1e-5` worst-case CPU parity across Python, C++ OpenCASCADE, and Rust under exact ray-surface parity testing.
+
+![Overview diagram comparing standard coordinate-frame CAD classifiers that fail on 37-degree tilted weldments against RotaryCAM's SO(3)-equivariant B-Rep neural network built on intrinsic face frames, homogeneous spherical harmonics, and Wigner-D tensor products in Rust and WebAssembly.](../assets/rotation-equivariant-3d-cad-ai-rust-wasm-overview.png "How RotaryCAM eliminates 5 coordinate-frame leaks so tilted tubes and brackets classify identically at any 3D angle (click to zoom)")
 
 ## 1. The 5 Hidden Coordinate-Frame Leaks That Poison Production CAD GNNs
 
@@ -109,12 +112,14 @@ Equivariant message-passing layers evaluate real [spherical harmonics](https://e
 
 For field-of-view [ray casting](https://en.wikipedia.org/wiki/Ray_casting) around each face normal, each face fires rays into outer and inner hemispheres across a uniform `6 × 12` elevation-by-azimuth angular grid. Why `12` azimuth angles? Spaced every `30°` (`2*pi / 12`), twelve azimuthal samples comfortably satisfy the [Nyquist sampling limit](https://en.wikipedia.org/wiki/Nyquist%E2%80%93Shannon_sampling_theorem) for spherical harmonics up to degree `l <= 2` (`|m| <= 2` modes, below the `6`-mode half-rate limit), preventing angular aliasing when projecting ray grids into equivariant features.
 
-However, a discrete angular grid only rotates onto *identical* ray directions in exact `30°` steps (`(2*pi / 12) * k`). If you tilt a solid by an off-grid angle like `17°` and re-run exact ray casting from scratch, rays grazing a bolt-hole edge or bevel miter shift slightly between adjacent angular bins, creating a small, bounded discretization perturbation (`< 2e-2`).
+However, a discrete angular grid only rotates onto *identical* ray directions in exact `30°` steps (`(2*pi / 12) * k`). If you tilt a solid by an off-grid angle like `17°` and re-run B-Rep ray casting from scratch, rays grazing a bolt-hole edge or bevel miter shift slightly between adjacent angular bins, creating a small, bounded discretization perturbation (`< 2e-2`).
 
 If your test suite lumps everything into one loose `atol = 2e-2` assertion, a real sign error in a Wigner matrix or a `tr(R)` gauge leak (`0.05` drift) will hide undetected inside raycast discretization noise. We separate verification into two strict checks:
 
 1. **Exact algebraic `SO(3)` + per-face `SO(2)` gauge invariance (`< 1e-5`):** Rotate and gauge-twist already-extracted B-Rep features and frames, confirming zero architectural leaks well within `< 1e-5`.
 2. **Off-grid discrete re-raycast perturbation (`< 2e-2`):** Rotate raw 3D STEP solids to arbitrary compound angles, re-run full B-Rep ray casting, and bound end-to-end classification drift.
+
+> **Put RotaryCAM to work on your own angled weldments:** Fixing these five coordinate-frame leaks is what lets v1.1 classify tilted stair stringers, diagonal roll-cage tubes, and upside-down brackets without manual re-orientation in CAD. Want to see how RotaryCAM handles your real customer STEP frames today? **[Download the Free Trial](../../download/thanks.html)** to run it offline on your own assemblies, inspect every detected tube and plate in 3D, and override any part before nesting.
 
 ## 2. Why Chirality Matters on the Shop Floor (`SO(3)` vs. `O(3)`)
 
@@ -129,7 +134,9 @@ Steel fabrication is fundamentally handed ([chiral](https://en.wikipedia.org/wik
 
 Any `O(3)`-invariant model or scalar-only geometric descriptor collapses left-hand and right-hand parts onto identical feature embeddings, creating the exact mirror-twin BOM and nesting trap we highlighted in [Part 3 of this series](../zero-cleanup-step-assemblies-hardware-triage-xcaf-materials/).
 
-By enforcing strict right-handed face frames (`det = +1`) and using full `SO(3)` Clebsch-Gordan tensor couplings (including parity-sensitive vector cross-product couplings `1 × 1 -> 1`, which preserve `SO(3)` rotation equivariance while flipping sign under reflections), RotaryCAM's network remains completely blind to 3D orientation while staying 100% sensitive to handedness. Tilted `37°` handrails, diagonal roll-cage tubes, and upside-down brackets classify cleanly across arbitrary 3D poses, while left-hand and right-hand mirror twins stay cleanly separated during clone deduplication and assembly BOM generation.
+By enforcing strict right-handed face frames (`det = +1`) and using full `SO(3)` Clebsch-Gordan tensor couplings (including parity-sensitive vector cross-product couplings `1 × 1 -> 1`, which preserve `SO(3)` rotation equivariance while flipping sign under reflections), RotaryCAM's neural architecture remains completely blind to 3D orientation while staying 100% sensitive to handedness. Tilted `37°` handrails, diagonal roll-cage tubes, and upside-down brackets classify cleanly across arbitrary 3D poses without erasing chiral structure inside the learned embeddings.
+
+In production STEP import, fast clone deduplication and assembly BOM separation still run **ahead** of neural inference: mirrored XCAF instances (`det < 0`) reuse their unmirrored prototype's cached inference features to avoid redundant passes, and separately modeled solids pass through fast rotation-invariant scalar pre-matching before `SO3brep` runs. Actual left-hand vs. right-hand separation for assembly BOMs, congruence grouping, and hardware clustering is enforced deterministically in the B-Rep topology layer (via canonical region-graph isometry checks, XCAF `det < 0` mirrored-instance flags, and signed third-moment chirality) before any neural similarity check is consulted. Keeping the neural model itself strictly `SO(3)`-equivariant ensures its learned representations stay mathematically faithful to handed steel geometry.
 
 ## 3. Shipping Wigner-D & Clebsch-Gordan Tensor Products With a `3.37 MiB` Weights Payload
 
@@ -143,7 +150,7 @@ The quietest bug when porting an equivariant model from Python to Rust is **basi
 
 Instead of hand-coding trigonometric Euler-angle formulas (which also suffer from gimbal lock near `0°` and `180°`), one offline symbolic generator derives every matrix and coupling constant directly from the `3×3` infinitesimal Lie-algebra generators of `so(3)`:
 
-- **Euler-angle-free `D^(2)` matrices:** Degree-2 features live in the 5D space of `3×3` traceless symmetric matrices. Choosing an orthogonal tensor basis `{Q_1 .. Q_5}` normalized to `tr(Q_a * Q_b) = (3/2) * delta_{ab}` (starting with `Q_1 = diag(-1/2, -1/2, 1)`) turns rotation conjugation into pure matrix arithmetic with zero `atan2` or `acos` calls:
+- **Euler-angle-free `D^(2)` matrices:** Degree-2 features live in the 5D space of `3×3` traceless symmetric matrices. Choosing an orthogonal `m = -2..+2` tensor basis `{Q_1 .. Q_5}` normalized to `tr(Q_a * Q_b) = (3/2) * delta_{ab}` (with `Q_1 = [[0, sqrt(3)/2, 0], [sqrt(3)/2, 0, 0], [0, 0, 0]]` as the off-diagonal `xy` matrix and `Q_3 = diag(-1/2, -1/2, 1)` as the middle `m = 0` zonal harmonic) turns rotation conjugation into pure matrix arithmetic with zero `atan2` or `acos` calls:
 
 ```text
 D^(2)_{ab}(R) = (2/3) * tr(Q_a * R * Q_b * R^T)
@@ -151,7 +158,7 @@ D^(2)_{ab}(R) = (2/3) * tr(Q_a * R * Q_b * R^T)
 
 - **137 exact Clebsch-Gordan triplets:** Solving the `so(3)` generator commutation nullspace across degrees `l <= 2` yields all **137 non-zero Clebsch-Gordan triplets** (verified to `< 1e-12` in `f64`) and emits matching constant lookup tables for both PyTorch training and `libm`-backed pure-Rust inference. Both sides share one mathematical basis by construction.
 
-### 2. Structure-of-Arrays (SoA) Irrep Layout for Dependency-Free Pure-Rust Speed
+### 2. Structure-of-Arrays (SoA) Irrep Layout for Portable Pure-Rust Speed
 
 Rather than interleaving scalar, vector, and tensor components into awkward per-node arrays, node states are stored in three contiguous Structure-of-Arrays (SoA) irreducible-representation buffers across `N` B-Rep faces:
 
@@ -161,10 +168,10 @@ l = 1  (3D vectors)               ->  [N, 32, 3]
 l = 2  (5D traceless tensors)     ->  [N, 16, 5]
 ```
 
-This layout makes both graph edge transport and equivariant linear layers fast in pure Rust (with clean `wasm32-unknown-unknown` target portability):
+This layout makes both graph edge transport and equivariant linear layers fast in Rust (with clean `wasm32-unknown-unknown` target portability when compiled with `--no-default-features` to disable native `rayon` threading):
 
 - Transporting features from neighbor face `j` into target face `i`'s frame reduces to contiguous `3×3` (`R_{j->i}`) and `5×5` (`D^(2)(R_{j->i})`) transforms across the `32` vector and `16` tensor channels, which then couple with edge spherical harmonics `Y_l(t_{j->i})` across the `137` Clebsch-Gordan triplets gated strictly by the gauge-invariant edge scalars.
-- Equivariant channel mixing compiles directly to contiguous tiled matrix-multiply blocks with zero scatter/gather stride overhead and zero external BLAS libraries.
+- Equivariant channel mixing compiles directly to contiguous tiled matrix-multiply blocks (`sgemm_nt_tiled`) with zero scatter/gather stride overhead and zero external BLAS libraries on Linux, Windows, and `wasm32-unknown-unknown`, while macOS native builds link Apple's built-in `Accelerate` framework (`cblas_sgemm`) for host-speed GEMM.
 - Routing transcendental math through pure-Rust `libm` removes host-OS math library divergence across macOS, Windows, Linux, and `wasm32-unknown-unknown`.
 
 ### 3. Double-Precision `f64 -> f32` Frame Transport Prevents 6-Layer Drift
@@ -176,20 +183,26 @@ If you run face Gram-Schmidt orthonormalization, compute `R_{j->i} = F_i^T * F_j
 <details>
 <summary>Technical Deep-Dive: Exact cross-stack numerical parity &amp; clean-room architecture</summary>
 
-RotaryCAM's `SO(3)`-equivariant B-Rep neural architecture, symbolic `so(3)` Clebsch-Gordan generator, and dependency-free pure-Rust inference engine are independent clean-room implementations written from scratch based on published `SO(3)` representation theory and field-of-view B-Rep ray-casting concepts, verified strictly against our own internal training and CAD test suite rather than any external reference codebase.
+RotaryCAM's `SO(3)`-equivariant B-Rep neural architecture, symbolic `so(3)` Clebsch-Gordan generator, and Rust inference engine are independent clean-room implementations written from scratch based on published `SO(3)` representation theory and field-of-view B-Rep ray-casting concepts, verified strictly against our own internal training and CAD test suite rather than any external reference codebase.
 
-By pinning exact B-Rep surface evaluation, first-derivative evaluation, face orientation reversal flags, and exact ray-surface intersection across both our C++ OpenCASCADE extraction pipeline and Python validation harness, we verify:
+For cross-stack numerical verification, our opt-in exact ray-surface mode (`RaycastMode::Exact`, using OpenCASCADE's `IntCurvesFace_ShapeIntersector` via `--raycast-mode exact`) pins exact B-Rep surface evaluation, first-derivative evaluation, face orientation reversal flags, and exact ray-surface intersection across both our C++ OpenCASCADE extraction pipeline and Python validation harness. In production STEP imports, RotaryCAM defaults to `RaycastMode::Bvh`, which builds a `SolidBVH` over OpenCASCADE's `0.1 mm` `Poly_Triangulation` mesh, refining hits analytically on planes and cylinders while using triangle-mesh hits and normals on cones, tori, and B-splines for fast interactive import throughput (where curved-surface hits can diverge beyond `1e-5` from `Exact` mode). Under exact parity verification, we confirm:
 
-- **`< 1e-5`** input-feature and end-to-end inference parity across C++ OpenCASCADE extraction, Python PyTorch validation, and pure-Rust desktop execution across all 6 structural STEP test parts.
+- **`< 1e-5`** input-feature and end-to-end inference parity across C++ OpenCASCADE extraction (`RaycastMode::Exact`), Python PyTorch validation, and Rust desktop execution across all 6 structural STEP test parts.
 - **`< 1e-12`** `f64` algebraic residual across all `137` Clebsch-Gordan triplets, `so(3)` commutation checks, Wigner-`D^(2)` polynomial expansion, and orthogonality checks.
 - **`< 1e-5`** algebraic global `SE(3)` invariance and per-face `SO(2)` tangent-frame gauge invariance, verified independently from **`< 2e-2`** off-grid discrete `6 × 12` re-raycast perturbation.
-- **`3.37 MiB`** compact binary weights payload (`882,359` `f32` parameters plus 40-byte header for the core profile/feature/OOD model) paired with a dependency-free `libm`-backed pure-Rust inference kernel with zero Python, LibTorch, DGL, BLAS, or `e3nn` runtime dependencies.
+- **`3.37 MiB`** compact binary weights payload (`882,359` `f32` parameters plus 40-byte header for the core profile/feature/OOD model) paired with a `libm`-backed Rust inference kernel with zero Python, LibTorch, DGL, or `e3nn` runtime dependencies (`rayon` enabled by default for native parallel execution, `--no-default-features` for `libm`-only `wasm32-unknown-unknown` builds, pure-Rust tiled GEMM on Linux/Windows/WASM, and Apple's built-in `Accelerate` `cblas_sgemm` on macOS).
 
 </details>
 
 ## What Comes Next on the Road to v1.1
 
 In the fifth and final post of our Road to v1.1 series, we bring everything back to the plasma table slats: how exact `O(M log M)` critical-interval sweeps shift a finished nest by a few millimeters to keep bolt holes off the slats, how joint pierce-and-sequence optimization is engineered to a strict `250 ms` WebAssembly compute budget, and how planar cell-dual spanning trees dice heavy steel skeletons without ever severing your work-clamp ground return.
+
+## Try RotaryCAM Offline on Your Own Weldments
+
+Whether your customer STEP file is a 37-degree stair stringer, a compound-angle roll cage, or a mixed tube-and-plate trailer frame, you should not have to manually re-align every member in CAD before cutting steel.
+
+**[Download the Free Trial](../../download/thanks.html)** to run RotaryCAM offline today on your own STEP assemblies, inspect every auto-detected tube, channel, and flat plate in 3D, and override any profile before generating G-code.
 
 ## References
 

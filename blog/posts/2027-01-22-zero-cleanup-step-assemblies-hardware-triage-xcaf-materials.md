@@ -1,10 +1,11 @@
 ---
-title: "Road to v1.1: The 1,000 kg/m³ Water Trap & Zero-Cleanup STEP Assembly Imports"
+title: "The 1,000 kg/m³ Water Trap & Zero-Cleanup STEP Assembly Imports"
 date: 2027-01-22
 slug: zero-cleanup-step-assemblies-hardware-triage-xcaf-materials
 description: "A Road to v1.1 sneak peek at multi-material STEP routing and evidence-based hardware quarantine: avoiding SolidWorks' 1.0 g/cm³ water-density trap, scribing weld-bung alignment marks without tattooing bolt holes, and separating left/right-hand hinges safely."
-tags: [road-to-v1-1, step, cad, welding, fabrication, bom]
+tags: [v1.1, step, cad, welding, fabrication, bom]
 author: "Raphael Randschau"
+image: /blog/assets/zero-cleanup-step-assemblies-hardware-triage-xcaf-materials-og.png
 cta_kicker: "HARDWARE QUARANTINE: COMING IN v1.1"
 cta_title: "Load your own STEP assembly and see today's auto-detection"
 cta_text: "Hardware and material sorting is planned for v1.1. Today it sorts tube, plate, and channel and skips threaded rods."
@@ -16,7 +17,9 @@ Every fabrication shop knows the 7:00 a.m. pre-CAM ritual. A customer emails a 4
 
 Before anyone can nest a sheet or spin a tube, someone opens the assembly in CAD, suppresses 60 bolts and 4 casters one by one, splits the mild steel, stainless, and aluminum plates into three separate STEP exports, and crosses their fingers they did not accidentally suppress a real `3/8 in` gusset tucked behind a caster mount. Then, out on the shop floor, the welder still ends up pulling a tape measure because deleting the weld-on bungs erased the only record of where they sit on the frame.
 
-For RotaryCAM v1.1, we built **Zero-Cleanup Assembly Hardware Triage** and **XCAF Multi-Material STEP Routing** so you can drop the customer's raw, unedited STEP assembly straight in. Making that work reliably on messy real-world customer files meant solving three surprisingly sneaky traps inside STEP files, plasma witness scribing, and 3D neural embeddings.
+For RotaryCAM v1.1, we built **Zero-Cleanup Assembly Hardware Triage** and **XCAF Multi-Material STEP Routing** so you can drop the customer's raw, unedited STEP assembly straight in. Making that work reliably on messy real-world customer files meant solving three surprisingly sneaky traps inside STEP files, plasma witness scribing, and 3D shape clustering.
+
+![Architecture diagram showing RotaryCAM v1.1's zero-cleanup STEP assembly pipeline: XCAF material resolution avoiding the 1,000 kg/m3 water trap, two-tier hardware quarantine with perimeter alignment scribes, and deterministic B-Rep chirality clustering.](../assets/zero-cleanup-step-assemblies-hardware-triage-xcaf-materials-overview.png "Zero-cleanup STEP ingestion routes alloys, quarantines fasteners as ghosted 3D context, and clusters mirrored hardware safely (click to zoom)")
 
 ## 1. The `1,000 kg/m³` Water Trap (Why STEP Material Densities Lie)
 
@@ -71,13 +74,15 @@ A safe XCAF resolver must parse recognized STEP unit contexts explicitly when pr
 
 Even with spotless units, physics itself sets one last trap: density alone can *never* separate bendable **`5052-H32` aluminum (`2,680 kg/m³`)** from crack-prone **`6061-T6` aluminum (`2,700 kg/m³`)**, a `< 0.75%` gap buried inside normal rounding noise. RotaryCAM tracks whether a material came from an **explicit alloy string** or a **density-only family match**. When a bent cover plate was routed by density alone without an explicit alloy name, v1.1 flags it with a yellow **grade-confirmation warning** in the press-brake guard so nobody cracks a stack of `6061-T6` covers over a tight bend radius.
 
+> **Test your own STEP weldments offline today:** Automatic hardware quarantine and XCAF multi-material routing arrive in v1.1, and you can already drop multi-solid STEP assemblies into RotaryCAM today to auto-detect tube, plate, and channel stock and skip threaded rods without cloud uploads. [Download the Free Trial](../../download/thanks.html) to run it on your shop floor.
+
 ## 2. Keep Hardware in the Assembly Graph (Don't Delete It at Import)
 
 Once your STEP importer spots 60 hex bolts, 4 casters, and 2 weld-on bungs, the obvious instinct is to delete them during import so the nesting engine never sees them. That throws away half the value of importing a 3D assembly in the first place.
 
 As we covered when building our [STEP topology engine and multi-solid contact graph](../building-a-step-topology-engine-in-rust/), keeping quarantined hardware inside the assembly graph (rendered as **ghosted 3D reference context** rather than cuttable stock) gives the shop three immediate wins:
 
-- **Automatic weld-bung alignment scribes:** Because the weld-on bung still touches its mating steel tube in the assembly contact graph, RotaryCAM automatically scribes an alignment witness mark (such as `Hardware: WELD_BUNG_1IN`, paired with persistent `HW1` traveler and BOM tags) onto the tube exactly where the welder needs to tack it.
+- **Automatic weld-bung alignment scribes:** Because the weld-on bung still touches its mating steel tube in the assembly contact graph, RotaryCAM automatically scribes the geometric contact footprint contour onto the tube exactly where the welder needs to tack it, while tagging the feature in the UI as `Hardware: HW1: WELD_BUNG_1IN` alongside persistent `HW1` traveler and BOM references.
 - **Clean joinery & origami filtering:** Any contact touching quarantined hardware is excluded automatically from Tab-and-Slot joinery and Tube Origami folding, so the software never tries to slice a weld-tab slot into a Grade 8 hex bolt or fold a flap around a swivel caster.
 - **Instant visual sanity check:** Seeing ghosted bolts seated inside their bolt circles in 3D confirms immediately that plate holes and mating hardware line up before you ever burn steel.
 
@@ -85,8 +90,8 @@ As we covered when building our [STEP topology engine and multi-solid contact gr
 
 Keeping hardware in the contact graph sounded clean until we ran real assemblies through the plasma witness-scribing pipeline and hit two shop-floor surprises:
 
-1. **Bolt heads and flat washers make wall-to-wall planar contacts:** At first, we filtered out "shank passing through a hole" contacts and expected bolts to stay quiet. Wrong. The flat underside of a hex head, socket cap, or hardened washer sits flush against the top skin of the steel plate, forming a textbook planar face-to-face contact indistinguishable from a weld-on gusset pad. Without explicitly suppressing standard fasteners from witness scribing, the plasma plate marker happily engraved `"HW1: HEX_BOLT"` around all 60 bolt holes on the plate!
-2. **Never center-peck a concentric weld-on bung over a hole:** When a round weld-on threaded bung sits concentrically over a `1.25 in` plasma-cut clearance hole, its outer lip touches the plate rim while its geometric center hovers over **empty air**. An automatic alignment scribe that drops a center-peck mark at the contact centroid fires the torch straight through the cutout onto your water-table slats (or triggers an ohmic probe fault). Whenever a hardware solid is concentric with an existing hole or interior opening, RotaryCAM suppresses center pecks completely and emits **perimeter alignment ticks only** on solid steel.
+1. **Bolt heads and flat washers make wall-to-wall planar contacts:** At first, we filtered out "shank passing through a hole" contacts and expected bolts to stay quiet. Wrong. The flat underside of a hex head, socket cap, or hardened washer sits flush against the top skin of the steel plate, forming a textbook planar face-to-face contact indistinguishable from a weld-on gusset pad. Without explicitly suppressing standard fasteners from witness scribing, the plasma plate marker would happily trace hex-head and washer witness outlines around all 60 bolt holes on the plate!
+2. **Never center-peck a concentric weld-on bung over a hole:** When a round weld-on threaded bung sits concentrically over a `1.25 in` plasma-cut clearance hole, its outer lip touches the plate rim while its geometric center hovers over **empty air**. If a witness scriber dropped a center-peck mark at the contact centroid, the torch would fire straight through the cutout onto your water-table slats (or trigger an ohmic probe fault). Rather than risking center pecks over cutouts, RotaryCAM's hardware witness pipeline never emits center-peck marks at all: every hardware contact footprint emits a **perimeter contour alignment scribe** directly along the mating solid steel.
 
 ### Protecting Short Pipe Collars and Custom Gussets
 
@@ -97,20 +102,20 @@ RotaryCAM v1.1 separates quarantine into two transparent tiers:
 - **Definite hardware:** Solids backed by unambiguous non-cuttable proof, such as modeled helical threads, standard fastener profiles, or non-metallic plastics like UHMW and nylon.
 - **Suspected out-of-distribution solids:** Small, chunky, or unusual parts that do not look like standard sheet or long structural tube, held for quick confirmation instead of silently dropped.
 
-On top of that, explicit fabrication nouns in part names (such as `HINGE_GUSSET`, `CASTER_MOUNT_PLATE`, or `WELD_TAB`) stay protected on the cuttable side of the fence. And if a short pipe collar or thick custom bushing ever lands in quarantine anyway, you never have to touch SolidWorks or re-import the STEP file. A **1-click Promote** (or bulk **`Promote All in HW1 (12×)`**) runs a two-step geometric recovery (testing a hollow-cylinder rotary fit first, then planar flat-plate projection) and puts those parts straight back into your cuttable BOM and nest.
+On top of that, when a recognized flat plate or structural tube carries an explicit fabrication noun alongside a hardware word in its name (such as `HINGE_GUSSET`, `CASTER_MOUNT_PLATE`, or `NUT_PLATE`), the collision guard keeps it on the cuttable side of the fence. If an irregular solid fails stock classification (`Unknown`) despite having a fabrication noun, it lands in the **Suspected OOD** review bucket rather than definite hardware so it is never silently buried. And if a short pipe collar, irregular gusset, or thick custom bushing ever lands in quarantine anyway, you never have to touch SolidWorks or re-import the STEP file. A **1-click Promote** (or bulk **`Promote All in HW1 (12×)`**) runs a two-step geometric recovery (testing a hollow-cylinder rotary fit first, then planar flat-plate projection) and puts those parts straight back into your cuttable BOM and nest.
 
-## 3. Why 3D Neural Embeddings Confuse Left-Hand and Right-Hand Hinges
+## 3. Why Pure Geometry Confuses Left-Hand and Right-Hand Hinges
 
 Even after bolts and hinges are cleanly quarantined, estimators do not want 60 separate BOM lines. They want a clean purchasing summary: `"12x M12x1.75 Hex Bolt"`, `"4x M12x1.25 Fine Hex Bolt"`, `"1x LH Weld Hinge"`, and `"1x RH Weld Hinge"`.
 
-Clustering identical hardware looks like a textbook job for 3D [boundary representation (B-Rep)](https://en.wikipedia.org/wiki/Boundary_representation) neural embeddings and [cosine similarity](https://en.wikipedia.org/wiki/Cosine_similarity) (`cosine > 0.985`) paired with bounding-box dimensions and volume.
+Clustering identical hardware looks like a straightforward job for deterministic [boundary representation (B-Rep)](https://en.wikipedia.org/wiki/Boundary_representation) matching: compare XCAF prototype IDs, face-type counts, quantized cylinder radii, total surface area (within `1.5%`), and oriented bounding-box dimensions (within `1.5%`).
 
-Turn that loose on real industrial assemblies, and two classic shop-floor traps immediately ruin your purchase order:
+Turn pure geometric matching loose on real industrial assemblies, and two classic shop-floor traps immediately ruin your purchase order:
 
-1. **Cosmetic vs. unmodeled thread pitch:** In CAD fastener libraries, almost nobody models distinct helical threads for coarse and fine pitch. Twelve `M12x1.75` coarse bolts and four `M12x1.25` fine-thread bolts often reuse the exact same smooth shank cylinder. Their 3D neural embeddings are a `1.000` identical match. Merge by geometry alone, and your buyer orders 16 coarse bolts while 4 fine-thread tapped holes sit unbolted on assembly day.
-2. **Mirrored left-hand and right-hand hinges (`SO(3)` vs. `O(3)` chirality):** Reflection-invariant shape descriptors in the [orthogonal group `O(3)`](https://en.wikipedia.org/wiki/Orthogonal_group), bounding-box dimensions, and surface-area/volume ratios are completely blind to handedness, whereas real fabrication distinguishes proper 3D rotations ([`SO(3)`](https://en.wikipedia.org/wiki/3D_rotation_group)) from mirror reflections. Mirror a left-hand weld-on gate hinge to create its right-hand twin, and every edge length, volume, and curvature histogram stays identical. Merge them into `"2x Weld Hinge"` on the BOM, and half your hinges weld on backward.
+1. **Cosmetic vs. unmodeled thread pitch:** In CAD fastener libraries, almost nobody models distinct helical threads for coarse and fine pitch. Twelve `M12x1.75` coarse bolts and four `M12x1.25` fine-thread bolts often reuse the exact same smooth shank cylinder. Their B-Rep face counts, cylinder radii, surface area, and bounding boxes are a `100%` identical match. Merge by geometry alone, and your buyer orders 16 coarse bolts while 4 fine-thread tapped holes sit unbolted on assembly day.
+2. **Mirrored left-hand and right-hand hinges (`SO(3)` vs. `O(3)` chirality):** Reflection-invariant shape descriptors in the [orthogonal group `O(3)`](https://en.wikipedia.org/wiki/Orthogonal_group), oriented bounding-box dimensions, face-type counts, and surface area are completely blind to handedness, whereas real fabrication distinguishes proper 3D rotations ([`SO(3)`](https://en.wikipedia.org/wiki/3D_rotation_group)) from mirror reflections. Mirror a left-hand weld-on gate hinge to create its right-hand twin, and every edge length, cylinder radius, and surface area stays identical. Merge them into `"2x Weld Hinge"` on the BOM, and half your hinges weld on backward.
 
-In RotaryCAM v1.1, two hard deterministic split keys run **before** any geometric or neural similarity check is allowed to merge two solids:
+In RotaryCAM v1.1, two hard deterministic split keys run **before** XCAF prototype matching or B-Rep geometric invariants are allowed to merge two solids:
 
 - **Normalized STEP product names:** Strips CAD instance clutter (like `:1`, `-2`, `_03`, `<2>`, or `(4)`) while keeping real engineering spec tokens intact (`M12x1.75` vs. `M12x1.25`, `LH` vs. `RH`, `UNC` vs. `UNF`). Different normalized names never merge, even at `1.000` shape similarity.
 - **Dual-path signed 3D chirality:** Catches mirror twins both ways CAD exports create them. First, it checks the [determinant](https://en.wikipedia.org/wiki/Determinant) of each STEP assembly placement matrix (`det < 0` catches instanced mirror placements immediately). Second, it computes the solid's **signed third [central moment](https://en.wikipedia.org/wiki/Central_moment)** in its principal frame, catching standalone "Mirror Part" solids where the mirror reflection was baked straight into the B-Rep faces with an identity (`det = +1`) transform.
@@ -127,9 +132,11 @@ Two practical engineering details keep large assemblies fast in the browser and 
 
 ## What This Means at the Shop Floor
 
-With RotaryCAM v1.1, you drop the full 40-part customer STEP assembly straight in without touching SolidWorks first. Bolts, washers, and casters turn into ghosted 3D assembly context and clean, deduplicated BOM hardware rows with persistent `HW#` traveler tags. Mild steel, stainless steel, and aluminum route cleanly to separate cut charts and nests with press-brake grade warnings where density alone cannot tell `5052` from `6061`, and weld-on bungs still get crisp perimeter alignment ticks scribed right onto the mating steel.
+With RotaryCAM v1.1, you drop the full 40-part customer STEP assembly straight in without touching SolidWorks first. Bolts, washers, and casters turn into ghosted 3D assembly context and clean, deduplicated BOM hardware rows with persistent `HW#` traveler tags. Mild steel, stainless steel, and aluminum route cleanly to separate cut charts and nests with press-brake grade warnings where density alone cannot tell `5052` from `6061`, and weld-on bungs still get crisp perimeter alignment contours scribed right onto the mating steel.
 
 Next in the Road to v1.1 series, we look under the hood at the 3D AI engine itself: why most CAD neural networks fall apart the moment a weldment tilts by `37°`, and how we built an exact `SO(3)`-equivariant B-Rep neural network in dependency-free, WebAssembly-portable pure Rust that recognizes tilted tubes at any angle without throwing away left/right-hand chirality.
+
+Ready to import STEP weldments locally with zero cloud lock-in while v1.1 finishes baking? [Download the Free Trial](../../download/thanks.html) to test RotaryCAM's current STEP auto-detection, rotary tube CAM, and flat-sheet nesting on your own shop PC.
 
 ## References
 

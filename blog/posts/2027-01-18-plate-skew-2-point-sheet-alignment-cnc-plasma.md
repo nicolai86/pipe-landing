@@ -1,10 +1,11 @@
 ---
-title: "Road to v1.1: Why G68 Breaks Plasma Touch-Off on Most Controllers (and How Safe 2-Point Plate Alignment Works)"
+title: "Why G68 Breaks Plasma Touch-Off on Most Controllers (and How Safe 2-Point Plate Alignment Works)"
 date: 2027-01-18
 slug: plate-skew-2-point-sheet-alignment-cnc-plasma
 description: "A Road to v1.1 sneak peek at 2-point plate skew alignment for CNC plasma tables: why G68 collides with floating-head touch-off on 16 of 19 controllers, how rotated G2/G3 arcs trigger RS274NGC alarms, and why atan2 lies when you jog right-to-left."
-tags: [road-to-v1-1, sheet-indexing, g68, cnc-plasma, post-processors, geometry]
+tags: [v1.1, sheet-indexing, g68, cnc-plasma, post-processors, geometry]
 author: "Raphael Randschau"
+image: /blog/assets/plate-skew-2-point-sheet-alignment-cnc-plasma-og.png
 cta_kicker: "2-POINT PLATE SKEW: COMING IN v1.1"
 cta_title: "Try today's nesting and sheet indexing on your own plate"
 cta_text: "Plate skew is planned for v1.1 (end of January). Today, drop in DXF parts, nest them on your sheet, and post G-code offline."
@@ -18,7 +19,9 @@ Every CNC textbook offers the same one-line answer: "Just probe two points along
 
 On a vertical milling center cutting aluminum clamped in a stationary vise, that advice works. On a CNC plasma table with floating-head Initial Height Sensing (IHS), blindly emitting `G68` is one of the fastest ways to trigger an unknown-code alarm, wipe out an operator's work offsets, or crash a torch mid-sheet.
 
-For RotaryCAM v1.1, we audited all **19 supported CNC controller dialects** and built a 2-point plate alignment pipeline from first principles for plasma tables. Here is what actually goes wrong when you rotate a sheet on a plasma table, and the three controller, geometric, and shop-floor fixes that make it reliable.
+For RotaryCAM v1.1, we audited all **19 supported CNC plasma controller dialects** and built a 2-point plate alignment pipeline from first principles for plasma tables. Here is what actually goes wrong when you rotate a sheet on a plasma table, and the three controller, geometric, and shop-floor fixes that make it reliable.
+
+![Overview diagram of RotaryCAM v1.1 2-point plate skew alignment showing controller G68 gating across 19 plasma dialects, perpendicular-bisector arc re-centering, and shop-floor probing guardrails.](../assets/plate-skew-2-point-sheet-alignment-cnc-plasma-overview.png "2-point plate skew alignment pipeline: controller safety gating, quantized arc re-centering, and shop-floor probing guardrails (click to zoom)")
 
 ## 1. The Plasma IHS Conflict: Why `G68` Only Works Safely on 3 of 19 Controllers
 
@@ -42,25 +45,26 @@ Every time `G68` is active on a plasma table, it has to survive hundreds of inli
 1. **No `G68` support at all (`grblHAL`, `FireControl`, `LinuxCNC/QTPlasmaC`, `CommandCNC`, `Starfire/Fangling`, `MyPlasm`):** Embedded plasma consoles and Grbl/RS274NGC-based interpreters either lack Fanuc `G68`/`G69` entirely (halting on line 1 with an unrecognized G-code error) or rotate the work coordinate system around the origin via `G10 L2 P1 R<deg>` (as in LinuxCNC) rather than rotating around an arbitrary `(X, Y)` pivot.
 2. **Inline `G92` and probing collisions:** Floating-head IHS posts routinely issue `G31` or `G38.2` followed by `G92 Z` (or `G92.1` offset resets) on every pierce or program boundary. Depending on how a controller orders coordinate rotation, temporary `G92` shifts, probe captures, and `Run From Here` mid-sheet restarts, mixing `G68` with `G92` can corrupt `Z` offsets, reject probing moves, or silently drop active rotation after an operator pause.
 3. **Boilerplate `G69` and `G92 X0 Y0` wipe operator probing:** Controllers like `QTPlasmaC`, `MASSO`, and `Mach4` ship built-in 2-point alignment wizards right on the touchscreen. Yet standard CAM preambles and footers often emit "cleanup" codes (`G69`, `G92 X0 Y0`, `G10 L2`, or `G52 X0 Y0`) that silently erase the operator's carefully probed sheet angle right before the first pierce.
-4. **Indexed tiling offset clobbers:** Auditing all 19 dialects for this release caught a subtle tiling bug in `Starfire/Fangling` posts where a standard startup `G92 X0 Y0` (convenient when jogging onto a single fresh sheet) would overwrite an active indexed-sheet datum mid-job unless explicitly suppressed.
+4. **Indexed tiling offset clobbers:** Auditing all 19 plasma dialects for this release caught a subtle tiling bug in `Starfire/Fangling` posts where a standard startup `G92 X0 Y0` (convenient when jogging onto a single fresh sheet) would overwrite an active indexed-sheet datum mid-job unless explicitly suppressed.
 
-When we mapped every supported dialect against its documented `G68` and plasma IHS behavior, only **3 out of 19** proved safe for native `G68` rotation during inline touch-off:
+When we mapped every supported plasma dialect against its documented `G68` and plasma IHS behavior, only **3 out of 19** proved safe for native `G68` rotation during inline touch-off:
 
 - **SimCNC** (in native `G68`/`G69` coordinate-rotation mode)
 - **Centroid Acorn** (during 2D controller-managed touch-off without dynamic Z motion)
-- **FlashCut** (in Mode 1 2D cutting without dynamic Z motion or scribe/center-spot tool offsets)
+- **FlashCut** (in Mode 1 2D cutting without dynamic Z motion, coaxial or pneumatic scribes, or center-spot marks)
 
-On the other **16 controllers** (including `LinuxCNC/QTPlasmaC`, `Mach3`, `Mach4`, `UCCNC`, `MASSO`, `FireControl`, `grblHAL`, `CommandCNC`, `Starfire/Fangling`, `MyPlasm`, `PlanetCNC`, `EdingCNC`, `Torchmate VMD`, `ShopSabre WinCNC`, `Hypertherm EIA`, and `Generic G94`), emitting `G68` alongside plasma touch-off is either unsupported or a shop-floor liability. (Indexed multi-tile sheets and offset pneumatic scribes also force software pre-rotation on all 19 dialects.)
+On the other **16 plasma controllers** (including `LinuxCNC/QTPlasmaC`, `Mach3`, `Mach4`, `UCCNC`, `MASSO`, `FireControl`, `grblHAL`, `CommandCNC`, `Starfire/Fangling`, `MyPlasm`, `PlanetCNC`, `EdingCNC`, `Torchmate VMD`, `ShopSabre WinCNC`, `Hypertherm EIA`, and `Generic G94`), emitting `G68` alongside plasma touch-off is either unsupported or a shop-floor liability. (Indexed multi-tile sheets and XY-offset pneumatic scribes force software pre-rotation on all 19 plasma dialects, and FlashCut also falls back to software pre-rotation whenever a program uses zero-offset coaxial scribes or center-spot marks.)
 
-### Three Explicit Alignment Modes
+### Four Explicit Alignment Modes
 
-Instead of forcing every shop into one brittle assumption, RotaryCAM v1.1 exposes three alignment modes (starting **Off** until you enter probe points or an angle, which switches it to **Auto**):
+Instead of forcing every shop into one brittle assumption, RotaryCAM v1.1 exposes four active alignment modes (five dropdown options starting at **Off**, which switches to **Auto** as soon as you enter probe points or an angle):
 
 | Alignment Mode | How It Handles Plate Skew | Best Used When |
 | --- | --- | --- |
-| **Auto** | Emits native `G68` on the 3 verified dialects (when origin-shift to `P1`, indexed tiling, and offset scribes are off); automatically uses **Baked XY** on the other 16 | Everyday shop cutting with zero controller guesswork |
+| **Auto** | Emits native `G68` on the 3 verified plasma dialects (when origin-shift to `P1`, indexed tiling, and incompatible scribe/center-spot operations are off, including coaxial scribes and center-spots on FlashCut); automatically uses **Baked XY** on the other 16 | Everyday shop cutting with zero controller guesswork |
 | **Baked XY** | Pre-rotates every pierce, rapid, scribe, and `G2`/`G3` arc in the CAM kernel (`G69` cleared) | You want DROs aligned to gantry axes, clean `Run From Here` restarts, or universal controller compatibility |
-| **Preserve Controller Alignment** | Strips `G69`, startup `G92 X/Y/Z`, `G52`, and `G10 L2` resets from preambles and omits `G69`/`G52` cleanup in footers | You already probe plate skew natively in `QTPlasmaC`, `MASSO`, `Mach4`, or `Acorn` and want the controller to own rotation |
+| **Controller G68** | Forces native `G68`/`G69` coordinate rotation on supported dialects, including explicit `G68 X<ox> Y<oy> R<deg>` when shifting the job origin to `P1` | You run SimCNC, Centroid Acorn, or FlashCut and explicitly want controller-side `G68` rotation |
+| **Preserve Controller** | Strips `G69`, startup `G92 X/Y/Z`, `G52`, and `G10 L2` resets from preambles and omits `G69`/`G52` cleanup in footers | You already probe plate skew natively in `QTPlasmaC`, `MASSO`, `Mach4`, or `Acorn` and want the controller to own rotation |
 
 With **Baked XY**, even a USD 200 `grblHAL` plasma table cuts `2.4°` crooked plate using plain, unrotated `G0`/`G1`/`G2`/`G3` motion.
 
@@ -139,7 +143,7 @@ And falling back to `R`-word radius arcs (`G3 X.. Y.. R0.0800`) is a false short
 Instead of rounding `(I, J)` independently of the rounded endpoints, RotaryCAM v1.1 enforces exact chord symmetry after rotating every `G2`/`G3` arc:
 
 1. **Quantize the rotated endpoints `(S_q, E_q)` first** to the target dialect's exact decimal precision (`0.0001 in` for `G20`, `0.001 mm` for `G21`).
-2. **Project `C_rot` orthogonally onto the perpendicular bisector of the quantized chord `S_q -> E_q`**, then compute `(I, J)` from that re-centered point. For full `360°` bolt holes, lock `E_q == S_q` identically before emitting `(I, J)`.
+2. **Project `C_rot` orthogonally onto the perpendicular bisector of the quantized chord `S_q -> E_q`**, then run a bounded `0..=20 LSB` search outward along that bisector (evaluating the surrounding `2x2` decimal lattice points until `|R_start - R_end| <= 0.05 * LSB`) before emitting `(I, J)`. Simply rounding `C_proj - S_q` to 3 or 4 decimals can still drift by up to `0.5 * sqrt(2) * LSB` (`~7.1e-5 in` in `G20`), so the lattice search guarantees a tight quantized match. For full `360°` bolt holes, lock `E_q == S_q` identically before emitting `(I, J)`.
 
 Watch what happens on our exact `2.4°` lead-in arc. Because `S_q` and `E_q` both rounded slightly `+X` while `C_rot` rounded `-X`, `C_rot` sat `0.000053 in` off the perpendicular bisector of `S_q -> E_q`. Projecting orthogonally onto that bisector shifts the center to `C_proj = (0.957300, 1.041001)`, nudging `I` by a single ten-thousandth of an inch (`I-0.0542` -> **`I-0.0541`**):
 
@@ -155,7 +159,9 @@ Check the controller's math now around `C_fix = (0.9573, 1.0410)`:
 - `E_q - C_fix = (-0.0589, 0.0541)` -> `R_end = 0.079975 in`
 - **Mismatch: `|R_start - R_end| = 0.000000 in` (`0.0000 mm`)**
 
-Across rotated `G20` and `G21` test programs, perpendicular-bisector re-centering keeps radial arc mismatch below `1e-5 in` in `G20` and `1e-4 mm` in `G21`.
+Across rotated `G20` and `G21` test programs, perpendicular-bisector projection plus the bounded `±20 LSB` lattice search keeps quantized G-code radial arc mismatch below `1e-5 in` in `G20` and `1e-4 mm` in `G21`.
+
+> **Put this post-processor on your own shop PC today:** Every controller safety rule and arc-recentering fix we build for v1.1 runs in the same offline desktop CAM engine you can test right now. [Download the Free Trial](../../download/thanks.html) to nest your DXF parts and verify clean, alarm-free G-code on your own plasma controller.
 
 ### A Second Geometric Trap: Rotating AABB Corners Triggers False Table Alarms
 
@@ -176,7 +182,7 @@ u      = (E_q - S_q) / ||E_q - S_q||
 C_proj = C_rot - ((C_rot - M) · u) * u
 ```
 
-Because `(C_proj - M) · (E_q - S_q) = 0`, `C_proj - M` is strictly orthogonal to the chord `S_q -> E_q`, making `||S_q - C_proj||` and `||E_q - C_proj||` mathematically identical before final dialect formatting and collapsing radial mismatch to machine epsilon in both `G21` millimeter and `G20` inch programs.
+Because `(C_proj - M) · (E_q - S_q) = 0`, `C_proj - M` is strictly orthogonal to the chord `S_q -> E_q`, making `||S_q - C_proj||` and `||E_q - C_proj||` identical to `f64` machine epsilon before `(I, J)` formatting. Because directly rounding `C_proj - S_q` to 3 or 4 decimal places can still drift off the bisector by up to `0.5 * sqrt(2) * LSB` (`~7.1e-5 in` in `G20`), RotaryCAM follows the projection with a bounded `0..=20 LSB` search along the perpendicular bisector, evaluating the surrounding `2x2` decimal lattice points until `|R_start - R_end| <= 0.05 * LSB`. That keeps quantized G-code radial mismatch below `1e-5 in` in `G20` and `1e-4 mm` in `G21`.
 
 For rotated bounding-box limits of any arc with rotated start angle `a_start`, sweep `delta_a`, center `C_rot`, and radius `R`:
 
@@ -203,7 +209,7 @@ A textbook [`atan2(dY, dX)`](https://en.wikipedia.org/wiki/Atan2) call returns *
 
 Notice an even subtler programming bug: if you try to fix `dX < 0` by flipping **only** the sign of `dX`, `atan2(+96, +2300)` returns **`+2.39°`** when the plate is actually sloped **`-2.39°`**! Emitting `+2.39°` instead of `-2.39°` rotates your nest twice as crooked (`4.78°` off!).
 
-A sheared steel edge is an undirected line, not a one-way vector. When probing along an X-edge with `dX < 0` (or a Y-edge with `dY < 0`), RotaryCAM v1.1 negates **both** `(dX, dY)` together, folding the vector by `180°` to recover the true signed acute skew (`+2300, -96 -> -2.39°`), and lights up a **"Direction folded"** badge so the operator sees that the software understood their jog direction.
+A sheared steel edge is an undirected line, not a one-way vector. When probing along an X-edge with `dX < 0` (or a Y-edge with `dY < 0`), RotaryCAM v1.1 negates **both** `(dX, dY)` together, folding the vector by `180°` to recover the true signed acute skew (`+2300, -96 -> -2.39°`), and displays a **"Probed Right -> Left (direction folded)"** badge on `X-Axis` edges (or **"Probed Back -> Front (direction folded)"** on `Y-Axis` edges) so the operator sees that the software understood their jog direction.
 
 ### 2. The Short-Baseline Lever-Arm Trap
 
@@ -226,17 +232,19 @@ To protect shops from accidental short baselines, RotaryCAM v1.1 enforces two gu
 - A **hard block** below `5 mm` probe distance (effectively coincident points).
 - A **soft amber accuracy warning** whenever the probe span falls below `max(150 mm, 25% of the sheet edge)`, showing the short baseline against the recommended minimum span before you ever press Cycle Start.
 
-### 3. Inset Pivots (`P1` Off Dog-Eared Corners) and Tile 2+ Re-Probing
+### 3. Dog-Eared Corners, "Shift Origin to P1", and Tile 2+ Re-Probing
 
-Flame-cut mill sheets rarely have crisp `90°` corners; operators routinely touch `P1` `100 mm` (`4 in`) or more inward along a clean section of the edge. If CAM rotates around `(0, 0)` while native `G68 X<px> Y<py> R<deg>` rotates around `P1 = (px, py)`, a `P1` point sitting `500 mm` from machine zero at `2.4°` shifts the nest by **`20.94 mm` (`0.82 in`)** when you switch modes!
+Flame-cut mill sheets rarely have crisp `90°` corners; operators routinely touch `P1` `100 mm` (`4 in`) or more inward along a clean section of the edge. By default (**"Shift origin to P1"** unchecked), RotaryCAM uses `P1` and `P2` strictly to measure the edge angle `angle_deg` and pivots strictly around `(0, 0)` in both **Baked XY** and **Controller G68** (`G68 X0.000 Y0.000 R<deg>`). Probing `P1` inward off a ragged corner therefore measures the true skew angle without pulling the nest away from your sheet origin, and switching between **Baked XY** and **Controller G68** keeps every cut on the exact same coordinates.
 
-RotaryCAM keeps the exact pivot coordinate `(px, py)` identical between **Baked XY** and **`G68 X<px> Y<py> R<deg>`**, so switching alignment modes never shifts a single part on the plate.
+When you intentionally probe `P1` at the exact sheet corner where you want the job datum to start, checking **"Shift origin to P1"** translates the job's `(0, 0)` origin itself to `P1` (`P1 + R(theta) * X`), rather than pivoting in place around an inset edge point. Leave it unchecked if `P1` was probed `100` to `500 mm` inward off a dog-eared corner, or the entire nest would shift `100` to `500 mm` inward along the sheet. With **"Shift origin to P1"** checked, **Auto** automatically switches to **Baked XY** for universal safety, while explicit **Controller G68** pre-shifts emitted XY coordinates by `+P1` and emits `G68 X<ox> Y<oy> R<deg>` around that shifted origin so both modes still match identically.
 
 Finally, when you combine plate skew with oversized sheet tiling (covered in [Tiling Oversized DXF & SVG Files](../tiling-oversized-dxf-svg-files-for-cnc-plasma/)), sliding a `10 ft` plate forward between stations always introduces a fresh `0.5°` to `2.0°` bump. RotaryCAM's printed Shop Traveler PDF records the skew angle, `P1` and `P2` coordinates, and a prominent **Tile 2+ Re-Probe Reminder** so operators never run Tile 2 at Tile 1's angle and step a seam.
 
 ## What Comes Next on the Road to v1.1
 
 Plate alignment is just the first piece of the v1.1 flat-sheet workflow. Next up in this series, we will look at how v1.1 compiles the exact same pure-Rust plasma physics kernel to both native code and WebAssembly inside the interactive nesting canvas so real-time tip-up warnings, pierce-crater discs, and diagonal scrap cuts match your exported G-code down to the micron while native multi-core "Pack Tighter" compaction streams onto the canvas over SSE.
+
+> **Try RotaryCAM on your next sheet:** Drop in your DXF or SVG parts, nest them for your table size, and post controller-ready plasma G-code offline with zero cloud lock-in. [Download the Free Trial](../../download/thanks.html) and put it to work on your shop floor today.
 
 ## References
 

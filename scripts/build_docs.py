@@ -1858,6 +1858,8 @@ def build_all_docs(include_future: bool = False):
 
     # 4. Generate sitemap.xml covering all pages
     generate_sitemap(controllers, blog_posts)
+    # 5. Sync canonical version across version.js & static top-level pages
+    version.sync_static_versions(ROOT_DIR, VERSION, BETA_LABEL)
     return blog_posts
 
 
@@ -2070,4 +2072,5 @@ if __name__ == "__main__":
         verify_cut_cycle_dom()
         verify_tutorial_e2e_map()
         verify_controller_lua_posts()
+        version.verify_version_consistency(ROOT_DIR, VERSION, BETA_LABEL)
         blog_builder.verify_blog(ROOT_DIR, built_blog_posts, SITE_BASE)

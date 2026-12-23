@@ -1,10 +1,16 @@
--- LinuxCNC 2.9+ QTPlasmaC Plasma Post-Processor
+-- LinuxCNC 2.9.10+ QTPlasmaC Plasma Post-Processor
+--
+-- LinuxCNC 2.9.10+ Tool-Offset Parameter Compatibility:
+-- - `#5081..#5089` are read-only *applied* active tool offsets (X..W) after `G43`/`G43.1`.
+-- - `#5401..#5409` are read-only *loaded* tool-table offsets (X..W) after `M6`.
+-- - This post cancels tool-length offsets with `G49` in the preamble and probes via
+--   `G38.2` + `Z#5063` + `G10 L20 P0`, never mutating read-only `#5081..#5089` or `#5401..#5409`.
 
 post = {
     api_version = 2,
     id = "linuxcnc_qtplasmac",
     name = "LinuxCNC QTPlasmaC",
-    description = "LinuxCNC 2.9+ QTPlasmaC Plasma supporting native flat-sheet magic-comment mode (#<tube_cut> = 0), rotary/3D/edge-start #<tube_cut> = 1 with G38.2/#5063/G10 L20 P0, #<keep-z-motion> coaxial scribe, M62/M63 P1 void ArcOK ignore, M62/M63 P2 THC lock, M67 E3 Q60 small-hole speed, and centerline HSS datum.",
+    description = "LinuxCNC 2.9.10+ QTPlasmaC Plasma supporting native flat-sheet magic-comment mode (#<tube_cut> = 0), rotary/3D/edge-start #<tube_cut> = 1 with G38.2/#5063/G10 L20 P0, #<keep-z-motion> coaxial scribe, M62/M63 P1 void ArcOK ignore, M62/M63 P2 THC lock, M67 E3 Q60 small-hole speed, #5081-#5089/#5401-#5409 read-only safety, and centerline HSS datum.",
     file_extension = "ngc",
     base_dialect = "linuxcnc_qtplasmac",
     comment_style = "semicolon_and_parens",
@@ -174,6 +180,8 @@ function on_program(ctx)
             g64_filter = ctx.is_imperial and "G64 P0.004 Q0.001" or "G64 P0.1 Q0.02"
         end
         ctx.emit(ctx.unit_word .. " G17 G40 G49 " .. g64_filter .. " G80 G90 G92.1 G94 G97")
+        -- LinuxCNC 2.9.10+: G49 clears active applied offsets (#5081..#5089) while loaded tool-table
+        -- offsets remain read-only in #5401..#5409; never emit #5081..#5089= or #5401..#5409= writes.
 
         if s.use_controller_material_table then
             local mat_num = math.max(1, math.floor(s.controller_material_number or 1))

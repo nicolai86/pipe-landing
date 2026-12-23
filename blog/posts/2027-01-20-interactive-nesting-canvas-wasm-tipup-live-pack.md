@@ -1,10 +1,11 @@
 ---
-title: "Road to v1.1: One Rust Physics Engine, Zero Preview Drift (Interactive Nesting in WebAssembly)"
+title: "One Rust Physics Engine, Zero Preview Drift (Interactive Nesting in WebAssembly)"
 date: 2027-01-20
 slug: interactive-nesting-canvas-wasm-tipup-live-pack
 description: "A Road to v1.1 sneak peek at RotaryCAM's interactive nesting canvas: sharing one pure-Rust plasma physics kernel across native G-code and WebAssembly, 3 mm slat-warpage tip-up margins, instant-cancel live compaction, and safe diagonal scrap cuts."
-tags: [road-to-v1-1, wasm, rust, nesting, plasma-physics, cnc-plasma]
+tags: [v1.1, wasm, rust, nesting, plasma-physics, cnc-plasma]
 author: "Raphael Randschau"
+image: /blog/assets/interactive-nesting-canvas-wasm-tipup-live-pack-og.png
 cta_kicker: "LIVE TIP-UP CHECKS: COMING IN v1.1"
 cta_title: "Drag and snap your own parts on today's nesting canvas"
 cta_text: "Tip-up checks and live packing are planned for v1.1. Today, drag, rotate, and snap DXF parts on your sheet and post offline."
@@ -17,6 +18,8 @@ Most browser-based nesting tools carry a hidden architectural flaw: the interact
 That split looks harmless during a sales demo. On a real plasma table, it is how a calm green preview on your monitor turns into a tipped-up `1/4 in` (`6.35 mm`) steel slug tearing the ohmic shield cap off your torch during a `G0` rapid, or a manual scrap cut probing straight off the edge of the plate into empty water.
 
 For RotaryCAM v1.1, we eliminated that split. Building on [our unified 2D collision engine in WebAssembly](../true-shape-plasma-nesting-remnant-magnetic-snapping/), v1.1 compiles the **exact same pure-Rust plasma physics core** to both native machine code and [WebAssembly](https://en.wikipedia.org/wiki/WebAssembly). Every tip-up warning, rapid detour, pierce-crater clearance disc, and diagonal scrap cut you see while dragging parts at 60 FPS in [Interactive Canvas Controls](../../docs/interactive-canvas-controls.html) matches your exported G-code to better than `1e-6 mm`.
+
+![Architecture diagram showing RotaryCAM v1.1's single pure-Rust plasma physics kernel compiling to both native G-code and 60 FPS WebAssembly canvas overlays for 3 mm slat tip-up margins, live SSE compaction, and angled scrap-cut validation.](../assets/interactive-nesting-canvas-wasm-tipup-live-pack-overview.png "One Rust plasma physics kernel drives both 60 FPS browser previews and native G-code with zero preview drift (click to zoom)")
 
 ## 1. Killing Preview-to-G-Code Drift With One Shared Kernel
 
@@ -72,6 +75,8 @@ To stamp out false-safe predictions on real shop tables, RotaryCAM v1.1 shrinks 
 ### Live Pierce-Crater Disc Checking
 
 That same shared WASM kernel checks **pierce-crater clearance** against neighboring contours using the physical blowout radius plus half-kerf margin (`0.5 * d_pierce_min(thickness, kerf) + 0.5 * kerf`) rather than a mathematical `0 mm` dot. Cold-plate piercing blasts a localized molten crater wider than the steady-state kerf and rings it with hard oxidized slag. Dragging an adjacent contour or lead-in through that physical crater disc causes arc-transfer dropouts, sputter, and ugly wall gouges; flagging crater overlaps live at 60 FPS lets you nudge the bracket clear before you ever walk out to the table.
+
+> **Try the interactive nesting canvas in your shop today:** Live 3 mm slat tip-up overlays and streaming compaction arrive in v1.1, and you can already drag, rotate, mirror, and magnetically snap DXF parts on your sheet and post offline G-code right now. [Download the Free Trial](../../download/thanks.html) to test RotaryCAM on your own plate jobs.
 
 ## 3. Live "Pack Tighter" Streaming Without Tearing the Canvas or Stalling the PC
 
@@ -183,6 +188,8 @@ Carrying `P_probe` as an explicit touch-off coordinate in the planned toolpath p
 ## What Comes Next on the Road to v1.1
 
 Next in the Road to v1.1 series, we step up from 2D flat sheets to full 3D STEP weldments: how RotaryCAM reads messy multi-material CAD assemblies without falling into SolidWorks' infamous `1,000 kg/m³` water trap, and why you should stop manually deleting bolts and washers before importing a customer STEP file.
+
+Ready to cut cleaner nests with zero cloud lock-in while v1.1 finishes baking? [Download the Free Trial](../../download/thanks.html) to run RotaryCAM locally on your shop PC and see how today's interactive canvas handles your flat-sheet and rotary tube jobs.
 
 ## References
 

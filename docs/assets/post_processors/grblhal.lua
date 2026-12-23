@@ -4,13 +4,13 @@ post = {
     api_version = 2,
     id = "grblhal",
     name = "grblHAL Plasma",
-    description = "32-bit grblHAL Plasma + Rotary ($674 virtual ports P2/P3, M67/M68 E3 small-hole override, G38.2 probing, and stroke-only G93).",
+    description = "32-bit grblHAL Plasma + Rotary ($674 virtual ports P2/P3, optional G187 accuracy/blending, M67/M68 E3 small-hole override, G38.2 probing, and stroke-only G93).",
     file_extension = "nc",
     base_dialect = "grblhal",
     comment_style = "parens",
     percent_framing = "none",
     trailing_newline = false,
-    max_line_length = 80,
+    max_line_length = 255,
     strip_realtime_chars = true,
     uppercase_ascii_comments = false,
     preserve_coord_lines_over_max = false,
@@ -41,6 +41,21 @@ post = {
 
 local function fmt_u(ctx, val_mm)
     return rc.fmt(val_mm / ctx.unit_scale_mm, ctx.linear_decimals)
+end
+
+local function fmt_trim_u(ctx, val_mm)
+    local s = rc.fmt(val_mm / ctx.unit_scale_mm, ctx.linear_decimals)
+    if string.find(s, ".", 1, true) then
+        local idx = #s
+        while idx > 1 and string.sub(s, idx, idx) == "0" do
+            idx = idx - 1
+        end
+        if string.sub(s, idx, idx) == "." then
+            idx = idx - 1
+        end
+        s = string.sub(s, 1, idx)
+    end
+    return s
 end
 
 local function fmt_feed(ctx, val_mm_min)
@@ -121,6 +136,18 @@ function on_program(ctx)
         ctx.emit(ctx.unit_word)
         ctx.emit("G90 G17 G40 G49")
         ctx.emit("G94")
+        local g187_mode = tonumber(s.grblhal_g187_mode or (ctx.options and ctx.options.grblhal_g187_mode) or 0) or 0
+        if g187_mode >= 1 and g187_mode <= 3 then
+            local p_mode = rc.round(g187_mode)
+            local tol_mm = tonumber(s.grblhal_g187_tolerance_mm or (ctx.options and ctx.options.grblhal_g187_tolerance_mm) or 0.05) or 0.05
+            local max_tol_mm = ctx.is_imperial and (2.0 * 25.4) or 50.0
+            if tol_mm > 0.0 then
+                local clamped_mm = math.min(tol_mm, max_tol_mm)
+                ctx.emit("G187 P" .. tostring(p_mode) .. " E" .. fmt_trim_u(ctx, clamped_mm))
+            else
+                ctx.emit("G187 P" .. tostring(p_mode))
+            end
+        end
         -- Standalone M-code blocks only (combining M-codes on one line triggers grblHAL error:36).
         if s.grblhal_use_virtual_ports_p2 then
             if s.use_controller_material_table then
