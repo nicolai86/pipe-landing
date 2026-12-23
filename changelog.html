@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark" />
   
   <!-- Primary SEO Meta -->
   <title>Downloads &amp; Engineering Changelog | RotaryCAM</title>
@@ -58,8 +59,28 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 
+  <script type="speculationrules">
+    {
+      "prefetch": [
+        {
+          "where": {
+            "and": [
+              { "href_matches": "/*" },
+              { "not": { "href_matches": "/*.zip" } },
+              { "not": { "href_matches": "/*.lua" } },
+              { "not": { "href_matches": "/*.gz" } }
+            ]
+          },
+          "eagerness": "moderate"
+        }
+      ]
+    }
+  </script>
+
   <style>
     :root {
+      color-scheme: dark;
+      accent-color: #f59e0b;
       --bg: #0d0f12;
       --surface: #14171d;
       --surface-border: #232833;
@@ -77,8 +98,34 @@
     }
 
     html {
-      scroll-behavior: smooth;
       scroll-padding-top: 85px;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      html {
+        scroll-behavior: smooth;
+      }
+      @view-transition {
+        navigation: auto;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--plasma-amber);
+      outline-offset: 2px;
+    }
+
+    .release-entry:nth-of-type(n+3) {
+      content-visibility: auto;
+      contain-intrinsic-size: auto none auto 650px;
     }
 
     * {

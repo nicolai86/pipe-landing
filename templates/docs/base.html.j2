@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark" />
   <title>{{ page.meta_title }}</title>
   <meta name="description" content="{{ page.meta_description }}" />
   <meta name="robots" content="{% block robots %}index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1{% endblock %}" />
@@ -61,21 +62,26 @@
     .site-header .nav-links > a.active { color: #fff; font-weight: 600; }
     .site-header .nav-links > a.active::after { content: ''; position: absolute; bottom: -4px; left: 0; width: 100%; height: 2px; background: #f59e0b; border-radius: 2px; box-shadow: 0 0 8px rgba(245, 158, 11, 0.3); }
 
-    /* Interactive Tutorials Dropdown */
+    /* Interactive Tutorials Dropdown (Popover API + CSS Anchor Positioning) */
     .nav-dropdown { position: relative; display: inline-flex; align-items: center; }
     .nav-dropdown-trigger { background: transparent; border: none; color: #94a3b8; font-size: 0.82rem; font-family: inherit; font-weight: 500; display: inline-flex; align-items: center; gap: 0.4rem; cursor: pointer; padding: 0.35rem 0; transition: color 0.15s ease; }
-    .nav-dropdown-trigger:hover, .nav-dropdown:hover .nav-dropdown-trigger, .nav-dropdown-trigger.active { color: #fff; }
+    .nav-dropdown-trigger:hover, .nav-dropdown-trigger.active { color: #fff; }
     .nav-dropdown-trigger.active { font-weight: 600; }
     .nav-dropdown-trigger .dropdown-caret { transition: transform 0.2s ease; opacity: 0.7; }
-    .nav-dropdown:hover .dropdown-caret, .nav-dropdown:focus-within .dropdown-caret { transform: rotate(180deg); opacity: 1; color: #f59e0b; }
+    .nav-dropdown:has(:popover-open) .dropdown-caret { transform: rotate(180deg); opacity: 1; color: #f59e0b; }
     .nav-active-badge { font-family: 'JetBrains Mono', monospace; font-size: 0.65rem; background: rgba(245, 158, 11, 0.15); color: #f59e0b; border: 1px solid rgba(245, 158, 11, 0.3); padding: 1px 5px; border-radius: 4px; font-weight: 700; line-height: 1.2; }
     .nav-count-badge { font-family: 'JetBrains Mono', monospace; font-size: 0.65rem; background: rgba(255, 255, 255, 0.05); color: #94a3b8; border: 1px solid #232833; padding: 1px 5px; border-radius: 4px; font-weight: 600; line-height: 1.2; }
 
-    .nav-dropdown-menu { position: absolute; top: calc(100% + 0.65rem); left: 50%; transform: translateX(-50%) translateY(6px); background: rgba(18, 22, 29, 0.98); border: 1px solid #232833; border-radius: 10px; box-shadow: 0 16px 36px rgba(0,0,0,0.7), 0 0 0 1px rgba(255,255,255,0.05); padding: 0.75rem; width: 560px; max-width: calc(100vw - 2rem); opacity: 0; visibility: hidden; transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s ease; z-index: 1050; backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); pointer-events: none; }
-    .nav-dropdown:hover .nav-dropdown-menu, .nav-dropdown:focus-within .nav-dropdown-menu, .nav-dropdown.open .nav-dropdown-menu { opacity: 1; visibility: visible; transform: translateX(-50%) translateY(0); pointer-events: auto; }
+    .nav-dropdown-menu { background: rgba(18, 22, 29, 0.98); border: 1px solid #232833; border-radius: 10px; box-shadow: 0 16px 36px rgba(0,0,0,0.7), 0 0 0 1px rgba(255,255,255,0.05); padding: 0.75rem; width: 560px; max-width: calc(100vw - 2rem); color: #cbd5e1; backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
+    @supports (position-area: block-end) {
+      .nav-dropdown-menu { inset: auto; margin: 0.65rem 0 0 0; position-area: block-end center; position-try-fallbacks: flip-inline, flip-block; }
+    }
+    @supports not (position-area: block-end) {
+      .nav-dropdown-menu { margin: 4.5rem auto auto auto; }
+    }
     .nav-dropdown-header { display: flex; align-items: center; justify-content: space-between; padding: 0.35rem 0.55rem 0.6rem; border-bottom: 1px solid rgba(255,255,255,0.06); margin-bottom: 0.45rem; font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.08em; color: #64748b; font-weight: 700; }
     .nav-dropdown-count { color: #f59e0b; }
-    .nav-dropdown-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.3rem 0.5rem; max-height: 380px; }
+    .nav-dropdown-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.3rem 0.5rem; max-height: 380px; overflow-y: auto; }
     .nav-dropdown-item { display: flex; align-items: center; gap: 0.65rem; padding: 0.45rem 0.6rem; border-radius: 6px; text-decoration: none; color: #cbd5e1; transition: background 0.15s ease, color 0.15s ease; position: relative; }
     .nav-dropdown-item:hover { background: rgba(255, 255, 255, 0.05); color: #fff; }
     .nav-dropdown-item.active { background: rgba(245, 158, 11, 0.1); color: #f59e0b; font-weight: 600; border: 1px solid rgba(245, 158, 11, 0.25); }
@@ -109,6 +115,23 @@
     }
   </style>
   <script src="{{ root_prefix | default('../') }}webmcp.js" defer></script>
+  <script type="speculationrules">
+    {
+      "prefetch": [
+        {
+          "where": {
+            "and": [
+              { "href_matches": "/*" },
+              { "not": { "href_matches": "/*.zip" } },
+              { "not": { "href_matches": "/*.lua" } },
+              { "not": { "href_matches": "/*.gz" } }
+            ]
+          },
+          "eagerness": "moderate"
+        }
+      ]
+    }
+  </script>
 </head>
 <body>
   <div class="bg-grid" aria-hidden="true"></div>
@@ -132,26 +155,26 @@
 
         <!-- Tutorials Dropdown -->
         <div class="nav-dropdown">
-          <button type="button" class="nav-dropdown-trigger{% if page.code %} active{% endif %}" aria-expanded="false" aria-haspopup="true">
+          <button type="button" class="nav-dropdown-trigger{% if page.code %} active{% endif %}" popovertarget="navTutorialsMenu">
             <span>Tutorials</span>
             {% if page.code %}
             <span class="nav-active-badge">{{ page.code }}</span>
             {% else %}
             <span class="nav-count-badge">{{ "%02d"|format(total_tutorials) }}</span>
             {% endif %}
-            <svg class="dropdown-caret" width="10" height="6" viewBox="0 0 10 6" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <svg class="dropdown-caret" width="10" height="6" viewBox="0 0 10 6" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
               <path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
           </button>
 
-          <div class="nav-dropdown-menu" role="menu">
+          <div class="nav-dropdown-menu" id="navTutorialsMenu" popover="auto" aria-label="All Workflows and Tutorials">
             <div class="nav-dropdown-header">
               <span>All Workflows &amp; Tutorials</span>
               <span class="nav-dropdown-count">{{ total_tutorials }} Guides</span>
             </div>
             <div class="nav-dropdown-grid">
               {% for t in tutorials %}
-              <a href="{{ docs_prefix | default('') }}{{ t.filename }}" class="nav-dropdown-item{% if page.slug == t.slug or page.parent_slug == t.slug %} active{% endif %}" role="menuitem">
+              <a href="{{ docs_prefix | default('') }}{{ t.filename }}" class="nav-dropdown-item{% if page.slug == t.slug or page.parent_slug == t.slug %} active{% endif %}">
                 <span class="nav-dropdown-num">{{ t.code }}</span>
                 <span class="nav-dropdown-content">
                   <span class="nav-dropdown-title">{{ t.sidebar_label }}</span>
@@ -236,28 +259,7 @@
         });
       }
 
-      // Desktop/tablet dropdown toggle on click
-      const ddTrigger = document.querySelector('.nav-dropdown-trigger');
-      const dd = document.querySelector('.nav-dropdown');
-      if (ddTrigger && dd) {
-        ddTrigger.addEventListener('click', function (e) {
-          e.stopPropagation();
-          const isOpen = dd.classList.toggle('open');
-          ddTrigger.setAttribute('aria-expanded', isOpen);
-        });
-        document.addEventListener('click', function (e) {
-          if (!dd.contains(e.target)) {
-            dd.classList.remove('open');
-            ddTrigger.setAttribute('aria-expanded', 'false');
-          }
-        });
-        window.addEventListener('keydown', function (e) {
-          if (e.key === 'Escape') {
-            dd.classList.remove('open');
-            ddTrigger.setAttribute('aria-expanded', 'false');
-          }
-        });
-      }
+      // Desktop/tablet dropdown uses native Popover API (popover="auto" + popovertarget)
     })();
   </script>
 
@@ -266,14 +268,14 @@
   </main>
 
 {% if page.has_lightbox %}
-  <!-- Lightbox Modal -->
-  <div class="docs-lightbox" id="docsLightbox" role="dialog" aria-modal="true" aria-label="Screenshot Preview">
+  <!-- Lightbox Modal (Native <dialog>) -->
+  <dialog class="docs-lightbox" id="docsLightbox" closedby="any" aria-label="Screenshot Preview">
     <img class="docs-lightbox-img" id="docsLightboxImg" src="" alt="" />
     <div class="docs-lightbox-bar">
       <span id="docsLightboxCaption"></span>
-      <button class="docs-lightbox-close" id="docsLightboxClose" type="button">ESC / Click to Close</button>
+      <button class="docs-lightbox-close" id="docsLightboxClose" type="button" autofocus>ESC / Click to Close</button>
     </div>
-  </div>
+  </dialog>
 {% endif %}
 
   <!-- ========================================================================
@@ -340,6 +342,7 @@
       const lightboxImg = document.getElementById('docsLightboxImg');
       const lightboxCaption = document.getElementById('docsLightboxCaption');
       const lightboxClose = document.getElementById('docsLightboxClose');
+      if (!lightbox) return;
 
       document.querySelectorAll('.doc-figure').forEach((fig) => {
         const img = fig.querySelector('img');
@@ -348,21 +351,27 @@
           lightboxImg.src = img.currentSrc || img.src;
           lightboxImg.alt = img.alt || '';
           lightboxCaption.textContent = cap ? cap.textContent.trim() : (img.alt || '');
-          lightbox.classList.add('open');
+          if (typeof lightbox.showModal === 'function') {
+            lightbox.showModal();
+          } else {
+            lightbox.setAttribute('open', '');
+          }
         };
         fig.querySelector('.doc-figure-img-wrap').addEventListener('click', open);
         const zoomBtn = fig.querySelector('.doc-figure-zoom');
         if (zoomBtn) zoomBtn.addEventListener('click', open);
       });
 
-      const close = () => lightbox.classList.remove('open');
-      lightbox.addEventListener('click', (e) => {
-        if (e.target !== lightboxImg) close();
-      });
+      const close = () => {
+        if (typeof lightbox.close === 'function') lightbox.close();
+        else lightbox.removeAttribute('open');
+      };
       lightboxClose.addEventListener('click', close);
-      window.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') close();
-      });
+      if (!('closedBy' in HTMLDialogElement.prototype)) {
+        lightbox.addEventListener('click', (e) => {
+          if (e.target === lightbox) close();
+        });
+      }
     })();
   </script>
 {% endif %}

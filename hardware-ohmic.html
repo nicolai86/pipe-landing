@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark" />
 
   <!-- Primary SEO Meta -->
   <title>Industrial Plasma Ohmic Sensor | RotaryCAM</title>
@@ -39,8 +40,28 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
+  <script type="speculationrules">
+    {
+      "prefetch": [
+        {
+          "where": {
+            "and": [
+              { "href_matches": "/*" },
+              { "not": { "href_matches": "/*.zip" } },
+              { "not": { "href_matches": "/*.lua" } },
+              { "not": { "href_matches": "/*.gz" } }
+            ]
+          },
+          "eagerness": "moderate"
+        }
+      ]
+    }
+  </script>
+
   <style>
     :root {
+      color-scheme: dark;
+      accent-color: #f59e0b;
       --bg: #0d0f12;
       --surface: #14171d;
       --surface-border: #232833;
@@ -58,8 +79,35 @@
     }
 
     html {
-      scroll-behavior: smooth;
       scroll-padding-top: 84px;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      html {
+        scroll-behavior: smooth;
+      }
+      @view-transition {
+        navigation: auto;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--plasma-amber);
+      outline-offset: 2px;
+    }
+
+    main > section[id]:not(:first-of-type),
+    body > section[id]:not(.hero) {
+      content-visibility: auto;
+      contain-intrinsic-size: auto none auto 700px;
     }
 
     * {
@@ -183,6 +231,7 @@
       align-items: center;
       gap: clamp(0.75rem, 1.2vw, 1.45rem);
       min-width: 0;
+      scroll-target-group: auto;
     }
 
     .nav-links a {
@@ -201,12 +250,12 @@
       color: #fff;
     }
 
-    .nav-links a.active {
+    .nav-links a:is(:target-current, .active) {
       color: #fff;
       font-weight: 600;
     }
 
-    .nav-links a.active::after {
+    .nav-links a:is(:target-current, .active)::after {
       content: '';
       position: absolute;
       bottom: -4px;
@@ -1016,6 +1065,10 @@
               <img
                 src="assets/plasma-ohmic-preview.png"
                 alt="Unreleased RotaryCAM Industrial Plasma Ohmic Sensor PCB"
+                width="1264"
+                height="848"
+                fetchpriority="high"
+                decoding="async"
                 class="pcb-preview-img"
               />
               <div class="pcb-ominous-scrim" aria-hidden="true"></div>
@@ -1442,27 +1495,34 @@
       const sections = Array.from(navLinks).map(function (link) {
         return document.getElementById(link.getAttribute('href').slice(1));
       }).filter(Boolean);
+      sections.forEach(function (sec) {
+        if (!sec.hasAttribute('tabindex')) sec.setAttribute('tabindex', '-1');
+      });
 
-      function updateActiveNav() {
-        const scrollPos = window.scrollY + 130;
-        let currentId = '';
-        for (let i = sections.length - 1; i >= 0; i--) {
-          if (sections[i].offsetTop <= scrollPos) {
-            currentId = sections[i].id;
-            break;
-          }
-        }
-        if ((window.innerHeight + window.scrollY) >= document.body.offsetHeight - 80 && sections.length > 0) {
-          currentId = sections[sections.length - 1].id;
-        }
-        navLinks.forEach(function (link) {
-          link.classList.toggle('active', link.getAttribute('href') === '#' + currentId);
-        });
+      if (CSS.supports('scroll-target-group: auto')) {
+        const syncAriaCurrent = function () {
+          const currentLink = document.querySelector('.nav-links a:target-current');
+          navLinks.forEach(function (link) {
+            link.setAttribute('aria-current', link === currentLink ? 'true' : 'false');
+          });
+        };
+        syncAriaCurrent();
+        document.addEventListener('scrollend', syncAriaCurrent);
+      } else if ('IntersectionObserver' in window) {
+        const navObserver = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              const id = entry.target.id;
+              navLinks.forEach(function (link) {
+                const isActive = link.getAttribute('href') === '#' + id;
+                link.classList.toggle('active', isActive);
+                link.setAttribute('aria-current', isActive ? 'true' : 'false');
+              });
+            }
+          });
+        }, { rootMargin: '-25% 0px -60% 0px', threshold: 0 });
+        sections.forEach(function (sec) { navObserver.observe(sec); });
       }
-
-      window.addEventListener('scroll', updateActiveNav, { passive: true });
-      window.addEventListener('resize', updateActiveNav, { passive: true });
-      updateActiveNav();
     })();
   </script>
 </body>

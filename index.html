@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark" />
   
   <!-- Primary SEO Meta -->
   <title>4-Axis Rotary &amp; Flat-Sheet CNC Plasma CAM | RotaryCAM</title>
@@ -205,8 +206,27 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/email-capture.css?v=20261220" />
+  <script type="speculationrules">
+    {
+      "prefetch": [
+        {
+          "where": {
+            "and": [
+              { "href_matches": "/*" },
+              { "not": { "href_matches": "/*.zip" } },
+              { "not": { "href_matches": "/*.lua" } },
+              { "not": { "href_matches": "/*.gz" } }
+            ]
+          },
+          "eagerness": "moderate"
+        }
+      ]
+    }
+  </script>
   <style>
     :root {
+      color-scheme: dark;
+      accent-color: #f59e0b;
       --bg: #0d0f12;
       --surface: #14171d;
       --surface-border: #232833;
@@ -223,8 +243,35 @@
     }
 
     html {
-      scroll-behavior: smooth;
       scroll-padding-top: 85px;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      html {
+        scroll-behavior: smooth;
+      }
+      @view-transition {
+        navigation: auto;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--plasma-amber);
+      outline-offset: 2px;
+    }
+
+    main > section[id]:not(:first-of-type),
+    body > section[id]:not(.hero) {
+      content-visibility: auto;
+      contain-intrinsic-size: auto none auto 900px;
     }
 
     * {
@@ -319,16 +366,20 @@
       padding: 0.25rem 0;
     }
 
+    .nav-links {
+      scroll-target-group: auto;
+    }
+
     .nav-links a:hover {
       color: #fff;
     }
 
-    .nav-links a.active {
+    .nav-links a:is(:target-current, .active) {
       color: #fff;
       font-weight: 600;
     }
 
-    .nav-links a.active::after {
+    .nav-links a:is(:target-current, .active)::after {
       content: '';
       position: absolute;
       bottom: -4px;
@@ -892,25 +943,31 @@
     }
 
     /* Impressum & Legal Notice Modal */
-    .modal-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(10, 12, 16, 0.85);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      z-index: 1000;
+    dialog.modal-overlay {
+      max-width: none;
+      max-height: none;
+      width: 100vw;
+      height: 100vh;
+      margin: 0;
+      padding: 1.5rem;
+      border: none;
+      background: transparent;
+      color: inherit;
+      overscroll-behavior: contain;
+    }
+
+    dialog.modal-overlay[open] {
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 1.5rem;
-      opacity: 0;
-      visibility: hidden;
-      transition: opacity 0.25s ease, visibility 0.25s ease;
     }
 
-    .modal-overlay.active {
-      opacity: 1;
-      visibility: visible;
+    dialog.modal-overlay::backdrop {
+      background: rgba(10, 12, 16, 0.85);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      overflow: hidden;
+      overscroll-behavior: contain;
     }
 
     .modal-card {
@@ -923,13 +980,7 @@
       display: flex;
       flex-direction: column;
       box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(245, 158, 11, 0.15);
-      transform: scale(0.96) translateY(10px);
-      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
       overflow: hidden;
-    }
-
-    .modal-overlay.active .modal-card {
-      transform: scale(1) translateY(0);
     }
 
     .modal-header {
@@ -1101,18 +1152,27 @@
     }
 
     /* Modal Scrollbar */
-    .modal-body::-webkit-scrollbar {
-      width: 8px;
+    .modal-body {
+      scrollbar-width: thin;
+      scrollbar-color: rgba(255, 255, 255, 0.25) rgba(0, 0, 0, 0.2);
     }
-    .modal-body::-webkit-scrollbar-track {
-      background: rgba(0, 0, 0, 0.2);
-    }
-    .modal-body::-webkit-scrollbar-thumb {
-      background: rgba(255, 255, 255, 0.15);
-      border-radius: 4px;
-    }
-    .modal-body::-webkit-scrollbar-thumb:hover {
-      background: rgba(245, 158, 11, 0.4);
+    @supports not (scrollbar-color: auto) {
+      .modal-body {
+        scrollbar-width: auto;
+      }
+      .modal-body::-webkit-scrollbar {
+        width: 8px;
+      }
+      .modal-body::-webkit-scrollbar-track {
+        background: rgba(0, 0, 0, 0.2);
+      }
+      .modal-body::-webkit-scrollbar-thumb {
+        background: rgba(255, 255, 255, 0.25);
+        border-radius: 4px;
+      }
+      .modal-body::-webkit-scrollbar-thumb:hover {
+        background: rgba(245, 158, 11, 0.4);
+      }
     }
 
     /* Pricing & Founding Fabricator Licensing */
@@ -3369,7 +3429,7 @@
   </footer>
 
   <!-- Impressum & Legal Notice Modal -->
-  <div id="impressum-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <dialog id="impressum-modal" class="modal-overlay" closedby="any" aria-labelledby="modal-title">
     <div class="modal-card">
       <div class="modal-header">
         <div class="modal-title-group">
@@ -3474,29 +3534,39 @@
         <button type="button" class="modal-footer-btn" id="modal-close-footer">Close Notice</button>
       </div>
     </div>
-  </div>
+  </dialog>
 
   <!-- Impressum Modal & Scroll-Spy Scripts -->
   <script>
     document.addEventListener('DOMContentLoaded', () => {
-      // 1. Impressum Modal Controls
+      // 1. Impressum Modal Controls (Native <dialog>)
       const modal = document.getElementById('impressum-modal');
       const openBtn = document.getElementById('open-impressum-btn');
       const closeHeaderBtn = document.getElementById('modal-close-header');
       const closeFooterBtn = document.getElementById('modal-close-footer');
 
       function openModal() {
-        if (!modal) return;
-        modal.classList.add('active');
-        document.body.style.overflow = 'hidden';
+        if (!modal || modal.open) return;
+        if (typeof modal.showModal === 'function') modal.showModal();
+        else modal.setAttribute('open', '');
       }
 
       function closeModal() {
-        if (!modal) return;
-        modal.classList.remove('active');
-        document.body.style.overflow = '';
-        if (window.location.hash === '#impressum') {
-          history.replaceState(null, null, window.location.pathname + window.location.search);
+        if (!modal || !modal.open) return;
+        if (typeof modal.close === 'function') modal.close();
+        else modal.removeAttribute('open');
+      }
+
+      if (modal) {
+        modal.addEventListener('close', () => {
+          if (window.location.hash === '#impressum') {
+            history.replaceState(null, null, window.location.pathname + window.location.search);
+          }
+        });
+        if (!('closedBy' in HTMLDialogElement.prototype)) {
+          modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeModal();
+          });
         }
       }
 
@@ -3508,28 +3578,8 @@
         });
       }
 
-      if (closeHeaderBtn) {
-        closeHeaderBtn.addEventListener('click', closeModal);
-      }
-      if (closeFooterBtn) {
-        closeFooterBtn.addEventListener('click', closeModal);
-      }
-
-      // Close on backdrop click (click outside modal-card)
-      if (modal) {
-        modal.addEventListener('click', (e) => {
-          if (e.target === modal) {
-            closeModal();
-          }
-        });
-      }
-
-      // Close on Escape key
-      window.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && modal && modal.classList.contains('active')) {
-          closeModal();
-        }
-      });
+      if (closeHeaderBtn) closeHeaderBtn.addEventListener('click', closeModal);
+      if (closeFooterBtn) closeFooterBtn.addEventListener('click', closeModal);
 
       // Handle URL hash on initial load or hashchange
       function checkHash() {
@@ -3540,33 +3590,35 @@
       checkHash();
       window.addEventListener('hashchange', checkHash);
 
-      // 2. Scroll-Spy Active Nav Highlighting
+      // 2. Scroll-Spy Active Nav Highlighting (CSS scroll-target-group + IntersectionObserver fallback)
       const sections = document.querySelectorAll('section[id]');
-      const navLinks = document.querySelectorAll('.nav-links a');
+      const navLinks = document.querySelectorAll('.nav-links a[href^="#"]');
+      sections.forEach((sec) => { if (!sec.hasAttribute('tabindex')) sec.setAttribute('tabindex', '-1'); });
 
-      function updateActiveNav() {
-        let currentSectionId = '';
-        const scrollPosition = window.scrollY + 120; // offset for sticky header
-
-        sections.forEach(section => {
-          const top = section.offsetTop;
-          const height = section.offsetHeight;
-          if (scrollPosition >= top && scrollPosition < top + height) {
-            currentSectionId = section.getAttribute('id');
-          }
-        });
-
-        navLinks.forEach(link => {
-          link.classList.remove('active');
-          if (link.getAttribute('href') === '#' + currentSectionId) {
-            link.classList.add('active');
-          }
-        });
+      if (CSS.supports('scroll-target-group: auto')) {
+        const syncAriaCurrent = () => {
+          const currentLink = document.querySelector('.nav-links a:target-current');
+          navLinks.forEach((link) => {
+            link.setAttribute('aria-current', link === currentLink ? 'true' : 'false');
+          });
+        };
+        syncAriaCurrent();
+        document.addEventListener('scrollend', syncAriaCurrent);
+      } else if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const id = entry.target.getAttribute('id');
+              navLinks.forEach((link) => {
+                const isActive = link.getAttribute('href') === '#' + id;
+                link.classList.toggle('active', isActive);
+                link.setAttribute('aria-current', isActive ? 'true' : 'false');
+              });
+            }
+          });
+        }, { rootMargin: '-25% 0px -60% 0px', threshold: 0 });
+        sections.forEach((sec) => observer.observe(sec));
       }
-
-      window.addEventListener('scroll', updateActiveNav, { passive: true });
-      window.addEventListener('resize', updateActiveNav, { passive: true });
-      updateActiveNav();
 
       // 3. OS Detection & Platform Switching
       const releaseVer = (window.ROTARYCAM_VERSION || '1.0.4').replace(/^v/, '');
@@ -3651,7 +3703,7 @@
   </script>
 
   <!-- Founding Fabricator License Checkout & Claim Modal -->
-  <div id="license-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="lic-modal-title">
+  <dialog id="license-modal" class="modal-overlay" closedby="any" aria-labelledby="lic-modal-title">
     <div class="modal-card lic-modal-card">
       <div class="modal-header">
         <div class="modal-title-group">
@@ -3789,7 +3841,7 @@
         <div id="lic-claim-error" class="lic-status-box fallback" style="display: none;"></div>
       </div>
     </div>
-  </div>
+  </dialog>
 
   <script>
     (function () {
@@ -3885,7 +3937,8 @@
         try {
           let b64 = parts[0].replace(/-/g, '+').replace(/_/g, '/');
           while (b64.length % 4 !== 0) b64 += '=';
-          const jsonStr = decodeURIComponent(escape(window.atob(b64)));
+          const bytes = Uint8Array.from(window.atob(b64), (c) => c.charCodeAt(0));
+          const jsonStr = new TextDecoder('utf-8', { fatal: true }).decode(bytes);
           return JSON.parse(jsonStr);
         } catch (_) {
           return null;
@@ -3939,7 +3992,7 @@
         if (statusBox) {
           statusBox.className = 'lic-status-box';
           statusBox.style.display = 'none';
-          statusBox.innerHTML = '';
+          statusBox.replaceChildren();
         }
         updateStampPreview();
       };
@@ -3950,8 +4003,10 @@
         if (checkoutView) checkoutView.style.display = 'block';
         if (claimView) claimView.style.display = 'none';
         window.selectLicensePlan(planKey || 'pro');
-        licModal.classList.add('active');
-        document.body.style.overflow = 'hidden';
+        if (!licModal.open) {
+          if (typeof licModal.showModal === 'function') licModal.showModal();
+          else licModal.setAttribute('open', '');
+        }
         setTimeout(() => {
           if (PLANS[activePlanKey]?.needsExisting) {
             existingInput?.focus();
@@ -3962,26 +4017,26 @@
       };
 
       function closeLicenseModal() {
-        if (!licModal) return;
-        licModal.classList.remove('active');
-        document.body.style.overflow = '';
+        if (!licModal || !licModal.open) return;
+        if (typeof licModal.close === 'function') licModal.close();
+        else licModal.removeAttribute('open');
+      }
+
+      licModal?.addEventListener('close', () => {
         const url = new URL(window.location.href);
         if (url.searchParams.has('claim_session_id') || url.searchParams.has('session_id')) {
           url.searchParams.delete('claim_session_id');
           url.searchParams.delete('session_id');
           history.replaceState(null, '', url.pathname + url.search + url.hash);
         }
-      }
+      });
 
       closeBtn?.addEventListener('click', closeLicenseModal);
-      licModal?.addEventListener('click', (e) => {
-        if (e.target === licModal) closeLicenseModal();
-      });
-      window.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && licModal?.classList.contains('active')) {
-          closeLicenseModal();
-        }
-      });
+      if (!('closedBy' in HTMLDialogElement.prototype)) {
+        licModal?.addEventListener('click', (e) => {
+          if (e.target === licModal) closeLicenseModal();
+        });
+      }
 
       shopInput?.addEventListener('input', updateStampPreview);
 
@@ -4164,8 +4219,10 @@
         readyEl.style.display = 'none';
         errorEl.style.display = 'none';
 
-        licModal.classList.add('active');
-        document.body.style.overflow = 'hidden';
+        if (!licModal.open) {
+          if (typeof licModal.showModal === 'function') licModal.showModal();
+          else licModal.setAttribute('open', '');
+        }
 
         let lastErr = '';
         for (let attempt = 0; attempt < 4; attempt++) {

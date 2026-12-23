@@ -4,6 +4,8 @@
    ========================================================================== */
 
 :root {
+  color-scheme: dark;
+  accent-color: #f59e0b;
   --bg-void: #07090d;
   --bg-deep: #0d0f12;
   --bg-panel: #14171d;
@@ -42,8 +44,29 @@
 }
 
 html {
-  scroll-behavior: smooth;
   scroll-padding-top: 88px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+  @view-transition {
+    navigation: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--amber-500);
+  outline-offset: 2px;
 }
 
 *, *::before, *::after {
@@ -1260,26 +1283,33 @@ picture {
   color: var(--text-muted);
 }
 
-/* ---------- Fullscreen Image Lightbox ---------- */
-.docs-lightbox {
-  position: fixed;
-  inset: 0;
-  z-index: 9999;
-  background: rgba(5, 7, 11, 0.92);
-  backdrop-filter: blur(12px);
+/* ---------- Fullscreen Image Lightbox (Native <dialog>) ---------- */
+dialog.docs-lightbox {
+  max-width: none;
+  max-height: none;
+  width: 100vw;
+  height: 100vh;
+  margin: 0;
+  padding: 2rem;
+  border: none;
+  background: transparent;
+  color: inherit;
+  overscroll-behavior: contain;
+}
+
+dialog.docs-lightbox[open] {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 2rem;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.2s ease;
 }
 
-.docs-lightbox.open {
-  opacity: 1;
-  pointer-events: auto;
+dialog.docs-lightbox::backdrop {
+  background: rgba(5, 7, 11, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  overflow: hidden;
+  overscroll-behavior: contain;
 }
 
 .docs-lightbox-img {

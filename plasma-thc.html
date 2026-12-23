@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark" />
 
   <!-- Primary SEO Meta -->
   <title>Standalone Plasma THC (10 kHz Step/Dir Z-Axis) | RotaryCAM</title>
@@ -140,8 +141,28 @@
   }
   </script>
 
+  <script type="speculationrules">
+    {
+      "prefetch": [
+        {
+          "where": {
+            "and": [
+              { "href_matches": "/*" },
+              { "not": { "href_matches": "/*.zip" } },
+              { "not": { "href_matches": "/*.lua" } },
+              { "not": { "href_matches": "/*.gz" } }
+            ]
+          },
+          "eagerness": "moderate"
+        }
+      ]
+    }
+  </script>
+
   <style>
     :root {
+      color-scheme: dark;
+      accent-color: #f59e0b;
       --bg: #0d0f12;
       --surface: #14171d;
       --surface-border: #232833;
@@ -159,8 +180,35 @@
     }
 
     html {
-      scroll-behavior: smooth;
       scroll-padding-top: 84px;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      html {
+        scroll-behavior: smooth;
+      }
+      @view-transition {
+        navigation: auto;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--plasma-amber);
+      outline-offset: 2px;
+    }
+
+    main > section[id]:not(:first-of-type),
+    body > section[id]:not(.hero) {
+      content-visibility: auto;
+      contain-intrinsic-size: auto none auto 900px;
     }
 
     * {
@@ -284,6 +332,7 @@
       align-items: center;
       gap: clamp(0.55rem, 0.88vw, 1.25rem);
       min-width: 0;
+      scroll-target-group: auto;
     }
 
     .nav-links a {
@@ -302,12 +351,12 @@
       color: #fff;
     }
 
-    .nav-links a.active {
+    .nav-links a:is(:target-current, .active) {
       color: #fff;
       font-weight: 600;
     }
 
-    .nav-links a.active::after {
+    .nav-links a:is(:target-current, .active)::after {
       content: '';
       position: absolute;
       bottom: -4px;
@@ -628,14 +677,15 @@
 
     .notify-footnote a {
       color: var(--text-muted);
-      text-decoration: none;
-      border-bottom: 1px dashed rgba(148, 163, 184, 0.4);
-      transition: color 0.15s ease, border-color 0.15s ease;
+      text-decoration: underline dashed rgba(148, 163, 184, 0.4);
+      text-underline-offset: 3px;
+      text-decoration-thickness: 1px;
+      transition: color 0.15s ease, text-decoration-color 0.15s ease;
     }
 
     .notify-footnote a:hover {
       color: var(--plasma-amber);
-      border-color: var(--plasma-amber);
+      text-decoration-color: var(--plasma-amber);
     }
 
     /* Mid-Page Mini-CTA Bar */
@@ -841,9 +891,6 @@
     .pcb-cover-overlay {
       position: absolute;
       inset: 0;
-      background-size: cover;
-      background-position: center;
-      background-repeat: no-repeat;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -852,6 +899,17 @@
       z-index: 10;
       cursor: pointer;
       transition: opacity 0.35s ease, visibility 0.35s ease;
+    }
+
+    .pcb-cover-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      z-index: 0;
+      pointer-events: none;
     }
 
     .pcb-cover-overlay.hidden {
@@ -2302,25 +2360,31 @@
       box-shadow: 0 10px 26px rgba(245, 158, 11, 0.42);
     }
 
-    .video-modal {
-      position: fixed;
-      inset: 0;
-      background: rgba(5, 7, 10, 0.9);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      z-index: 2000;
+    dialog.video-modal {
+      max-width: none;
+      max-height: none;
+      width: 100vw;
+      height: 100vh;
+      margin: 0;
+      border: none;
+      background: transparent;
+      color: inherit;
+      padding: 3.25rem 1.25rem 1.25rem;
+      overscroll-behavior: contain;
+    }
+
+    dialog.video-modal[open] {
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 3.25rem 1.25rem 1.25rem;
-      opacity: 0;
-      visibility: hidden;
-      transition: opacity 0.22s ease, visibility 0.22s ease;
     }
 
-    .video-modal.active {
-      opacity: 1;
-      visibility: visible;
+    dialog.video-modal::backdrop {
+      background: rgba(5, 7, 10, 0.9);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      overflow: hidden;
+      overscroll-behavior: contain;
     }
 
     .video-modal-content {
@@ -2618,7 +2682,19 @@
                 <span class="status-dot"></span>
                 <span>Interactive 3D PCB • Drag to Orbit • Scroll to Zoom</span>
               </div>
-              <div class="pcb-cover-overlay" id="thc-cover" style="background-image: url('assets/z-axis-thc-v2-preview.png');">
+              <div class="pcb-cover-overlay" id="thc-cover">
+                <picture>
+                  <source srcset="assets/z-axis-thc-v2-preview.webp" type="image/webp" />
+                  <img
+                    src="assets/z-axis-thc-v2-preview.png"
+                    alt="RotaryCAM Hardware v2 10 kHz Z-Axis Torch Height Controller PCB"
+                    width="2329"
+                    height="1658"
+                    fetchpriority="high"
+                    decoding="async"
+                    class="pcb-cover-img"
+                  />
+                </picture>
                 <div class="pcb-cover-scrim"></div>
                 <button class="pcb-explore-btn" type="button" aria-label="Click to explore interactive 3D THC PCB model">
                   <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -3251,7 +3327,7 @@
                     alt="Annotated Hardware v2 THC PCB connector pinout showing INPUT X-C (S-, D+, S+, D-), OUTPUT X-C (D-, S+, D+, S-), POWER (24V, 0V), INPUTS &amp; OUTPUTS (ARC OK, THC ENA, WATCHDOG, ARC VIN, TARGET VIN), GND, and RS485 (A, B)"
                     width="2000"
                     height="2000"
-                    loading="eager"
+                    loading="lazy"
                     decoding="async"
                   />
                 </picture>
@@ -3266,7 +3342,7 @@
         </div>
 
         <!-- Lightbox Dialog for Full-Res Pinout Inspection -->
-        <dialog id="pinout-lightbox" class="pinout-dialog" aria-label="Full-resolution Hardware v2 PCB pinout">
+        <dialog id="pinout-lightbox" class="pinout-dialog" closedby="any" aria-label="Full-resolution Hardware v2 PCB pinout">
           <div class="pinout-dialog-bar">
             <span class="mono" style="font-size: 0.78rem; color: #f8fafc; font-weight: 600;">Hardware v2 PCB Connector Pinout (Molex Mini-Fit Jr.)</span>
             <button type="button" class="pinout-dialog-close" id="pinout-close-btn">ESC / Close ✕</button>
@@ -4093,14 +4169,34 @@ Programming &amp; readback verifying 256B chunks... <span class="t-pass">COMMITT
           }
         })();
 
-        function animate() {
+        function startLoop() {
+          if (pcbAnimId || !initialized || !isVisible || document.hidden) return;
           pcbAnimId = requestAnimationFrame(animate);
-          if (isVisible && pcbRenderer && pcbScene && pcbCamera && pcbControls) {
+        }
+
+        function stopLoop() {
+          if (pcbAnimId) {
+            cancelAnimationFrame(pcbAnimId);
+            pcbAnimId = null;
+          }
+        }
+
+        function animate() {
+          pcbAnimId = null;
+          if (!initialized || !isVisible || document.hidden) return;
+          if (pcbRenderer && pcbScene && pcbCamera && pcbControls) {
             pcbControls.update();
             pcbRenderer.render(pcbScene, pcbCamera);
           }
+          pcbAnimId = requestAnimationFrame(animate);
         }
-        animate();
+        startLoop();
+
+        const onVisibilityChange = () => {
+          if (document.hidden) stopLoop();
+          else startLoop();
+        };
+        document.addEventListener('visibilitychange', onVisibilityChange);
 
         ro = new ResizeObserver(() => {
           if (!pcbRenderer || !pcbCamera) return;
@@ -4115,7 +4211,11 @@ Programming &amp; readback verifying 256B chunks... <span class="t-pass">COMMITT
         ro.observe(pcbParent);
 
         io = new IntersectionObserver((entries) => {
-          entries.forEach((entry) => { isVisible = entry.isIntersecting; });
+          entries.forEach((entry) => {
+            isVisible = entry.isIntersecting;
+            if (isVisible) startLoop();
+            else stopLoop();
+          });
         }, { rootMargin: '100px 0px', threshold: 0.01 });
         io.observe(pcbCanvas);
       }
@@ -4132,10 +4232,10 @@ Programming &amp; readback verifying 256B chunks... <span class="t-pass">COMMITT
     );
   </script>
 
-  <!-- Video Player Modal -->
-  <div class="video-modal" id="video-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="350 IPM Live Cut Video on 25-Gauge Mild Steel">
+  <!-- Video Player Modal (Native <dialog>) -->
+  <dialog class="video-modal" id="video-modal" closedby="any" aria-label="350 IPM Live Cut Video on 25-Gauge Mild Steel">
     <div class="video-modal-content">
-      <button type="button" class="video-modal-close" id="video-modal-close" aria-label="Close Video">✕</button>
+      <button type="button" class="video-modal-close" id="video-modal-close" aria-label="Close Video" autofocus>✕</button>
       <iframe
         class="video-modal-iframe"
         id="video-modal-iframe"
@@ -4146,7 +4246,7 @@ Programming &amp; readback verifying 256B chunks... <span class="t-pass">COMMITT
         allowfullscreen
       ></iframe>
     </div>
-  </div>
+  </dialog>
 
   <!-- Google Form Submission UX + Scroll-Spy -->
   <script>
@@ -4213,32 +4313,39 @@ Programming &amp; readback verifying 256B chunks... <span class="t-pass">COMMITT
         });
       });
 
-      // Scroll-spy for section links
+      // Scroll-spy for section links (CSS scroll-target-group + IntersectionObserver fallback)
       const navLinks = document.querySelectorAll('.nav-links a[href^="#"]');
       const sections = Array.from(navLinks).map(function (link) {
         return document.getElementById(link.getAttribute('href').slice(1));
       }).filter(Boolean);
+      sections.forEach(function (sec) {
+        if (!sec.hasAttribute('tabindex')) sec.setAttribute('tabindex', '-1');
+      });
 
-      function updateActiveNav() {
-        const scrollPos = window.scrollY + 130;
-        let currentId = '';
-        for (let i = sections.length - 1; i >= 0; i--) {
-          if (sections[i].offsetTop <= scrollPos) {
-            currentId = sections[i].id;
-            break;
-          }
-        }
-        if ((window.innerHeight + window.scrollY) >= document.body.offsetHeight - 80 && sections.length > 0) {
-          currentId = sections[sections.length - 1].id;
-        }
-        navLinks.forEach(function (link) {
-          link.classList.toggle('active', link.getAttribute('href') === '#' + currentId);
-        });
+      if (CSS.supports('scroll-target-group: auto')) {
+        const syncAriaCurrent = function () {
+          const currentLink = document.querySelector('.nav-links a:target-current');
+          navLinks.forEach(function (link) {
+            link.setAttribute('aria-current', link === currentLink ? 'true' : 'false');
+          });
+        };
+        syncAriaCurrent();
+        document.addEventListener('scrollend', syncAriaCurrent);
+      } else if ('IntersectionObserver' in window) {
+        const navObserver = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              const id = entry.target.id;
+              navLinks.forEach(function (link) {
+                const isActive = link.getAttribute('href') === '#' + id;
+                link.classList.toggle('active', isActive);
+                link.setAttribute('aria-current', isActive ? 'true' : 'false');
+              });
+            }
+          });
+        }, { rootMargin: '-25% 0px -60% 0px', threshold: 0 });
+        sections.forEach(function (sec) { navObserver.observe(sec); });
       }
-
-      window.addEventListener('scroll', updateActiveNav, { passive: true });
-      window.addEventListener('resize', updateActiveNav, { passive: true });
-      updateActiveNav();
 
       // Lightbox zoom for Hardware v2 Pinout Diagram
       const pinoutOpenBtn = document.getElementById('pinout-open-btn');
@@ -4257,14 +4364,18 @@ Programming &amp; readback verifying 256B chunks... <span class="t-pass">COMMITT
             pinoutDialog.close();
           });
         }
-        pinoutDialog.addEventListener('click', function (ev) {
-          if (ev.target === pinoutDialog) {
-            pinoutDialog.close();
-          }
-        });
+        if (!('closedBy' in HTMLDialogElement.prototype)) {
+          const outside = function (ev) {
+            const r = pinoutDialog.getBoundingClientRect();
+            return ev.clientX < r.left || ev.clientX > r.right || ev.clientY < r.top || ev.clientY > r.bottom;
+          };
+          let pressedOutside = false;
+          pinoutDialog.addEventListener('pointerdown', function (ev) { pressedOutside = outside(ev); });
+          pinoutDialog.addEventListener('pointerup', function (ev) { if (pressedOutside && outside(ev)) pinoutDialog.close(); });
+        }
       }
 
-      // 9:16 YouTube Short Demo Modal Player
+      // 9:16 YouTube Short Demo Modal Player (Native <dialog>)
       const videoModal = document.getElementById('video-modal');
       const videoIframe = document.getElementById('video-modal-iframe');
       const videoClose = document.getElementById('video-modal-close');
@@ -4272,17 +4383,25 @@ Programming &amp; readback verifying 256B chunks... <span class="t-pass">COMMITT
       function openVideoModal(videoId) {
         if (!videoModal || !videoIframe || !videoId) return;
         videoIframe.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(videoId) + '?autoplay=1&rel=0';
-        videoModal.classList.add('active');
-        videoModal.setAttribute('aria-hidden', 'false');
-        document.body.style.overflow = 'hidden';
+        if (typeof videoModal.showModal === 'function') videoModal.showModal();
+        else videoModal.setAttribute('open', '');
       }
 
       function closeVideoModal() {
-        if (!videoModal || !videoIframe) return;
-        videoModal.classList.remove('active');
-        videoModal.setAttribute('aria-hidden', 'true');
-        videoIframe.src = '';
-        document.body.style.overflow = '';
+        if (!videoModal || !videoModal.open) return;
+        if (typeof videoModal.close === 'function') videoModal.close();
+        else videoModal.removeAttribute('open');
+      }
+
+      if (videoModal) {
+        videoModal.addEventListener('close', function () {
+          if (videoIframe) videoIframe.src = '';
+        });
+        if (!('closedBy' in HTMLDialogElement.prototype)) {
+          videoModal.addEventListener('click', function (e) {
+            if (e.target === videoModal) closeVideoModal();
+          });
+        }
       }
 
       document.querySelectorAll('[data-video-id]').forEach(function (trigger) {
@@ -4308,18 +4427,6 @@ Programming &amp; readback verifying 256B chunks... <span class="t-pass">COMMITT
       if (videoClose) {
         videoClose.addEventListener('click', closeVideoModal);
       }
-      if (videoModal) {
-        videoModal.addEventListener('click', function (e) {
-          if (e.target === videoModal) {
-            closeVideoModal();
-          }
-        });
-      }
-      window.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape' && videoModal && videoModal.classList.contains('active')) {
-          closeVideoModal();
-        }
-      });
     })();
   </script>
 
