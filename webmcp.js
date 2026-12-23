@@ -425,7 +425,7 @@
   const LICENSE_TIERS = {
     pricingUrl: 'https://rotarycam.app/#pricing',
     downloadUrl: 'https://rotarycam.app/#download',
-    launchPricingNote: 'v1.0.3 is live. Introductory Founding Fabricator pricing ($199 Maker / $399 Pro Shop) ends January 4th, when prices rise to $249 Maker and $499 Pro Shop.',
+    launchPricingNote: 'v1.0.4 is live. Introductory Founding Fabricator pricing ($199 Maker / $399 Pro Shop) ends January 4th, when prices rise to $249 Maker and $499 Pro Shop.',
     ownershipModel: 'Perpetual air-gapped offline desktop license (rotarycam.lic). No subscriptions, cloud logins, or internet checks.',
     tiers: [
       {
