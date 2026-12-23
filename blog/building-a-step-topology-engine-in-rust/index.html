@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How to Build a STEP Topology Engine in Rust (Without Letting C++ Crash Your CAM) | RotaryCAM Blog</title>
+  <meta name="description" content="How RotaryCAM isolates OpenCASCADE behind a memory-capped subprocess firewall, recovers exact elementary analytic surfaces from dirty NURBS faces in zero-allocation pure Rust, and builds deterministic multi-solid weldment assembly graphs." />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <link rel="canonical" href="https://rotarycam.app/blog/building-a-step-topology-engine-in-rust/" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://rotarycam.app/blog/building-a-step-topology-engine-in-rust/" />
+  <meta property="og:site_name" content="RotaryCAM" />
+  <meta property="og:title" content="How to Build a STEP Topology Engine in Rust (Without Letting C++ Crash Your CAM) | RotaryCAM Blog" />
+  <meta property="og:description" content="How RotaryCAM isolates OpenCASCADE behind a memory-capped subprocess firewall, recovers exact elementary analytic surfaces from dirty NURBS faces in zero-allocation pure Rust, and builds deterministic multi-solid weldment assembly graphs." />
+  <meta property="og:image" content="https://rotarycam.app/blog/assets/step-topology-engine-og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="How to Build a STEP Topology Engine in Rust (Without Letting C++ Crash Your CAM)" />
+
+  <!-- Twitter / X -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="How to Build a STEP Topology Engine in Rust (Without Letting C++ Crash Your CAM) | RotaryCAM Blog" />
+  <meta name="twitter:description" content="How RotaryCAM isolates OpenCASCADE behind a memory-capped subprocess firewall, recovers exact elementary analytic surfaces from dirty NURBS faces in zero-allocation pure Rust, and builds deterministic multi-solid weldment assembly graphs." />
+  <meta name="twitter:image" content="https://rotarycam.app/blog/assets/step-topology-engine-og.png" />
+
+  <!-- Favicon -->
+  <link rel="icon" href="../../favicon.ico" sizes="any" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='14' fill='%2314171d' stroke='%23f59e0b' stroke-width='2'/><path d='M16 6v20M6 16h20' stroke='%2306b6d4' stroke-width='2' stroke-linecap='round'/><circle cx='16' cy='16' r='4' fill='%23f59e0b'/></svg>" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../../apple-touch-icon.png" />
+
+  
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": ["BlogPosting", "TechArticle"],
+    "headline": "How to Build a STEP Topology Engine in Rust (Without Letting C++ Crash Your CAM)",
+    "description": "How RotaryCAM isolates OpenCASCADE behind a memory-capped subprocess firewall, recovers exact elementary analytic surfaces from dirty NURBS faces in zero-allocation pure Rust, and builds deterministic multi-solid weldment assembly graphs.",
+    "url": "https://rotarycam.app/blog/building-a-step-topology-engine-in-rust/",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://rotarycam.app/blog/building-a-step-topology-engine-in-rust/"
+    },
+    "datePublished": "2026-12-22",
+    "dateModified": "2026-12-22",
+    "wordCount": 1888,
+    "keywords": "rust, step, b-rep, topology, cad, architecture",
+    "author": {
+      "@type": "Person",
+      "name": "Raphael Randschau"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "RotaryCAM",
+      "url": "https://rotarycam.app/"
+    },
+    "image": "https://rotarycam.app/blog/assets/step-topology-engine-og.png"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "RotaryCAM",
+        "item": "https://rotarycam.app/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Blog",
+        "item": "https://rotarycam.app/blog/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "How to Build a STEP Topology Engine in Rust (Without Letting C++ Crash Your CAM)",
+        "item": "https://rotarycam.app/blog/building-a-step-topology-engine-in-rust/"
+      }
+    ]
+  }
+  </script>
+
+  
+  <link rel="alternate" type="application/rss+xml" title="RotaryCAM Blog RSS" href="https://rotarycam.app/blog/feed.xml" />
+  <link rel="stylesheet" href="../blog.css?v=20261220" />
+
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="../../docs/docs.css?v=20261220" />
+  <style>
+    .site-header { position: sticky; top: 0; z-index: 1000; background: rgba(13, 15, 18, 0.92); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid #232833; width: 100%; box-sizing: border-box; }
+    .site-header nav { max-width: 1240px; margin: 0 auto; padding: 0.85rem 1.5rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; box-sizing: border-box; min-width: 0; }
+    
+    .site-header-left { display: flex; align-items: center; gap: 0.85rem; flex-shrink: 0; }
+    .site-header .brand { display: inline-flex; align-items: center; gap: 0.45rem; font-size: 1.15rem; font-weight: 700; color: #fff; text-decoration: none; font-family: 'Space Grotesk', sans-serif; white-space: nowrap; }
+    .site-header .brand-tag { font-size: 0.65rem; background: rgba(245, 158, 11, 0.15); color: #f59e0b; border: 1px solid rgba(245, 158, 11, 0.3); padding: 2px 6px; border-radius: 4px; letter-spacing: 0.5px; white-space: nowrap; line-height: 1.2; font-family: 'JetBrains Mono', monospace; font-weight: 600; }
+    .site-header .nav-back-link { color: #94a3b8 !important; font-size: 0.78rem; text-decoration: none; display: inline-flex; align-items: center; gap: 0.25rem; transition: color 0.15s ease; white-space: nowrap; }
+    .site-header .nav-back-link:hover { color: #f59e0b !important; }
+    .site-header .nav-divider { width: 1px; height: 16px; background: #232833; }
+
+    .site-header .nav-links { display: flex; align-items: center; gap: 1.1rem; flex-shrink: 0; }
+    .site-header .nav-links > a { position: relative; color: #94a3b8; text-decoration: none; font-size: 0.82rem; line-height: 1.2; white-space: nowrap; transition: color 0.15s ease; padding: 0.35rem 0; font-weight: 500; }
+    .site-header .nav-links > a:hover { color: #fff; }
+    .site-header .nav-links > a.active { color: #fff; font-weight: 600; }
+    .site-header .nav-links > a.active::after { content: ''; position: absolute; bottom: -4px; left: 0; width: 100%; height: 2px; background: #f59e0b; border-radius: 2px; box-shadow: 0 0 8px rgba(245, 158, 11, 0.3); }
+
+    /* Interactive Tutorials Dropdown */
+    .nav-dropdown { position: relative; display: inline-flex; align-items: center; }
+    .nav-dropdown-trigger { background: transparent; border: none; color: #94a3b8; font-size: 0.82rem; font-family: inherit; font-weight: 500; display: inline-flex; align-items: center; gap: 0.4rem; cursor: pointer; padding: 0.35rem 0; transition: color 0.15s ease; }
+    .nav-dropdown-trigger:hover, .nav-dropdown:hover .nav-dropdown-trigger, .nav-dropdown-trigger.active { color: #fff; }
+    .nav-dropdown-trigger.active { font-weight: 600; }
+    .nav-dropdown-trigger .dropdown-caret { transition: transform 0.2s ease; opacity: 0.7; }
+    .nav-dropdown:hover .dropdown-caret, .nav-dropdown:focus-within .dropdown-caret { transform: rotate(180deg); opacity: 1; color: #f59e0b; }
+    .nav-active-badge { font-family: 'JetBrains Mono', monospace; font-size: 0.65rem; background: rgba(245, 158, 11, 0.15); color: #f59e0b; border: 1px solid rgba(245, 158, 11, 0.3); padding: 1px 5px; border-radius: 4px; font-weight: 700; line-height: 1.2; }
+    .nav-count-badge { font-family: 'JetBrains Mono', monospace; font-size: 0.65rem; background: rgba(255, 255, 255, 0.05); color: #94a3b8; border: 1px solid #232833; padding: 1px 5px; border-radius: 4px; font-weight: 600; line-height: 1.2; }
+
+    .nav-dropdown-menu { position: absolute; top: calc(100% + 0.65rem); left: 50%; transform: translateX(-50%) translateY(6px); background: rgba(18, 22, 29, 0.98); border: 1px solid #232833; border-radius: 10px; box-shadow: 0 16px 36px rgba(0,0,0,0.7), 0 0 0 1px rgba(255,255,255,0.05); padding: 0.75rem; width: 560px; max-width: calc(100vw - 2rem); opacity: 0; visibility: hidden; transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s ease; z-index: 1050; backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); pointer-events: none; }
+    .nav-dropdown:hover .nav-dropdown-menu, .nav-dropdown:focus-within .nav-dropdown-menu, .nav-dropdown.open .nav-dropdown-menu { opacity: 1; visibility: visible; transform: translateX(-50%) translateY(0); pointer-events: auto; }
+    .nav-dropdown-header { display: flex; align-items: center; justify-content: space-between; padding: 0.35rem 0.55rem 0.6rem; border-bottom: 1px solid rgba(255,255,255,0.06); margin-bottom: 0.45rem; font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.08em; color: #64748b; font-weight: 700; }
+    .nav-dropdown-count { color: #f59e0b; }
+    .nav-dropdown-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.3rem 0.5rem; max-height: 380px; }
+    .nav-dropdown-item { display: flex; align-items: center; gap: 0.65rem; padding: 0.45rem 0.6rem; border-radius: 6px; text-decoration: none; color: #cbd5e1; transition: background 0.15s ease, color 0.15s ease; position: relative; }
+    .nav-dropdown-item:hover { background: rgba(255, 255, 255, 0.05); color: #fff; }
+    .nav-dropdown-item.active { background: rgba(245, 158, 11, 0.1); color: #f59e0b; font-weight: 600; border: 1px solid rgba(245, 158, 11, 0.25); }
+    .nav-dropdown-num { font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; color: #64748b; background: rgba(255,255,255,0.04); padding: 2px 5px; border-radius: 4px; font-weight: 600; flex-shrink: 0; }
+    .nav-dropdown-item.active .nav-dropdown-num { color: #f59e0b; background: rgba(245, 158, 11, 0.18); }
+    .nav-dropdown-content { display: flex; flex-direction: column; gap: 0.1rem; flex: 1; min-width: 0; }
+    .nav-dropdown-title { font-size: 0.78rem; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .nav-dropdown-sub { font-size: 0.66rem; color: #64748b; line-height: 1.2; }
+    .nav-dropdown-dot { width: 6px; height: 6px; border-radius: 50%; background: #f59e0b; box-shadow: 0 0 6px #f59e0b; flex-shrink: 0; }
+
+    /* Right Section */
+    .site-header-right { display: flex; align-items: center; gap: 0.65rem; flex-shrink: 0; }
+    .site-header .nav-cta { display: inline-flex; align-items: center; background: #14171d; border: 1px solid #232833; color: #f1f5f9; padding: 0.42rem 0.85rem; border-radius: 8px; font-size: 0.8rem; line-height: 1.2; text-decoration: none; white-space: nowrap; transition: all 0.2s ease; font-weight: 500; }
+    .site-header .nav-cta:hover { border-color: #f59e0b; color: #fff; }
+    
+    .nav-mobile-toggle { display: none; background: #14171d; border: 1px solid #232833; color: #94a3b8; border-radius: 8px; width: 36px; height: 36px; align-items: center; justify-content: center; cursor: pointer; transition: all 0.15s ease; padding: 0; }
+    .nav-mobile-toggle:hover { color: #fff; border-color: #f59e0b; }
+
+    /* Mobile Drawer */
+    .docs-mobile-drawer { display: none; position: fixed; inset: 0; top: 57px; background: rgba(10, 12, 16, 0.95); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); z-index: 999; padding: 1.5rem; overflow-y: auto; flex-direction: column; gap: 1.25rem; }
+    .docs-mobile-drawer.open { display: flex; }
+    .docs-mobile-section-title { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: #64748b; font-weight: 700; margin-bottom: 0.5rem; }
+    .docs-mobile-list { display: flex; flex-direction: column; gap: 0.35rem; }
+    .docs-mobile-link { display: flex; align-items: center; gap: 0.75rem; padding: 0.65rem 0.85rem; border-radius: 8px; text-decoration: none; color: #cbd5e1; background: rgba(255,255,255,0.02); border: 1px solid #232833; font-size: 0.88rem; }
+    .docs-mobile-link:hover, .docs-mobile-link.active { background: rgba(245, 158, 11, 0.1); border-color: rgba(245, 158, 11, 0.3); color: #f59e0b; }
+
+    @media (max-width: 960px) {
+      .site-header .nav-links { display: none; }
+      .site-header .nav-divider { display: none; }
+      .nav-mobile-toggle { display: inline-flex; }
+    }
+  </style>
+  <script src="../../webmcp.js" defer></script>
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <!-- ========================================================================
+       NAVIGATION (Generated by scripts/build_docs.py)
+       ======================================================================== -->
+  <header class="site-header" id="navbar">
+    <nav aria-label="Documentation Navigation">
+      <div class="site-header-left">
+        <a href="../../" class="brand" aria-label="RotaryCAM Home">
+          <span>RotaryCAM</span>
+          <span class="brand-tag">v1.0.3</span>
+        </a>
+        <div class="nav-divider" aria-hidden="true"></div>
+        <a href="../../" class="nav-back-link">← rotarycam.app</a>
+      </div>
+
+      <div class="nav-links">
+        <a href="../../docs/">Overview</a>
+
+        <!-- Tutorials Dropdown -->
+        <div class="nav-dropdown">
+          <button type="button" class="nav-dropdown-trigger" aria-expanded="false" aria-haspopup="true">
+            <span>Tutorials</span>
+            
+            <span class="nav-count-badge">27</span>
+            
+            <svg class="dropdown-caret" width="10" height="6" viewBox="0 0 10 6" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+
+          <div class="nav-dropdown-menu" role="menu">
+            <div class="nav-dropdown-header">
+              <span>All Workflows &amp; Tutorials</span>
+              <span class="nav-dropdown-count">27 Guides</span>
+            </div>
+            <div class="nav-dropdown-grid">
+              
+              <a href="../../docs/machine-configuration.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">1.1</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Machine Configuration</span>
+                  <span class="nav-dropdown-sub">SETUP • 7 Steps</span>
+                </span>
+                
+              </a>
+              
+              <a href="../../docs/cut-charts-and-features.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">1.2</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Cut Charts & Feature Toggles</span>
+                  <span class="nav-dropdown-sub">SETUP • 7 Steps • Visual Guide</span>
+                </span>
+                
+              </a>
+              
+              <a href="../../docs/rotary-and-sheet-feedrates.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">1.3</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">G94, G93 & G20/G21 Feeds</span>
+                  <span class="nav-dropdown-sub">SETUP • 5 Sections</span>
+                </span>
+                
+              </a>
+              
+              <a href="../../docs/simcnc-motion-sync.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">1.4</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">SimCNC Motion-Sync & 3D Ramp</span>
+                  <span class="nav-dropdown-sub">SETUP • 12 Steps • Technical Guide</span>
+                </span>
+                
+              </a>
+              
+              <a href="../../docs/custom-post-processors.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">1.5</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Custom Post-Processors (Lua)</span>
+                  <span class="nav-dropdown-sub">SETUP • 6 Steps • Lua 5.4 Guide</span>
+                </span>
+                
+              </a>
+              
+              <a href="../../docs/kerf-taper-calibration-coupon.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">1.6</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Kerf & Taper Calibration</span>
+                  <span class="nav-dropdown-sub">SETUP • 5 Steps</span>
+                </span>
+                
+              </a>
+              
+              <a href="../../docs/parametric-timeline.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">1.7</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Parametric CAM Timeline</span>
+                  <span class="nav-dropdown-sub">SETUP • 4 Steps</span>
+                </span>
+                
+              </a>
+              
+              <a href="../../docs/dxf-svg-flat-sheet.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">2.1</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">DXF/SVG & Imperial Units</span>
+                  <span class="nav-dropdown-sub">FLAT SHEET • 5 Steps</span>
+                </span>
+                
+              </a>
+              
+              <a href="../../docs/flat-plate-pro-cutting.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">2.2</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Flat Pro Primitives</span>
+                  <span class="nav-dropdown-sub">FLAT SHEET • 4 Steps</span>
+                </span>
+                
+              </a>
+              
+              <a href="../../docs/sheet-indexing-and-g68-alignment.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">2.3</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Sheet Indexing & G68 Align</span>
+                  <span class="nav-dropdown-sub">FLAT SHEET • 5 Steps</span>
+                </span>
+                
+              </a>
+              
+              <a href="../../docs/interactive-canvas-controls.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">2.4</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Interactive Canvas Controls</span>
+                  <span class="nav-dropdown-sub">FLAT SHEET • 4 Steps</span>
+                </span>
+                
+              </a>
+              
+              <a href="../../docs/sheet-metal-unfolding.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">2.5</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Sheet Metal Unfolding (Pro)</span>
+                  <span class="nav-dropdown-sub">FLAT SHEET • 4 Steps</span>
+                </span>
+                
+              </a>
+              
+              <a href="../../docs/photo-remnant-nesting.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">2.6</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Photo-to-Remnant Nesting (Pro)</span>
+                  <span class="nav-dropdown-sub">FLAT SHEET • 4 Steps</span>
+                </span>
+                
+              </a>
+              
+              <a href="../../docs/cut-path-configuration.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">3.1</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">UI & Cut Path Config</span>
+                  <span class="nav-dropdown-sub">ROTARY • 8 Steps</span>
+                </span>
+                
+              </a>
+              
+              <a href="../../docs/ai-autodetection.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">3.2</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Fusion 360 & AI Autodetect</span>
+                  <span class="nav-dropdown-sub">ROTARY • 8 Steps • 11 Screenshots</span>
+                </span>
+                
+              </a>
+              
+              <a href="../../docs/no-cad-wizard-and-tube-frames.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">3.3</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">No-CAD & 3D Tube Frames</span>
+                  <span class="nav-dropdown-sub">ROTARY • 7 Steps</span>
+                </span>
+                
+              </a>
+              
+              <a href="../../docs/nesting.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">3.4</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Multi-Part Stick Nesting</span>
+                  <span class="nav-dropdown-sub">ROTARY • 6 Steps</span>
+                </span>
+                
+              </a>
+              
+              <a href="../../docs/bending.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">3.5</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Bending HSS & HSS-O</span>
+                  <span class="nav-dropdown-sub">ROTARY • 8 Steps</span>
+                </span>
+                
+              </a>
+              
+              <a href="../../docs/tube-wrap-and-open-profiles.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">3.6</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Tube Wrap & Open Beams</span>
+                  <span class="nav-dropdown-sub">ROTARY • 5 Steps</span>
+                </span>
+                
+              </a>
+              
+              <a href="../../docs/tutorial-smart-cam.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">3.7</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Fabrication-Aware Smart CAM</span>
+                  <span class="nav-dropdown-sub">ROTARY • 4 Steps • Pro Shop</span>
+                </span>
+                
+              </a>
+              
+              <a href="../../docs/tab-and-slot-joinery.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">3.8</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Auto Tab & Slot Joinery</span>
+                  <span class="nav-dropdown-sub">ROTARY • 5 Steps • Pro Shop</span>
+                </span>
+                
+              </a>
+              
+              <a href="../../docs/weldment-fabrication-synthesis.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">3.9</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Weldment Fab Synthesis & Fit-Up</span>
+                  <span class="nav-dropdown-sub">ROTARY • 10 Steps • Pro Shop</span>
+                </span>
+                
+              </a>
+              
+              <a href="../../docs/shop-suite-quoting-and-batch.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">4.1</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Shop Suite: Quote & Batch</span>
+                  <span class="nav-dropdown-sub">SHOP • 5 Steps</span>
+                </span>
+                
+              </a>
+              
+              <a href="../../docs/recent-search-and-metadata.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">4.2</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Recent Search & Metadata</span>
+                  <span class="nav-dropdown-sub">SHOP • 3 Steps</span>
+                </span>
+                
+              </a>
+              
+              <a href="../../docs/mcp-offline-workflows.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">4.3</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Offline MCP & AI Automation</span>
+                  <span class="nav-dropdown-sub">SHOP • 11 Steps • Integration Guide</span>
+                </span>
+                
+              </a>
+              
+              <a href="../../docs/changelog.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">4.4</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Build Info & Changelog</span>
+                  <span class="nav-dropdown-sub">SHOP • 3 Steps • Diagnostics & Storage</span>
+                </span>
+                
+              </a>
+              
+              <a href="../../docs/diagnostics-and-bug-reports.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">4.5</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Diagnostics & Bug Reports</span>
+                  <span class="nav-dropdown-sub">SHOP • 4 Steps • Support Guide</span>
+                </span>
+                
+              </a>
+              
+            </div>
+          </div>
+        </div>
+
+        <a href="../../#pricing">Pricing</a>
+        <a href="../../plasma-thc.html">Hardware THC</a>
+        <a href="../../hardware-ohmic.html">Ohmic Sensor</a>
+        <a href="../../build-guide.html">Machine Blueprint</a>
+        <a href="../../changelog.html">Changelog</a>
+        <a href="../../blog/" class="active">Blog</a>
+      </div>
+
+      <div class="site-header-right">
+        <a href="../../#download" class="nav-cta">Download v1.0.0</a>
+        <button type="button" class="nav-mobile-toggle" id="navMobileToggle" aria-label="Toggle Mobile Menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M3 5H17M3 10H17M3 15H17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="docs-mobile-drawer" id="docsMobileDrawer" aria-label="Mobile Navigation">
+    <div class="docs-mobile-section-title">Navigation</div>
+    <div class="docs-mobile-list">
+      <a href="../../" class="docs-mobile-link">← Return to RotaryCAM Home</a>
+      <a href="../../#pricing" class="docs-mobile-link">Pricing &amp; Offline Licenses</a>
+      <a href="../../docs/" class="docs-mobile-link">Documentation Hub Overview</a>
+      <a href="../../plasma-thc.html" class="docs-mobile-link">10 kHz Hardware THC ($249&ndash;$299 USD)</a>
+      <a href="../../hardware-ohmic.html" class="docs-mobile-link">Smart Ohmic Sensor</a>
+      <a href="../../build-guide.html" class="docs-mobile-link">Machine Build Guide Blueprint</a>
+      <a href="../../changelog.html" class="docs-mobile-link">Release Notes &amp; Downloads</a>
+      <a href="../../blog/" class="docs-mobile-link active">Engineering Blog</a>
+    </div>
+
+    
+    <div class="docs-mobile-section-title" style="margin-top: 1rem;">1. Machine Setup & G-Code</div>
+    <div class="docs-mobile-list">
+      
+      <a href="../../docs/machine-configuration.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">1.1</span>
+        <span>Machine Configuration</span>
+      </a>
+      
+      <a href="../../docs/cut-charts-and-features.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">1.2</span>
+        <span>Cut Charts & Feature Toggles</span>
+      </a>
+      
+      <a href="../../docs/rotary-and-sheet-feedrates.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">1.3</span>
+        <span>G94, G93 & G20/G21 Feeds</span>
+      </a>
+      
+      <a href="../../docs/simcnc-motion-sync.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">1.4</span>
+        <span>SimCNC Motion-Sync & 3D Ramp</span>
+      </a>
+      
+      <a href="../../docs/custom-post-processors.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">1.5</span>
+        <span>Custom Post-Processors (Lua)</span>
+      </a>
+      
+      <a href="../../docs/kerf-taper-calibration-coupon.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">1.6</span>
+        <span>Kerf & Taper Calibration</span>
+      </a>
+      
+      <a href="../../docs/parametric-timeline.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">1.7</span>
+        <span>Parametric CAM Timeline</span>
+      </a>
+      
+    </div>
+    
+    <div class="docs-mobile-section-title" style="margin-top: 1rem;">2. Flat Sheet Cutting</div>
+    <div class="docs-mobile-list">
+      
+      <a href="../../docs/dxf-svg-flat-sheet.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">2.1</span>
+        <span>DXF/SVG & Imperial Units</span>
+      </a>
+      
+      <a href="../../docs/flat-plate-pro-cutting.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">2.2</span>
+        <span>Flat Pro Primitives</span>
+      </a>
+      
+      <a href="../../docs/sheet-indexing-and-g68-alignment.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">2.3</span>
+        <span>Sheet Indexing & G68 Align</span>
+      </a>
+      
+      <a href="../../docs/interactive-canvas-controls.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">2.4</span>
+        <span>Interactive Canvas Controls</span>
+      </a>
+      
+      <a href="../../docs/sheet-metal-unfolding.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">2.5</span>
+        <span>Sheet Metal Unfolding (Pro)</span>
+      </a>
+      
+      <a href="../../docs/photo-remnant-nesting.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">2.6</span>
+        <span>Photo-to-Remnant Nesting (Pro)</span>
+      </a>
+      
+    </div>
+    
+    <div class="docs-mobile-section-title" style="margin-top: 1rem;">3. Rotary & 3D Tube Cutting</div>
+    <div class="docs-mobile-list">
+      
+      <a href="../../docs/cut-path-configuration.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">3.1</span>
+        <span>UI & Cut Path Config</span>
+      </a>
+      
+      <a href="../../docs/ai-autodetection.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">3.2</span>
+        <span>Fusion 360 & AI Autodetect</span>
+      </a>
+      
+      <a href="../../docs/no-cad-wizard-and-tube-frames.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">3.3</span>
+        <span>No-CAD & 3D Tube Frames</span>
+      </a>
+      
+      <a href="../../docs/nesting.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">3.4</span>
+        <span>Multi-Part Stick Nesting</span>
+      </a>
+      
+      <a href="../../docs/bending.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">3.5</span>
+        <span>Bending HSS & HSS-O</span>
+      </a>
+      
+      <a href="../../docs/tube-wrap-and-open-profiles.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">3.6</span>
+        <span>Tube Wrap & Open Beams</span>
+      </a>
+      
+      <a href="../../docs/tutorial-smart-cam.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">3.7</span>
+        <span>Fabrication-Aware Smart CAM</span>
+      </a>
+      
+      <a href="../../docs/tab-and-slot-joinery.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">3.8</span>
+        <span>Auto Tab & Slot Joinery</span>
+      </a>
+      
+      <a href="../../docs/weldment-fabrication-synthesis.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">3.9</span>
+        <span>Weldment Fab Synthesis & Fit-Up</span>
+      </a>
+      
+    </div>
+    
+    <div class="docs-mobile-section-title" style="margin-top: 1rem;">4. Shop Management & Automation</div>
+    <div class="docs-mobile-list">
+      
+      <a href="../../docs/shop-suite-quoting-and-batch.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">4.1</span>
+        <span>Shop Suite: Quote & Batch</span>
+      </a>
+      
+      <a href="../../docs/recent-search-and-metadata.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">4.2</span>
+        <span>Recent Search & Metadata</span>
+      </a>
+      
+      <a href="../../docs/mcp-offline-workflows.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">4.3</span>
+        <span>Offline MCP & AI Automation</span>
+      </a>
+      
+      <a href="../../docs/changelog.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">4.4</span>
+        <span>Build Info & Changelog</span>
+      </a>
+      
+      <a href="../../docs/diagnostics-and-bug-reports.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">4.5</span>
+        <span>Diagnostics & Bug Reports</span>
+      </a>
+      
+    </div>
+    
+
+    <div style="margin-top: 1rem;">
+      <a href="../../#download" class="primary-btn" style="width: 100%; justify-content: center; text-decoration: none;">Download v1.0.0 ↗</a>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      // Mobile drawer toggle
+      const toggle = document.getElementById('navMobileToggle');
+      const drawer = document.getElementById('docsMobileDrawer');
+      if (toggle && drawer) {
+        toggle.addEventListener('click', function () {
+          const isOpen = drawer.classList.toggle('open');
+          toggle.setAttribute('aria-expanded', isOpen);
+          document.body.style.overflow = isOpen ? 'hidden' : '';
+        });
+        drawer.addEventListener('click', function (e) {
+          if (e.target.tagName === 'A') {
+            drawer.classList.remove('open');
+            toggle.setAttribute('aria-expanded', 'false');
+            document.body.style.overflow = '';
+          }
+        });
+      }
+
+      // Desktop/tablet dropdown toggle on click
+      const ddTrigger = document.querySelector('.nav-dropdown-trigger');
+      const dd = document.querySelector('.nav-dropdown');
+      if (ddTrigger && dd) {
+        ddTrigger.addEventListener('click', function (e) {
+          e.stopPropagation();
+          const isOpen = dd.classList.toggle('open');
+          ddTrigger.setAttribute('aria-expanded', isOpen);
+        });
+        document.addEventListener('click', function (e) {
+          if (!dd.contains(e.target)) {
+            dd.classList.remove('open');
+            ddTrigger.setAttribute('aria-expanded', 'false');
+          }
+        });
+        window.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape') {
+            dd.classList.remove('open');
+            ddTrigger.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+    })();
+  </script>
+
+  <main>
+
+  <article class="blog-article-wrap">
+    <nav class="blog-breadcrumb" aria-label="Breadcrumb">
+      <a href="../../">RotaryCAM</a>
+      <span>/</span>
+      <a href="../">Blog</a>
+      <span>/</span>
+      <span>How to Build a STEP Topology Engine in Rust (Without Letting C++ Crash Your CAM)</span>
+    </nav>
+
+    <header class="blog-article-header">
+      <h1>How to Build a STEP Topology Engine in Rust (Without Letting C++ Crash Your CAM)</h1>
+      <p class="blog-article-lead">How RotaryCAM isolates OpenCASCADE behind a memory-capped subprocess firewall, recovers exact elementary analytic surfaces from dirty NURBS faces in zero-allocation pure Rust, and builds deterministic multi-solid weldment assembly graphs.</p>
+      <div class="blog-article-meta">
+        <span>By <strong>Raphael Randschau</strong></span>
+        <span>&bull;</span>
+        <time datetime="2026-12-22">December 22, 2026</time>
+        <span>&bull;</span>
+        <span>9 min read</span>
+      </div>
+      <div class="blog-tag-strip">
+        
+        <span class="blog-tag">#rust</span>
+        
+        <span class="blog-tag">#step</span>
+        
+        <span class="blog-tag">#b-rep</span>
+        
+        <span class="blog-tag">#topology</span>
+        
+        <span class="blog-tag">#cad</span>
+        
+        <span class="blog-tag">#architecture</span>
+        
+      </div>
+    </header>
+
+    <div class="blog-prose">
+      <p>Drop a 40-part customer <a href="https://en.wikipedia.org/wiki/ISO_10303-21" target="_blank" rel="noopener noreferrer">STEP</a> weldment from SolidWorks, Inventor, or Rhino into a CNC plasma CAM package and you immediately collide with three ugly realities of real-world CAD files:</p>
+
+<ol>
+  <li><strong>Legacy C++ CAD kernels are hostile neighbors:</strong> They carry global mutable state, throw C++ exceptions across FFI boundaries, and can segfault or burn gigabytes of RAM on a single malformed customer export.</li>
+  <li><strong>Real STEP files lie about their surface types:</strong> After a sweep, offset, or Boolean split, CAD packages routinely export dead-flat plates, round pipe walls, <code class="mono">45 deg</code> bevel cones, and mandrel-bent elbows as opaque <a href="https://en.wikipedia.org/wiki/Non-uniform_rational_B-spline" target="_blank" rel="noopener noreferrer">NURBS</a> (<code class="mono">Geom_BSplineSurface</code>) patches.</li>
+  <li><strong>A triangle mesh is not enough for CNC plasma:</strong> Drawing a part on screen only requires triangles. Generating shop-ready 4-axis rotary and flat-sheet G-code requires exact <a href="https://en.wikipedia.org/wiki/Boundary_representation" target="_blank" rel="noopener noreferrer">boundary representation (B-Rep)</a> topology: outer vs. inner wall separation, exact hole diameters, closed 3D cut loops, and a multi-solid assembly contact graph.</li>
+</ol>
+
+<p>Here is how we built RotaryCAM's STEP topology engine in Rust so that a corrupt customer file can never take down the app, dirty NURBS patches snap back into exact elementary analytic surfaces (planes, circular cylinders, right circular cones, and ring tori), and the entire downstream CAM engine compiles cleanly to both native desktop binaries and WebAssembly with zero C++ dependencies.</p>
+
+<figure class="blog-figure">
+  <a class="blog-figure-link" href="../assets/step-topology-engine-overview.png" target="_blank" rel="noopener noreferrer" title="Click to open full-size image">
+    <img src="../assets/step-topology-engine-overview.png" alt="Three-panel architecture diagram showing the out-of-process STEP firewall, dirty NURBS-to-analytic surface fitting, and world-space B-Rep plus multi-solid assembly contact discovery" loading="lazy" />
+  </a>
+  <figcaption>RotaryCAM's STEP topology pipeline (click to zoom): OpenCASCADE stays behind a memory-capped subprocess firewall while all canonical surface fitting, wire stitching, and weldment joint discovery run in deterministic, WASM-pure Rust.</figcaption>
+</figure>
+
+<aside class="blog-inline-cta blog-inline-cta--rotary" aria-label="Download the Free Trial">
+  <div class="blog-inline-cta-copy">
+    <span class="blog-inline-cta-kicker">CRASH-ISOLATED STEP IMPORT IN v1.0</span>
+    <strong class="blog-inline-cta-title">Throw your worst customer STEP file at it</strong>
+    <span class="blog-inline-cta-text">Load a messy multi-solid weldment, inspect exact holes and cut loops in 3D, and post tube and plate G-code offline.</span>
+  </div>
+  <div class="blog-inline-cta-footer">
+    <a href="../../download/thanks.html" class="blog-cta-primary blog-inline-cta-btn">Download the Free Trial</a>
+    
+    <a href="../../#pricing" class="blog-inline-cta-price">Launch pricing until Jan 4: $199 Maker / $399 Pro (then $249 / $499).</a>
+  </div>
+</aside>
+
+<h2 id="1-the-out-of-process-cad-firewall">1. The Out-of-Process CAD Firewall</h2>
+
+<p>Every industrial STEP importer eventually runs into <a href="https://en.wikipedia.org/wiki/Open_Cascade_Technology" target="_blank" rel="noopener noreferrer">OpenCASCADE</a> (OCCT) for parsing ISO 10303-21 (AP203 / AP214 / AP242) entity graphs and XCAF assembly trees. Linking OCCT directly into your live desktop application, however, is a reliability trap: global <code class="mono">XCAFApp_Application</code> and <code class="mono">Interface_Static</code> state is not thread-safe, and a single pathological NURBS trim loop in a customer's <code class="mono">.stp</code> file can trigger a segmentation fault or an unbounded memory spike that wipes out the operator's open session.</p>
+
+<p>Instead of trusting C++ inside our main process, RotaryCAM runs OCCT strictly behind a <strong>process, signal, and allocator firewall</strong>:</p>
+
+<ul>
+  <li><strong>Isolated worker subprocess:</strong> Every STEP import spawns a dedicated short-lived extractor subprocess with <code class="mono">Stdio::null()</code> for stdin/stdout. A background reader thread continuously drains <code class="mono">stderr</code> into a bounded <code class="mono">256 KiB</code> buffer so chatty C++ diagnostics can never cause an OS pipe deadlock.</li>
+  <li><strong>Wall-clock watchdog + <code class="mono">2 GiB</code> physical RSS cap:</strong> The Rust parent supervisor polls the child every <code class="mono">10 ms</code> using OS-native physical RSS APIs (<code class="mono">proc_pid_rusage</code> on macOS, <code class="mono">/proc/&lt;pid&gt;/statm</code> on Linux, <code class="mono">K32GetProcessMemoryInfo</code> on Windows), enforcing both a hard wall-clock timeout and a <code class="mono">2 GiB</code> physical RSS cap (never <code class="mono">RLIMIT_AS</code>, which breaks virtual address space reservations on modern allocators). Userspace RSS polling trades sub-<code class="mono">10 ms</code> allocation-spike latency for uniform, unprivileged cross-OS enforcement without requiring root cgroups or platform-specific job containers. If a corrupt STEP file hangs or explodes in memory, the supervisor kills and reaps the worker cleanly and returns a structured error to the UI while the rest of the app stays untouched.</li>
+  <li><strong>Versioned binary archive handoff:</strong> On exit <code class="mono">0</code>, the worker writes world-space millimeter solids (analytical surface parameters, edge polylines, dihedral angles, XCAF <code class="mono">3x4</code> rigid placement matrices, and <code class="mono">0.05 mm</code> display meshes) into a temporary binary archive cleaned up via RAII guards. From that line onward, <strong>not a single line of C++ runs anywhere in the topology engine</strong>: the desktop app reads that archive directly, and browser-based WebAssembly previews consume the exact same pre-extracted binary archive without shipping a C++ kernel to the browser.</li>
+</ul>
+
+<h2 id="2-recovering-exact-elementary-analytic-surfaces-from-dirty-nurbs">2. Recovering Exact Elementary Analytic Surfaces from Dirty NURBS</h2>
+
+<p>Once a solid crosses into pure Rust, the first problem is "dirty CAD": a customer imports a <code class="mono">3 in</code> Schedule 40 pipe with a mitered end, or a <code class="mono">1/4 in</code> plate with <code class="mono">45 deg</code> countersunk holes, and the exporting CAD tool has quietly converted half the cylindrical and conical faces into generic B-spline surfaces.</p>
+
+<p>If your topology engine trusts those <code class="mono">BSpline</code> tags at face value, tube axis extraction fails, hole diameter classification breaks, and mandrel-bent elbows vanish.</p>
+
+<p>Our canonical surface fitter takes sampled 3D surface points <code class="mono">p_i</code> and outward unit normals <code class="mono">n_i</code> from every non-analytical B-Rep face and tests four exact geometric hypotheses in order of increasing degrees of freedom:</p>
+
+<ul>
+  <li><strong>Plane:</strong> Normal covariance analysis with a giant-radius check so a slightly noisy flat sheet never misclassifies as a huge-radius cylinder.</li>
+  <li><strong>Circular Cylinder:</strong> 3x3 <a href="https://en.wikipedia.org/wiki/Jacobi_eigenvalue_algorithm" target="_blank" rel="noopener noreferrer">Jacobi eigendecomposition</a> of the normal covariance matrix recovers the cylinder axis (the eigenvector with the smallest normal variance), followed by a 2D Taubin algebraic circle fit in the cross-section plane (Taubin, 1991).</li>
+  <li><strong>Right Circular Cone:</strong> An apex-free centroid-frame parameterization refined with damped <a href="https://en.wikipedia.org/wiki/Levenberg%E2%80%93Marquardt_algorithm" target="_blank" rel="noopener noreferrer">Levenberg-Marquardt</a> iterations, recovering both shallow <code class="mono">1 deg</code> reducers and steep <code class="mono">45 deg</code> weld bevels even on narrow <code class="mono">10 deg</code> angular sweeps without blowing up as the apex drifts toward infinity.</li>
+  <li><strong>Ring Torus:</strong> A scale-invariant 3x3 <a href="https://en.wikipedia.org/wiki/Schur_complement" target="_blank" rel="noopener noreferrer">Schur-complement</a> solver that recovers major/minor radii and full <code class="mono">(u, v)</code> sweep bounds on bent tube elbows (a degree-4 quartic elementary surface under ISO 10303-42) while explicitly rejecting spheres, saddles, and self-intersecting spindle tori.</li>
+</ul>
+
+<p>Strict dual-residual acceptance gates prevent a slightly crowned freeform NURBS panel or variable-radius loft from false-positively snapping to an analytic primitive: every sample point must lie within <code class="mono">max(1e-3 mm, 1e-4 * L_face)</code> of the candidate surface (further capped at <code class="mono">max(1e-3 mm, 1e-3 * R)</code> for circular cylinders), every surface normal must align within <code class="mono">n_i · n_pred &gt; 1 - 1e-4</code> (<code class="mono">~0.81 deg</code>) for planes or <code class="mono">&gt; 1 - 1e-3</code> (<code class="mono">~2.56 deg</code>) for cylinders, cones, and tori, and non-degenerate geometric bounds (<code class="mono">R_major &gt; 1.001 * R_minor</code> for ring tori, <code class="mono">alpha in [0.5 deg, 89.5 deg]</code> for cones) must hold. Boundary trim wires remain untouched on the B-Rep face; any NURBS patch that fails either position or normal gates is declined and kept as non-analytical.</p>
+
+<p>Across the crate, all transcendental and square-root operations (<code class="mono">sin</code>, <code class="mono">cos</code>, <code class="mono">asin</code>, <code class="mono">atan2</code>, <code class="mono">hypot</code>) route through <code class="mono">libm</code> for 0-ULP cross-OS and <code class="mono">no_std</code>/WebAssembly parity, hot-path sample counts (<code class="mono">&lt;= 64</code> samples) execute on the stack with <strong>zero heap allocations</strong>, and every recovered unit axis passes through a canonical sign filter so eigenvectors never flip sign across platforms or Jacobi pivot ties:</p>
+
+<pre><code class="language-rust"><span class="tok-kw">pub</span> <span class="tok-kw">const</span> <span class="tok-const">MAX_STACK_SAMPLES</span>: <span class="tok-ty">usize</span> = <span class="tok-num">64</span>;
+
+<span class="tok-kw">pub</span>(<span class="tok-kw">crate</span>) <span class="tok-kw">enum</span> <span class="tok-ty">SampleBuf</span>&lt;T: <span class="tok-ty">Copy</span>&gt; {
+    <span class="tok-ty">Stack</span>([T; <span class="tok-const">MAX_STACK_SAMPLES</span>], <span class="tok-ty">usize</span>),
+    <span class="tok-ty">Heap</span>(<span class="tok-ty">Vec</span>&lt;T&gt;),
+}
+
+<span class="tok-cm">/// Deterministic axis sign canonicalization so unit axes never flip sign</span>
+<span class="tok-cm">/// across platforms, Jacobi pivot ties, or sample orderings.</span>
+<span class="tok-cm">///</span>
+<span class="tok-cm">/// The `1e-4` deadband absorbs eigensolver floating-point noise on cardinal</span>
+<span class="tok-cm">/// XY/XZ-plane axes (so `z = +1e-16` vs. `-1e-16` does not flip the axis),</span>
+<span class="tok-cm">/// shifting the sign-flip boundary to `-1e-4` (~0.006 deg below horizontal).</span>
+<span class="tok-attr">#[inline]</span>
+<span class="tok-kw">pub</span>(<span class="tok-kw">crate</span>) <span class="tok-kw">fn</span> canonicalize_axis(v: <span class="tok-ty">Vec3</span>) -&gt; <span class="tok-ty">Vec3</span> {
+    <span class="tok-kw">if</span> v.z &lt; -<span class="tok-num">1e-4</span>
+        || (libm::fabs(v.z) &lt;= <span class="tok-num">1e-4</span>
+            &amp;&amp; (v.y &lt; -<span class="tok-num">1e-4</span> || (libm::fabs(v.y) &lt;= <span class="tok-num">1e-4</span> &amp;&amp; v.x &lt; <span class="tok-num">0.0</span>)))
+    {
+        v.negated()
+    } <span class="tok-kw">else</span> {
+        v
+    }
+}</code></pre>
+
+<p>Our canonical surface verification suite covers 12 geometric edge cases (noisy planes, partial-arc cylinders, giant-radius near-planar sheets, <code class="mono">1 deg</code> shallow cones, <code class="mono">45 deg</code> narrow-sweep bevels, <code class="mono">90 deg</code> / <code class="mono">210 deg</code> torus elbows, and sphere/saddle/spindle-torus rejection) and finishes in <code class="mono">0.01 s</code> in <code class="mono">--release</code>.</p>
+
+<h2 id="3-immutable-world-space-solidbrep-3d-wire-stitching">3. Immutable World-Space <code class="mono">SolidBRep</code> &amp; 3D Wire Stitching</h2>
+
+<p>After canonicalization, each part is stored as an immutable <code class="mono">Arc&lt;SolidBRep&gt;</code> in original STEP world coordinates (millimeters), using deterministic <code class="mono">BTreeMap</code> indices for <code class="mono">face_adjacency</code> and <code class="mono">face_to_edges</code> so iteration order is identical on macOS ARM64, Windows x64, Linux, and WebAssembly:</p>
+
+<ul>
+  <li><strong>Outer vs. inner skin orientation (<code class="mono">is_inward</code>):</strong> Every cylindrical, conical, and toroidal face carries an explicit concave/convex orientation flag (<code class="mono">Some(true)</code> for inward bores and tube IDs, <code class="mono">Some(false)</code> for outward tube ODs). That single bit lets stock analyzers measure true wall thickness directly across hollow sections and prevents internal bolt bores from being mistaken for outer pipe walls.</li>
+  <li><strong>Dihedral convexity on every edge:</strong> Every B-Rep edge stores its two adjacent face IDs, dihedral angle in degrees, and convexity sign, allowing instant separation of sharp cut boundaries from smooth tangent fillet seams.</li>
+  <li><strong>3D wire stitching &amp; NURBS circle recovery:</strong> CAD kernels frequently split a single bolt hole or saddle cope into 2 to 8 separate edge curves. Our 3D wire stitcher chains open edges into closed loops and runs a first-principles 3D planar circle test on non-analytical (<code class="mono">Bezier</code> / <code class="mono">BSpline</code>) loops so a bolt hole exported as two spline halves still registers as an exact circle for bolt-ready hole CAM.</li>
+</ul>
+
+<h2 id="4-deterministic-multi-solid-assembly-contact-graphs">4. Deterministic Multi-Solid Assembly Contact Graphs</h2>
+
+<p>Single-part topology is only half the story. When a fabricator drops in a 40-part roll cage, trailer frame, or skid assembly, the CAM engine needs to know <strong>how every part touches its neighbors</strong> to drive tab-and-slot joinery, witness scribe marks, weld quoting, and tube origami folding.</p>
+
+<p>Our multi-solid assembly graph runs in four deterministic passes:</p>
+
+<ol>
+  <li><strong>World-AABB broadphase culling:</strong> Fast axis-aligned bounding-box pair filtering eliminates non-touching solids immediately.</li>
+  <li><strong>Cached coplanar region-graph overlap:</strong> Parallel planar faces on neighboring solids are projected into shared 2D frames to detect lap gussets, flush end-cap plates, and coplanar miter faces.</li>
+  <li><strong>Cached B-Rep signed distance field (SDF) probes:</strong> For non-planar contacts (a round tube coped into another round pipe, or a rectangular brace piercing a wall), straight round pipes and rectangular HSS chords evaluate closed-form analytic <a href="https://en.wikipedia.org/wiki/Signed_distance_function" target="_blank" rel="noopener noreferrer">signed distance</a> directly in their local stock frame (<code class="mono">O(1)</code>). Bent tubes and open profiles (angle, channel, I-beam) query a lazily populated per-solid B-Rep distance cache holding each exposed wall face's analytic parameters, 3D world AABB for early distance pruning, and a 64-bucket Y-strip 2D spatial index for exact even-odd containment and outward-ring Euclidean boundary distance on planar faces (no voxel grids or octrees required).</li>
+  <li><strong>Canonical endpoint ordering &amp; strict weak-ordering rank:</strong> Every discovered contact is canonicalized so <code class="mono">solid_index_a &lt; solid_index_b</code> and deduplicated through an order-independent priority hierarchy:</li>
+</ol>
+
+<div class="blog-table-wrap">
+  <table class="blog-table">
+    <thead><tr><th>Priority</th><th>Joint Kind</th><th>Shop-Floor Meaning</th></tr></thead>
+    <tbody>
+      <tr><td><strong>5</strong></td><td><code class="mono">ThroughPass</code></td><td>Tube or bar passes completely through a mating wall</td></tr>
+      <tr><td><strong>4</strong></td><td><code class="mono">TabInSlot</code></td><td>Interlocking flat-plate or tube-wall self-fixturing joinery</td></tr>
+      <tr><td><strong>3</strong></td><td><code class="mono">EndToEnd</code> / <code class="mono">EndCapPlate</code></td><td>Mitered tube-to-tube joint or flush end-cap plate</td></tr>
+      <tr><td><strong>2</strong></td><td><code class="mono">EndToWall</code></td><td>Saddle cope / fishmouth T-joint where a tube end meets a wall</td></tr>
+      <tr><td><strong>1</strong></td><td><code class="mono">WallToWall</code></td><td>Parallel lap gusset, stiffener fin, or side-to-side contact</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<p>Because tie-breaking uses a strict weak ordering (priority rank, confidence, contact extent, smallest <code class="mono">|signed_gap_mm|</code>, and deterministic kind tuple), parallelizing contact discovery with Rayon produces bit-for-bit identical assembly graphs regardless of thread scheduling.</p>
+
+<details class="blog-details">
+  <summary>Under the hood: elementary analytic surface equations, solver bounds, and clean-room architecture</summary>
+  <div class="blog-details-body">
+<p>RotaryCAM's process supervisor, binary B-Rep archive, elementary analytic surface fitter, 3D wire stitcher, and multi-solid assembly contact graph are independent, clean-room Rust implementations written from scratch based on the published solid-modeling and differential-geometry principles cited below:</p>
+
+<ol>
+<li><strong>Cylinder axis &amp; Taubin 2D circle fit:</strong> Given unit surface normals <code>n_i</code>, form the 3x3 normal covariance matrix <code>C = sum(n_i * n_i^T)</code> and extract its eigenvectors via deterministic 3x3 Jacobi diagonalization. On a right circular cylinder, all normals lie perpendicular to the cylinder axis <code>a</code>, so the eigenvector with minimum eigenvalue recovers <code>a</code>. Projecting sample points <code>p_i</code> onto the plane orthogonal to <code>a</code> reduces radius and center recovery to a 2D Taubin algebraic circle fit, avoiding small-arc bias on partial fillets.</li>
+<li><strong>Apex-free centroid-frame cone fit:</strong> Parameterizing a cone by its apex diverges numerically as the half-angle <code>alpha</code> approaches <code>0 deg</code> (a shallow reducer). Instead, we parameterize the cone by unit axis <code>a</code>, closest axis point <code>p_loc</code> to the sample centroid, reference radius <code>r_ref</code> at <code>p_loc</code>, and half-angle <code>alpha in [0.5 deg, 89.5 deg]</code>, refining with up to <code>8</code> damped Levenberg-Marquardt iterations using a zero-allocation fixed-size Gaussian elimination solver with partial pivoting.</li>
+<li><strong>Scale-invariant 3x3 Schur-complement torus fit:</strong> Following faithful analytic-surface fitting principles (Lukács, Martin &amp; Marshall, 1998), torus residuals are solved in a normalized centroid frame using a 3x3 Schur-complement normal-equation reduction (up to <code>10</code> LM iterations), recovering major radius <code>R</code>, minor radius <code>r</code>, equatorial frame <code>(x_dir, y_dir)</code>, and angular bounds <code>[u_min, u_max]</code>, <code>[v_min, v_max]</code> while rejecting degenerate spheres and spindle tori (<code>R &lt;= r</code>).</li>
+<li><strong>Worker memory isolation:</strong> Enforcing physical RSS from the parent supervisor via <code>proc_pid_rusage</code> (macOS), <code>/proc/&lt;pid&gt;/statm</code> (Linux), and <code>K32GetProcessMemoryInfo</code> (Windows) instead of POSIX <code>RLIMIT_AS</code> avoids false out-of-memory kills from large virtual memory mappings (such as thread stacks or allocator arenas) while still capping physical RAM consumption at <code>2 GiB</code> per STEP import without elevated privileges.</li>
+</ol>
+  </div>
+</details>
+
+<h2 id="why-this-architecture-matters-on-the-shop-floor">Why This Architecture Matters on the Shop Floor</h2>
+
+<p>On real fabrication weldments measured on Apple Silicon, a 33-part tubular bale-feeder assembly (<code class="mono">1.0 MB</code> STEP) extracts through the isolated OCCT firewall into a <code class="mono">2.0 MB</code> binary B-Rep archive in <strong><code class="mono">365 ms</code></strong>, while a 33-part mixed plate-and-tube truck headache rack (<code class="mono">4.2 MB</code> STEP containing <code class="mono">76</code> raw <code class="mono">B_SPLINE_SURFACE</code> faces) completes isolated extraction, canonical surface fitting, and <code class="mono">0.05 mm</code> display meshing into a <code class="mono">10.1 MB</code> binary archive in <strong><code class="mono">1.61 s</code></strong>, with downstream Rust surface verification and Rayon assembly contact discovery finishing in single-digit milliseconds (<code class="mono">&lt; 10 ms</code> in <code class="mono">--release</code>).</p>
+
+<p>A fabricator never sees <code class="mono">SampleBuf&lt;T&gt;</code> or a 3x3 Schur complement. What they see is that dropping a messy multi-part customer STEP weldment into RotaryCAM never crashes the workstation, every hidden NURBS pipe and countersink hole resolves cleanly to exact dimensions, and every weldment joint is mapped automatically. And because the entire topology core is pure Rust operating on the versioned binary B-Rep archive with zero C++ dependencies, the exact same geometry engine powers offline desktop CAM and browser-based WebAssembly previews alike.</p>
+
+<h2 id="references">References</h2>
+
+<ol>
+  <li><strong>ISO 10303-21:2016.</strong> <em>Industrial automation systems and integration: Product data representation and exchange (Part 21: Implementation methods: Clear text encoding of the exchange structure).</em> <a href="https://www.iso.org/standard/63141.html" target="_blank" rel="noopener noreferrer">ISO Standard</a></li>
+  <li><strong>Taubin, G. (1991).</strong> <em>Estimation of Planar Curves, Surfaces, and Nonplanar Space Curves Defined by Implicit Equations with Applications to Edge and Range Image Segmentation.</em> IEEE Transactions on Pattern Analysis and Machine Intelligence, 13(11), 1115-1138. <a href="https://doi.org/10.1109/34.103273" target="_blank" rel="noopener noreferrer">DOI: 10.1109/34.103273</a></li>
+  <li><strong>Lukács, G., Martin, R., &amp; Marshall, D. (1998).</strong> <em>Faithful Least-Squares Fitting of Spheres, Cylinders, Cones and Tori for Reliable Segmentation.</em> Proceedings of the 5th European Conference on Computer Vision (ECCV '98), LNCS 1406, pp. 671-686. <a href="https://doi.org/10.1007/BFb0055697" target="_blank" rel="noopener noreferrer">DOI: 10.1007/BFb0055697</a></li>
+  <li><strong>Mäntylä, M. (1988).</strong> <em>An Introduction to Solid Modeling.</em> Computer Science Press, Rockville, MD.</li>
+</ol>
+    </div>
+
+    <aside class="blog-cta-box" aria-label="Try RotaryCAM">
+      <h3>Put RotaryCAM on your own plasma table</h3>
+      <p>Drop in 3D STEP sheet-metal parts, tube weldments, or 2D DXF/SVG sheets, simulate every pierce and rapid move, and export G-code for 19 CNC controllers offline.</p>
+      <div class="blog-cta-links">
+        <a href="../../download/thanks.html" class="blog-cta-primary">Download the Free Trial</a>
+        <a href="../../plasma-thc.html" class="blog-cta-secondary">Explore 10 kHz Hardware THC</a>
+        <a href="../../docs/" class="blog-cta-secondary">Browse Documentation</a>
+      </div>
+    </aside>
+
+    <nav class="blog-post-nav" aria-label="Post navigation">
+      
+      
+      <a href="../bolt-ready-hole-physics-scrap-pocket-solver-evolving-stock-guardrails/" class="blog-post-nav-card">
+        <span class="blog-post-nav-label">Older Post &rarr;</span>
+        <span class="blog-post-nav-title">Cutting Round Bolt Holes and Avoiding Tip-Ups: 3-Regime Hole Physics, Scrap-Pocket Lead-Ins, and Evolving-Stock Guardrails</span>
+      </a>
+      
+      <a href="../" class="blog-post-nav-card">
+        <span class="blog-post-nav-label">Archive</span>
+        <span class="blog-post-nav-title">All Blog Posts &amp; RSS Feed</span>
+      </a>
+    </nav>
+  </article>
+
+  </main>
+
+
+
+  <!-- ========================================================================
+       FOOTER (Generated by scripts/build_docs.py)
+       ======================================================================== -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a href="../../" class="brand">
+          <span class="brand-icon">R</span>
+          <span class="brand-name">RotaryCAM</span>
+          <span class="brand-badge">XYZA</span>
+        </a>
+        <p class="footer-tagline">
+          4-Axis Rotary Tube &amp; Pipe CNC Plasma CAM System.<br />
+          From STEP assembly to shop-ready G-code in seconds.
+        </p>
+      </div>
+
+      <div class="footer-links">
+        <div class="footer-col">
+          <h4>Documentation</h4>
+          <a href="../../docs/">Documentation Overview</a>
+          
+          <a href="../../docs/machine-configuration.html">1.1 Machine Configuration</a>
+          
+          <a href="../../docs/cut-charts-and-features.html">1.2 Cut Charts & Feature Toggles</a>
+          
+          <a href="../../docs/rotary-and-sheet-feedrates.html">1.3 Rotary & Sheet Feedrates</a>
+          
+          <a href="../../docs/simcnc-motion-sync.html">1.4 SimCNC Motion-Sync & Ramp</a>
+          
+          <a href="../../docs/custom-post-processors.html">1.5 Custom Post-Processors (Lua)</a>
+          
+          <a href="../../docs/kerf-taper-calibration-coupon.html">1.6 Kerf & Taper Calibration</a>
+          
+          <a href="../../docs/parametric-timeline.html">1.7 Parametric CAM Timeline</a>
+          
+          <a href="../../docs/dxf-svg-flat-sheet.html">2.1 DXF/SVG Flat-Sheet CAM</a>
+          
+          <a href="../../docs/flat-plate-pro-cutting.html">2.2 Flat Pro Primitives</a>
+          
+          <a href="../../docs/sheet-indexing-and-g68-alignment.html">2.3 Sheet Indexing & G68 Align</a>
+          
+          <a href="../../docs/interactive-canvas-controls.html">2.4 Interactive Canvas Controls</a>
+          
+          <a href="../../docs/sheet-metal-unfolding.html">2.5 Sheet Metal Unfolding</a>
+          
+          <a href="../../docs/photo-remnant-nesting.html">2.6 Photo-to-Remnant Nesting</a>
+          
+          <a href="../../docs/cut-path-configuration.html">3.1 Cut Path Configuration</a>
+          
+          <a href="../../docs/ai-autodetection.html">3.2 Fusion 360 & AI Autodetect</a>
+          
+          <a href="../../docs/no-cad-wizard-and-tube-frames.html">3.3 No-CAD & 3D Tube Frames</a>
+          
+          <a href="../../docs/nesting.html">3.4 Multi-Part Nesting</a>
+          
+          <a href="../../docs/bending.html">3.5 Bending HSS & HSS-O</a>
+          
+          <a href="../../docs/tube-wrap-and-open-profiles.html">3.6 Tube Wrap & Open Beams</a>
+          
+          <a href="../../docs/tutorial-smart-cam.html">3.7 Fabrication-Aware Smart CAM</a>
+          
+          <a href="../../docs/tab-and-slot-joinery.html">3.8 Auto Tab & Slot Joinery</a>
+          
+          <a href="../../docs/weldment-fabrication-synthesis.html">3.9 Weldment Fab Synthesis & Fit-Up</a>
+          
+          <a href="../../docs/shop-suite-quoting-and-batch.html">4.1 Shop Suite: Quote & Batch</a>
+          
+          <a href="../../docs/recent-search-and-metadata.html">4.2 Recent Search & Metadata</a>
+          
+          <a href="../../docs/mcp-offline-workflows.html">4.3 Offline MCP & AI Automation</a>
+          
+          <a href="../../docs/changelog.html">4.4 Build Info & Changelog</a>
+          
+          <a href="../../docs/diagnostics-and-bug-reports.html">4.5 Diagnostics & Bug Reports</a>
+          
+        </div>
+        <div class="footer-col">
+          <h4>Product</h4>
+          <a href="../../#showcase">Showcase</a>
+          <a href="../../#features">Capabilities</a>
+          <a href="../../#kinematics">4-Axis Kinematics</a>
+          <a href="../../plasma-thc.html">10 kHz Hardware THC ($249&ndash;$299 USD)</a>
+          <a href="../../hardware-ohmic.html">Smart Ohmic Sensor</a>
+          <a href="../../build-guide.html">Build Your Own Table</a>
+          <a href="../../changelog.html">Release Changelog &amp; Downloads</a>
+          <a href="../../blog/">Engineering Blog</a>
+        </div>
+        <div class="footer-col">
+          <h4>Compare</h4>
+          
+          <a href="../../compare/sheetcam/">RotaryCAM vs. SheetCAM</a>
+          
+          <a href="../../compare/pronest/">RotaryCAM vs. ProNest</a>
+          
+          <a href="../../compare/rotary-tube-pro/">RotaryCAM vs. Rotary Tube Pro</a>
+          
+          <a href="../../compare/fusion-360/">RotaryCAM vs. Fusion 360</a>
+          
+          <a href="../../compare/gc-maker/">RotaryCAM vs. GCmaker</a>
+          
+          <a href="../../compare/gcnester/">RotaryCAM vs. GCnester</a>
+          
+          <a href="../../compare/bend-tech-dragon/">RotaryCAM vs. Bend-Tech Dragon</a>
+          
+          <a href="../../compare/sigmatube/">RotaryCAM vs. SigmaTUBE</a>
+          
+          <a href="../../compare/tubest/">RotaryCAM vs. TubesT</a>
+          
+          <a href="../../compare/flashcut/">RotaryCAM vs. FlashCut</a>
+          
+          <a href="../../compare/lantek-flex3d/">RotaryCAM vs. Lantek Flex3d</a>
+          
+          <a href="../../compare/fastcam/">RotaryCAM vs. FastCAM</a>
+          
+          <a href="../../compare/almacam-tube/">RotaryCAM vs. AlmaCAM Tube</a>
+          
+        </div>
+        <div class="footer-col">
+          <h4>Application</h4>
+          <a href="https://rotarycam.app/#download">Download Desktop App</a>
+          <a href="https://rotarycam.app/#pricing">Maker &amp; Pro Shop Pricing</a>
+          <a href="https://rotarycam.app/docs/">Documentation Hub</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <span>&copy; 2026 RotaryCAM. Dedicated 4-axis rotary CNC plasma CAM.</span>
+      <span class="mono">G93 + G94 • G20/G21 • ZERO-BEVEL • CUT-AND-BEND • 1D STICK & 2D DXF/SVG NESTING</span>
+    </div>
+  </footer>
+
+
+</body>
+</html>

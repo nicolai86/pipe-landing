@@ -1,0 +1,1129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Skip the CAD Cleanup: Auto-Healing Dirty Plasma DXFs, Post-Kerf G2/G3 Arcs, and Smart Scribe Paths | RotaryCAM Blog</title>
+  <meta name="description" content="Stop paying the AutoCAD OVERKILL and PEDIT tax on customer DXFs. Here is how RotaryCAM auto-heals dirty 2D files, preserves exact bolt holes, fits post-kerf G2/G3 arcs, and merges scribe paths in milliseconds." />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <link rel="canonical" href="https://rotarycam.app/blog/healing-dxf-curve-soup-without-cgal/" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://rotarycam.app/blog/healing-dxf-curve-soup-without-cgal/" />
+  <meta property="og:site_name" content="RotaryCAM" />
+  <meta property="og:title" content="Skip the CAD Cleanup: Auto-Healing Dirty Plasma DXFs, Post-Kerf G2/G3 Arcs, and Smart Scribe Paths | RotaryCAM Blog" />
+  <meta property="og:description" content="Stop paying the AutoCAD OVERKILL and PEDIT tax on customer DXFs. Here is how RotaryCAM auto-heals dirty 2D files, preserves exact bolt holes, fits post-kerf G2/G3 arcs, and merges scribe paths in milliseconds." />
+  <meta property="og:image" content="https://rotarycam.app/blog/assets/healing-dxf-curve-soup-og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Skip the CAD Cleanup: Auto-Healing Dirty Plasma DXFs, Post-Kerf G2/G3 Arcs, and Smart Scribe Paths" />
+
+  <!-- Twitter / X -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Skip the CAD Cleanup: Auto-Healing Dirty Plasma DXFs, Post-Kerf G2/G3 Arcs, and Smart Scribe Paths | RotaryCAM Blog" />
+  <meta name="twitter:description" content="Stop paying the AutoCAD OVERKILL and PEDIT tax on customer DXFs. Here is how RotaryCAM auto-heals dirty 2D files, preserves exact bolt holes, fits post-kerf G2/G3 arcs, and merges scribe paths in milliseconds." />
+  <meta name="twitter:image" content="https://rotarycam.app/blog/assets/healing-dxf-curve-soup-og.png" />
+
+  <!-- Favicon -->
+  <link rel="icon" href="../../favicon.ico" sizes="any" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='14' fill='%2314171d' stroke='%23f59e0b' stroke-width='2'/><path d='M16 6v20M6 16h20' stroke='%2306b6d4' stroke-width='2' stroke-linecap='round'/><circle cx='16' cy='16' r='4' fill='%23f59e0b'/></svg>" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../../apple-touch-icon.png" />
+
+  
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": ["BlogPosting", "TechArticle"],
+    "headline": "Skip the CAD Cleanup: Auto-Healing Dirty Plasma DXFs, Post-Kerf G2/G3 Arcs, and Smart Scribe Paths",
+    "description": "Stop paying the AutoCAD OVERKILL and PEDIT tax on customer DXFs. Here is how RotaryCAM auto-heals dirty 2D files, preserves exact bolt holes, fits post-kerf G2/G3 arcs, and merges scribe paths in milliseconds.",
+    "url": "https://rotarycam.app/blog/healing-dxf-curve-soup-without-cgal/",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://rotarycam.app/blog/healing-dxf-curve-soup-without-cgal/"
+    },
+    "datePublished": "2026-12-19",
+    "dateModified": "2026-12-19",
+    "wordCount": 1838,
+    "keywords": "engineering, dxf, geometry, rust, plasma",
+    "author": {
+      "@type": "Person",
+      "name": "Raphael Randschau"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "RotaryCAM",
+      "url": "https://rotarycam.app/"
+    },
+    "image": "https://rotarycam.app/blog/assets/healing-dxf-curve-soup-og.png"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "RotaryCAM",
+        "item": "https://rotarycam.app/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Blog",
+        "item": "https://rotarycam.app/blog/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Skip the CAD Cleanup: Auto-Healing Dirty Plasma DXFs, Post-Kerf G2/G3 Arcs, and Smart Scribe Paths",
+        "item": "https://rotarycam.app/blog/healing-dxf-curve-soup-without-cgal/"
+      }
+    ]
+  }
+  </script>
+
+  
+  <link rel="alternate" type="application/rss+xml" title="RotaryCAM Blog RSS" href="https://rotarycam.app/blog/feed.xml" />
+  <link rel="stylesheet" href="../blog.css?v=20261220" />
+
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="../../docs/docs.css?v=20261220" />
+  <style>
+    .site-header { position: sticky; top: 0; z-index: 1000; background: rgba(13, 15, 18, 0.92); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid #232833; width: 100%; box-sizing: border-box; }
+    .site-header nav { max-width: 1240px; margin: 0 auto; padding: 0.85rem 1.5rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; box-sizing: border-box; min-width: 0; }
+    
+    .site-header-left { display: flex; align-items: center; gap: 0.85rem; flex-shrink: 0; }
+    .site-header .brand { display: inline-flex; align-items: center; gap: 0.45rem; font-size: 1.15rem; font-weight: 700; color: #fff; text-decoration: none; font-family: 'Space Grotesk', sans-serif; white-space: nowrap; }
+    .site-header .brand-tag { font-size: 0.65rem; background: rgba(245, 158, 11, 0.15); color: #f59e0b; border: 1px solid rgba(245, 158, 11, 0.3); padding: 2px 6px; border-radius: 4px; letter-spacing: 0.5px; white-space: nowrap; line-height: 1.2; font-family: 'JetBrains Mono', monospace; font-weight: 600; }
+    .site-header .nav-back-link { color: #94a3b8 !important; font-size: 0.78rem; text-decoration: none; display: inline-flex; align-items: center; gap: 0.25rem; transition: color 0.15s ease; white-space: nowrap; }
+    .site-header .nav-back-link:hover { color: #f59e0b !important; }
+    .site-header .nav-divider { width: 1px; height: 16px; background: #232833; }
+
+    .site-header .nav-links { display: flex; align-items: center; gap: 1.1rem; flex-shrink: 0; }
+    .site-header .nav-links > a { position: relative; color: #94a3b8; text-decoration: none; font-size: 0.82rem; line-height: 1.2; white-space: nowrap; transition: color 0.15s ease; padding: 0.35rem 0; font-weight: 500; }
+    .site-header .nav-links > a:hover { color: #fff; }
+    .site-header .nav-links > a.active { color: #fff; font-weight: 600; }
+    .site-header .nav-links > a.active::after { content: ''; position: absolute; bottom: -4px; left: 0; width: 100%; height: 2px; background: #f59e0b; border-radius: 2px; box-shadow: 0 0 8px rgba(245, 158, 11, 0.3); }
+
+    /* Interactive Tutorials Dropdown */
+    .nav-dropdown { position: relative; display: inline-flex; align-items: center; }
+    .nav-dropdown-trigger { background: transparent; border: none; color: #94a3b8; font-size: 0.82rem; font-family: inherit; font-weight: 500; display: inline-flex; align-items: center; gap: 0.4rem; cursor: pointer; padding: 0.35rem 0; transition: color 0.15s ease; }
+    .nav-dropdown-trigger:hover, .nav-dropdown:hover .nav-dropdown-trigger, .nav-dropdown-trigger.active { color: #fff; }
+    .nav-dropdown-trigger.active { font-weight: 600; }
+    .nav-dropdown-trigger .dropdown-caret { transition: transform 0.2s ease; opacity: 0.7; }
+    .nav-dropdown:hover .dropdown-caret, .nav-dropdown:focus-within .dropdown-caret { transform: rotate(180deg); opacity: 1; color: #f59e0b; }
+    .nav-active-badge { font-family: 'JetBrains Mono', monospace; font-size: 0.65rem; background: rgba(245, 158, 11, 0.15); color: #f59e0b; border: 1px solid rgba(245, 158, 11, 0.3); padding: 1px 5px; border-radius: 4px; font-weight: 700; line-height: 1.2; }
+    .nav-count-badge { font-family: 'JetBrains Mono', monospace; font-size: 0.65rem; background: rgba(255, 255, 255, 0.05); color: #94a3b8; border: 1px solid #232833; padding: 1px 5px; border-radius: 4px; font-weight: 600; line-height: 1.2; }
+
+    .nav-dropdown-menu { position: absolute; top: calc(100% + 0.65rem); left: 50%; transform: translateX(-50%) translateY(6px); background: rgba(18, 22, 29, 0.98); border: 1px solid #232833; border-radius: 10px; box-shadow: 0 16px 36px rgba(0,0,0,0.7), 0 0 0 1px rgba(255,255,255,0.05); padding: 0.75rem; width: 560px; max-width: calc(100vw - 2rem); opacity: 0; visibility: hidden; transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s ease; z-index: 1050; backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); pointer-events: none; }
+    .nav-dropdown:hover .nav-dropdown-menu, .nav-dropdown:focus-within .nav-dropdown-menu, .nav-dropdown.open .nav-dropdown-menu { opacity: 1; visibility: visible; transform: translateX(-50%) translateY(0); pointer-events: auto; }
+    .nav-dropdown-header { display: flex; align-items: center; justify-content: space-between; padding: 0.35rem 0.55rem 0.6rem; border-bottom: 1px solid rgba(255,255,255,0.06); margin-bottom: 0.45rem; font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.08em; color: #64748b; font-weight: 700; }
+    .nav-dropdown-count { color: #f59e0b; }
+    .nav-dropdown-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.3rem 0.5rem; max-height: 380px; }
+    .nav-dropdown-item { display: flex; align-items: center; gap: 0.65rem; padding: 0.45rem 0.6rem; border-radius: 6px; text-decoration: none; color: #cbd5e1; transition: background 0.15s ease, color 0.15s ease; position: relative; }
+    .nav-dropdown-item:hover { background: rgba(255, 255, 255, 0.05); color: #fff; }
+    .nav-dropdown-item.active { background: rgba(245, 158, 11, 0.1); color: #f59e0b; font-weight: 600; border: 1px solid rgba(245, 158, 11, 0.25); }
+    .nav-dropdown-num { font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; color: #64748b; background: rgba(255,255,255,0.04); padding: 2px 5px; border-radius: 4px; font-weight: 600; flex-shrink: 0; }
+    .nav-dropdown-item.active .nav-dropdown-num { color: #f59e0b; background: rgba(245, 158, 11, 0.18); }
+    .nav-dropdown-content { display: flex; flex-direction: column; gap: 0.1rem; flex: 1; min-width: 0; }
+    .nav-dropdown-title { font-size: 0.78rem; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .nav-dropdown-sub { font-size: 0.66rem; color: #64748b; line-height: 1.2; }
+    .nav-dropdown-dot { width: 6px; height: 6px; border-radius: 50%; background: #f59e0b; box-shadow: 0 0 6px #f59e0b; flex-shrink: 0; }
+
+    /* Right Section */
+    .site-header-right { display: flex; align-items: center; gap: 0.65rem; flex-shrink: 0; }
+    .site-header .nav-cta { display: inline-flex; align-items: center; background: #14171d; border: 1px solid #232833; color: #f1f5f9; padding: 0.42rem 0.85rem; border-radius: 8px; font-size: 0.8rem; line-height: 1.2; text-decoration: none; white-space: nowrap; transition: all 0.2s ease; font-weight: 500; }
+    .site-header .nav-cta:hover { border-color: #f59e0b; color: #fff; }
+    
+    .nav-mobile-toggle { display: none; background: #14171d; border: 1px solid #232833; color: #94a3b8; border-radius: 8px; width: 36px; height: 36px; align-items: center; justify-content: center; cursor: pointer; transition: all 0.15s ease; padding: 0; }
+    .nav-mobile-toggle:hover { color: #fff; border-color: #f59e0b; }
+
+    /* Mobile Drawer */
+    .docs-mobile-drawer { display: none; position: fixed; inset: 0; top: 57px; background: rgba(10, 12, 16, 0.95); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); z-index: 999; padding: 1.5rem; overflow-y: auto; flex-direction: column; gap: 1.25rem; }
+    .docs-mobile-drawer.open { display: flex; }
+    .docs-mobile-section-title { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: #64748b; font-weight: 700; margin-bottom: 0.5rem; }
+    .docs-mobile-list { display: flex; flex-direction: column; gap: 0.35rem; }
+    .docs-mobile-link { display: flex; align-items: center; gap: 0.75rem; padding: 0.65rem 0.85rem; border-radius: 8px; text-decoration: none; color: #cbd5e1; background: rgba(255,255,255,0.02); border: 1px solid #232833; font-size: 0.88rem; }
+    .docs-mobile-link:hover, .docs-mobile-link.active { background: rgba(245, 158, 11, 0.1); border-color: rgba(245, 158, 11, 0.3); color: #f59e0b; }
+
+    @media (max-width: 960px) {
+      .site-header .nav-links { display: none; }
+      .site-header .nav-divider { display: none; }
+      .nav-mobile-toggle { display: inline-flex; }
+    }
+  </style>
+  <script src="../../webmcp.js" defer></script>
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <!-- ========================================================================
+       NAVIGATION (Generated by scripts/build_docs.py)
+       ======================================================================== -->
+  <header class="site-header" id="navbar">
+    <nav aria-label="Documentation Navigation">
+      <div class="site-header-left">
+        <a href="../../" class="brand" aria-label="RotaryCAM Home">
+          <span>RotaryCAM</span>
+          <span class="brand-tag">v1.0.3</span>
+        </a>
+        <div class="nav-divider" aria-hidden="true"></div>
+        <a href="../../" class="nav-back-link">← rotarycam.app</a>
+      </div>
+
+      <div class="nav-links">
+        <a href="../../docs/">Overview</a>
+
+        <!-- Tutorials Dropdown -->
+        <div class="nav-dropdown">
+          <button type="button" class="nav-dropdown-trigger" aria-expanded="false" aria-haspopup="true">
+            <span>Tutorials</span>
+            
+            <span class="nav-count-badge">27</span>
+            
+            <svg class="dropdown-caret" width="10" height="6" viewBox="0 0 10 6" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+
+          <div class="nav-dropdown-menu" role="menu">
+            <div class="nav-dropdown-header">
+              <span>All Workflows &amp; Tutorials</span>
+              <span class="nav-dropdown-count">27 Guides</span>
+            </div>
+            <div class="nav-dropdown-grid">
+              
+              <a href="../../docs/machine-configuration.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">1.1</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Machine Configuration</span>
+                  <span class="nav-dropdown-sub">SETUP • 7 Steps</span>
+                </span>
+                
+              </a>
+              
+              <a href="../../docs/cut-charts-and-features.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">1.2</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Cut Charts & Feature Toggles</span>
+                  <span class="nav-dropdown-sub">SETUP • 7 Steps • Visual Guide</span>
+                </span>
+                
+              </a>
+              
+              <a href="../../docs/rotary-and-sheet-feedrates.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">1.3</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">G94, G93 & G20/G21 Feeds</span>
+                  <span class="nav-dropdown-sub">SETUP • 5 Sections</span>
+                </span>
+                
+              </a>
+              
+              <a href="../../docs/simcnc-motion-sync.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">1.4</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">SimCNC Motion-Sync & 3D Ramp</span>
+                  <span class="nav-dropdown-sub">SETUP • 12 Steps • Technical Guide</span>
+                </span>
+                
+              </a>
+              
+              <a href="../../docs/custom-post-processors.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">1.5</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Custom Post-Processors (Lua)</span>
+                  <span class="nav-dropdown-sub">SETUP • 6 Steps • Lua 5.4 Guide</span>
+                </span>
+                
+              </a>
+              
+              <a href="../../docs/kerf-taper-calibration-coupon.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">1.6</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Kerf & Taper Calibration</span>
+                  <span class="nav-dropdown-sub">SETUP • 5 Steps</span>
+                </span>
+                
+              </a>
+              
+              <a href="../../docs/parametric-timeline.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">1.7</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Parametric CAM Timeline</span>
+                  <span class="nav-dropdown-sub">SETUP • 4 Steps</span>
+                </span>
+                
+              </a>
+              
+              <a href="../../docs/dxf-svg-flat-sheet.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">2.1</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">DXF/SVG & Imperial Units</span>
+                  <span class="nav-dropdown-sub">FLAT SHEET • 5 Steps</span>
+                </span>
+                
+              </a>
+              
+              <a href="../../docs/flat-plate-pro-cutting.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">2.2</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Flat Pro Primitives</span>
+                  <span class="nav-dropdown-sub">FLAT SHEET • 4 Steps</span>
+                </span>
+                
+              </a>
+              
+              <a href="../../docs/sheet-indexing-and-g68-alignment.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">2.3</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Sheet Indexing & G68 Align</span>
+                  <span class="nav-dropdown-sub">FLAT SHEET • 5 Steps</span>
+                </span>
+                
+              </a>
+              
+              <a href="../../docs/interactive-canvas-controls.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">2.4</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Interactive Canvas Controls</span>
+                  <span class="nav-dropdown-sub">FLAT SHEET • 4 Steps</span>
+                </span>
+                
+              </a>
+              
+              <a href="../../docs/sheet-metal-unfolding.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">2.5</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Sheet Metal Unfolding (Pro)</span>
+                  <span class="nav-dropdown-sub">FLAT SHEET • 4 Steps</span>
+                </span>
+                
+              </a>
+              
+              <a href="../../docs/photo-remnant-nesting.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">2.6</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Photo-to-Remnant Nesting (Pro)</span>
+                  <span class="nav-dropdown-sub">FLAT SHEET • 4 Steps</span>
+                </span>
+                
+              </a>
+              
+              <a href="../../docs/cut-path-configuration.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">3.1</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">UI & Cut Path Config</span>
+                  <span class="nav-dropdown-sub">ROTARY • 8 Steps</span>
+                </span>
+                
+              </a>
+              
+              <a href="../../docs/ai-autodetection.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">3.2</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Fusion 360 & AI Autodetect</span>
+                  <span class="nav-dropdown-sub">ROTARY • 8 Steps • 11 Screenshots</span>
+                </span>
+                
+              </a>
+              
+              <a href="../../docs/no-cad-wizard-and-tube-frames.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">3.3</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">No-CAD & 3D Tube Frames</span>
+                  <span class="nav-dropdown-sub">ROTARY • 7 Steps</span>
+                </span>
+                
+              </a>
+              
+              <a href="../../docs/nesting.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">3.4</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Multi-Part Stick Nesting</span>
+                  <span class="nav-dropdown-sub">ROTARY • 6 Steps</span>
+                </span>
+                
+              </a>
+              
+              <a href="../../docs/bending.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">3.5</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Bending HSS & HSS-O</span>
+                  <span class="nav-dropdown-sub">ROTARY • 8 Steps</span>
+                </span>
+                
+              </a>
+              
+              <a href="../../docs/tube-wrap-and-open-profiles.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">3.6</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Tube Wrap & Open Beams</span>
+                  <span class="nav-dropdown-sub">ROTARY • 5 Steps</span>
+                </span>
+                
+              </a>
+              
+              <a href="../../docs/tutorial-smart-cam.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">3.7</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Fabrication-Aware Smart CAM</span>
+                  <span class="nav-dropdown-sub">ROTARY • 4 Steps • Pro Shop</span>
+                </span>
+                
+              </a>
+              
+              <a href="../../docs/tab-and-slot-joinery.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">3.8</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Auto Tab & Slot Joinery</span>
+                  <span class="nav-dropdown-sub">ROTARY • 5 Steps • Pro Shop</span>
+                </span>
+                
+              </a>
+              
+              <a href="../../docs/weldment-fabrication-synthesis.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">3.9</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Weldment Fab Synthesis & Fit-Up</span>
+                  <span class="nav-dropdown-sub">ROTARY • 10 Steps • Pro Shop</span>
+                </span>
+                
+              </a>
+              
+              <a href="../../docs/shop-suite-quoting-and-batch.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">4.1</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Shop Suite: Quote & Batch</span>
+                  <span class="nav-dropdown-sub">SHOP • 5 Steps</span>
+                </span>
+                
+              </a>
+              
+              <a href="../../docs/recent-search-and-metadata.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">4.2</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Recent Search & Metadata</span>
+                  <span class="nav-dropdown-sub">SHOP • 3 Steps</span>
+                </span>
+                
+              </a>
+              
+              <a href="../../docs/mcp-offline-workflows.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">4.3</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Offline MCP & AI Automation</span>
+                  <span class="nav-dropdown-sub">SHOP • 11 Steps • Integration Guide</span>
+                </span>
+                
+              </a>
+              
+              <a href="../../docs/changelog.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">4.4</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Build Info & Changelog</span>
+                  <span class="nav-dropdown-sub">SHOP • 3 Steps • Diagnostics & Storage</span>
+                </span>
+                
+              </a>
+              
+              <a href="../../docs/diagnostics-and-bug-reports.html" class="nav-dropdown-item" role="menuitem">
+                <span class="nav-dropdown-num">4.5</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Diagnostics & Bug Reports</span>
+                  <span class="nav-dropdown-sub">SHOP • 4 Steps • Support Guide</span>
+                </span>
+                
+              </a>
+              
+            </div>
+          </div>
+        </div>
+
+        <a href="../../#pricing">Pricing</a>
+        <a href="../../plasma-thc.html">Hardware THC</a>
+        <a href="../../hardware-ohmic.html">Ohmic Sensor</a>
+        <a href="../../build-guide.html">Machine Blueprint</a>
+        <a href="../../changelog.html">Changelog</a>
+        <a href="../../blog/" class="active">Blog</a>
+      </div>
+
+      <div class="site-header-right">
+        <a href="../../#download" class="nav-cta">Download v1.0.0</a>
+        <button type="button" class="nav-mobile-toggle" id="navMobileToggle" aria-label="Toggle Mobile Menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M3 5H17M3 10H17M3 15H17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="docs-mobile-drawer" id="docsMobileDrawer" aria-label="Mobile Navigation">
+    <div class="docs-mobile-section-title">Navigation</div>
+    <div class="docs-mobile-list">
+      <a href="../../" class="docs-mobile-link">← Return to RotaryCAM Home</a>
+      <a href="../../#pricing" class="docs-mobile-link">Pricing &amp; Offline Licenses</a>
+      <a href="../../docs/" class="docs-mobile-link">Documentation Hub Overview</a>
+      <a href="../../plasma-thc.html" class="docs-mobile-link">10 kHz Hardware THC ($249&ndash;$299 USD)</a>
+      <a href="../../hardware-ohmic.html" class="docs-mobile-link">Smart Ohmic Sensor</a>
+      <a href="../../build-guide.html" class="docs-mobile-link">Machine Build Guide Blueprint</a>
+      <a href="../../changelog.html" class="docs-mobile-link">Release Notes &amp; Downloads</a>
+      <a href="../../blog/" class="docs-mobile-link active">Engineering Blog</a>
+    </div>
+
+    
+    <div class="docs-mobile-section-title" style="margin-top: 1rem;">1. Machine Setup & G-Code</div>
+    <div class="docs-mobile-list">
+      
+      <a href="../../docs/machine-configuration.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">1.1</span>
+        <span>Machine Configuration</span>
+      </a>
+      
+      <a href="../../docs/cut-charts-and-features.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">1.2</span>
+        <span>Cut Charts & Feature Toggles</span>
+      </a>
+      
+      <a href="../../docs/rotary-and-sheet-feedrates.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">1.3</span>
+        <span>G94, G93 & G20/G21 Feeds</span>
+      </a>
+      
+      <a href="../../docs/simcnc-motion-sync.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">1.4</span>
+        <span>SimCNC Motion-Sync & 3D Ramp</span>
+      </a>
+      
+      <a href="../../docs/custom-post-processors.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">1.5</span>
+        <span>Custom Post-Processors (Lua)</span>
+      </a>
+      
+      <a href="../../docs/kerf-taper-calibration-coupon.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">1.6</span>
+        <span>Kerf & Taper Calibration</span>
+      </a>
+      
+      <a href="../../docs/parametric-timeline.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">1.7</span>
+        <span>Parametric CAM Timeline</span>
+      </a>
+      
+    </div>
+    
+    <div class="docs-mobile-section-title" style="margin-top: 1rem;">2. Flat Sheet Cutting</div>
+    <div class="docs-mobile-list">
+      
+      <a href="../../docs/dxf-svg-flat-sheet.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">2.1</span>
+        <span>DXF/SVG & Imperial Units</span>
+      </a>
+      
+      <a href="../../docs/flat-plate-pro-cutting.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">2.2</span>
+        <span>Flat Pro Primitives</span>
+      </a>
+      
+      <a href="../../docs/sheet-indexing-and-g68-alignment.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">2.3</span>
+        <span>Sheet Indexing & G68 Align</span>
+      </a>
+      
+      <a href="../../docs/interactive-canvas-controls.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">2.4</span>
+        <span>Interactive Canvas Controls</span>
+      </a>
+      
+      <a href="../../docs/sheet-metal-unfolding.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">2.5</span>
+        <span>Sheet Metal Unfolding (Pro)</span>
+      </a>
+      
+      <a href="../../docs/photo-remnant-nesting.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">2.6</span>
+        <span>Photo-to-Remnant Nesting (Pro)</span>
+      </a>
+      
+    </div>
+    
+    <div class="docs-mobile-section-title" style="margin-top: 1rem;">3. Rotary & 3D Tube Cutting</div>
+    <div class="docs-mobile-list">
+      
+      <a href="../../docs/cut-path-configuration.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">3.1</span>
+        <span>UI & Cut Path Config</span>
+      </a>
+      
+      <a href="../../docs/ai-autodetection.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">3.2</span>
+        <span>Fusion 360 & AI Autodetect</span>
+      </a>
+      
+      <a href="../../docs/no-cad-wizard-and-tube-frames.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">3.3</span>
+        <span>No-CAD & 3D Tube Frames</span>
+      </a>
+      
+      <a href="../../docs/nesting.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">3.4</span>
+        <span>Multi-Part Stick Nesting</span>
+      </a>
+      
+      <a href="../../docs/bending.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">3.5</span>
+        <span>Bending HSS & HSS-O</span>
+      </a>
+      
+      <a href="../../docs/tube-wrap-and-open-profiles.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">3.6</span>
+        <span>Tube Wrap & Open Beams</span>
+      </a>
+      
+      <a href="../../docs/tutorial-smart-cam.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">3.7</span>
+        <span>Fabrication-Aware Smart CAM</span>
+      </a>
+      
+      <a href="../../docs/tab-and-slot-joinery.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">3.8</span>
+        <span>Auto Tab & Slot Joinery</span>
+      </a>
+      
+      <a href="../../docs/weldment-fabrication-synthesis.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">3.9</span>
+        <span>Weldment Fab Synthesis & Fit-Up</span>
+      </a>
+      
+    </div>
+    
+    <div class="docs-mobile-section-title" style="margin-top: 1rem;">4. Shop Management & Automation</div>
+    <div class="docs-mobile-list">
+      
+      <a href="../../docs/shop-suite-quoting-and-batch.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">4.1</span>
+        <span>Shop Suite: Quote & Batch</span>
+      </a>
+      
+      <a href="../../docs/recent-search-and-metadata.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">4.2</span>
+        <span>Recent Search & Metadata</span>
+      </a>
+      
+      <a href="../../docs/mcp-offline-workflows.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">4.3</span>
+        <span>Offline MCP & AI Automation</span>
+      </a>
+      
+      <a href="../../docs/changelog.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">4.4</span>
+        <span>Build Info & Changelog</span>
+      </a>
+      
+      <a href="../../docs/diagnostics-and-bug-reports.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">4.5</span>
+        <span>Diagnostics & Bug Reports</span>
+      </a>
+      
+    </div>
+    
+
+    <div style="margin-top: 1rem;">
+      <a href="../../#download" class="primary-btn" style="width: 100%; justify-content: center; text-decoration: none;">Download v1.0.0 ↗</a>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      // Mobile drawer toggle
+      const toggle = document.getElementById('navMobileToggle');
+      const drawer = document.getElementById('docsMobileDrawer');
+      if (toggle && drawer) {
+        toggle.addEventListener('click', function () {
+          const isOpen = drawer.classList.toggle('open');
+          toggle.setAttribute('aria-expanded', isOpen);
+          document.body.style.overflow = isOpen ? 'hidden' : '';
+        });
+        drawer.addEventListener('click', function (e) {
+          if (e.target.tagName === 'A') {
+            drawer.classList.remove('open');
+            toggle.setAttribute('aria-expanded', 'false');
+            document.body.style.overflow = '';
+          }
+        });
+      }
+
+      // Desktop/tablet dropdown toggle on click
+      const ddTrigger = document.querySelector('.nav-dropdown-trigger');
+      const dd = document.querySelector('.nav-dropdown');
+      if (ddTrigger && dd) {
+        ddTrigger.addEventListener('click', function (e) {
+          e.stopPropagation();
+          const isOpen = dd.classList.toggle('open');
+          ddTrigger.setAttribute('aria-expanded', isOpen);
+        });
+        document.addEventListener('click', function (e) {
+          if (!dd.contains(e.target)) {
+            dd.classList.remove('open');
+            ddTrigger.setAttribute('aria-expanded', 'false');
+          }
+        });
+        window.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape') {
+            dd.classList.remove('open');
+            ddTrigger.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+    })();
+  </script>
+
+  <main>
+
+  <article class="blog-article-wrap">
+    <nav class="blog-breadcrumb" aria-label="Breadcrumb">
+      <a href="../../">RotaryCAM</a>
+      <span>/</span>
+      <a href="../">Blog</a>
+      <span>/</span>
+      <span>Skip the CAD Cleanup: Auto-Healing Dirty Plasma DXFs, Post-Kerf G2/G3 Arcs, and Smart Scribe Paths</span>
+    </nav>
+
+    <header class="blog-article-header">
+      <h1>Skip the CAD Cleanup: Auto-Healing Dirty Plasma DXFs, Post-Kerf G2/G3 Arcs, and Smart Scribe Paths</h1>
+      <p class="blog-article-lead">Stop paying the AutoCAD OVERKILL and PEDIT tax on customer DXFs. Here is how RotaryCAM auto-heals dirty 2D files, preserves exact bolt holes, fits post-kerf G2/G3 arcs, and merges scribe paths in milliseconds.</p>
+      <div class="blog-article-meta">
+        <span>By <strong>Raphael Randschau</strong></span>
+        <span>&bull;</span>
+        <time datetime="2026-12-19">December 19, 2026</time>
+        <span>&bull;</span>
+        <span>8 min read</span>
+      </div>
+      <div class="blog-tag-strip">
+        
+        <span class="blog-tag">#engineering</span>
+        
+        <span class="blog-tag">#dxf</span>
+        
+        <span class="blog-tag">#geometry</span>
+        
+        <span class="blog-tag">#rust</span>
+        
+        <span class="blog-tag">#plasma</span>
+        
+      </div>
+    </header>
+
+    <div class="blog-prose">
+      <p>Every CNC plasma, laser, and waterjet operator knows the pain of opening a customer-supplied DXF (or an Illustrator or CorelDRAW export) and watching a five-minute bracket turn into a twenty-minute cleanup job. One double-drawn line forces your plasma torch to fire a second time over an open kerf, lose arc transfer, and dive straight into the plate. A <code class="mono">0.04 mm (0.0016&quot;)</code> gap at a T-junction stops your CAM software from closing the loop. A tiny self-intersecting bowtie flips the loop area negative and puts kerf compensation on the wrong side of the line, scrapping the part.</p>
+
+<p>Most shops handle dirty files by paying the "CAD cleanup tax": bouncing back into AutoCAD, QCAD, or Inkscape to run <code class="mono">EXPLODE</code>, <code class="mono">OVERKILL</code>, and <code class="mono">PEDIT -&gt; Join</code>, then zooming in 500% hunting for stray crossings before CAM will even assign an inside/outside kerf. Built-in CAM cleanup tools usually just snap nearby endpoints together, which completely misses double-drawn lines, T-junctions, and figure-eight bowties, or freezes your shop PC when someone sends over a 30,000-segment spline logo.</p>
+
+<p>We built <a href="../../">RotaryCAM</a>'s 2D geometry engine from scratch so you can drop raw customer DXFs and SVGs straight onto the sheet without opening CAD first. Every import runs through three automated passes in milliseconds:</p>
+
+<ol>
+  <li><strong>Layer-Safe Contour Auto-Healing:</strong> Closes micro-gaps, trims T-junctions, strips duplicate overlapping lines, and untangles self-intersecting loops on import, while keeping <strong>Cut</strong> and <strong>Scribe</strong> layers strictly isolated so a bend line never slices a part perimeter in half. A non-blocking <strong>Auto-Heal Diagnostics Banner</strong> reports every repair made and gives you a one-click <strong>Outer Envelope Union</strong> toggle when overlapping shapes need to be welded into one silhouette.</li>
+  <li><strong>Post-Kerf <code class="mono">G2</code>/<code class="mono">G3</code> Arc Fitting:</strong> Compresses choppy spline chords <strong>5x to 20x</strong> into smooth circular arcs <em>after</em> kerf compensation, lead-ins, tabs, and THC lock zones are applied, while leaving true bolt holes as untouched single circles.</li>
+  <li><strong>Tool-Safe Scribe Merging:</strong> Cuts redundant Z-axis lifts by <strong>40% to 80%</strong> on exploded stencil text and layout grids, strictly enforcing zero back-tracing on carbide drag-tips and plasma markers so you never snap a stylus or gouge a plate.</li>
+</ol>
+
+<figure class="blog-figure">
+  <a class="blog-figure-link" href="../assets/healing-dxf-curve-soup-overview.png" target="_blank" rel="noopener noreferrer" title="Click to open full-size image">
+    <img src="../assets/healing-dxf-curve-soup-overview.png" alt="Three-panel overview of RotaryCAM&#x27;s DXF auto-healing pipeline: raw DXF curve soup defects on the left, layer-safe contour healing with clockwise plasma outer cuts and counter-clockwise bolt holes in the center, and post-kerf G2/G3 arc fitting plus continuous scribe trail merging on the right" loading="lazy" />
+  </a>
+  <figcaption>Panel 1: Common broken DXF defects (double-drawn edges, T-junctions with micro-gaps, self-intersecting bowties, and scribe text crossing cut walls). Panel 2: RotaryCAM isolates cut and scribe layers first, heals overlapping geometry without faceting bolt holes, and orients loops for clockwise plasma swirl (CW outer cuts, CCW interior holes). Panel 3: Downstream, post-kerf arc fitting compresses micro-chords into smooth G2/G3 arcs while continuous scribe merging collapses exploded strokes.</figcaption>
+</figure>
+
+<aside class="blog-inline-cta blog-inline-cta--flat" aria-label="Download the Free Trial">
+  <div class="blog-inline-cta-copy">
+    <span class="blog-inline-cta-kicker">DXF/SVG AUTO-HEAL IN ROTARYCAM v1.0</span>
+    <strong class="blog-inline-cta-title">Drop your dirtiest customer DXF in and skip the CAD cleanup</strong>
+    <span class="blog-inline-cta-text">Import a messy DXF or SVG, let it close gaps and strip double lines, and post smooth G2/G3 arcs offline.</span>
+  </div>
+  <div class="blog-inline-cta-footer">
+    <a href="../../download/thanks.html" class="blog-cta-primary blog-inline-cta-btn">Download the Free Trial</a>
+    
+    <a href="../../#pricing" class="blog-inline-cta-price">Launch pricing until Jan 4: $199 Maker / $399 Pro (then $249 / $499).</a>
+  </div>
+</aside>
+
+<h2 id="try-it-live-in-your-browser-drop-any-dxf-or-svg">Try It Live in Your Browser (Drop Any DXF or SVG)</h2>
+
+<p>Because RotaryCAM's 2D engine is written in pure Rust with zero bloated C++ or CGAL dependencies, the exact same auto-healer, <code class="mono">G2</code>/<code class="mono">G3</code> arc fitter, and scribe optimizer run right here in your browser inside a <strong>~200 KB gzipped WebAssembly binary</strong>. Click one of the broken DXF presets below or drop your own <code class="mono">.dxf</code> or <code class="mono">.svg</code> file (processed 100% locally on your machine, never uploaded):</p>
+
+<div id="dxf-healer-playground" class="dxf-demo">
+  <div class="dxf-demo-header">
+    <div class="dxf-demo-presets">
+      <button type="button" class="dxf-demo-btn is-active" data-preset="bracket">1. Broken Bracket Soup</button>
+      <button type="button" class="dxf-demo-btn" data-preset="curves">2. Overlapping Curves &amp; Arcs</button>
+      <button type="button" class="dxf-demo-btn" data-preset="scribe">3. Exploded Scribe Plate</button>
+      <button type="button" class="dxf-demo-btn" data-preset="gusset">4. Mountain-Truss Bracket (.svg)</button>
+    </div>
+    <label id="dxf-dropzone" class="dxf-demo-dropzone">
+      <span>Drop .dxf / .svg (or click)</span>
+      <input id="dxf-file-input" type="file" accept=".dxf,.svg">
+    </label>
+  </div>
+  <div class="dxf-demo-controls">
+    <label>Overlapping loops:
+      <select id="dxf-policy">
+        <option value="split">Split Simple Loops</option>
+        <option value="union">Outer Envelope Union</option>
+      </select>
+    </label>
+    <label>Scribe head:
+      <select id="dxf-scribe-head">
+        <option value="drag_tip">Drag-Tip (0.0 mm overtrace)</option>
+        <option value="pneumatic">Pneumatic Air-Scribe (&lt;= 4.0 mm)</option>
+        <option value="plasma_mark">Plasma Mark (0.0 mm strict)</option>
+      </select>
+    </label>
+    <label>Fallback units:
+      <select id="dxf-units">
+        <option value="metric">mm</option>
+        <option value="imperial">inches</option>
+      </select>
+    </label>
+    <label>
+      <input id="dxf-show-biarcs" type="checkbox" checked> Highlight G2/G3 arcs
+    </label>
+  </div>
+  <div id="dxf-banner" class="dxf-demo-banner">Loading pure-Rust WebAssembly healer...</div>
+  <div class="dxf-demo-canvases">
+    <div class="dxf-demo-pane">
+      <div class="dxf-demo-pane-head">
+        <span>Before (Raw Input)</span>
+        <span class="dxf-demo-legend">White: Cut | Purple: Scribe | Red: Air hops</span>
+      </div>
+      <canvas id="dxf-canvas-before"></canvas>
+    </div>
+    <div class="dxf-demo-pane">
+      <div class="dxf-demo-pane-head">
+        <span>After (Healed)</span>
+        <span class="dxf-demo-legend">Green: Outer | Cyan: Hole | Purple: Scribe | Orange: Open | Gold: G2/G3 Arc</span>
+      </div>
+      <canvas id="dxf-canvas-after"></canvas>
+    </div>
+  </div>
+  <div class="dxf-demo-metrics">
+    <div class="dxf-demo-metric">
+      <div class="dxf-demo-metric-label">Runtime</div>
+      <div id="dxf-m-time" class="dxf-demo-metric-val">...</div>
+      <div id="dxf-m-time-sub" class="dxf-demo-metric-sub"></div>
+    </div>
+    <div class="dxf-demo-metric">
+      <div class="dxf-demo-metric-label">Auto-Heal Repairs</div>
+      <div id="dxf-m-repairs" class="dxf-demo-metric-val">...</div>
+      <div id="dxf-m-repairs-sub" class="dxf-demo-metric-sub"></div>
+    </div>
+    <div class="dxf-demo-metric">
+      <div class="dxf-demo-metric-label">G2/G3 Arc Fit</div>
+      <div id="dxf-m-biarcs" class="dxf-demo-metric-val">...</div>
+      <div id="dxf-m-biarcs-sub" class="dxf-demo-metric-sub"></div>
+    </div>
+    <div class="dxf-demo-metric">
+      <div class="dxf-demo-metric-label">Scribe Savings</div>
+      <div id="dxf-m-scribe" class="dxf-demo-metric-val">...</div>
+      <div id="dxf-m-scribe-sub" class="dxf-demo-metric-sub"></div>
+    </div>
+  </div>
+</div>
+
+<script src="../assets/dxf-healer-demo.js" defer></script>
+
+<h2 id="five-broken-dxf-traps-and-what-happens-on-steel">Five Broken DXF Traps (And What Happens on Steel)</h2>
+
+<p>Before touching a single millimeter of toolpath, RotaryCAM splits your file by process layer (<strong>Cut</strong> vs. <strong>Scribe</strong>). That single rule prevents a classic shop-floor disaster: a part number or bend-line scribe crossing a plate perimeter will never slice a cut contour in half.</p>
+
+<p>From there, the auto-healer handles the five defects that break plasma and laser tables most often:</p>
+
+<div class="blog-table-wrap">
+  <table class="blog-table">
+    <thead><tr><th>Broken DXF Defect</th><th>What Happens on a Plasma Table</th><th>How RotaryCAM Fixes It Automatically</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Double-drawn overlapping lines</strong></td><td>Torch cuts the same edge twice, loses the arc over open kerf, and triggers a THC dive or nozzle blowout.</td><td>Merges coincident lines, arcs, and Bezier curves within <code class="mono">0.025 mm (0.001&quot;)</code> and <code class="mono">0.5 deg</code> tangent alignment.</td></tr>
+      <tr><td><strong>Open micro-gaps &amp; T-junctions</strong></td><td>Contour stays open, kerf side cannot be assigned, and interior holes are missed.</td><td>Stitches open endpoints within <code class="mono">0.05 mm (0.002&quot;)</code> (capped at <code class="mono">0.10 mm</code> max cluster spread) and resolves T-junctions cleanly.</td></tr>
+      <tr><td><strong>Self-intersecting bowties</strong></td><td>Signed area flips sign, putting kerf compensation on the good side of the part.</td><td>Splits figure-8 loops into valid simple loops (default), or merges overlapping cut loops via one-click <strong>Outer Envelope Union</strong> while preserving interior holes.</td></tr>
+      <tr><td><strong>Hairline slivers &amp; <code class="mono">NaN</code> garbage</strong></td><td>Zero-area triangles stall kerf offsetters or inject bogus pierces.</td><td>Strips non-finite coordinates up front and removes micro-slivers narrower than <code class="mono">0.04 mm (0.0016&quot;)</code> or smaller than <code class="mono">0.01 mm^2</code>.</td></tr>
+      <tr><td><strong>Exploded <code class="mono">LINE</code>-soup curves &amp; text</strong></td><td>Micro-segments starve controller look-ahead buffers; exploded scribe text wastes 15 to 30 seconds per part in Z-lifts.</td><td>Fits post-kerf <code class="mono">G2</code>/<code class="mono">G3</code> arcs on smooth curves and merges scribe strokes into continuous trails.</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h3 id="will-auto-heal-silently-alter-my-part-dimensions-or-delete-open-relief-cuts">Will Auto-Heal Silently Alter My Part Dimensions (or Delete Open Relief Cuts)?</h3>
+
+<p>Fabricators have been burned for decades by aggressive DXF "cleanup" tools that silently warp parts or erase intentional features. RotaryCAM enforces three strict geometric trust boundaries:</p>
+
+<ul>
+  <li><strong>Micro-gap stitching stops at <code class="mono">0.05 mm (0.002&quot;)</code>:</strong> That is roughly 1/30th of a typical plasma kerf, enough to close CAD export fuzz without ever shifting real part dimensions. If a hand-drawn Illustrator or CorelDRAW file has a larger missed-snap gap (say <code class="mono">0.5 mm / 0.020&quot;</code>), RotaryCAM refuses to silently yank the walls together. Instead, it keeps the contour open and flags it right in the <strong>Auto-Heal Diagnostics Banner</strong> so you see it immediately at the desk rather than discovering a missed cut at the table.</li>
+  <li><strong>Intentional open cuts stay intact:</strong> Legitimate open cut chains <code class="mono">0.20 mm (0.008&quot;)</code> and longer, such as single-kerf bend-relief slits, decorative art lines, and skeleton crop cuts, are preserved as open cuts and never stripped out as "unclosed errors."</li>
+  <li><strong>True bolt holes are never faceted:</strong> Exact DXF circles stay exact analytic circles all the way through healing, so bolt-hole recognition, synchronous hole feedrate slowdowns, center-pierce lead-ins, and low-taper hole strategies work exactly as expected on structural plates.</li>
+</ul>
+
+<h2 id="how-we-heal-tangled-curves-without-freezing-your-shop-pc">How We Heal Tangled Curves Without Freezing Your Shop PC</h2>
+
+<p>Traditional CAM engines struggle when lines, true arcs, and splines overlap because floating-point rounding errors turn grazing tangent touches into broken loops or flipped inside/outside kerf sides. Heavy desktop packages bolt on massive legacy C++ math kernels (like <a href="https://en.wikipedia.org/wiki/CGAL" target="_blank" rel="noopener noreferrer">CGAL</a>) to brute-force curve-against-curve intersections, while lightweight tools convert every arc into tiny straight-line facets before cleaning, turning smooth bolt holes into polygons.</p>
+
+<p>RotaryCAM takes a cleaner geometric approach inspired by <a href="https://doi.org/10.1145/3811357" target="_blank" rel="noopener noreferrer">SIGGRAPH 2026 research</a>: it subdivides only the tangled trouble spots with straight reference lines, solving exact curve-to-line intersections without approximating your geometry. <strong>Clean CAD plates bypass the healer in under 1 millisecond</strong> (even multi-hole plates with 10,000 entities). On messy files, closed contours automatically orient for clockwise plasma swirl (<strong>CW outer cuts, CCW interior holes</strong>, keeping the squarest cut edge on your finished part), and strict memory and node caps ensure a corrupted 50,000-node customer logo never locks up your workstation.</p>
+
+<h2 id="smooth-g2g3-arc-fitting-after-kerf-thc-rules-no-corner-stutter-no-error-33">Smooth <code class="mono">G2</code>/<code class="mono">G3</code> Arc Fitting After Kerf &amp; THC Rules (No Corner Stutter, No <code class="mono">Error 33</code>)</h2>
+
+<p>Healing the DXF gives you clean closed loops, but spline-heavy signs and brackets still contain hundreds of tiny <code class="mono">0.3 mm</code> to <code class="mono">1.5 mm</code> <code class="mono">G1</code> chords. On SimCNC, LinuxCNC, GRBL, and Mach3, dense micro-chords starve the controller's look-ahead buffer, causing velocity stutter, wider kerf, extra bottom dross, and false THC corner-lock trips.</p>
+
+<p>A common CAM mistake is fitting <code class="mono">G2</code>/<code class="mono">G3</code> arcs <em>during DXF import</em>. On a plasma table, pre-kerf arcs are immediately invalidated by software kerf offsetting, swirl-direction reversal, pierce relocation, lead-in/lead-out splicing, nested sheet rotation, micro-tabs, and dynamic THC lock zones.</p>
+
+<p>Instead, RotaryCAM runs multi-span arc fitting <strong>post-kerf and post-THC</strong>, strictly inside uniform flat <code class="mono">G17</code> runs that never straddle an early <code class="mono">M5</code> torch-off, a THC lock transition, a lead-in boundary, an injected macro, or a modulated feedrate ramp. True bolt holes stay untouched single circles; arc fitting only compresses fragmented splines and polyline chords:</p>
+
+<pre><code class="language-text">BEFORE (25 tiny G1 micro-chords across one spline sweep):
+G1 X12.400 Y41.120 F2400
+G1 X15.180 Y42.706
+G1 X18.040 Y43.986
+... (21 more micro-chords starving look-ahead) ...
+G1 X78.110 Y40.702
+
+AFTER (3 tangent-continuous G2/G3 arcs, &lt;= 0.02 mm / 0.0008&quot; radial error):
+G1 X12.400 Y41.120 F2400
+G2 X41.312 Y44.136 I17.472 J-27.404
+G3 X58.692 Y43.476 I9.680 J25.740
+G2 X78.110 Y40.702 I6.650 J-22.800</code></pre>
+
+<p>Every fitted arc is clamped to strict controller safety limits (<code class="mono">0.5 mm / 0.02&quot;</code> minimum radius up to <code class="mono">5,000 mm / 196.8&quot;</code> for <code class="mono">I/J</code> mode and <code class="mono">1,250 mm / 49.2&quot;</code> for <code class="mono">R</code>-word mode) and checked against unit-aware rounding tolerances (<code class="mono">0.005 mm</code> for metric <code class="mono">G21</code>, <code class="mono">0.0004&quot;</code> for imperial <code class="mono">G20</code>) with automatic <code class="mono">G1</code> fallback for <code class="mono">G91</code> incremental arcs so controllers never throw GRBL <code class="mono">Error 33</code> or arc-endpoint faults.</p>
+
+<h2 id="continuous-scribe-pathing-tuned-for-your-marking-head">Continuous Scribe Pathing Tuned for Your Marking Head</h2>
+
+<p>Part numbers, bend lines, and weld layout grids frequently arrive as exploded AutoCAD <code class="mono">LINE</code> soup. Sending those strokes straight to the table forces your Z-axis to plunge, dwell, lift, and rapid back and forth dozens of times per part.</p>
+
+<p>RotaryCAM merges connected scribe strokes into the minimum number of continuous passes and reorders rapid hops to cut air-travel by <strong>20% to 45%</strong>, while obeying <strong>real scribe head physics</strong>:</p>
+
+<ul>
+  <li><strong>Carbide Drag-Tip (default) &amp; Plasma Marking (<code class="mono">0.0 mm</code> overtrace, strictly enforced):</strong> A spring-loaded carbide drag-tip (like an EasyScribe) can snag or snap if back-traced 180 degrees down an existing groove, and a plasma-mark arc will melt a gouge if it double-traces. Both modes enforce <strong>zero overtrace</strong>, covering every stroke exactly once. On exploded DXF <code class="mono">LINE</code>-soup grids and text, that alone eliminates <strong>40% to 80%</strong> of pen lifts.</li>
+  <li><strong>Pneumatic Air-Scribe (bounded overtrace up to <code class="mono">4.0 mm / 0.16&quot;</code>):</strong> A vibrating pneumatic tungsten-carbide stylus leaves an imperceptible hairline when back-tracing a short stem on letters like <code class="mono">H</code>, <code class="mono">E</code>, <code class="mono">F</code>, <code class="mono">A</code>, <code class="mono">R</code>, or <code class="mono">T</code>, while saving a <code class="mono">250 to 350 ms</code> Z-retract and air-dwell cycle every time. Bounded shortest-path overtrace cuts another <strong>25% to 45%</strong> of lifts on stick-font labels.</li>
+</ul>
+
+<details class="blog-details">
+  <summary>Under the hood: Pure-Rust BSP planar maps, Shewchuk predicates, symplectic biarcs, and Eulerian matching</summary>
+  <div class="blog-details-body">
+<p>All three stages are independent clean-room implementations written from scratch in pure Rust from the published mathematics (zero CGAL, C++, or external reference code), using deterministic <code class="mono">BTreeMap</code> / <code class="mono">BTreeSet</code> collections and <code class="mono">libm</code>-backed math so native desktop builds and <code class="mono">wasm32-unknown-unknown</code> produce bit-identical results.</p>
+
+<ol>
+  <li>
+    <strong>Exact Curve-Line BSP Splitting &amp; DCEL Face Extraction (<a href="https://doi.org/10.1145/3811357">Fuchs &amp; Crane 2026</a>; <a href="https://en.wikipedia.org/wiki/Adaptive_precision_floating-point_arithmetic">Shewchuk 1997</a>):</strong>
+    An <code>O(N log N)</code> edge-level X-sweep bypasses clean non-intersecting contours (including multi-hole plates) in under 1 ms. Messy components undergo finiteness sanitization (<code>is_finite()</code>, <code>radius &gt; 1e-6</code>, <code>|det(M)| &gt; 1e-12</code>) and degree-1 open-endpoint stitching (<code>0.05 mm</code>, capped at <code>0.10 mm</code> cluster diameter). Each <a href="https://en.wikipedia.org/wiki/Binary_space_partitioning">BSP</a> node splits a convex cell <code>V</code> by an oriented unit line <code>f(p) = n &middot; p + d = 0</code> minimizing <code>J(L) = 3 N_split(L) + |N_+(L) - N_-(L)|</code> under hard WebAssembly budgets (<code>max_depth = 48</code>, <code>max_bsp_nodes = 65,536</code>):
+    <ul>
+      <li><strong>Line &cap; L:</strong> Classified with Shewchuk's adaptive exact <code>orient2d</code> (Dekker split, <code>two_sum</code>, <code>two_diff</code>, <code>two_product</code>) and split at <code>t = -f(p0) / (f(p1) - f(p0))</code>.</li>
+      <li><strong>Arc &cap; L:</strong> Closed-form roots of <code>cos(theta - phi) = -(n &middot; O + d) / R</code> filtered to the active sweep interval.</li>
+      <li><strong>Cubic Bezier &cap; L:</strong> Signed-distance <a href="https://en.wikipedia.org/wiki/Bernstein_polynomial">Bernstein polynomial</a> <code>g(t) = sum_i c_i B_i^3(t)</code> with <code>c_i = n &middot; P_i + d</code>, solved via <a href="https://en.wikipedia.org/wiki/De_Casteljau%27s_algorithm">de Casteljau</a> convex-hull clipping plus safeguarded Newton-Raphson polish to <code>|g(t)| &lt; 1e-11 mm</code>.</li>
+    </ul>
+    Post-split, vertices snap at <code>1e-5 mm</code> (never coarse <code>0.05 mm</code> welding, which would create crossings on acute corners), coincident lines/arcs/Beziers deduplicate within <code>0.025 mm</code> (testing Beziers forward and reversed at <code>t = 0.25, 0.5, 0.75</code>), and outgoing half-edges sort by tangent angle with signed-curvature tie-breaking to trace minimal <a href="https://en.wikipedia.org/wiki/Doubly_connected_edge_list">DCEL</a> faces (canonical CCW outer / CW hole at import, flipped downstream to CW outer / CCW hole for clockwise plasma swirl).
+  </li>
+  <li>
+    <strong>Symplectic G1 Biarc Solver &amp; Greedy Arc-Spline Fitting (<a href="https://arxiv.org/abs/2511.00163">Goessner 2025</a>; <a href="https://doi.org/10.1007/s00366-025-02169-1">Alt &amp; Prautzsch 2025</a>):</strong>
+    Each uniform-THC, uniform-feedrate run is split at sharp corners (<code>&gt; 12 deg</code>), inflection flips (<code>orient2d_exact</code> sign change), and straight runs (<code>&lt;= 1e-4 mm</code> deviation). For a smooth Hermite span <code>(p0, t0, p1, t1)</code> with chord <code>c = p1 - p0</code>, length <code>L = ||c||</code>, and <code>v = t0 + t1</code>, Goessner's symplectic invariants <code>sigma0 = t0 &times; c</code> and <code>sigma1 = t1 &times; c</code> classify C-shape, S-shape, J-shape, and collinear <a href="https://en.wikipedia.org/wiki/Biarc">biarc</a> cases. For valid C-shaped spans, the equal-tangent-arm join point uses the cancellation-free Citardauq root:
+    <pre><code>d = L^2 / (c &middot; v + sqrt((c &middot; v)^2 + 2 (1 - t0 &middot; t1) L^2))
+j = ((p0 + d * t0) + (p1 - d * t1)) / 2</code></pre>
+    A greedy longest-span binary search fits either a single endpoint-constrained circular arc or a vertex-snapped biarc, enforcing exact worst-case radial deviation (<code>&lt;= 0.02 mm</code> across vertices and clamped chord projections), monotonic directed sweep, and <code>&lt;= 2.0 deg</code> tangent kink at every arc join.
+  </li>
+  <li>
+    <strong>Eulerian Odd-Vertex Matching &amp; Kinematic 2-Opt (<a href="https://doi.org/10.3390/engproc2026128048">Peri 2026</a>; Edmonds &amp; Johnson 1973):</strong>
+    For each connected scribe component with <code>2k</code> odd-degree vertices, RotaryCAM computes minimum-weight odd-vertex matching via exact bitmask dynamic programming for <code>2k &lt;= 14</code> (and deterministic greedy nearest-pair above 14). In zero-overtrace mode, <code>k - 1</code> virtual air edges yield <code>max(1, k)</code> edge-disjoint <a href="https://en.wikipedia.org/wiki/Eulerian_path">Eulerian trails</a> via <a href="https://en.wikipedia.org/wiki/Hierholzer%27s_algorithm">Hierholzer's</a> <code>O(|E|)</code> pass. In pneumatic air-scribe mode, odd pairs whose shortest graph path satisfies <code>d_G(u, v) &lt;= 4.0 mm</code> have their path edges duplicated before running Hierholzer. Finally, reversible <a href="https://en.wikipedia.org/wiki/2-opt">2-opt</a> sequences trails under Euclidean distance (flat sheets) or time-weighted rotary kinematics <code>max(|dx| / v_x, |da_wrap| / omega_a)</code> (wrapped tubes, avoiding 359-degree chuck rewinds).
+  </li>
+</ol>
+  </div>
+</details>
+
+<h2 id="what-changes-on-the-shop-floor">What Changes on the Shop Floor</h2>
+
+<p>You do not need to open a CAD program to run <code class="mono">OVERKILL</code>, zoom in 500% looking for a <code class="mono">0.04 mm</code> gap, or wonder why your torch just double-cut an edge. Drop the raw DXF or SVG straight into RotaryCAM, glance at the Auto-Heal Diagnostics Banner to verify what was cleaned up, and cut smooth <code class="mono">G2</code>/<code class="mono">G3</code> profiles with fast, quiet scribe passes.</p>
+
+<h2 id="references">References</h2>
+
+<ol>
+  <li>Fuchs, R., &amp; Crane, K. (2026). <em>Robust Planar Maps for 3D Vectorization</em>. ACM Transactions on Graphics (SIGGRAPH 2026 Best Paper Award). <a href="https://doi.org/10.1145/3811357" target="_blank" rel="noopener noreferrer">doi:10.1145/3811357</a></li>
+  <li>Shewchuk, J. R. (1997). <em>Adaptive Precision Floating-Point Arithmetic and Fast Robust Geometric Predicates</em>. Discrete &amp; Computational Geometry, 18(3), 305-363. <a href="https://doi.org/10.1007/PL00009321" target="_blank" rel="noopener noreferrer">doi:10.1007/PL00009321</a></li>
+  <li>Goessner, S. (2025). <em>Symplectifying Biarcs</em>. <a href="https://arxiv.org/abs/2511.00163" target="_blank" rel="noopener noreferrer">arXiv:2511.00163</a></li>
+  <li>Alt, S., &amp; Prautzsch, H. (2025). <em>Spatial arc spline approximants with fewest arcs and their smooth representations by low-degree splines</em>. Engineering with Computers, 41, 3523-3537. <a href="https://doi.org/10.1007/s00366-025-02169-1" target="_blank" rel="noopener noreferrer">doi:10.1007/s00366-025-02169-1</a></li>
+  <li>Peri, S. R. (2026). <em>Optimization of Tool Path Planning in Additive Manufacturing Using Euler Transformation</em>. MDPI Engineering Proceedings, 128(1), 48. <a href="https://doi.org/10.3390/engproc2026128048" target="_blank" rel="noopener noreferrer">doi:10.3390/engproc2026128048</a></li>
+</ol>
+    </div>
+
+    <aside class="blog-cta-box" aria-label="Try RotaryCAM">
+      <h3>Put RotaryCAM on your own plasma table</h3>
+      <p>Drop in 3D STEP sheet-metal parts, tube weldments, or 2D DXF/SVG sheets, simulate every pierce and rapid move, and export G-code for 19 CNC controllers offline.</p>
+      <div class="blog-cta-links">
+        <a href="../../download/thanks.html" class="blog-cta-primary">Download the Free Trial</a>
+        <a href="../../plasma-thc.html" class="blog-cta-secondary">Explore 10 kHz Hardware THC</a>
+        <a href="../../docs/" class="blog-cta-secondary">Browse Documentation</a>
+      </div>
+    </aside>
+
+    <nav class="blog-post-nav" aria-label="Post navigation">
+      
+      <a href="../generating-fold-over-end-cap-flaps-on-hss/" class="blog-post-nav-card">
+        <span class="blog-post-nav-label">&larr; Newer Post</span>
+        <span class="blog-post-nav-title">The Surprisingly Hard Geometry of Generating Fold-Over End-Cap Flaps on HSS</span>
+      </a>
+      
+      
+      <a href="../fovnet-3d-stock-profile-recognition/" class="blog-post-nav-card">
+        <span class="blog-post-nav-label">Older Post &rarr;</span>
+        <span class="blog-post-nav-title">Teaching RotaryCAM to Recognize 3D Steel Stock Without Trusting AI Blindly</span>
+      </a>
+      
+      <a href="../" class="blog-post-nav-card">
+        <span class="blog-post-nav-label">Archive</span>
+        <span class="blog-post-nav-title">All Blog Posts &amp; RSS Feed</span>
+      </a>
+    </nav>
+  </article>
+
+  </main>
+
+
+
+  <!-- ========================================================================
+       FOOTER (Generated by scripts/build_docs.py)
+       ======================================================================== -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a href="../../" class="brand">
+          <span class="brand-icon">R</span>
+          <span class="brand-name">RotaryCAM</span>
+          <span class="brand-badge">XYZA</span>
+        </a>
+        <p class="footer-tagline">
+          4-Axis Rotary Tube &amp; Pipe CNC Plasma CAM System.<br />
+          From STEP assembly to shop-ready G-code in seconds.
+        </p>
+      </div>
+
+      <div class="footer-links">
+        <div class="footer-col">
+          <h4>Documentation</h4>
+          <a href="../../docs/">Documentation Overview</a>
+          
+          <a href="../../docs/machine-configuration.html">1.1 Machine Configuration</a>
+          
+          <a href="../../docs/cut-charts-and-features.html">1.2 Cut Charts & Feature Toggles</a>
+          
+          <a href="../../docs/rotary-and-sheet-feedrates.html">1.3 Rotary & Sheet Feedrates</a>
+          
+          <a href="../../docs/simcnc-motion-sync.html">1.4 SimCNC Motion-Sync & Ramp</a>
+          
+          <a href="../../docs/custom-post-processors.html">1.5 Custom Post-Processors (Lua)</a>
+          
+          <a href="../../docs/kerf-taper-calibration-coupon.html">1.6 Kerf & Taper Calibration</a>
+          
+          <a href="../../docs/parametric-timeline.html">1.7 Parametric CAM Timeline</a>
+          
+          <a href="../../docs/dxf-svg-flat-sheet.html">2.1 DXF/SVG Flat-Sheet CAM</a>
+          
+          <a href="../../docs/flat-plate-pro-cutting.html">2.2 Flat Pro Primitives</a>
+          
+          <a href="../../docs/sheet-indexing-and-g68-alignment.html">2.3 Sheet Indexing & G68 Align</a>
+          
+          <a href="../../docs/interactive-canvas-controls.html">2.4 Interactive Canvas Controls</a>
+          
+          <a href="../../docs/sheet-metal-unfolding.html">2.5 Sheet Metal Unfolding</a>
+          
+          <a href="../../docs/photo-remnant-nesting.html">2.6 Photo-to-Remnant Nesting</a>
+          
+          <a href="../../docs/cut-path-configuration.html">3.1 Cut Path Configuration</a>
+          
+          <a href="../../docs/ai-autodetection.html">3.2 Fusion 360 & AI Autodetect</a>
+          
+          <a href="../../docs/no-cad-wizard-and-tube-frames.html">3.3 No-CAD & 3D Tube Frames</a>
+          
+          <a href="../../docs/nesting.html">3.4 Multi-Part Nesting</a>
+          
+          <a href="../../docs/bending.html">3.5 Bending HSS & HSS-O</a>
+          
+          <a href="../../docs/tube-wrap-and-open-profiles.html">3.6 Tube Wrap & Open Beams</a>
+          
+          <a href="../../docs/tutorial-smart-cam.html">3.7 Fabrication-Aware Smart CAM</a>
+          
+          <a href="../../docs/tab-and-slot-joinery.html">3.8 Auto Tab & Slot Joinery</a>
+          
+          <a href="../../docs/weldment-fabrication-synthesis.html">3.9 Weldment Fab Synthesis & Fit-Up</a>
+          
+          <a href="../../docs/shop-suite-quoting-and-batch.html">4.1 Shop Suite: Quote & Batch</a>
+          
+          <a href="../../docs/recent-search-and-metadata.html">4.2 Recent Search & Metadata</a>
+          
+          <a href="../../docs/mcp-offline-workflows.html">4.3 Offline MCP & AI Automation</a>
+          
+          <a href="../../docs/changelog.html">4.4 Build Info & Changelog</a>
+          
+          <a href="../../docs/diagnostics-and-bug-reports.html">4.5 Diagnostics & Bug Reports</a>
+          
+        </div>
+        <div class="footer-col">
+          <h4>Product</h4>
+          <a href="../../#showcase">Showcase</a>
+          <a href="../../#features">Capabilities</a>
+          <a href="../../#kinematics">4-Axis Kinematics</a>
+          <a href="../../plasma-thc.html">10 kHz Hardware THC ($249&ndash;$299 USD)</a>
+          <a href="../../hardware-ohmic.html">Smart Ohmic Sensor</a>
+          <a href="../../build-guide.html">Build Your Own Table</a>
+          <a href="../../changelog.html">Release Changelog &amp; Downloads</a>
+          <a href="../../blog/">Engineering Blog</a>
+        </div>
+        <div class="footer-col">
+          <h4>Compare</h4>
+          
+          <a href="../../compare/sheetcam/">RotaryCAM vs. SheetCAM</a>
+          
+          <a href="../../compare/pronest/">RotaryCAM vs. ProNest</a>
+          
+          <a href="../../compare/rotary-tube-pro/">RotaryCAM vs. Rotary Tube Pro</a>
+          
+          <a href="../../compare/fusion-360/">RotaryCAM vs. Fusion 360</a>
+          
+          <a href="../../compare/gc-maker/">RotaryCAM vs. GCmaker</a>
+          
+          <a href="../../compare/gcnester/">RotaryCAM vs. GCnester</a>
+          
+          <a href="../../compare/bend-tech-dragon/">RotaryCAM vs. Bend-Tech Dragon</a>
+          
+          <a href="../../compare/sigmatube/">RotaryCAM vs. SigmaTUBE</a>
+          
+          <a href="../../compare/tubest/">RotaryCAM vs. TubesT</a>
+          
+          <a href="../../compare/flashcut/">RotaryCAM vs. FlashCut</a>
+          
+          <a href="../../compare/lantek-flex3d/">RotaryCAM vs. Lantek Flex3d</a>
+          
+          <a href="../../compare/fastcam/">RotaryCAM vs. FastCAM</a>
+          
+          <a href="../../compare/almacam-tube/">RotaryCAM vs. AlmaCAM Tube</a>
+          
+        </div>
+        <div class="footer-col">
+          <h4>Application</h4>
+          <a href="https://rotarycam.app/#download">Download Desktop App</a>
+          <a href="https://rotarycam.app/#pricing">Maker &amp; Pro Shop Pricing</a>
+          <a href="https://rotarycam.app/docs/">Documentation Hub</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <span>&copy; 2026 RotaryCAM. Dedicated 4-axis rotary CNC plasma CAM.</span>
+      <span class="mono">G93 + G94 • G20/G21 • ZERO-BEVEL • CUT-AND-BEND • 1D STICK & 2D DXF/SVG NESTING</span>
+    </div>
+  </footer>
+
+
+</body>
+</html>
