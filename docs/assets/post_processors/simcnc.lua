@@ -27,7 +27,7 @@ post = {
     forces_modal_g94_only = false,
     strict_rs274_cartesian_feed = false,
     ensure_safe_z_before_rotary_rapid = false,
-    micro_move_min_mm = 0.0,
+    micro_move_min_mm = 0.05,
     g93_linear_deadband_mm = 0.0,
     restores_g94_before_safe_z = false,
     emits_program_end_safe_z_before_footer = true,
@@ -299,14 +299,21 @@ function on_program(ctx)
             ctx.emit("")
             ctx.emit(unit_word .. "             ; " .. unit_comment)
             if ctx.is_simcnc_36 then
-                local g64_tol = (prof == "round" or prof == "flat") and "0.3" or "0.4"
+                local is_imperial = (unit_word == "G20") or (ctx.is_imperial == true)
+                local is_flat_or_round = (prof == "round" or prof == "flat")
+                local g64_tol
+                if is_imperial then
+                    g64_tol = is_flat_or_round and "0.002" or "0.004"
+                else
+                    g64_tol = is_flat_or_round and "0.05" or "0.10"
+                end
                 ctx.emit("G94             ; units-per-minute feed mode")
                 ctx.emit("G90             ; absolute positioning")
                 ctx.emit("G17             ; XY plane")
                 ctx.emit("G40             ; cancel cutter comp")
                 ctx.emit("G49             ; cancel tool length offset")
                 ctx.emit("G69             ; cancel coordinate rotation")
-                ctx.emit("G64 P" .. g64_tol .. "        ; continuous-velocity path blending (mm, exempt from G20)")
+                ctx.emit("G64 P" .. g64_tol .. "        ; continuous-velocity path blending")
             else
                 ctx.emit("G90             ; absolute positioning")
                 ctx.emit("G40             ; cancel cutter comp")
@@ -342,8 +349,15 @@ function on_program(ctx)
             ctx.emit("G49 ; cancel tool length offset")
             if ctx.is_simcnc_36 then
                 ctx.emit("G69 ; cancel coordinate rotation")
-                local g64_tol = (prof == "round" or prof == "flat") and "0.3" or "0.4"
-                ctx.emit("G64 P" .. g64_tol .. " ; continuous-velocity path blending (mm, exempt from G20)")
+                local is_imperial = (ctx.unit_mode_word == "G20") or (ctx.is_imperial == true)
+                local is_flat_or_round = (prof == "round" or prof == "flat")
+                local g64_tol
+                if is_imperial then
+                    g64_tol = is_flat_or_round and "0.002" or "0.004"
+                else
+                    g64_tol = is_flat_or_round and "0.05" or "0.10"
+                end
+                ctx.emit("G64 P" .. g64_tol .. " ; continuous-velocity path blending")
             end
             return {}
         end
