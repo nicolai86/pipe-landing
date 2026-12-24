@@ -89,7 +89,7 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
 
   <!-- Styles -->
-  <link rel="stylesheet" href="docs.css?v=20261223" />
+  <link rel="stylesheet" href="docs.css?v=20261223b" />
   <style>
     .site-header { position: sticky; top: 0; z-index: 1000; background: rgba(13, 15, 18, 0.92); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid #232833; width: 100%; box-sizing: border-box; }
     .site-header nav { max-width: 1240px; margin: 0 auto; padding: 0.85rem 1.5rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; box-sizing: border-box; min-width: 0; }
@@ -968,15 +968,12 @@
 
         <!-- Intro Card -->
         <div class="doc-intro-card">
-          <h2>How Your CNC Controller Controls Torch Speed on Plate &amp; Tubing</h2>
+          <h2>How Your CNC Controls Torch Speed on Plate &amp; Tube</h2>
           <p>
-            On a flat plate, feedrate math is simple: your torch moves in <code class="mono">X</code> and <code class="mono">Y</code> at one set speed, such as <code class="mono">2540 mm/min</code> (<code class="mono">100 IPM</code>). Your controller divides travel distance by time.
+            On flat plate, <code class="mono">G94</code> sets linear speed directly (<code class="mono">mm/min</code> or <code class="mono">IPM</code>). On 4-axis rotary tubing, linear axes (<code class="mono">X, Y, Z</code>) move in distance while your chuck (<code class="mono">A</code>) spins in degrees, so controllers rely on <code class="mono">G93</code> Inverse-Time (or 4D vector blending on <code class="mono">SimCNC &lt; 3.6</code>) to hold steady plasma surface speed.
           </p>
           <p style="margin-top: 0.75rem;">
-            Add a rotary chuck, and linear rules break down. Your linear axes (<code class="mono">X, Y, Z</code>) move in millimeters or inches while your chuck (<code class="mono">A</code>) turns in degrees. When a line reads <code class="mono">G1 A90 F2540</code>, what is <code class="mono">2540</code>? Degrees per minute, surface speed on a 1" tube, or surface speed on a 6" pipe?
-          </p>
-          <p style="margin-top: 0.75rem;">
-            Controllers solve this in three ways: <code class="mono">G94</code> Units-Per-Minute, <code class="mono">G93</code> Inverse-Time (standard on 4-axis rotary across almost all controllers, including <code class="mono">SimCNC 3.6+</code> beta), or 4D Euclidean blending (<code class="mono">SimCNC &lt; 3.6</code>). Controllers like Mach3, Mach4, UCCNC, MASSO, and Centroid Acorn let you type a manual round-pipe radius to scale <code class="mono">G94</code>. That breaks on rectangular HSS, angle iron, or saddles where the surface radius changes constantly. Below is what changes when you flip Metric (<code class="mono">G21</code>) to Imperial (<code class="mono">G20</code>), why <code class="mono">G93</code> rotary <code class="mono">F</code> values stay identical, and how to check your G-code before firing the torch.
+            Use this guide to verify what changes when switching Metric (<code class="mono">G21</code>) to Imperial (<code class="mono">G20</code>), why <code class="mono">G93</code> rotary <code class="mono">F</code> words stay identical, and how to check your G-code before firing the torch.
           </p>
           <div class="doc-intro-grid">
             <div class="doc-intro-stat">
@@ -1009,7 +1006,7 @@
         <article class="doc-step-card" id="step-1">
           <div class="doc-step-header">
             <span class="doc-step-badge">Step 01</span>
-            <h2 class="doc-step-title">Why Torch Surface Speed Controls Cut Quality (and Why Rotary Axes Complicate It)</h2>
+            <h2 class="doc-step-title">Why Surface Speed Controls Cut Quality</h2>
           </div>
 
           <div class="doc-step-body">
@@ -1050,27 +1047,22 @@
         <article class="doc-step-card" id="step-2">
           <div class="doc-step-header">
             <span class="doc-step-badge">Step 02</span>
-            <h2 class="doc-step-title"><code class="mono">G94</code> Units-Per-Minute: Flat Sheet &amp; 3-Axis <code class="mono">Y</code>-Wrapped Rotary</h2>
+            <h2 class="doc-step-title"><code class="mono">G94</code> Units-Per-Minute on Plate &amp; Wrap</h2>
           </div>
 
           <div class="doc-step-body">
             <p>
-              Standard 2D CNC plasma tables, mills, and routers operate in <code class="mono">G94</code> Units-Per-Minute mode. In <code class="mono">G94</code>, the <code class="mono">F</code> word dictates linear cutting speed:
+              Standard 2D flat-sheet tables and 3-axis wrapped round-pipe tables run <code class="mono">G94</code> Units-Per-Minute:
             </p>
             <ul class="doc-bullet-list">
-              <li><strong>Metric Mode (<code class="mono">G21</code>):</strong> <code class="mono">F</code> means <strong>millimeters per minute (mm/min)</strong>.</li>
-              <li><strong>Imperial Mode (<code class="mono">G20</code>):</strong> <code class="mono">F</code> means <strong>inches per minute (IPM)</strong>.</li>
-              <li><strong>The Conversion:</strong> Because 1 inch is exactly 25.4 mm:
-                <div style="background: rgba(0, 0, 0, 0.5); padding: 0.65rem 1rem; border-radius: 6px; border: 1px solid rgba(255, 255, 255, 0.08); margin: 0.5rem 0; font-family: var(--font-mono); font-size: 0.85rem; color: var(--cyan-400);">
-                  IPM = (mm/min) &divide; 25.4 &emsp;&hArr;&emsp; mm/min = IPM &times; 25.4
-                </div>
-              </li>
+              <li><strong>Metric (<code class="mono">G21</code>):</strong> <code class="mono">F</code> is <strong>mm/min</strong>.</li>
+              <li><strong>Imperial (<code class="mono">G20</code>):</strong> <code class="mono">F</code> is <strong>IPM</strong> (<code class="mono">mm/min &divide; 25.4</code>).</li>
             </ul>
 
-            <p style="margin-top: 1rem;">
-              Here are standard shop feedrate equivalents across common cutting gauges:
-            </p>
-            <div style="overflow-x: auto; margin: 0.5rem 0 1.25rem;">
+            <details class="doc-fold">
+              <summary>Reference: Flat-Plate G21 vs. G20 Conversion Table &amp; Sample G-Code</summary>
+              <div class="doc-fold-body">
+                <div style="overflow-x: auto; margin: 0 0 1rem;">
               <table style="width: 100%; border-collapse: collapse; font-size: 0.88rem; text-align: left; background: rgba(15, 20, 28, 0.6); border: 1px solid var(--border-subtle); border-radius: 8px;">
                 <thead>
                   <tr style="border-bottom: 1px solid var(--border-light); background: rgba(255,255,255,0.04);">
@@ -1151,10 +1143,13 @@ G01 Y5.9055 F100.0
 M05 ; Torch off</code></pre>
               </div>
             </div>
+              </div>
+            </details>
 
-            <div class="doc-callout info" style="margin-top: 1.5rem;">
-              <div class="doc-callout-title">⚙ The 3-Axis Rotary Wrap &amp; Fixed-Calibration Chuck Scaling (Langmuir FireControl)</div>
-              <p>
+            <details class="doc-fold">
+              <summary>Tier &amp; Controller Notes: Langmuir FireControl 3-Axis Rotary Wrap</summary>
+              <div class="doc-fold-body">
+              <p style="margin-top: 0;">
                 <strong>Langmuir CrossFire PRO / XR</strong> tables running FireControl (<code class="mono">v1.6+</code> to <code class="mono">v24.1.6</code>) have no 4th rotary axis driver, so you swap one linear motor cable onto the rotary attachment. Your post prints a <code class="mono">Y-WRAP</code> or <code class="mono">X-WRAP</code> header banner to match. Since CrossFire PRO and XR use <strong>dual Y1/Y2 gantry motors</strong>, choose <strong>Tube Along Y</strong> when plugging the single-motor <strong>X-axis</strong> into your rotary (<code class="mono">X-Wrap</code>).
               </p>
               <p style="margin-top: 0.5rem;">
@@ -1174,7 +1169,8 @@ M05 ; Torch off</code></pre>
               <p style="margin-top: 0.5rem; margin-bottom: 0;">
                 <em>Note:</em> 3-axis linear wrapping <strong>only works on constant-OD round pipe</strong>. Square HSS, angle iron, and C-channel require 4 independent axes (<code class="mono">X, Y, Z, A</code>).
               </p>
-            </div>
+              </div>
+            </details>
           </div>
         </article>
 
@@ -1184,17 +1180,23 @@ M05 ; Torch off</code></pre>
         <article class="doc-step-card" id="step-3">
           <div class="doc-step-header">
             <span class="doc-step-badge">Step 03</span>
-            <h2 class="doc-step-title"><code class="mono">G93</code> Inverse-Time Rotary (<code class="mono">1 / Minutes</code>): Why <code class="mono">G20</code> &amp; <code class="mono">G21</code> Have Identical <code class="mono">F</code> Values</h2>
+            <h2 class="doc-step-title"><code class="mono">G93</code> Inverse-Time on 4-Axis Rotary</h2>
           </div>
 
           <div class="doc-step-body">
             <p>
-              For 4-axis rotary tubes (pipe saddles, square/rectangular HSS, angle iron, C-channel), almost every controller runs <strong><code class="mono">G93</code> Inverse-Time Feedrate Mode</strong>. That includes <strong>LinuxCNC QTPlasmaC, Mach4, MASSO G3, Mach3, Centroid Acorn, grblHAL, UCCNC, FlashCut, EdingCNC, PlanetCNC, ShopSabre WinCNC, and SimCNC 3.6+</strong> (which added G93 beta support in September 2026).
+              For 4-axis rotary tubes (pipe saddles, square/rectangular HSS, angle iron, C-channel), almost every controller runs <strong><code class="mono">G93</code> Inverse-Time</strong>. In <code class="mono">G93</code>, the <code class="mono">F</code> word is <strong><code class="mono">1 / &Delta;t_minutes</code></strong> (<code class="mono">60 / &Delta;t_seconds</code>), not distance per minute: <code class="mono">F1000.0</code> finishes the segment in <code class="mono">0.060 s</code> in both Metric (<code class="mono">G21</code>) and Imperial (<code class="mono">G20</code>).
             </p>
+            <ul class="doc-bullet-list">
+              <li><strong>Probes &amp; Plunges Run in <code class="mono">G94</code>:</strong> Touch-off probing (<code class="mono">G38.2</code> / <code class="mono">G31</code>) and Z plunges move linear Z distance, so their feeds scale by <code class="mono">&divide; 25.4</code> in <code class="mono">G20</code>.</li>
+              <li><strong>Contour Cuts Run in <code class="mono">G93</code>:</strong> Once the arc fires and rotary motion starts, <code class="mono">G93</code> takes over and every line gets an exact inverse-time <code class="mono">F</code> word.</li>
+              <li><strong>Leave Controller "Rotation Radius" OFF:</strong> Let CAM-computed <code class="mono">G93</code> handle surface speed so you never forget to update a radius DRO between tube sizes or stall on square HSS corners.</li>
+            </ul>
 
-            <div class="doc-callout tip" style="margin-top: 1.25rem;">
-              <div class="doc-callout-title">💡 Why You Should Skip the Controller's Manual "Rotation Radius" DRO</div>
-              <p>
+            <details class="doc-fold">
+              <summary>Troubleshooting: Manual Rotation Radius DRO &amp; Mach3 Checklist</summary>
+              <div class="doc-fold-body">
+              <p style="margin-top: 0;">
                 Mach3, Mach4, UCCNC, MASSO G3, and Centroid Acorn let you type a manual workpiece radius into a DRO to scale <code class="mono">G94</code> speeds on round pipe. That shortcut causes three common failures:
               </p>
               <ul class="doc-bullet-list" style="margin-top: 0.5rem; margin-bottom: 0;">
@@ -1208,9 +1210,13 @@ M05 ; Torch off</code></pre>
               <p style="margin-top: 0.5rem; margin-bottom: 0;">
                 <strong>ArtSoft Mach3 (<code class="mono">R3.043.062</code>) Checklist:</strong> For <code class="mono">G93</code> rotary jobs, leave <strong>Use Radius for Feedrate UNCHECKED</strong> and <strong>G04 Dwell in ms UNCHECKED</strong>. Set <strong>LookAhead = 200</strong>, turn <strong>CV Feedrate OFF</strong>, and use a licensed Mach3 install (Demo stops at 500 lines). If you run a <code class="mono">G94</code> round-pipe file with Mach3's radius DRO, set Rotation Radius to <code class="mono">+0.0001</code> (never <code class="mono">0</code>). Your G-code restores <code class="mono">G94</code> right after every <code class="mono">M5</code> and coaxial scribe stroke, and drops sub-<code class="mono">0.002 mm</code> (<code class="mono">0.0001 in</code>) linear noise in <code class="mono">G93</code>.
               </p>
-            </div>
+              </div>
+            </details>
 
-            <h3 style="font-size: 1.15rem; color: #fff; margin: 1.5rem 0 0.5rem;">What Does an Inverse-Time Feedrate (<code class="mono">G93 F</code>) Actually Mean?</h3>
+            <details class="doc-fold">
+              <summary>Why this matters: Math Proof That G93 F Stays Identical in G20 &amp; G21</summary>
+              <div class="doc-fold-body">
+            <h3 style="font-size: 1.05rem; color: #fff; margin: 0.25rem 0 0.5rem;">What Does an Inverse-Time Feedrate (<code class="mono">G93 F</code>) Actually Mean?</h3>
             <p>
               In <code class="mono">G93</code>, the <code class="mono">F</code> word does <em>not</em> mean distance per minute. It specifies the <strong>inverse of the time in minutes</strong> required to complete the move:
             </p>
@@ -1262,6 +1268,8 @@ M05 ; Torch off</code></pre>
                 </p>
               </div>
             </div>
+              </div>
+            </details>
 
             <div class="doc-callout danger" style="margin-top: 1.35rem;">
               <div class="doc-callout-title">🛑 Why Dividing a G93 F Word by 25.4 Destroys Your Pipe</div>
@@ -1280,8 +1288,10 @@ M05 ; Torch off</code></pre>
             </div>
 
             <!-- G94 vs G93 Hybrid Explanation -->
-            <h3 style="font-size: 1.15rem; color: #fff; margin: 1.75rem 0 0.5rem;">The Hybrid Reality: G94 Probing vs. G93 Rotary Cutting</h3>
-            <p>
+            <details class="doc-fold">
+              <summary>Reference: G21 vs. G20 Hybrid Rotary Sample G-Code</summary>
+              <div class="doc-fold-body">
+            <p style="margin-top: 0;">
               One 4-axis rotary program mixes both <code class="mono">G94</code> and <code class="mono">G93</code>. Touch-off probing runs differently depending on your controller:
             </p>
             <ul class="doc-bullet-list">
@@ -1351,6 +1361,8 @@ G94 F59.1 ; Restore G94 + F right after G93 (Core Issue #1027)
 G00 Z0.9843</code></pre>
               </div>
             </div>
+              </div>
+            </details>
           </div>
         </article>
 
@@ -1360,14 +1372,22 @@ G00 Z0.9843</code></pre>
         <article class="doc-step-card" id="step-4">
           <div class="doc-step-header">
             <span class="doc-step-badge">Step 04</span>
-            <h2 class="doc-step-title">SimCNC &lt; 3.6 4D Trajectory Spoofing (<code class="mono">SimCNC Rotary</code>) vs. <code class="mono">SimCNC 3.6+</code> (<code class="mono">G93</code>)</h2>
+            <h2 class="doc-step-title">SimCNC 3.5 4D vs. SimCNC 3.6+ <code class="mono">G93</code></h2>
           </div>
 
           <div class="doc-step-body">
             <p>
-              CSLab SimCNC (CSMIO/IP-M and IP-S controllers) uses hardware trajectory planning and sub-millisecond motion-synced digital pins (<code class="mono">M62/M63</code>). Rotary feed mode depends on your SimCNC version:
+              CSLab SimCNC rotary feed mode depends on your SimCNC version:
             </p>
             <ul class="doc-bullet-list">
+              <li><strong>If running SimCNC &lt; 3.6 (e.g., Stable 3.5):</strong> Lacks native <code class="mono">G93</code>, so your post calculates a per-line spoofed <code class="mono">G94</code> <code class="mono">F</code> word matching SimCNC's 4D vector (<code class="mono">&radic;(&Delta;X&sup2; + &Delta;Y&sup2; + &Delta;Z&sup2; + &Delta;A&sup2;)</code>).</li>
+              <li><strong>If running SimCNC 3.6+:</strong> Uses native <code class="mono">G93</code> inverse-time directly with no 4D spoofing, so <code class="mono">G20</code> and <code class="mono">G21</code> rotary <code class="mono">F</code> words match identically.</li>
+            </ul>
+
+            <details class="doc-fold">
+              <summary>Reference: SimCNC 4D Spoofing Math, 3.6+ Rules &amp; Sample G-Code</summary>
+              <div class="doc-fold-body">
+            <ul class="doc-bullet-list" style="margin-top: 0;">
               <li>
                 <strong>SimCNC &lt; 3.6 (e.g. Stable 3.5):</strong> Lacks native <code class="mono">G93</code> inverse-time support. In <code class="mono">G94</code> mode, SimCNC calculates move length across all active axes as a <strong>4D Euclidean vector</strong>:
                 <div style="background: rgba(0, 0, 0, 0.5); padding: 0.85rem 1.15rem; border-radius: 6px; border: 1px solid rgba(255, 255, 255, 0.08); margin: 0.75rem 0; font-family: var(--font-mono); font-size: 0.88rem; color: var(--emerald-400);">
@@ -1435,6 +1455,8 @@ G01 X-91.916 A117.747 F3820.440 ; Final segment severs kerf cleanly on residual 
 M05 ; Motion complete: full torch shutdown macro
 G00 Z25.000 ; Retract</code></pre>
             </div>
+              </div>
+            </details>
 
             <div class="doc-callout warning" style="margin-top: 1.25rem;">
               <div class="doc-callout-title">⚠️ The SimCNC M05 Deceleration Trap (Why M63 Px Prevents Divots)</div>
@@ -1454,15 +1476,18 @@ G00 Z25.000 ; Retract</code></pre>
         <article class="doc-step-card" id="step-5">
           <div class="doc-step-header">
             <span class="doc-step-badge">Step 05</span>
-            <h2 class="doc-step-title">Quick Shop-Floor Cheat Sheet (<code class="mono">G21</code> vs. <code class="mono">G20</code> Across All 19 Controllers)</h2>
+            <h2 class="doc-step-title">Controller Feedrate Cheat Sheet</h2>
           </div>
 
           <div class="doc-step-body">
             <p>
-              Different CNC plasma controllers require different feedrate conventions. Use the reference table below to see how each supported controller handles flat plate vs. rotary tubing when switching between Metric (<code class="mono">mm / G21</code>) and Imperial (<code class="mono">in / G20</code>):
+              Follow the 5 shop rules below at the machine console, or expand the full 19-controller matrix and probing notes for your exact dialect.
             </p>
 
-            <div style="overflow-x: auto; margin: 1rem 0 1.5rem;">
+            <details class="doc-fold">
+              <summary>Reference: All 19 Controllers G21 vs. G20 Feedrate Matrix</summary>
+              <div class="doc-fold-body">
+                <div style="overflow-x: auto; margin: 0;">
               <table style="width: 100%; border-collapse: collapse; font-size: 0.85rem; text-align: left; background: rgba(15, 20, 28, 0.6); border: 1px solid var(--border-subtle); border-radius: 8px;">
                 <thead>
                   <tr style="border-bottom: 1px solid var(--border-light); background: rgba(255,255,255,0.04);">
@@ -1630,10 +1655,13 @@ G00 Z25.000 ; Retract</code></pre>
                 </tbody>
               </table>
             </div>
+              </div>
+            </details>
 
-            <div class="doc-callout tip" style="margin-top: 1rem; margin-bottom: 1.25rem;">
-              <div class="doc-callout-title">💡 Controller Probing Notes: MASSO G3, LinuxCNC QtPlasmaC, Mach4 ESS/TMC3in1, EdingCNC, PlanetCNC TNG, WinCNC &amp; Generic RS-274</div>
-              <ul class="doc-bullet-list" style="margin-top: 0.5rem; margin-bottom: 0;">
+            <details class="doc-fold">
+              <summary>Tier &amp; Controller Notes: Probing &amp; Mode Quirks by Controller</summary>
+              <div class="doc-fold-body">
+              <ul class="doc-bullet-list" style="margin: 0;">
                 <li>
                   <strong>MASSO G3 + DTHC:</strong> Runs <code class="mono">T112 M6</code> then <code class="mono">G200 F... P... D... C... V...</code>. Inside <code class="mono">M3</code>, MASSO handles touch-off probing, pierce delay, and plunge without manual <code class="mono">G38.2 Z</code> + <code class="mono">G92 Z0</code> blocks. Manual probing applies only to legacy external-THC or custom dynamic-4D-Z setups. In Imperial <code class="mono">G20</code>, the <code class="mono">F</code> inside <code class="mono">G200</code> still divides by 25.4.
                 </li>
@@ -1677,7 +1705,8 @@ G00 Z25.000 ; Retract</code></pre>
                   </ul>
                 </li>
               </ul>
-            </div>
+              </div>
+            </details>
 
             <!-- 5 Golden Shop Rules -->
             <div class="doc-callout info">

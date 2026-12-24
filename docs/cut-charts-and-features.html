@@ -89,7 +89,7 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
 
   <!-- Styles -->
-  <link rel="stylesheet" href="docs.css?v=20261223" />
+  <link rel="stylesheet" href="docs.css?v=20261223b" />
   <style>
     .site-header { position: sticky; top: 0; z-index: 1000; background: rgba(13, 15, 18, 0.92); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid #232833; width: 100%; box-sizing: border-box; }
     .site-header nav { max-width: 1240px; margin: 0 auto; padding: 0.85rem 1.5rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; box-sizing: border-box; min-width: 0; }
@@ -972,12 +972,9 @@
 
         <!-- Intro Card -->
         <div class="doc-intro-card">
-          <h2>1,025 Built-In Cut Charts Across 3 Torch Families, CSV Interchange &amp; Feature Toggling</h2>
+          <h2>Match Cut Charts, Import CSVs &amp; Toggle Contours</h2>
           <p>
-            Wrong feedrate, arc voltage, pierce delay, or kerf turns good tube into scrap. You get <strong>1,025 built-in cut presets across 3 plasma torch families</strong> ready to run: <strong>Hypertherm Powermax SYNC (<code class="mono">3.2 mm / 0.125"</code> standoff, 564 presets)</strong>, <strong>Hypertherm Duramax / Legacy 30XP–105 (<code class="mono">1.5 mm / 0.060"</code> standoff, 269 presets)</strong>, and <strong>Generic Air Plasma (<code class="mono">1.5 mm / 0.060"</code> standoff, 192 presets)</strong> tuned for Razorweld 45, PrimeWeld Cut60, Everlast PowerPlasma, and Thermal Dynamics Cutmaster. Charts cover Standard Best Quality, Standard High Prod, FineCut High Speed, and FineCut Low Speed in Metric (<code class="mono">mm, mm/min, bar</code>) and Imperial (<code class="mono">GA / in, IPM, PSI</code>) for Mild Steel, Stainless Steel, and Aluminum.
-          </p>
-          <p style="margin-top: 0.85rem;">
-            Drop a 3D STEP tube or flat DXF/SVG file onto the table to pair your wall thickness or plate gauge with your active torch family. Cut speed, arc voltage, pierce height, air pressure, and standoff height (<code class="mono">1.5 mm</code> vs <code class="mono">3.2 mm</code>) load automatically. Edit any parameter inline, add custom shop gauges, or share tables across machines with <strong>unit-aware CSV Import &amp; Export (<code class="mono">⬇ Export CSV</code> / <code class="mono">⬆ Import CSV</code>)</strong>. Need to skip a bolt hole or slot without editing CAD? Uncheck it in the feature table to update your 3D toolpath, pierce count, and G-code on the fly while sever cuts stay locked.
+            Drop a 3D STEP tube or 2D DXF/SVG onto the table, and RotaryCAM pairs your wall thickness or gauge against <strong>1,025 built-in presets across 3 plasma torch families</strong> (Hypertherm SYNC, Hypertherm Duramax, and Generic Air Plasma). Edit speeds inline, share tables via CSV, or uncheck individual holes and slots without touching CAD.
           </p>
           <div class="doc-intro-grid">
             <div class="doc-intro-stat">
@@ -1005,17 +1002,13 @@
         <article class="doc-step-card" id="step-1">
           <div class="doc-step-header">
             <span class="doc-step-badge">Step 01</span>
-            <h2 class="doc-step-title">Open the Cut Charts Manager (<code class="mono">🔥 Cut Charts</code>)</h2>
+            <h2 class="doc-step-title">Open the Cut Charts Manager</h2>
           </div>
 
           <div class="doc-step-body">
-            <p>
-              Open the Cut Charts Manager from any view: 3D assembly, single tube inspection, or stick nesting.
-            </p>
             <ul class="doc-bullet-list">
-              <li>Check the top navigation bar between <code class="mono">+ Create Part</code> and <code class="mono">⚙ Machines</code>.</li>
-              <li>Click <span class="ui-chip amber">🔥 Cut Charts</span>.</li>
-              <li>Browse factory presets, search gauges, and edit custom shop charts without unloading your CAD part or resetting toolpaths.</li>
+              <li>Click <span class="ui-chip amber">🔥 Cut Charts</span> in the top navigation bar (between <code class="mono">+ Create Part</code> and <code class="mono">⚙ Machines</code>).</li>
+              <li>Browse presets, search gauges, or edit shop charts without unloading your active part or resetting toolpaths.</li>
             </ul>
           </div>
 
@@ -1039,30 +1032,32 @@
         <article class="doc-step-card" id="step-2">
           <div class="doc-step-header">
             <span class="doc-step-badge">Step 02</span>
-            <h2 class="doc-step-title">Browse &amp; Filter 1,025 Factory Presets Across 3 Plasma Torch Families</h2>
+            <h2 class="doc-step-title">Filter Presets by Torch Family</h2>
           </div>
 
           <div class="doc-step-body">
-            <p>
-              Filter <strong>1,025 factory cut presets</strong> across 3 plasma torch families to match your torch standoff, voltage curve, and consumables:
-            </p>
             <ul class="doc-bullet-list">
-              <li>
-                <strong>Hypertherm Powermax SYNC (<code class="mono">3.2 mm / 0.125"</code> standoff, 564 presets):</strong> For Powermax 45/65/85/105 SYNC torches running single-piece cartridges (<code class="mono">810500MU</code> Rev 4, <code class="mono">45A–105A</code>). Covers Standard Best Quality, Standard High Prod, FineCut High Speed, and FineCut Low Speed in Metric (<code class="mono">mm, mm/min, bar</code>) and Imperial (<code class="mono">GA / in, IPM, PSI</code>). Default family on SimCNC profiles.
-              </li>
-              <li>
-                <strong>Hypertherm Duramax / Legacy 30XP–105 (<code class="mono">1.5 mm / 0.060"</code> standoff, 269 presets):</strong> For Powermax30 XP, 45 XP, 65, 85, and 105 torches running mechanized shielded consumables (<code class="mono">30A, 45A, 65A, 85A, 105A</code> + <code class="mono">45A FineCut</code>, ~<code class="mono">114–138 V</code> arc voltage). Default on LinuxCNC QTPlasmaC, Mach4, MASSO G3, Mach3, Centroid Acorn, UCCNC, FlashCut, EdingCNC, PlanetCNC, ShopSabre WinCNC, CandCNC CommandCNC, Torchmate VMD, MyPlasm, Hypertherm EDGE Connect, Starfire/Fangling, and Generic 4-Axis.
-              </li>
-              <li>
-                <strong>Generic Air Plasma (<code class="mono">1.5 mm / 0.060"</code> standoff, 192 presets):</strong> Conservative blowback / non-HF air-plasma charts (<code class="mono">30A, 45A, 60A, 80A</code>, ~<code class="mono">106–128 V</code>, <code class="mono">72 PSI / 5.0 bar</code>) tuned for <strong>Razorweld 45, PrimeWeld Cut60, Everlast PowerPlasma, and Thermal Dynamics Cutmaster</strong>. Default on Langmuir FireControl and grblHAL.
-              </li>
-              <li>
-                <strong>Material &amp; Amperage Filters:</strong> Filter by <code class="mono">Mild Steel</code>, <code class="mono">Stainless Steel</code>, or <code class="mono">Aluminum</code>. The amperage dropdown updates to match your torch's real range (<code class="mono">[30, 45, 60, 80]</code> for Generic Air Plasma, <code class="mono">[30, 45, 65, 85, 105]</code> for Duramax, and <code class="mono">[45, 65, 85, 105]</code> for SYNC).
-              </li>
-              <li>
-                <strong>Machine Standoff Lock:</strong> Pick your torch family in your machine profile to lock in its cut height (<code class="mono">1.5 mm / 0.060"</code> vs <code class="mono">3.2 mm / 0.125"</code>) and arc voltage curve. Your torch stays off the tube and out of the air.
-              </li>
+              <li>Select your <strong>Torch Family</strong> (<code class="mono">Hypertherm SYNC</code>, <code class="mono">Hypertherm Duramax</code>, or <code class="mono">Generic Air Plasma</code>) and <strong>Material</strong> (<code class="mono">Mild Steel</code>, <code class="mono">Stainless Steel</code>, or <code class="mono">Aluminum</code>).</li>
+              <li>Pick your <strong>Amperage</strong>. The dropdown filters to your torch's real consumable range (<code class="mono">30A–105A</code>).</li>
+              <li>Set your torch family once inside your machine profile so standoff height (<code class="mono">1.5 mm</code> vs <code class="mono">3.2 mm</code>) and arc voltage stay locked on every job.</li>
             </ul>
+
+            <details class="doc-fold">
+              <summary>Reference: Built-In Torch Families &amp; Controller Defaults (1,025 Presets)</summary>
+              <div class="doc-fold-body">
+                <ul class="doc-bullet-list" style="margin: 0;">
+                  <li>
+                    <strong>Hypertherm Powermax SYNC (<code class="mono">3.2 mm / 0.125"</code> standoff, 564 presets):</strong> Powermax 45/65/85/105 SYNC single-piece cartridges (<code class="mono">810500MU</code> Rev 4, <code class="mono">45A–105A</code>). Covers Standard Best Quality, Standard High Prod, FineCut High Speed, and FineCut Low Speed in Metric (<code class="mono">mm, mm/min, bar</code>) and Imperial (<code class="mono">GA / in, IPM, PSI</code>). Default on SimCNC profiles.
+                  </li>
+                  <li>
+                    <strong>Hypertherm Duramax / Legacy 30XP–105 (<code class="mono">1.5 mm / 0.060"</code> standoff, 269 presets):</strong> Powermax30 XP, 45 XP, 65, 85, and 105 mechanized shielded consumables (<code class="mono">30A–105A</code> + <code class="mono">45A FineCut</code>, ~<code class="mono">114–138 V</code>). Default on LinuxCNC QTPlasmaC, Mach4, MASSO G3, Mach3, Centroid Acorn, UCCNC, FlashCut, EdingCNC, PlanetCNC, ShopSabre WinCNC, CandCNC CommandCNC, Torchmate VMD, MyPlasm, Hypertherm EDGE Connect, Starfire/Fangling, and Generic 4-Axis.
+                  </li>
+                  <li>
+                    <strong>Generic Air Plasma (<code class="mono">1.5 mm / 0.060"</code> standoff, 192 presets):</strong> Conservative blowback / non-HF air-plasma charts (<code class="mono">30A, 45A, 60A, 80A</code>, ~<code class="mono">106–128 V</code>, <code class="mono">72 PSI / 5.0 bar</code>) tuned for <strong>Razorweld 45, PrimeWeld Cut60, Everlast PowerPlasma, and Thermal Dynamics Cutmaster</strong>. Default on Langmuir FireControl and grblHAL.
+                  </li>
+                </ul>
+              </div>
+            </details>
           </div>
 
           <figure class="doc-figure">
@@ -1085,7 +1080,7 @@
         <article class="doc-step-card" id="step-3">
           <div class="doc-step-header">
             <span class="doc-step-badge">Step 03</span>
-            <h2 class="doc-step-title">Edit Parameters Inline or Add Custom Shop Presets</h2>
+            <h2 class="doc-step-title">Edit Parameters or Add Custom Presets</h2>
           </div>
 
           <div class="doc-step-body">
@@ -1119,42 +1114,32 @@
         <article class="doc-step-card" id="step-4">
           <div class="doc-step-header">
             <span class="doc-step-badge">Step 04</span>
-            <h2 class="doc-step-title">Import &amp; Export Cut Charts via CSV (<code class="mono">⬇ Export CSV</code> / <code class="mono">⬆ Import CSV</code>)</h2>
+            <h2 class="doc-step-title">Import &amp; Export Charts via CSV</h2>
           </div>
 
           <div class="doc-step-body">
-            <p>
-              Bring in your torch maker's spreadsheet, back up tuned shop speeds, or share charts across tables with <strong>unit-aware CSV Export and Import</strong>:
-            </p>
             <ul class="doc-bullet-list">
-              <li>
-                <strong>Unit-Aware Export (<code class="mono">⬇ Export CSV</code>):</strong> Click <span class="ui-chip">⬇ Export CSV</span> to download your active table (or filtered view) in your machine's unit system:
-                <ul class="doc-bullet-list" style="margin-top: 0.35rem; margin-bottom: 0.35rem;">
-                  <li><strong>Metric (<code class="mono">mm / G21</code>):</strong> Exports <code class="mono">thickness_mm, feed_mm_min, kerf_mm, cut_height_mm, pierce_height_mm, pierce_time_s, cut_voltage, gas_pressure_bar</code> plus optional center-mark and peck columns.</li>
-                  <li><strong>Imperial (<code class="mono">in / G20</code>):</strong> Exports <code class="mono">thickness_in, feed_ipm, kerf_in, cut_height_in, pierce_height_in, pierce_time_s, cut_voltage, gas_pressure_psi</code> plus optional center-mark and peck columns.</li>
-                </ul>
-              </li>
-              <li>
-                <strong>Auto-Detected Unit Headers (<code class="mono">⬆ Import CSV</code>):</strong> Drop in your vendor or Excel CSV. Column headers (<code class="mono">_in</code> / <code class="mono">_ipm</code> / <code class="mono">_psi</code> vs <code class="mono">_mm</code> / <code class="mono">_mm_min</code> / <code class="mono">_bar</code>) are detected automatically, so importing an Imperial IPM chart into a Metric workspace converts every speed, kerf, and height cleanly.
-              </li>
-              <li>
-                <strong>Safe Merge on Import:</strong> Rows matching an existing <code class="mono">(name, source, material, amperage, consumable_type)</code> update in place. New rows append without wiping factory presets, and any new <code class="mono">source</code> name (like <code class="mono">Razorweld 45 Shop</code> or <code class="mono">Fab-Table 2 Tuned</code>) shows up immediately in the Source dropdown.
-              </li>
+              <li><strong>Export:</strong> Click <span class="ui-chip">⬇ Export CSV</span> to download your active table in your machine's units (Metric <code class="mono">mm / mm/min / bar</code> or Imperial <code class="mono">in / IPM / PSI</code>).</li>
+              <li><strong>Import:</strong> Click <span class="ui-chip">⬆ Import CSV</span> and pick your vendor or Excel file. Unit headers (<code class="mono">_in/_ipm/_psi</code> vs <code class="mono">_mm/_mm_min/_bar</code>) convert automatically on import.</li>
+              <li><strong>Safe Merge:</strong> Matching <code class="mono">(name, source, material, amperage, consumable_type)</code> rows update in place. New rows append without wiping factory presets, and new <code class="mono">source</code> names appear immediately in the Source dropdown.</li>
             </ul>
 
-            <div class="doc-callout info" style="margin-top: 1.25rem;">
-              <div class="doc-callout-title">📋 Sample CSV Headers &amp; Row Format</div>
-              <p>
-                Edit in Excel, Google Sheets, or any text editor using standard Metric or Imperial headers:
-              </p>
-              <pre><code class="language-csv"># Metric Example:
+            <details class="doc-fold">
+              <summary>Reference: CSV Column Headers &amp; Sample Rows</summary>
+              <div class="doc-fold-body">
+                <ul class="doc-bullet-list" style="margin-top: 0;">
+                  <li><strong>Metric (<code class="mono">mm / G21</code>):</strong> <code class="mono">thickness_mm, feed_mm_min, kerf_mm, cut_height_mm, pierce_height_mm, pierce_time_s, cut_voltage, gas_pressure_bar</code> (plus optional center-mark and peck columns).</li>
+                  <li><strong>Imperial (<code class="mono">in / G20</code>):</strong> <code class="mono">thickness_in, feed_ipm, kerf_in, cut_height_in, pierce_height_in, pierce_time_s, cut_voltage, gas_pressure_psi</code> (plus optional center-mark and peck columns).</li>
+                </ul>
+                <pre><code class="language-csv"># Metric Example:
 name,source,material,amperage,consumable_type,thickness_mm,feed_mm_min,kerf_mm,cut_height_mm,pierce_height_mm,pierce_time_s,cut_voltage,gas_pressure_bar
 1.5mm Mild Steel 45A,Shop Tuned,Mild Steel,45,Standard,1.5,4200,1.15,1.5,3.8,0.2,118,5.0
 
 # Imperial Example:
 name,source,material,amperage,consumable_type,thickness_in,feed_ipm,kerf_in,cut_height_in,pierce_height_in,pierce_time_s,cut_voltage,gas_pressure_psi
 16 GA Mild Steel 45A,Shop Tuned,Mild Steel,45,Standard,0.0598,165,0.045,0.060,0.150,0.2,118,72.5</code></pre>
-            </div>
+              </div>
+            </details>
           </div>
         </article>
 
@@ -1164,19 +1149,27 @@ name,source,material,amperage,consumable_type,thickness_in,feed_ipm,kerf_in,cut_
         <article class="doc-step-card" id="step-5">
           <div class="doc-step-header">
             <span class="doc-step-badge">Step 05</span>
-            <h2 class="doc-step-title">Inspect Automatic Wall-Thickness Matching &amp; Standoff Binding</h2>
+            <h2 class="doc-step-title">Check Auto Wall-Thickness Matching</h2>
           </div>
 
           <div class="doc-step-body">
             <p>
-              Load a STEP file, and your tube's nominal wall thickness (for example, <code class="mono">3.56 mm / 1/8"</code>) is measured right from the inner and outer walls.
+              Drop a STEP file onto the workspace. RotaryCAM measures your tube wall thickness from the inner and outer walls and loads the matching preset automatically:
             </p>
             <ul class="doc-bullet-list">
-              <li>Look under <strong>Cross-Section &amp; Dimensions</strong> in the left sidebar for the <span class="ui-chip amber">3.56mm / 1/8"</span> wall thickness badge.</li>
-              <li>The matching cut chart for your machine's torch family loads automatically: <strong>Feedrate</strong> (<code class="mono">2850 mm/min</code>), <strong>Kerf Compensation</strong> (<code class="mono">1.25 mm</code>), <strong>Arc Voltage</strong> (<code class="mono">128 V</code>), and <strong>Pierce Delay</strong> (<code class="mono">0.4 s</code>).</li>
-              <li><strong>Built-In <code class="mono">1/8&Prime;</code> (<code class="mono">3.175 mm</code>) Presets &amp; In-Between Gauges:</strong> Standard <code class="mono">1/8&Prime;</code> (<code class="mono">3.175 mm</code>) Mild Steel and Stainless Steel structural tube and plate have dedicated factory charts. If your wall falls between standard gauges (like <code class="mono">3.0 mm</code> between <code class="mono">12 GA</code> and <code class="mono">1/8&Prime;</code>, or <code class="mono">5.0 mm</code> between <code class="mono">3/16&Prime;</code> and <code class="mono">1/4&Prime;</code>), feedrate, voltage, and pierce delay blend smoothly between the nearest charts. You get a clean cut with zero hand math at the table.</li>
-              <li><strong>Manual Override:</strong> Want to cut 1/8" tube with 45A FineCut instead of 65A standard? Pick any chart from the dropdown, or click reset to jump back to the auto-matched preset.</li>
+              <li>Verify the wall badge (e.g., <span class="ui-chip amber">3.56mm / 1/8"</span>) under <strong>Cross-Section &amp; Dimensions</strong> in the left sidebar.</li>
+              <li>Confirm <strong>Feedrate</strong>, <strong>Kerf</strong>, <strong>Arc Voltage</strong>, and <strong>Pierce Delay</strong> populated for your active torch family.</li>
+              <li>If you want a different amperage or FineCut consumables, pick another chart from the dropdown; click reset anytime to return to the auto-matched preset.</li>
             </ul>
+
+            <details class="doc-fold">
+              <summary>Why this matters: In-Between Gauge Interpolation</summary>
+              <div class="doc-fold-body">
+                <p style="margin: 0;">
+                  Standard <code class="mono">1/8&Prime;</code> (<code class="mono">3.175 mm</code>) Mild Steel and Stainless Steel structural tube and plate have dedicated factory presets. If your wall falls between standard gauges (like <code class="mono">3.0 mm</code> between <code class="mono">12 GA</code> and <code class="mono">1/8&Prime;</code>, or <code class="mono">5.0 mm</code> between <code class="mono">3/16&Prime;</code> and <code class="mono">1/4&Prime;</code>), feedrate, voltage, and pierce delay blend smoothly between the nearest charts with zero hand math.
+                </p>
+              </div>
+            </details>
           </div>
 
           <figure class="doc-figure">
@@ -1199,20 +1192,31 @@ name,source,material,amperage,consumable_type,thickness_in,feed_ipm,kerf_in,cut_
         <article class="doc-step-card" id="step-6">
           <div class="doc-step-header">
             <span class="doc-step-badge">Step 06</span>
-            <h2 class="doc-step-title">Toggle Contours in Single Part Inspection</h2>
+            <h2 class="doc-step-title">Toggle Contours &amp; Scribe Modes</h2>
           </div>
 
           <div class="doc-step-body">
             <p>
-              Skip hand-drilled bolt holes, optional slots, or fixture marks without waiting on CAD edits.
+              Skip hand-drilled bolt holes, optional slots, or fixture marks in Single Part Inspection without editing CAD:
             </p>
             <ul class="doc-bullet-list">
-              <li>Scroll to the feature table below the 3D viewport in Single Part Inspection to see each cutout's type, axial position, and size.</li>
-              <li><strong>Enable/Disable Checkboxes:</strong> Uncheck any <code class="mono">HOLE</code>, <code class="mono">SLOT</code>, <code class="mono">CUTOUT</code>, or <code class="mono">SCRIBE</code> box on the left to drop that cut from your job.</li>
-              <li><strong>Cut, Plasma Mark &amp; Scribe Modes (<code class="mono">⚡ Cut</code> / <code class="mono">🔥 Plasma Mark</code> / <code class="mono">✏️ Scribe</code>):</strong> Switch any contour (or the whole part via <code class="mono">✏️ Scribe All</code>) between <strong>⚡ Cut</strong> (<code class="mono">#1114=1</code>), <strong>🔥 Plasma Mark</strong> (<code class="mono">#1114=2</code>, <code class="mono">15A</code> target or cartridge minimum, <code class="mono">0s</code> pierce delay, exact CAD line without swapping consumables), and <strong>✏️ Scribe</strong> (<code class="mono">#1114=3</code> strictly for Coaxial EasyScribe with <code class="mono">-3 mm</code> spring compression, arc OFF, and mandatory <code class="mono">M0</code> swap pause, or <code class="mono">G52</code> + <code class="mono">M8</code>/<code class="mono">M9</code> for SimCNC pneumatic offset air-scribes). Center-point spotting also supports pneumatic peck center-spotting across all 18 non-SimCNC controllers. Mechanical scribes run first, then plasma marks, then through-cuts.</li>
-              <li><strong>One-Click Auto-Scribe Part IDs &amp; Witness Marks:</strong> Load a multi-part STEP assembly, and each tube gets a short piece ID (<code class="mono">P1</code>, <code class="mono">P2</code>, &hellip;, <code class="mono">P12</code>). Turn on <strong>Auto-Scribe Part IDs</strong> to stencil stick-font labels on the longest clear flat face or top tube crest, clearing holes, miters, and sidecar art with collinear-merged high-speed witness marking and clean <code class="mono">M5</code> &rarr; <code class="mono">G0</code> &rarr; <code class="mono">M3 S1</code> hops via EasyScribe (<code class="mono">#1114=3</code>), pneumatic air-scribe, or Plasma Mark (<code class="mono">#1114=2</code> at <code class="mono">#1111=15A</code>). When branch tubes or brackets meet a header (<code class="mono">&le; 0.5 mm</code> gap), weld witness footprints and mating IDs scribe right at each coped end for instant fit-up.</li>
-              <li><strong>Locked Sever Cuts:</strong> Tube cutoff cuts (<code class="mono">STARTCUT</code> and <code class="mono">ENDCUT</code>) stay locked with a badge so you never accidentally leave a part attached to the stick.</li>
+              <li>Scroll to the feature table below the 3D viewport and uncheck any <code class="mono">HOLE</code>, <code class="mono">SLOT</code>, <code class="mono">CUTOUT</code>, or <code class="mono">SCRIBE</code> box to drop it from the job.</li>
+              <li>Switch any contour (or the whole part via <code class="mono">✏️ Scribe All</code>) between <strong>⚡ Cut</strong>, <strong>🔥 Plasma Mark</strong>, and <strong>✏️ Scribe</strong>. Mechanical scribes run first, then plasma marks, then through-cuts.</li>
+              <li>Turn on <strong>Auto-Scribe Part IDs</strong> on multi-part STEP assemblies to stencil piece IDs (<code class="mono">P1</code>, <code class="mono">P2</code>, &hellip;) and coped-end weld witness marks on clear faces.</li>
+              <li><strong>Locked Sever Cuts:</strong> Tube cutoff cuts (<code class="mono">STARTCUT</code> and <code class="mono">ENDCUT</code>) stay locked so you never leave a part attached to the stick.</li>
             </ul>
+
+            <details class="doc-fold">
+              <summary>Reference: Cut, Plasma Mark &amp; Scribe Mode Details</summary>
+              <div class="doc-fold-body">
+                <ul class="doc-bullet-list" style="margin: 0;">
+                  <li><strong>⚡ Cut (<code class="mono">#1114=1</code>):</strong> Full kerf-compensated through-cut using your active cut chart.</li>
+                  <li><strong>🔥 Plasma Mark (<code class="mono">#1114=2</code>):</strong> Low-amp (<code class="mono">15A</code> target or cartridge minimum), <code class="mono">0 s</code> pierce delay along the exact CAD line with no consumable swap.</li>
+                  <li><strong>✏️ Scribe (<code class="mono">#1114=3</code> or Pneumatic):</strong> Uses <code class="mono">#1114=3</code> strictly for Coaxial EasyScribe (<code class="mono">-3 mm</code> spring compression, arc OFF, mandatory <code class="mono">M0</code> swap pause), or <code class="mono">G52</code> + <code class="mono">M8</code>/<code class="mono">M9</code> for SimCNC pneumatic offset air-scribes. Pneumatic peck center-spotting is also supported across all 18 non-SimCNC controllers.</li>
+                  <li><strong>Auto-Scribe Witness Placement:</strong> Stencils stick-font IDs on the longest clear flat face or top tube crest, avoiding holes and miters with collinear-merged witness hops (<code class="mono">M5</code> &rarr; <code class="mono">G0</code> &rarr; <code class="mono">M3 S1</code>). When branch tubes or brackets meet a header (<code class="mono">&le; 0.5 mm</code> gap), mating weld footprints scribe right at each coped end.</li>
+                </ul>
+              </div>
+            </details>
           </div>
 
           <figure class="doc-figure">
@@ -1235,7 +1239,7 @@ name,source,material,amperage,consumable_type,thickness_in,feed_ipm,kerf_in,cut_
         <article class="doc-step-card" id="step-7">
           <div class="doc-step-header">
             <span class="doc-step-badge">Step 07</span>
-            <h2 class="doc-step-title">Verify Omitted Toolpaths &amp; Live G-Code</h2>
+            <h2 class="doc-step-title">Verify Updated Toolpaths &amp; G-Code</h2>
           </div>
 
           <div class="doc-step-body">

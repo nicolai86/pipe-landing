@@ -3,9 +3,9 @@
 {% block tutorial_body %}
         <!-- Intro Card -->
         <div class="doc-intro-card">
-          <h2>From Multi-Tube CAD Weldment to Multi-Stick G-Code</h2>
+          <h2>Pack Multi-Tube Assemblies onto Mill Sticks</h2>
           <p>
-            Roll cages, chassis frames, handrails, and headache racks pack dozens of tube sizes into one STEP file. Load your assembly once to sort parts by cross-section and filter only what fits the stock in your chuck. Adjacent miters and fishmouth copes flip and roll to interlock end-to-end, optional common-line cuts merge matching ends, and every stick cuts from the free end back toward the chuck so the tube stays rigid.
+            Load a multi-tube STEP weldment, group parts by cross-section, interlock miters and copes onto 20ft/6m sticks, and export per-stick G-code that cuts from the free end back toward the chuck.
           </p>
           <div class="doc-intro-grid">
             <div class="doc-intro-stat">
@@ -29,16 +29,13 @@
         <article class="doc-step-card" id="step-1">
           <div class="doc-step-header">
             <span class="doc-step-badge">Step 01</span>
-            <h2 class="doc-step-title">Load the <code class="mono">Headache Rack</code> (<code class="mono">Assembly</code>) Multi-Body Fixture</h2>
+            <h2 class="doc-step-title">Load the Headache Rack Assembly</h2>
           </div>
 
           <div class="doc-step-body">
-            <p>
-              Open the <strong>Home screen</strong> (<span class="ui-chip">New</span> in the top bar) and find <strong>Quick CAD Fixtures</strong> in the left sidebar, or drop your own multi-body <code class="mono">.step</code> file into <strong>CAD &amp; 2D Ingestion</strong>.
-            </p>
             <ul class="doc-bullet-list">
-              <li>Click <span class="ui-chip">Headache Rack</span> (<span class="ui-chip">Assembly</span> badge) in <strong>Quick CAD Fixtures</strong>.</li>
-              <li>All <strong>37 solids</strong> load in seconds with their cross-section sizes, lengths, and cut features ready.</li>
+              <li>Open the <strong>Home screen</strong> (<span class="ui-chip">New</span> in the top bar) and drop your own multi-body <code class="mono">.step</code> file onto <strong>CAD &amp; 2D Ingestion</strong>, or click <span class="ui-chip">Headache Rack</span> (<span class="ui-chip">Assembly</span>) under <strong>Quick CAD Fixtures</strong>.</li>
+              <li>All <strong>37 solids</strong> load with cross-section sizes, lengths, and cut features detected.</li>
             </ul>
           </div>
 
@@ -62,16 +59,12 @@
         <article class="doc-step-card" id="step-2">
           <div class="doc-step-header">
             <span class="doc-step-badge">Step 02</span>
-            <h2 class="doc-step-title">Switch to the <code class="mono">Stock Nesting</code> Workspace</h2>
+            <h2 class="doc-step-title">Open the Stock Nesting Workspace</h2>
           </div>
 
           <div class="doc-step-body">
-            <p>
-              Your full 37-part rack appears in the top-left <strong>Entire Model Overview</strong>. Switch to <strong>Stock Nesting</strong> (<code class="mono">2. Stock Nesting</code> on Maker/Trial, <code class="mono">3. Stock Nesting</code> on Pro Shop) to lay parts onto raw sticks:
-            </p>
             <ul class="doc-bullet-list">
-              <li>Click the <span class="ui-chip">Stock Nesting</span> tab at the top of the workspace, <em>or</em></li>
-              <li>Click <span class="ui-chip cyan">Next: Nest on Stock</span> in the center pane.</li>
+              <li>Click the <span class="ui-chip">Stock Nesting</span> tab at the top (<code class="mono">2. Stock Nesting</code> on Maker/Trial, <code class="mono">3. Stock Nesting</code> on Pro Shop), or click <span class="ui-chip cyan">Next: Nest on Stock</span> in the center pane.</li>
             </ul>
           </div>
 
@@ -95,15 +88,12 @@
         <article class="doc-step-card" id="step-3">
           <div class="doc-step-header">
             <span class="doc-step-badge">Step 03</span>
-            <h2 class="doc-step-title">Open the <code class="mono">Stock Nesting</code> Profile Selector</h2>
+            <h2 class="doc-step-title">Open the Profile Selector Dropdown</h2>
           </div>
 
           <div class="doc-step-body">
-            <p>
-              One STEP file often mixes tube sizes, such as <code class="mono">38.1 × 38.1 mm</code> posts, <code class="mono">25.4 × 25.4 mm</code> louvers, and <code class="mono">OD 14.3 mm</code> round bars. Parts group by cross-section so only matching profiles pack onto the same stick.
-            </p>
             <ul class="doc-bullet-list">
-              <li>Click the profile dropdown in the <strong>Stock Nesting</strong> toolbar (showing <code class="mono">Rect Tube (38.1x38.1mm) (7 parts)</code>) to switch tube sizes right inside the workspace.</li>
+              <li>Click the profile dropdown in the <strong>Stock Nesting</strong> toolbar (currently showing <code class="mono">Rect Tube (38.1x38.1mm) (7 parts)</code>) to switch stock sizes. Parts stay grouped by cross-section so only matching tubes pack onto one stick.</li>
             </ul>
           </div>
 
@@ -127,18 +117,13 @@
         <article class="doc-step-card" id="step-4">
           <div class="doc-step-header">
             <span class="doc-step-badge">Step 04</span>
-            <h2 class="doc-step-title">Select <code class="mono">Rect Tube (25.4x25.4mm) (17 parts)</code></h2>
+            <h2 class="doc-step-title">Select the 25.4x25.4 mm Tube Profile</h2>
           </div>
 
           <div class="doc-step-body">
-            <p>
-              The dropdown lists every tube profile found in your CAD assembly and its exact part count:
-            </p>
             <ul class="doc-bullet-list">
-              <li><code class="mono">Rect Tube (38.1x38.1mm) (7 parts)</code>: 1.5" × 1.5" square HSS frame tubes.</li>
-              <li><span class="ui-chip">Rect Tube (25.4x25.4mm) (17 parts)</span>: 1.0" × 1.0" square HSS crossbars and louvers.</li>
-              <li><code class="mono">Round Tube (OD 14.3mm) (2 parts)</code>: round tube inserts.</li>
-              <li>Select <span class="ui-chip">Rect Tube (25.4x25.4mm) (17 parts)</span> to filter the table and select all 17 matching parts.</li>
+              <li>Select <span class="ui-chip">Rect Tube (25.4x25.4mm) (17 parts)</span> from the dropdown (alongside the <code class="mono">38.1x38.1mm</code> frame tubes and <code class="mono">OD 14.3mm</code> round bars).</li>
+              <li>The table filters to all 17 matching crossbars and louvers and packs them automatically.</li>
             </ul>
           </div>
 
@@ -162,29 +147,35 @@
         <article class="doc-step-card" id="step-5">
           <div class="doc-step-header">
             <span class="doc-step-badge">Step 05</span>
-            <h2 class="doc-step-title">Inspect Multi-Stick Packing (<code class="mono">99.8% Efficiency</code>) &amp; Live G-Code</h2>
+            <h2 class="doc-step-title">Review Multi-Stick Packing &amp; G-Code</h2>
           </div>
 
           <div class="doc-step-body">
             <p>
-              All <strong>17 pieces</strong> (<code class="mono">7480.3 mm</code> total cut length) pack onto <strong>2 sticks</strong> of <code class="mono">6000 mm</code> stock with a <code class="mono">10.0 mm</code> part gap:
+              All <strong>17 pieces</strong> (<code class="mono">7480.3 mm</code> total) pack onto <strong>2 sticks</strong> of <code class="mono">6000 mm</code> stock with a <code class="mono">10.0 mm</code> gap:
             </p>
             <ul class="doc-bullet-list">
-              <li><strong>Stick 1 of 2 Preview Bar:</strong> Fits 7 parts (<code class="mono">Part 10</code>, <code class="mono">Part 9</code>, <code class="mono">Part 34</code>, <code class="mono">Part 36</code>, <code class="mono">Part 4</code>, <code class="mono">Part 24</code>, <code class="mono">Part 35</code>) totaling <code class="mono">5987 mm / 6000 mm</code>. Only <code class="mono">13 mm</code> remains (<span class="ui-chip emerald">99.8% EFFICIENCY</span>). Use <code class="mono">◀ Prev Stick</code> / <code class="mono">Next Stick ▶</code> to inspect Stick 2.</li>
-              <li><strong>Interlocking Miters &amp; Copes (180&deg; Flip + A-Axis Roll):</strong> Every tube is tested with 180&deg; end-for-end flips and A-axis rotations. Matching miters and fishmouth copes nest face-to-face instead of leaving triangular scrap wedges.</li>
-              <li><strong>Common-Line Cutting (<code class="mono">Pro Shop</code>):</strong> Check <strong>Common-line cutting</strong> to merge matching 90&deg; cutoffs or complementary miters into one shared on-kerf pierce. You cut cutoff pierces in half and leave zero scrap rings on the table.</li>
-              <li><strong>Chuck Jaw &amp; Steady-Rest Keep-Out Safety:</strong> Your machine's <strong>Chuck Jaw Dead Zone</strong> (default <code class="mono">65 mm</code>) subtracts from stick length (<code class="mono">L_available = L_stick - L_dead</code>) and shows exact <strong>Min Stock to Load</strong> (<code class="mono">L_cut + L_dead</code>). Any cut entering your chuck jaws triggers a hard-block with instant fix actions (load longer stock, flip part, adjust gap, or override), steady-rest roller zones insert an automatic Safe-Z retract plus an <code class="mono">M0</code> pause so you can clear rollers safely, and collisions flash red in the 3D simulator.</li>
-              <li><strong>Auto-Scribe Piece IDs (<code class="mono">P1</code>, <code class="mono">P2</code>) &amp; Mating Callouts (<code class="mono">P1</code> &harr; <code class="mono">P12</code>):</strong> Multi-part assemblies assign short IDs (<code class="mono">P1</code>, <code class="mono">P2</code>, &hellip;, <code class="mono">P12</code>) matching your part list. Turn on <strong>Auto-Scribe Part IDs</strong> to mark stick-font labels with EasyScribe (<code class="mono">#1114=3</code>) or Plasma Mark (<code class="mono">#1114=2</code> at <code class="mono">15A</code>).
-                <ul>
-                  <li><strong>Part IDs &amp; Witness Marks:</strong> Each part gets its own ID plus weld witness footprints where branch tubes or brackets touch a header (<code class="mono">&le; 0.5 mm</code>).</li>
-                  <li><strong>Mating Joint Callouts:</strong> The mating ID scribes inside each end cut (e.g., <code class="mono">P12</code> on <code class="mono">P1</code>) and beside the receiving witness mark (e.g., <code class="mono">P1</code> on <code class="mono">P12</code>) for fast weld fit-up.</li>
-                </ul>
-              </li>
-              <li><strong>1D Rotary Stick Strip Controls:</strong> Reorder packed tubes along the stick, flip parts <code class="mono">180&deg;</code>, nudge rotary phase <code class="mono">&Delta;A</code>, and adjust per-part gaps right inside the Pack panel.</li>
-              <li><strong>Synced Cut-Path &amp; Marking Settings:</strong> Edits to cut-path or marking settings sync between Single-Part and Nesting views.</li>
-              <li><strong>Quantities, Spacing &amp; Advanced Options:</strong> Adjust <strong>Part Spacing (Gap)</strong> (<code class="mono">10 mm</code>), <strong>Stock Tube Length</strong> (<code class="mono">6000 mm</code>), and part quantities with gloved-friendly <code class="mono">24 px</code> checkboxes and <code class="mono">+</code>/<code class="mono">-</code> buttons. Expand <strong>Marking, Auto-Tab &amp; Advanced Options</strong> (<code class="mono">Pro Shop</code>) to toggle <strong>Auto-tab seams</strong>.</li>
-              <li><strong>Live Auto-Compile:</strong> Stick programs update automatically whenever you change layout or cut options. Click the refresh icon in the right-hand <strong>G-Code</strong> header anytime to force a fresh recompile.</li>
+              <li><strong>Check Stick Efficiency:</strong> Stick 1 holds 7 parts (<code class="mono">5987 mm / 6000 mm</code>, <span class="ui-chip emerald">99.8% EFFICIENCY</span>) with <code class="mono">180&deg;</code> end-for-end flips and A-axis rolls interlocking miters and copes face-to-face. Use <code class="mono">◀ Prev Stick</code> / <code class="mono">Next Stick ▶</code> to inspect Stick 2.</li>
+              <li><strong>Adjust Stock &amp; Quantities:</strong> Edit <strong>Part Spacing (Gap)</strong> (<code class="mono">10 mm</code>), <strong>Stock Tube Length</strong> (<code class="mono">6000 mm</code>), and part quantities with the <code class="mono">+</code>/<code class="mono">-</code> buttons. Stick G-code recompiles automatically (click the refresh icon in the G-Code header anytime to force a rebuild).</li>
             </ul>
+
+            <div class="doc-callout warning" style="margin-top: 1rem;">
+              <div class="doc-callout-title">⚠ Chuck Jaw &amp; Steady-Rest Keep-Out Safety</div>
+              <p style="margin-bottom: 0;">
+                Your machine's <strong>Chuck Jaw Dead Zone</strong> (default <code class="mono">65 mm</code>) subtracts from stick length (<code class="mono">L_available = L_stick - L_dead</code>) and shows <strong>Min Stock to Load</strong> (<code class="mono">L_cut + L_dead</code>). Any cut entering the chuck jaws triggers a hard-block with instant fix actions, steady-rest roller zones insert a Safe-Z retract plus an <code class="mono">M0</code> pause to clear rollers, and collisions flash red in 3D.
+              </p>
+            </div>
+
+            <details class="doc-fold">
+              <summary>Optional: Common-Line, Auto-Scribe IDs &amp; Strip Controls</summary>
+              <div class="doc-fold-body">
+                <ul class="doc-bullet-list">
+                  <li><strong>Common-Line Cutting (<code class="mono">Pro Shop</code>):</strong> Check <strong>Common-line cutting</strong> to merge matching 90&deg; cutoffs or complementary miters into one shared on-kerf pierce, cutting cutoff pierces in half with zero scrap rings.</li>
+                  <li><strong>Auto-Scribe Piece IDs (<code class="mono">P1</code>, <code class="mono">P2</code>) &amp; Mating Callouts:</strong> Enable <strong>Auto-Scribe Part IDs</strong> to mark stick-font labels via EasyScribe (<code class="mono">#1114=3</code>) or Plasma Mark (<code class="mono">#1114=2</code> at <code class="mono">15A</code>). Marks each part ID, weld witness footprints (<code class="mono">&le; 0.5 mm</code> contact), and mating callouts (e.g., <code class="mono">P12</code> inside <code class="mono">P1</code>'s end cut and <code class="mono">P1</code> beside the witness mark on <code class="mono">P12</code>).</li>
+                  <li><strong>1D Stick Strip &amp; Advanced Options:</strong> Reorder packed tubes along the stick, flip parts <code class="mono">180&deg;</code>, nudge rotary phase <code class="mono">&Delta;A</code>, and adjust per-part gaps in the Pack panel. Expand <strong>Marking, Auto-Tab &amp; Advanced Options</strong> (<code class="mono">Pro Shop</code>) to toggle <strong>Auto-tab seams</strong>. All cut-path and marking edits stay synced with Single-Part view.</li>
+                </ul>
+              </div>
+            </details>
           </div>
 
           <figure class="doc-figure">
@@ -207,31 +198,32 @@
         <article class="doc-step-card" id="step-6">
           <div class="doc-step-header">
             <span class="doc-step-badge">Step 06</span>
-            <h2 class="doc-step-title">Simulate Stick 1 / Stick 2 in 3D &amp; Download Per-Stick <code class="mono">.nc</code> Programs</h2>
+            <h2 class="doc-step-title">Simulate Sticks &amp; Download G-Code</h2>
           </div>
 
           <div class="doc-step-body">
-            <p>
-              After compiling, the <strong>3D Cut Simulation</strong> opens and the right-hand <strong>G-Code Post-Processor Terminal</strong> creates one tab per stick:
-            </p>
             <ul class="doc-bullet-list">
-              <li><strong>Switch &amp; Download Stick G-Code (Top-Right Panel):</strong> Pick <span class="ui-chip">Stick 1: pack_stick_1.nc</span> or <span class="ui-chip">Stick 2: pack_stick_2.nc</span>, then click <span class="ui-chip emerald">⬇ Download pack_stick_1.nc</span>.</li>
-              <li><strong>Multi-Stick 3D Simulation (Center Viewport):</strong> Use <span class="ui-chip cyan">◀ Stick 1 of 2 ▶</span> and click <span class="ui-chip">▶ Play</span> to verify the full 6000 mm cut order from the free end (<code class="mono">X = -5991.78 mm</code>) back toward the chuck (<code class="mono">X = 0 mm</code>).</li>
+              <li>In <strong>3D Cut Simulation</strong>, switch sticks with <span class="ui-chip cyan">◀ Stick 1 of 2 ▶</span> and click <span class="ui-chip">▶ Play</span> to verify the 6000 mm cut order from the free end (<code class="mono">X = -5991.78 mm</code>) back toward the chuck (<code class="mono">X = 0 mm</code>).</li>
+              <li>In the right-hand <strong>G-Code Post-Processor Terminal</strong>, select <span class="ui-chip">Stick 1: pack_stick_1.nc</span> or <span class="ui-chip">Stick 2: pack_stick_2.nc</span> and click <span class="ui-chip emerald">⬇ Download pack_stick_1.nc</span>.</li>
             </ul>
 
-            <div class="doc-callout tip">
-              <div class="doc-callout-title">✓ Why Cuts Run Free-End to Chuck</div>
-              <p>
-                On a 20ft / 6000 mm tube held in one chuck, cuts start at the farthest free end (<code class="mono">Piece 1/7</code>) and move toward the chuck. Each part drops off only after all its holes and end miters are cut, keeping the remaining stock rigidly supported until the last cut.
-              </p>
-            </div>
+            <details class="doc-fold">
+              <summary>Why this matters: Free-End to Chuck Cut Order</summary>
+              <div class="doc-fold-body">
+                <p style="margin-bottom: 0;">
+                  On a 20ft / 6000 mm tube held in one chuck, cuts start at the farthest free end (<code class="mono">Piece 1/7</code>) and move toward the chuck. Each part drops off only after all its holes and end miters are cut, keeping the remaining stock rigidly supported until the last cut.
+                </p>
+              </div>
+            </details>
 
-            <div class="doc-callout info" style="margin-top: 1.25rem;">
-              <div class="doc-callout-title">📦 Download All Sticks in One Archive (.zip)</div>
-              <p style="margin-bottom: 0;">
-                For multi-stick jobs (<code class="mono">pack_stick_1.nc</code>, <code class="mono">pack_stick_2.nc</code>, <code class="mono">pack_stick_3.nc</code>, etc.), click <strong>ZIP (N Sticks)</strong> / <strong>Download ZIP (N Sticks)</strong> to grab every stick file together. Trial and Maker support up to 5 nested parts on a single tube stick; multi-stick nesting and ZIP pack export require <strong>Pro Shop</strong>. Copy the <code class="mono">.zip</code> straight to your USB drive so you never mix up stock runs.
-              </p>
-            </div>
+            <details class="doc-fold">
+              <summary>Tier &amp; Export Notes: Multi-Stick ZIP Archives</summary>
+              <div class="doc-fold-body">
+                <p style="margin-bottom: 0;">
+                  For multi-stick jobs (<code class="mono">pack_stick_1.nc</code>, <code class="mono">pack_stick_2.nc</code>, etc.), click <strong>ZIP (N Sticks)</strong> / <strong>Download ZIP (N Sticks)</strong> to download every stick file in one archive for your USB drive. Trial and Maker support up to 5 nested parts on one tube stick; multi-stick nesting and ZIP pack export require <strong>Pro Shop</strong>.
+                </p>
+              </div>
+            </details>
           </div>
 
           <figure class="doc-figure">
@@ -254,34 +246,32 @@
         <article class="doc-step-card" id="flat-sheet-pack-primitives">
           <div class="doc-step-header">
             <span class="doc-step-badge" style="background: rgba(6, 182, 212, 0.15); color: var(--cyan-400); border-color: rgba(6, 182, 212, 0.35);">FLAT PACK</span>
-            <h2 class="doc-step-title">2D Flat-Sheet Pack Options &amp; Remnant Guillotine Crop Cut</h2>
+            <h2 class="doc-step-title">Flat-Sheet Pack &amp; Remnant Crop Cut</h2>
           </div>
 
           <div class="doc-step-body">
             <p>
-              Switch Nesting to 2D flat plates (<code class="mono">.dxf</code>, <code class="mono">.svg</code>, or <code class="mono">.flat</code> STEP sheets) for flat-sheet pack controls. Inactive Crop and Chain options stay hidden until you enable them.
+              When nesting 2D flat sheets (<code class="mono">.dxf</code>, <code class="mono">.svg</code>, or <code class="mono">.flat</code> STEP), use <strong>Guillotine Crop Cut</strong> (<code class="mono">Pro Shop</code>) to square off usable remnant drop after parts finish cutting:
             </p>
             <ul class="doc-bullet-list">
-              <li><strong>Open-Path Left / Right / Center Kerf (<code class="mono">Maker</code> &amp; <code class="mono">Pro Shop</code>):</strong> Pick <span class="ui-chip">Center (On-Line)</span>, <span class="ui-chip">Left</span>, or <span class="ui-chip">Right</span> kerf offset on open slits, edge trims, and bend reliefs. Offset direction follows your CAD stroke direction.</li>
-              <li><strong>Thick-Plate Edge-Start Piercing (<code class="mono">Maker</code> &amp; <code class="mono">Pro Shop</code>):</strong> Enable <span class="ui-chip">Edge-Start (Thick Plate)</span> (default overhang <code class="mono">4.0 mm</code>) on heavy plate (<code class="mono">&ge; 12 mm</code> / <code class="mono">1/2&Prime;</code>). Your torch probes IHS on steel at the start point, retracts to pierce height, shifts off-edge into open air to fire, and locks THC until <code class="mono">6.0 mm</code> onto solid steel.</li>
-              <li><strong>Flared Chain / Bridge Cutting (<code class="mono">Pro Shop</code>):</strong> Link adjacent parts with <span class="ui-chip">Daisy-Chain (Single Pierce)</span> using flared bridges that skip half-shape retracing, or use <span class="ui-chip">Micro-Bridge (Connected)</span> (default bridge width <code class="mono">3.0 mm</code> or stock auto-default, max link distance <code class="mono">25.0 mm</code>) for retention tabs. Interior holes always cut before chained contours, obstacle-crossing links are skipped, and Chain/Bridge cutting stays separate from Common-Line cutting.</li>
-              <li><strong>2D Interactive Sheet Drag, Rotate, Flip &amp; Collision Halos:</strong> Drag parts in <code class="mono">(&Delta;X, &Delta;Y)</code>, rotate in <code class="mono">15&deg;</code> snaps or free angles, and flip H/V. Live halos flag part-spacing and sheet-edge collisions, and <span class="ui-chip">Reset Auto-Nest</span> restores the auto-pack anytime (<code class="mono">Maker</code> auto-nests 10 flat / 5 rotary with unlimited manual placement; <code class="mono">Pro Shop</code> unlimited auto-nest).</li>
-              <li><strong>Void THC Auto-Lock &amp; Flat Corner Loops:</strong> Void lock holds THC off within <code class="mono">0.5 &times; kerf + 4.0 mm</code> of prior kerf slots and pierce craters so the torch never dives across earlier cuts. On <code class="mono">.flat</code> profiles, set your corner loop radius (default <code class="mono">3.0 mm</code>) for sharp square corners.</li>
-              <li><strong>Oversized DXF/SVG Sheet Indexing (<code class="mono">Maker</code> &amp; <code class="mono">Pro Shop</code>):</strong> Parts larger than your table envelope trigger an inline <strong>Sheet Indexing</strong> banner in <strong>Stock Nesting</strong> (tab 2 on Maker/Trial, tab 3 on Pro Shop) with <code class="mono">Auto</code> / <code class="mono">Along X</code> / <code class="mono">Along Y</code> / <code class="mono">Grid (X+Y)</code> tiling, scrap-margin registration marks, and a bundled <code class="mono">HOWTO.md</code>. Follow the 7-step <a href="sheet-indexing-and-g68-alignment.html" style="color: var(--amber-400);">2-Point G68 Alignment Guide</a>.</li>
+              <li>Arrange parts on a flat sheet in <strong>Nesting</strong> and open the docked 2D sheet controls beside the 2D Pack Part Preview.</li>
+              <li>Pick <code class="mono">Best Single Cut (Max Remnant)</code>, <code class="mono">L-Cut (Both X &amp; Y)</code>, <code class="mono">Vertical (X)</code>, or <code class="mono">Horizontal (Y)</code> in <span class="ui-chip">Guillotine Crop Cut</span> and verify the margin (default <code class="mono">kerf + 5.0 mm</code>).</li>
+              <li>Confirm the dashed <code class="mono">CROP</code> line, off-sheet entry marker, and highlighted <code class="mono">Usable Remnant</code> box in the 2D preview. Parts always cut first, followed by the off-edge crop with void-crossing THC lock. See <a href="dxf-svg-flat-sheet.html#tutorial-remnant-crop" style="color: var(--amber-400);">Flat-Sheet CAM &amp; Remnant Crop (2.1)</a>.</li>
             </ul>
 
-            <h3 style="font-size: 1.1rem; color: #fff; margin-top: 1.25rem; margin-bottom: 0.4rem;">
-              Tutorial: Cropping &amp; Saving a Clean Sheet Remnant (<code class="mono">Pro Shop</code>)
-            </h3>
-            <p>
-              Use <strong>Guillotine Crop Cut</strong> in Pack Mode to square off leftover sheet drop after your parts finish cutting:
-            </p>
-            <ul class="doc-bullet-list">
-              <li><strong>1. Nest parts &amp; open 2D sheet controls:</strong> Arrange parts on a flat sheet in <strong>Nesting</strong> and find the docked 2D sheet controls next to the 2D Pack Part Preview.</li>
-              <li><strong>2. Pick crop mode &amp; margin:</strong> Choose <code class="mono">Best Single Cut (Max Remnant)</code>, <code class="mono">L-Cut (Both X &amp; Y)</code>, <code class="mono">Vertical (X)</code>, or <code class="mono">Horizontal (Y)</code> in <span class="ui-chip">Guillotine Crop Cut</span>. Margin inputs appear automatically (default <code class="mono">kerf + 5.0 mm</code>).</li>
-              <li><strong>3. Check the 2D Pack Preview SVG:</strong> Verify the dashed <code class="mono">CROP</code> line(s), off-sheet entry marker, and highlighted <code class="mono">Usable Remnant</code> rectangle before compiling.</li>
-              <li><strong>4. Cut parts first, then crop:</strong> All part contours run first, followed by the off-edge guillotine crop with void-crossing THC lock. See <a href="dxf-svg-flat-sheet.html#tutorial-remnant-crop" style="color: var(--amber-400);">Flat-Sheet CAM &amp; Remnant Crop (2.1)</a> for the full workflow.</li>
-            </ul>
+            <details class="doc-fold">
+              <summary>Reference: Flat-Sheet Pack Options &amp; Tier Notes</summary>
+              <div class="doc-fold-body">
+                <ul class="doc-bullet-list">
+                  <li><strong>Open-Path Kerf (<code class="mono">Maker</code> &amp; <code class="mono">Pro Shop</code>):</strong> Pick <span class="ui-chip">Center (On-Line)</span>, <span class="ui-chip">Left</span>, or <span class="ui-chip">Right</span> kerf offset on open slits, trims, and bend reliefs following your CAD stroke direction.</li>
+                  <li><strong>Thick-Plate Edge-Start (<code class="mono">Maker</code> &amp; <code class="mono">Pro Shop</code>):</strong> Enable <span class="ui-chip">Edge-Start (Thick Plate)</span> (default overhang <code class="mono">4.0 mm</code>) on heavy plate (<code class="mono">&ge; 12 mm</code> / <code class="mono">1/2&Prime;</code>). The torch probes IHS on steel, shifts off-edge into air to fire, and locks THC until <code class="mono">6.0 mm</code> onto solid steel.</li>
+                  <li><strong>Flared Chain / Bridge Cutting (<code class="mono">Pro Shop</code>):</strong> Link adjacent parts with <span class="ui-chip">Daisy-Chain (Single Pierce)</span> or <span class="ui-chip">Micro-Bridge (Connected)</span> (default bridge width <code class="mono">3.0 mm</code>, max link <code class="mono">25.0 mm</code>). Interior holes cut before chained contours, obstacle-crossing links are skipped, and Chain/Bridge stays separate from Common-Line cutting.</li>
+                  <li><strong>Interactive 2D Drag, Rotate &amp; Collision Halos:</strong> Drag in <code class="mono">(&Delta;X, &Delta;Y)</code>, rotate in <code class="mono">15&deg;</code> snaps or free angles, and flip H/V. Halos flag spacing/edge collisions; click <span class="ui-chip">Reset Auto-Nest</span> to restore (<code class="mono">Maker</code> auto-nests 10 flat / 5 rotary with unlimited manual placement; <code class="mono">Pro Shop</code> unlimited auto-nest).</li>
+                  <li><strong>Void THC Lock &amp; Flat Corner Loops:</strong> Holds THC off within <code class="mono">0.5 &times; kerf + 4.0 mm</code> of prior kerf slots and pierce craters. On <code class="mono">.flat</code> profiles, set corner loop radius (default <code class="mono">3.0 mm</code>) for sharp square corners.</li>
+                  <li><strong>Oversized Sheet Indexing (<code class="mono">Maker</code> &amp; <code class="mono">Pro Shop</code>):</strong> Parts larger than your table trigger an inline <strong>Sheet Indexing</strong> banner in <strong>Stock Nesting</strong> with <code class="mono">Auto</code> / <code class="mono">Along X</code> / <code class="mono">Along Y</code> / <code class="mono">Grid (X+Y)</code> tiling, registration marks, and a bundled <code class="mono">HOWTO.md</code>. See <a href="sheet-indexing-and-g68-alignment.html" style="color: var(--amber-400);">2-Point G68 Alignment Guide</a>.</li>
+                </ul>
+              </div>
+            </details>
           </div>
         </article>
 {% endblock %}

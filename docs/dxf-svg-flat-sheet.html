@@ -90,7 +90,7 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
 
   <!-- Styles -->
-  <link rel="stylesheet" href="docs.css?v=20261223" />
+  <link rel="stylesheet" href="docs.css?v=20261223b" />
   <style>
     .site-header { position: sticky; top: 0; z-index: 1000; background: rgba(13, 15, 18, 0.92); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid #232833; width: 100%; box-sizing: border-box; }
     .site-header nav { max-width: 1240px; margin: 0 auto; padding: 0.85rem 1.5rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; box-sizing: border-box; min-width: 0; }
@@ -969,12 +969,9 @@
 
         <!-- Intro Card -->
         <div class="doc-intro-card">
-          <h2>Cutting Chassis Brackets, Shock Tabs &amp; Base Plates Alongside Tubing</h2>
+          <h2>Cut Flat Brackets &amp; Plates Alongside Tubing</h2>
           <p>
-            Roll cages, bumpers, and suspension links take flat brackets right next to your tube work. Drop 2D <code class="mono">.dxf</code> and <code class="mono">.svg</code> drawings onto the same table as your 3D STEP files so you only maintain one set of cut charts.
-          </p>
-          <p style="margin-top: 0.75rem;">
-            Load single parts or full <code class="mono">.zip</code> fabrication kits. Multi-part SVGs split into individual pieces with their own quantity counters. DXF <code class="mono">TEXT</code>/<code class="mono">MTEXT</code> labels and open scribe lines map straight to your torch or scribe. Fix wrong-scale customer drawings with 2-point snapping, nest 30-piece kits onto <code class="mono">48 &times; 96 in</code> (<code class="mono">1250 &times; 2500 mm</code>) plate, and export native <code class="mono">G20</code> (inch) or <code class="mono">G21</code> (metric) G-code for your table.
+            Drop 2D <code class="mono">.dxf</code>, <code class="mono">.svg</code>, or <code class="mono">.zip</code> fabrication kits onto the same table as your 3D STEP tubes so you maintain one set of cut charts. Rescale wrong-unit drawings in seconds, nest multi-part kits onto standard plate, and export native <code class="mono">G20</code> (inch) or <code class="mono">G21</code> (metric) G-code.
           </p>
           <div class="doc-intro-grid">
             <div class="doc-intro-stat">
@@ -995,8 +992,8 @@
         <!-- Built-In Quick Sample Callout -->
         <div class="doc-callout tip" style="margin-top: 1.5rem; margin-bottom: 2rem;">
           <div class="doc-callout-title">💡 Try It Right Now: Built-In Flat Sheet DXF Kit</div>
-          <p>
-            Want to test 2D plate cutting right now? Click <strong>Flat Sheet DXF Kit</strong> under <strong>Quick CAD Fixtures</strong> in the left sidebar (or open parts from <code class="mono">examples/dxf-svg/</code>). You get a 5-file plate kit with 3-level nested cutouts, 2D common-line edges, angled gussets, bend-relief slits, and scribe marks in one click.
+          <p style="margin-bottom: 0;">
+            Click <strong>Flat Sheet DXF Kit</strong> under <strong>Quick CAD Fixtures</strong> in the left sidebar (or open <code class="mono">examples/dxf-svg/</code>) to load a 5-file plate kit with nested cutouts, common-line edges, gussets, bend-relief slits, and scribe marks.
           </p>
         </div>
 
@@ -1006,21 +1003,26 @@
         <article class="doc-step-card" id="step-1">
           <div class="doc-step-header">
             <span class="doc-step-badge">Step 01</span>
-            <h2 class="doc-step-title">Set Machine Units (<code class="mono">in / G20</code> or <code class="mono">mm / G21</code>) &amp; Drop Multiple <code class="mono">.DXF</code>, <code class="mono">.SVG</code>, or <code class="mono">.ZIP</code> Files</h2>
+            <h2 class="doc-step-title">Set Units &amp; Drop 2D Files</h2>
           </div>
 
           <div class="doc-step-body">
-            <p>
-              Check your machine units first. Click <span class="ui-chip">⚙ Machines</span> in the top-right header or check your active machine in the left panel. Controllers like Langmuir FireControl and ShopSabre WinCNC default to Imperial (<code class="mono">in / G20</code>, IPM, PSI). LinuxCNC, EdingCNC, and SimCNC tables typically run Metric (<code class="mono">mm / G21</code>, mm/min, bar). Switch any profile between Imperial and Metric in one click without rebuilding controller settings.
-            </p>
-            <p style="margin-top: 0.75rem;">
-              Next, drop your 2D files into the upload zone:
-            </p>
             <ul class="doc-bullet-list">
-              <li>Drop multiple <code class="mono">.dxf</code> files, <code class="mono">.svg</code> cutouts, or a <code class="mono">.zip</code> kit at once.</li>
-              <li>Multi-part SVGs (like a sheet of 8 shock tabs) split into separate parts (<code class="mono">shock_tabs_1</code>, <code class="mono">shock_tabs_2</code>, etc.) with their own quantity counters.</li>
-              <li>DXF <code class="mono">TEXT</code>, <code class="mono">MTEXT</code>, and open scribe lines map straight to marking paths without manual layer cleanup.</li>
+              <li>Click <span class="ui-chip">⚙ Machines</span> in the top-right header (or check the left panel) and confirm your table runs <code class="mono">in / G20</code> or <code class="mono">mm / G21</code>.</li>
+              <li>Drop one or more <code class="mono">.dxf</code>, <code class="mono">.svg</code>, or <code class="mono">.zip</code> files into the upload zone.</li>
+              <li>Confirm each part appears in the left part list with its own quantity counter.</li>
             </ul>
+
+            <details class="doc-fold">
+              <summary>Troubleshooting: Controller Unit Defaults, Multi-Part SVGs &amp; DXF Text</summary>
+              <div class="doc-fold-body">
+                <ul class="doc-bullet-list" style="margin-bottom: 0;">
+                  <li><strong>Unit Defaults:</strong> Langmuir FireControl and ShopSabre WinCNC default to Imperial (<code class="mono">in / G20</code>, IPM, PSI). LinuxCNC, EdingCNC, and SimCNC default to Metric (<code class="mono">mm / G21</code>, mm/min, bar). You can toggle any profile between Imperial and Metric in one click without rebuilding controller settings.</li>
+                  <li><strong>Multi-Part SVGs:</strong> A single SVG sheet containing multiple brackets splits automatically into separate parts (<code class="mono">shock_tabs_1</code>, <code class="mono">shock_tabs_2</code>, etc.), each with its own quantity counter.</li>
+                  <li><strong>DXF Text &amp; Scribes:</strong> DXF <code class="mono">TEXT</code>, <code class="mono">MTEXT</code>, and open scribe lines map directly to marking paths with no manual layer cleanup.</li>
+                </ul>
+              </div>
+            </details>
           </div>
 
           <figure class="doc-figure">
@@ -1043,20 +1045,17 @@
         <article class="doc-step-card" id="step-2">
           <div class="doc-step-header">
             <span class="doc-step-badge">Step 02</span>
-            <h2 class="doc-step-title">Confirm Sheet Gauge or Plate Thickness to Unlock Cut Charts &amp; G-Code</h2>
+            <h2 class="doc-step-title">Confirm Sheet Gauge or Plate Thickness</h2>
           </div>
 
           <div class="doc-step-body">
             <p>
-              Unlike 3D STEP models, flat DXF and SVG files carry no wall thickness. Running 16ga speeds on 1/2" plate wrecks nozzles, and running 1/2" pierce delays on 16ga blows holes in your sheet.
-            </p>
-            <p style="margin-top: 0.75rem;">
-              You pick the plate thickness before G-code unlocks:
+              Flat 2D drawings carry no wall thickness. Confirm your steel gauge before G-code unlocks so you never fire 16ga speeds on 1/2" plate or blow out thin sheet with thick-plate pierce delays.
             </p>
             <ul class="doc-bullet-list">
-              <li>The status badge shows <span class="ui-chip amber">Status: Awaiting Thickness</span>.</li>
-              <li>Click your gauge pill: Imperial tables pick <span class="ui-chip">16ga</span>, <span class="ui-chip">14ga</span>, <span class="ui-chip">11ga</span>, <span class="ui-chip">1/8"</span>, <span class="ui-chip">3/16"</span>, <span class="ui-chip">1/4"</span>, <span class="ui-chip">3/8"</span>, or <span class="ui-chip">1/2"</span>; Metric tables pick <span class="ui-chip">1.5 mm</span>, <span class="ui-chip">3.0 mm</span>, <span class="ui-chip">6.0 mm</span>, etc.</li>
-              <li>The badge turns green <span class="ui-chip emerald">Status: Ready</span> and loads matching amperage, torch height, pierce delay, and kerf width from your cut chart.</li>
+              <li>Look for the amber <span class="ui-chip amber">Status: Awaiting Thickness</span> badge above the part preview.</li>
+              <li>Click your steel thickness pill (<span class="ui-chip">16ga</span> through <span class="ui-chip">1/2"</span> for Imperial, or <span class="ui-chip">1.5 mm</span>, <span class="ui-chip">3.0 mm</span>, <span class="ui-chip">6.0 mm</span>, etc. for Metric).</li>
+              <li>Confirm the badge turns green <span class="ui-chip emerald">Status: Ready</span> and loads matching amperage, torch height, pierce delay, and kerf width from your cut chart.</li>
             </ul>
           </div>
 
@@ -1080,24 +1079,24 @@
         <article class="doc-step-card" id="step-3">
           <div class="doc-step-header">
             <span class="doc-step-badge">Step 03</span>
-            <h2 class="doc-step-title">Rescale Mystery-Unit Drawings with Magnetic 2-Point Snapping (or <code class="mono">&times;25.4</code> / <code class="mono">&divide;25.4</code>)</h2>
+            <h2 class="doc-step-title">Rescale Wrong-Unit Drawings to Exact Size</h2>
           </div>
 
           <div class="doc-step-body">
-            <p>
-              Customer brackets and downloaded gussets often arrive at the wrong scale. A 4.5" tab saved in millimeters without a unit header imports 25.4 times too small (or 25.4 times too big the other way).
-            </p>
-            <p style="margin-top: 0.75rem;">
-              Fix the size right on your preview without reopening CAD:
-            </p>
             <ul class="doc-bullet-list">
-              <li>Click <span class="ui-chip">Scale Part</span> above the part preview.</li>
-              <li>Click any two known points: bolt centers, slot ends, tab widths, or corners. Your cursor snaps to exact CAD vertices (<code class="mono">P1 Snap</code> and <code class="mono">P2 Snap</code>).</li>
-              <li>Check the measured span between both points (e.g., <code class="mono">Measured: 3.0000 in</code>).</li>
-              <li>Enter your real dimension in <code class="mono">Target</code> (e.g., <code class="mono">4.5000 in</code>) and click <span class="ui-chip">Apply Scale</span>.</li>
-              <li>For straight inch/mm mismatches, click <span class="ui-chip">&times;25.4</span> or <span class="ui-chip">&divide;25.4</span> for a 1-click fix.</li>
-              <li><code class="mono">Apply to all parts in session</code> stays unchecked by default so scaling one supplier drawing never distorts the rest of your kit.</li>
+              <li>Click <span class="ui-chip">Scale Part</span> above the preview if a customer drawing imported at the wrong size.</li>
+              <li><strong>If it is a straight inch/mm mismatch (25.4&times; off):</strong> Click <span class="ui-chip">&times;25.4</span> or <span class="ui-chip">&divide;25.4</span> for an instant fix.</li>
+              <li><strong>If you only know one real dimension:</strong> Click two known CAD points (bolt centers, slot ends, or corners) to snap <code class="mono">P1 Snap</code> and <code class="mono">P2 Snap</code>, type the real span in <code class="mono">Target</code> (e.g., <code class="mono">4.5000 in</code>), and click <span class="ui-chip">Apply Scale</span>.</li>
             </ul>
+
+            <details class="doc-fold">
+              <summary>Troubleshooting: Scaling One Part Without Distorting Your Kit</summary>
+              <div class="doc-fold-body">
+                <p style="margin-bottom: 0;">
+                  <code class="mono">Apply to all parts in session</code> stays unchecked by default. Scaling a single mis-scaled supplier bracket (for example, <code class="mono">Measured: 3.0000 in</code> to <code class="mono">Target: 4.5000 in</code>) will never alter the other parts loaded in your job unless you check that box.
+                </p>
+              </div>
+            </details>
           </div>
 
           <figure class="doc-figure">
@@ -1120,24 +1119,27 @@
         <article class="doc-step-card" id="step-4">
           <div class="doc-step-header">
             <span class="doc-step-badge">Step 04</span>
-            <h2 class="doc-step-title">Nest Your Multi-Part Fabrication Kit onto a <code class="mono">96 &times; 48 in</code> (<code class="mono">2500 &times; 1250 mm</code>) Sheet</h2>
+            <h2 class="doc-step-title">Nest Your Kit onto a Sheet</h2>
           </div>
 
           <div class="doc-step-body">
-            <p>
-              Once your parts are sized and paired with cut charts, open 2D Sheet Nesting to lay out your plate:
-            </p>
             <ul class="doc-bullet-list">
-              <li>Set part quantities for your kit (for example: 8 corner gussets, 16 shock tabs, and 6 winch plates, 30 pieces total).</li>
-              <li>Enter your plate size (e.g. <code class="mono">96 &times; 48 in</code> or <code class="mono">2500 &times; 1250 mm</code>) and part gap (e.g. <code class="mono">0.250 in</code> / <code class="mono">6.35 mm</code>).</li>
-              <li>Parts pack automatically as you adjust quantity or sheet size (or click <span class="ui-chip cyan">Select Matching</span> to batch-edit matching sheets and pack cleanly inside your sheet margins).</li>
-              <li><strong>Interactive Canvas Drag &amp; Halos:</strong> Drag parts in <code class="mono">&Delta;X, &Delta;Y</code>, rotate in <code class="mono">15&deg;</code> steps or free angles, and flip horizontally or vertically right on the sheet. Green and red halos warn you about spacing or edge collisions before you export G-code. Click <span class="ui-chip">Reset Auto-Nest</span> anytime to snap back (<code class="mono">Maker</code> auto-nests 10 flat / 5 rotary with unlimited manual placement; <code class="mono">Pro Shop</code> unlimited auto-nest).</li>
-              <li><strong>Cutout-in-Cutout Nesting:</strong> Small tabs and washers pack inside the open dropouts of larger brackets up to three levels deep. Innermost cutouts always cut before outer perimeters, so nested parts never tip into the water table before the torch cuts them.</li>
-              <li><strong>2D Common-Line Cutting:</strong> Check <span class="ui-chip">Common-line cutting</span> to butt matching straight edges together with zero gap. One kerf-compensated pass cuts both parts, slashing pierces, cut time, and skeleton scrap.</li>
-              <li>Interior bolt holes and slots always cut before the outer profile, keeping parts anchored to the sheet while holes pierce.</li>
-              <li>Open slits and scribe marks stay kerf-free and follow their exact CAD centerlines.</li>
-              <li><strong>Oversized Parts on Small Tables (<code class="mono">Maker</code> &amp; <code class="mono">Pro Shop</code>):</strong> When a 2D part is larger than your table envelope, RotaryCAM shows the inline <strong>Sheet Indexing</strong> banner to split the job into indexed tiles with scrap-only registration marks and 2-point <code class="mono">G68</code> alignment. See <a href="sheet-indexing-and-g68-alignment.html" style="color: var(--amber-400);">Sheet Indexing &amp; 2-Point G68 Alignment (2.3)</a>.</li>
+              <li>Open <strong>Stock Nesting</strong>, set your part quantities (e.g., 8 gussets, 16 shock tabs, 6 winch plates), and enter your plate size (<code class="mono">96 &times; 48 in</code> or <code class="mono">2500 &times; 1250 mm</code>) and part gap (<code class="mono">0.250 in</code> / <code class="mono">6.35 mm</code>).</li>
+              <li>Parts re-pack automatically as you change quantities or sheet size. Click <span class="ui-chip cyan">Select Matching</span> to batch-select matching-thickness parts onto the same plate.</li>
+              <li>Interior holes and slots always cut before outer profiles so parts stay anchored while holes pierce. Open slits and scribe lines stay kerf-free on their exact centerlines.</li>
             </ul>
+
+            <details class="doc-fold">
+              <summary>Optional: Canvas Drag, Common-Line, Cutout-in-Cutout &amp; Oversized Parts</summary>
+              <div class="doc-fold-body">
+                <ul class="doc-bullet-list" style="margin-bottom: 0;">
+                  <li><strong>Interactive Canvas Drag &amp; Halos:</strong> Drag parts in <code class="mono">&Delta;X, &Delta;Y</code>, rotate in <code class="mono">15&deg;</code> steps or free angles, and flip X/Y directly on the sheet. Green and red halos flag spacing or edge collisions before export. Click <span class="ui-chip">Reset Auto-Nest</span> anytime (<code class="mono">Maker</code> auto-nests 10 flat / 5 rotary with unlimited manual placement; <code class="mono">Pro Shop</code> unlimited auto-nest).</li>
+                  <li><strong>Cutout-in-Cutout Nesting:</strong> Small tabs and washers pack inside large dropouts up to three levels deep, cutting innermost parts first so nothing tips into the water table.</li>
+                  <li><strong>2D Common-Line Cutting:</strong> Check <span class="ui-chip">Common-line cutting</span> to butt matching straight edges together with zero gap and slice both parts in one kerf-compensated pass.</li>
+                  <li><strong>Oversized Parts on Compact Tables (<code class="mono">Maker</code> &amp; <code class="mono">Pro Shop</code>):</strong> If a 2D part exceeds your table envelope, use the inline <strong>Sheet Indexing</strong> banner to tile the job with scrap-only marks and 2-point <code class="mono">G68</code> alignment. See <a href="sheet-indexing-and-g68-alignment.html" style="color: var(--amber-400);">Sheet Indexing &amp; 2-Point G68 Alignment (2.3)</a>.</li>
+                </ul>
+              </div>
+            </details>
           </div>
 
           <figure class="doc-figure">
@@ -1160,19 +1162,15 @@
         <article class="doc-step-card" id="step-5">
           <div class="doc-step-header">
             <span class="doc-step-badge">Step 05</span>
-            <h2 class="doc-step-title">Verify Torch Motion in 3D with Live Imperial/Metric DRO &amp; Export Native <code class="mono">G20</code>/<code class="mono">G21</code> G-Code</h2>
+            <h2 class="doc-step-title">Simulate Torch Motion &amp; Export G-Code</h2>
           </div>
 
           <div class="doc-step-body">
-            <p>
-              Preview your torch path in the 3D simulator before striking an arc:
-            </p>
             <ul class="doc-bullet-list">
-              <li>Click <span class="ui-chip emerald">▶ Play</span> to watch torch travel across the nested plate.</li>
-              <li>Track the live DRO for position (<code class="mono">X: 10.8969 in</code>, <code class="mono">Y: 27.1469 in</code>, <code class="mono">Z: 0.0600 in</code>), feedrate (<code class="mono">138 IPM</code>), and total travel (<code class="mono">Cut Dist: 3135.2 in</code>).</li>
-              <li>Watch the amber <code class="mono">⚡ ARC ON</code> badge to make sure rapids lift to safe Z height clear of tip-ups.</li>
-              <li>Follow the synced G-code viewer showing 4-decimal inch moves (<code class="mono">G1 X10.8969 Y27.1469 F138.0</code>) and a <code class="mono">G20</code> header for Langmuir FireControl or ShopSabre WinCNC. (For how <code class="mono">G94</code> and <code class="mono">G93</code> feedrates scale between inches and millimeters, see <a href="rotary-and-sheet-feedrates.html" style="color: var(--amber-400);">Understanding G94, G93 &amp; G20/G21 Feedrates (1.3)</a>).</li>
-              <li>Click <span class="ui-chip cyan">Download G-Code</span> to save your <code class="mono">.tap</code> or <code class="mono">.nc</code> file to USB or your machine PC.</li>
+              <li>Click <span class="ui-chip emerald">▶ Play</span> in the 3D simulator to preview torch travel across the nested sheet.</li>
+              <li>Check the live DRO (<code class="mono">X: 10.8969 in</code>, <code class="mono">Y: 27.1469 in</code>, <code class="mono">Z: 0.0600 in</code>, <code class="mono">138 IPM</code>, <code class="mono">Cut Dist: 3135.2 in</code>) and watch the amber <code class="mono">⚡ ARC ON</code> badge to confirm rapids lift clear of tip-ups.</li>
+              <li>Confirm the synced G-code header (<code class="mono">G20</code> with 4-decimal moves like <code class="mono">G1 X10.8969 Y27.1469 F138.0</code> for FireControl/WinCNC, or <code class="mono">G21</code> for metric tables). For feedrate scaling details, see <a href="rotary-and-sheet-feedrates.html" style="color: var(--amber-400);">Understanding G94, G93 &amp; G20/G21 Feedrates (1.3)</a>.</li>
+              <li>Click <span class="ui-chip cyan">Download G-Code</span> to save your <code class="mono">.tap</code> or <code class="mono">.nc</code> file.</li>
             </ul>
           </div>
 
@@ -1196,26 +1194,33 @@
         <article class="doc-step-card" id="flat-plate-primitives">
           <div class="doc-step-header">
             <span class="doc-step-badge" style="background: rgba(6, 182, 212, 0.15); color: var(--cyan-400); border-color: rgba(6, 182, 212, 0.35);">PRO TOOLS</span>
-            <h2 class="doc-step-title">Heavy-Plate &amp; Nesting Tools: Open-Path Kerf, Edge-Start, Chain/Bridge, Corner Loops &amp; Void THC Lock</h2>
+            <h2 class="doc-step-title">Use Heavy-Plate &amp; Tight-Nest Tools</h2>
           </div>
 
           <div class="doc-step-body">
             <p>
-              Use these five flat-plate tools when cutting heavy steel, open trim lines, tight nests, and clean remnants:
+              Turn on these five flat-plate tools when running thick steel, open trim lines, or tight nests (full walkthrough in <a href="flat-plate-pro-cutting.html" style="color: var(--amber-400);">Flat-Plate Pro Cutting (2.2)</a>):
             </p>
             <ul class="doc-bullet-list">
-              <li><strong>Open-Path Left / Right / Center Kerf (<code class="mono">Maker</code> &amp; <code class="mono">Pro Shop</code>):</strong> Pick <span class="ui-chip">Center (On-Line)</span>, <span class="ui-chip">Left</span>, or <span class="ui-chip">Right</span> kerf on open slit lines, edge trims, and bend reliefs. Offset side locks to the CAD stroke direction so trimmed plates hit exact size.</li>
-              <li><strong>Thick-Plate Edge-Start Piercing (<code class="mono">Maker</code> &amp; <code class="mono">Pro Shop</code>):</strong> On plate <code class="mono">&ge; 12 mm</code> (<code class="mono">1/2&Prime;</code>), switch Lead-In Strategy to <span class="ui-chip">Edge-Start (Thick Plate)</span> (Edge Overhang defaults to <code class="mono">2.0 mm</code>). Your torch probes IHS on solid steel, lifts to pierce height, shifts off the plate edge to fire without slag blowback, and locks THC for the first <code class="mono">6.0 mm</code> back onto solid steel.</li>
-              <li>
-                <strong>Flared Chain &amp; Bridge Cutting (<code class="mono">Pro Shop</code>):</strong> Pick a chain mode inside Nesting's 2D sheet controls (Common-Line turns off while active):
-                <ul class="doc-bullet-list" style="margin-top: 0.35rem; margin-bottom: 0.35rem;">
-                  <li><strong><span class="ui-chip">Daisy-Chain (Single Pierce)</span>:</strong> Links nearby outer profiles into one continuous arc pass with flared bridges so you avoid retracing half-shapes.</li>
-                  <li><strong><span class="ui-chip">Micro-Bridge (Connected)</span>:</strong> Leaves uncut holding tabs (Bridge Width auto-sizes from plate thickness or defaults to <code class="mono">3.0 mm</code>, up to <code class="mono">25.0 mm</code> link distance). Interior holes always cut first, and links across obstacles skip automatically.</li>
-                </ul>
-              </li>
-              <li><strong>Void THC Auto-Lock:</strong> Every cut kerf slot and pierce crater on your sheet is tracked automatically. When a later cut or crop comes within <code class="mono">0.5 &times; kerf width + 4.0 mm</code> of a void, THC locks automatically so your torch never dives.</li>
-              <li><strong>Flat Corner Loops:</strong> Turn on Corner Loops on flat sheet profiles to loop sharp outside corners without stalling torch speed. Tune Corner Loop Radius (default <code class="mono">3.0 mm</code>) per feature to match plate thickness and kerf.</li>
+              <li><strong>Open-Path Kerf:</strong> Pick <span class="ui-chip">Center (On-Line)</span>, <span class="ui-chip">Left</span>, or <span class="ui-chip">Right</span> on open slits, trim lines, and bend reliefs.</li>
+              <li><strong>Edge-Start Piercing:</strong> If plate is <code class="mono">&ge; 12 mm</code> (<code class="mono">1/2&Prime;</code>), switch Lead-In Strategy to <span class="ui-chip">Edge-Start (Thick Plate)</span> to fire off the plate edge without slag blowback.</li>
+              <li><strong>Chain &amp; Bridge Cutting:</strong> Pick <span class="ui-chip">Daisy-Chain (Single Pierce)</span> or <span class="ui-chip">Micro-Bridge (Connected)</span> inside 2D Nesting (disables Common-Line while active).</li>
+              <li><strong>Void THC Auto-Lock:</strong> Locks THC automatically whenever a later cut crosses an existing kerf slot or pierce crater.</li>
+              <li><strong>Flat Corner Loops:</strong> Turn on Corner Loops on sharp outside corners to keep torch speed up without stalling.</li>
             </ul>
+
+            <details class="doc-fold">
+              <summary>Reference: Heavy-Plate Tool Defaults &amp; Tier Notes</summary>
+              <div class="doc-fold-body">
+                <ul class="doc-bullet-list" style="margin-bottom: 0;">
+                  <li><strong>Open-Path Kerf (<code class="mono">Maker</code> &amp; <code class="mono">Pro Shop</code>):</strong> Offset side locks to the CAD stroke direction so trimmed plates hit exact size.</li>
+                  <li><strong>Edge-Start (<code class="mono">Maker</code> &amp; <code class="mono">Pro Shop</code>):</strong> Edge Overhang defaults to <code class="mono">2.0 mm</code>. Torch probes IHS on solid steel, lifts to pierce height, shifts off-edge to fire, and locks THC for the first <code class="mono">6.0 mm</code> back onto solid steel.</li>
+                  <li><strong>Chain &amp; Bridge (<code class="mono">Pro Shop</code>):</strong> Micro-Bridge width auto-sizes from thickness (or defaults to <code class="mono">3.0 mm</code>, up to <code class="mono">25.0 mm</code> link distance). Interior holes always cut first, and links across obstacles skip automatically.</li>
+                  <li><strong>Void THC Lock:</strong> Tracks every kerf slot and crater buffered by <code class="mono">0.5 &times; kerf width + 4.0 mm</code>.</li>
+                  <li><strong>Flat Corner Loops:</strong> Corner Loop Radius defaults to <code class="mono">3.0 mm</code> and can be tuned per feature.</li>
+                </ul>
+              </div>
+            </details>
           </div>
         </article>
 
@@ -1225,47 +1230,60 @@
         <article class="doc-step-card" id="tutorial-remnant-crop">
           <div class="doc-step-header">
             <span class="doc-step-badge">Tutorial</span>
-            <h2 class="doc-step-title">Tutorial: Cropping &amp; Saving a Clean Sheet Remnant (<code class="mono">Pro Shop</code>)</h2>
+            <h2 class="doc-step-title">Crop &amp; Save a Clean Remnant</h2>
           </div>
 
           <div class="doc-step-body">
             <p>
-              Instead of dragging jagged skeletons off your slats or torching freehand, slice a straight guillotine line behind your nested parts so unused steel drops off as a square, usable remnant.
+              Slice a straight shear line behind your nested parts so unused steel drops off as a square remnant instead of a jagged skeleton.
             </p>
             <ul class="doc-bullet-list">
-              <li><strong>Step 1. Nest Parts &amp; Open 2D Controls:</strong> Drop your <code class="mono">.dxf</code> or <code class="mono">.svg</code> parts, confirm sheet thickness, switch to <strong>Nesting</strong>, set quantities and sheet size, and open the 2D controls beside the 2D Pack Part Preview.</li>
-              <li><strong>Step 2. Pick Crop Mode &amp; Clearance Margin:</strong> Open <span class="ui-chip">Crop Cut</span> and choose <code class="mono">Best Single Cut (Max Remnant)</code>, <code class="mono">L-Cut (Both X &amp; Y)</code>, <code class="mono">Vertical (X)</code>, or <code class="mono">Horizontal (Y)</code>. Set <code class="mono">Margin</code> (defaults to <code class="mono">5.0 mm</code> in the UI, or <code class="mono">kerf + 5.0 mm</code> when left automatic via the API).</li>
-              <li><strong>Step 3. Check the Crop Line &amp; Remnant Box:</strong> In the 2D Pack Part Preview SVG, check the dashed <code class="mono">CROP</code> line(s), off-sheet entry circle, and highlighted <code class="mono">Usable Remnant</code> dimensions before exporting G-code.</li>
-              <li><strong>Step 4. Run the Cut Safely:</strong> Let the right panel compile live (or click <span class="ui-chip emerald">↻ Compile</span>), then run the G-code at the table. All interior holes and parts cut first. Then your torch starts off-sheet with automatic Void THC lock across kerf lines, dropping a clean rectangular remnant ready for your plate rack.</li>
+              <li>Nest your parts in <strong>Stock Nesting</strong> and open the 2D controls beside the 2D Pack Part Preview.</li>
+              <li>Open <span class="ui-chip">Crop Cut</span>, pick <code class="mono">Best Single Cut (Max Remnant)</code>, <code class="mono">L-Cut (Both X &amp; Y)</code>, <code class="mono">Vertical (X)</code>, or <code class="mono">Horizontal (Y)</code>, and set <code class="mono">Margin</code> (<code class="mono">5.0 mm</code> default).</li>
+              <li>Check the dashed <code class="mono">CROP</code> line, off-sheet entry circle, and <code class="mono">Usable Remnant</code> dimensions in the preview.</li>
+              <li>Let the right panel compile (or click <span class="ui-chip emerald">↻ Compile</span>) and run at the table. All parts cut first, then the crop starts off-sheet with automatic Void THC lock.</li>
             </ul>
 
-            <div class="doc-callout tip" style="margin-top: 1.25rem;">
-              <div class="doc-callout-title">✓ Tip: Best Single Cut vs. L-Cut (Both X &amp; Y)</div>
-              <p style="margin-bottom: 0;">
-                Pick <code class="mono">Best Single Cut (Max Remnant)</code> when parts span most of one sheet axis and one straight cut yields the biggest drop. Pick <code class="mono">L-Cut (Both X &amp; Y)</code> when parts cluster in the bottom-left corner to reclaim both a side strip and an end drop in two passes.
-              </p>
-            </div>
+            <details class="doc-fold">
+              <summary>Optional: Best Single Cut vs. L-Cut &amp; Tier Notes</summary>
+              <div class="doc-fold-body">
+                <p style="margin-bottom: 0.5rem;">
+                  <strong>Best Single Cut vs. L-Cut:</strong> Pick <code class="mono">Best Single Cut (Max Remnant)</code> when parts span most of one sheet axis and one straight cut yields the biggest drop. Pick <code class="mono">L-Cut (Both X &amp; Y)</code> when parts cluster in the bottom-left corner to reclaim both a side strip and an end drop in two passes.
+                </p>
+                <p style="margin-bottom: 0;">
+                  <strong>Tier &amp; Margin Notes:</strong> Guillotine Crop Cut requires <code class="mono">Pro Shop</code>. When left automatic via API, clearance defaults to <code class="mono">kerf + 5.0 mm</code>.
+                </p>
+              </div>
+            </details>
           </div>
         </article>
 
         <!-- ==================================================================
-             ROTARY TUBE-WRAP & TEXT/MTEXT SCRIBING (v0.8-D)
+             ROTARY TUBE-WRAP & TEXT/MTEXT SCRIBING
              ================================================================== -->
         <article class="doc-step-card" id="rotary-tube-wrap">
           <div class="doc-step-header">
             <span class="doc-step-badge" style="background: rgba(6, 182, 212, 0.15); color: var(--cyan-400); border-color: rgba(6, 182, 212, 0.35);">APPLY DXF/SVG TO STEP TUBES</span>
-            <h2 class="doc-step-title">Apply 2D DXF/SVG Cut Art &amp; <code class="mono">TEXT</code>/<code class="mono">MTEXT</code> Scribing onto Loaded STEP Tubes</h2>
+            <h2 class="doc-step-title">Wrap 2D Art &amp; Text onto Tubes</h2>
           </div>
 
           <div class="doc-step-body">
-            <p>
-              Load a 3D STEP tube or assembly, click any Round Pipe or Square/Rectangular HSS solid, and open <strong>DXF/SVG Tube Overlay</strong> right under the <strong>3D Part Preview</strong> (<code class="mono">Maker</code> &amp; <code class="mono">Pro Shop</code>). Wrap logos, slots, and part labels onto your 3D tube live without unfolding in CAD.
-            </p>
             <ul class="doc-bullet-list">
-              <li><strong>Position &amp; Clocking (Axial Offset X &amp; Clock Angle A):</strong> Keep <span class="ui-chip">Center along tube X</span> checked to center artwork along the tube, or uncheck it to enter <span class="ui-chip">Axial Offset X</span>. Dial <span class="ui-chip">Rotation Angle A&deg;</span> to clock the art anywhere around the tube.</li>
-              <li><strong>Scale Mode &amp; Axis Swap:</strong> Pick <span class="ui-chip">1:1 Literal Dimensions</span> to hold exact drawing inches or millimeters on the tube, or <span class="ui-chip">Stretch to Circumference</span> to wrap full-width art around the perimeter. Check <span class="ui-chip">Swap X / Y Axes</span> if your 2D file was drawn sideways.</li>
-              <li><strong>Cut vs. Scribe / Plasma Mark &amp; DXF <code class="mono">TEXT</code>/<code class="mono">MTEXT</code>:</strong> Choose <span class="ui-chip">Auto (Cut Contours + Scribe Layers)</span>, <span class="ui-chip">Cut All Through</span>, <span class="ui-chip">Scribe All (Mark)</span>, or <span class="ui-chip">Plasma Mark All</span>. DXF <code class="mono">TEXT</code> and <code class="mono">MTEXT</code> convert straight into single-stroke markings wrapped with your cuts.</li>
+              <li>Load a 3D STEP tube or assembly, click any Round Pipe or Square/Rectangular HSS solid, and open <strong>DXF/SVG Tube Overlay</strong> under <strong>3D Part Preview</strong>.</li>
+              <li>Drop your 2D file to wrap logos, slots, or part labels straight onto the 3D tube without unfolding in CAD.</li>
+              <li>Pick your cut or mark mode (<span class="ui-chip">Auto</span>, <span class="ui-chip">Cut All Through</span>, <span class="ui-chip">Scribe All (Mark)</span>, or <span class="ui-chip">Plasma Mark All</span>) and verify the wrapped path on the 3D preview.</li>
             </ul>
+
+            <details class="doc-fold">
+              <summary>Optional: Tube Overlay Positioning, Scale &amp; DXF Text Modes</summary>
+              <div class="doc-fold-body">
+                <ul class="doc-bullet-list" style="margin-bottom: 0;">
+                  <li><strong>Position &amp; Clocking:</strong> Keep <span class="ui-chip">Center along tube X</span> checked to center artwork along the tube, or uncheck it to set <span class="ui-chip">Axial Offset X</span>. Dial <span class="ui-chip">Rotation Angle A&deg;</span> to clock the art anywhere around the tube.</li>
+                  <li><strong>Scale &amp; Axis Swap:</strong> Pick <span class="ui-chip">1:1 Literal Dimensions</span> to hold exact drawing measurements, or <span class="ui-chip">Stretch to Circumference</span> to wrap full-width art around the perimeter. Check <span class="ui-chip">Swap X / Y Axes</span> if the 2D file was drawn sideways.</li>
+                  <li><strong>DXF Text &amp; Licensing:</strong> DXF <code class="mono">TEXT</code> and <code class="mono">MTEXT</code> convert straight into single-stroke markings wrapped with your cuts. Available on <code class="mono">Maker</code> and <code class="mono">Pro Shop</code>.</li>
+                </ul>
+              </div>
+            </details>
           </div>
         </article>
 

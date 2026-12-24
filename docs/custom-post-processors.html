@@ -89,7 +89,7 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
 
   <!-- Styles -->
-  <link rel="stylesheet" href="docs.css?v=20261223" />
+  <link rel="stylesheet" href="docs.css?v=20261223b" />
   <style>
     .site-header { position: sticky; top: 0; z-index: 1000; background: rgba(13, 15, 18, 0.92); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid #232833; width: 100%; box-sizing: border-box; }
     .site-header nav { max-width: 1240px; margin: 0 auto; padding: 0.85rem 1.5rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; box-sizing: border-box; min-width: 0; }
@@ -1006,12 +1006,12 @@
         <article class="doc-step-card" id="step-1">
           <div class="doc-step-header">
             <span class="doc-step-badge">Step 01</span>
-            <h2 class="doc-step-title">Anatomy of a <code class="mono">.lua</code> Post-Processor (<code class="mono">api_version = 2</code>)</h2>
+            <h2 class="doc-step-title">Set Up the Post Metadata Table</h2>
           </div>
 
           <div class="doc-step-body">
             <p>
-              Every custom post starts with a global <code class="mono">post</code> table. Only <code class="mono">api_version</code>, <code class="mono">id</code>, and <code class="mono">name</code> are required; all 45 remaining options fall back to safe RS-274 defaults when omitted.
+              Start every custom post with a global <code class="mono">post</code> table. Only <code class="mono">api_version</code>, <code class="mono">id</code>, and <code class="mono">name</code> are required; all 45 remaining options fall back to safe RS-274 defaults when omitted.
             </p>
 
             <div class="doc-code-block">
@@ -1032,11 +1032,10 @@
 }</code></pre>
             </div>
 
-            <p style="margin-top: 1rem;">
-              Below is the complete reference for all <strong>48 options</strong> accepted in <code class="mono">post = { ... }</code>.
-            </p>
-
-            <h3 style="color: #fff; font-size: 1.05rem; margin-top: 1.25rem; margin-bottom: 0.45rem;">A. Identity, Base Dialect &amp; Bridge (7 Fields)</h3>
+            <details class="doc-fold">
+              <summary>Reference: Post Options A–C (Identity, Comments &amp; Rotary Motion, 24 Fields)</summary>
+              <div class="doc-fold-body">
+                <h3 style="color: #fff; font-size: 1.05rem; margin-top: 0.25rem; margin-bottom: 0.45rem;">A. Identity, Base Dialect &amp; Bridge (7 Fields)</h3>
             <div class="table-wrap" style="margin: 0.5rem 0 1rem;">
               <table class="doc-table">
                 <thead>
@@ -1113,7 +1112,7 @@
                     <td><code class="mono">comment_style</code></td>
                     <td><code class="mono">"parens"</code>, <code class="mono">"semicolon"</code>, <code class="mono">"brackets"</code>, <code class="mono">"semicolon_and_parens"</code>, <code class="mono">"apostrophe"</code></td>
                     <td><code class="mono">"parens"</code></td>
-                    <td>Enforces comment delimiters (<code class="mono">(text)</code>, <code class="mono">; text</code>, <code class="mono">[text]</code>, both <code class="mono">;</code> and <code class="mono">()</code>, or <code class="mono">' text</code>) in output sanitization and <code class="mono">GCodeGrammarLinter</code>.</td>
+                    <td>Enforces comment delimiters (<code class="mono">(text)</code>, <code class="mono">; text</code>, <code class="mono">[text]</code>, both <code class="mono">;</code> and <code class="mono">()</code>, or <code class="mono">' text</code>) in output sanitization and the built-in G-code linter.</td>
                   </tr>
                   <tr>
                     <td><code class="mono">percent_framing</code></td>
@@ -1230,8 +1229,13 @@
                 </tbody>
               </table>
             </div>
+              </div>
+            </details>
 
-            <h3 style="color: #fff; font-size: 1.05rem; margin-top: 1.25rem; margin-bottom: 0.45rem;">D. Z-Axis, Touch-Off Probing &amp; Dwell (8 Fields)</h3>
+            <details class="doc-fold">
+              <summary>Reference: Post Options D–F (Z/Probing, Kerf/Scribe &amp; Industrial Dialects, 24 Fields)</summary>
+              <div class="doc-fold-body">
+                <h3 style="color: #fff; font-size: 1.05rem; margin-top: 0.25rem; margin-bottom: 0.45rem;">D. Z-Axis, Touch-Off Probing &amp; Dwell (8 Fields)</h3>
             <div class="table-wrap" style="margin: 0.5rem 0 1rem;">
               <table class="doc-table">
                 <thead>
@@ -1341,7 +1345,7 @@
                     <td><code class="mono">program_end_codes</code></td>
                     <td>Array of Strings (non-empty)</td>
                     <td><code class="mono">{"M30", "M2", "M02"}</code></td>
-                    <td>EOF program-end codes accepted by <code class="mono">GCodeGrammarLinter</code> (for example add <code class="mono">"M60"</code> on EdingCNC or <code class="mono">"M66"</code> on WinCNC).</td>
+                    <td>EOF program-end codes accepted by the built-in G-code linter (for example add <code class="mono">"M60"</code> on EdingCNC or <code class="mono">"M66"</code> on WinCNC).</td>
                   </tr>
                 </tbody>
               </table>
@@ -1422,6 +1426,8 @@
                 </tbody>
               </table>
             </div>
+              </div>
+            </details>
           </div>
         </article>
 
@@ -1431,7 +1437,7 @@
         <article class="doc-step-card" id="step-2">
           <div class="doc-step-header">
             <span class="doc-step-badge">Step 02</span>
-            <h2 class="doc-step-title">The 12 Lifecycle Hooks, Fallbacks, <code class="mono">ctx</code> &amp; <code class="mono">rc</code> API</h2>
+            <h2 class="doc-step-title">Use the 12 Lifecycle Hooks</h2>
           </div>
 
           <div class="doc-step-body">
@@ -1458,7 +1464,10 @@
               </ul>
             </div>
 
-            <h3 style="color: #fff; font-size: 1.1rem; margin-top: 1.25rem; margin-bottom: 0.5rem;">1. The 12 Coarse Lifecycle Hooks (<code class="mono">api_version = 2</code>)</h3>
+            <details class="doc-fold">
+              <summary>Reference: All 12 Lifecycle Hooks &amp; Return Values</summary>
+              <div class="doc-fold-body">
+                <h3 style="color: #fff; font-size: 1.05rem; margin-top: 0.25rem; margin-bottom: 0.5rem;">1. The 12 Coarse Lifecycle Hooks (<code class="mono">api_version = 2</code>)</h3>
             <div class="table-wrap" style="margin: 0.75rem 0;">
               <table class="doc-table">
                 <thead>
@@ -1602,9 +1611,13 @@
                 </tbody>
               </table>
             </div>
+              </div>
+            </details>
 
-            <h3 style="color: #fff; font-size: 1.1rem; margin-top: 1.5rem; margin-bottom: 0.5rem;">2. Dynamic Overrides Returned by <code class="mono">on_capabilities(ctx)</code></h3>
-            <p style="margin-bottom: 0.5rem;">
+            <details class="doc-fold">
+              <summary>Reference: Dynamic Overrides Returned by on_capabilities(ctx)</summary>
+              <div class="doc-fold-body">
+                <p style="margin-top: 0; margin-bottom: 0.5rem;">
               <code class="mono">on_capabilities(ctx)</code> receives <code class="mono">ctx.feat_dynamic_z</code>, <code class="mono">ctx.is_plasma_cut</code>, <code class="mono">ctx.is_small_hole</code>, <code class="mono">ctx.arc_volts</code>, <code class="mono">ctx.amps</code>, <code class="mono">ctx.stock</code>, <code class="mono">ctx.options</code>, and <code class="mono">ctx.settings</code>. Key capability override fields (<code class="mono">44</code> total) include:
             </p>
             <div class="table-wrap" style="margin: 0.75rem 0;">
@@ -1813,9 +1826,13 @@
                 </tbody>
               </table>
             </div>
+              </div>
+            </details>
 
-            <h3 style="color: #fff; font-size: 1.1rem; margin-top: 1.5rem; margin-bottom: 0.5rem;">3. Built-In Helper Functions (<code class="mono">ctx</code> &amp; <code class="mono">rc</code>)</h3>
-            <div class="table-wrap" style="margin: 0.75rem 0;">
+            <details class="doc-fold">
+              <summary>Reference: Built-In ctx &amp; rc Helper Functions (10 Calls)</summary>
+              <div class="doc-fold-body">
+                <div class="table-wrap" style="margin: 0;">
               <table class="doc-table">
                 <thead>
                   <tr>
@@ -1854,7 +1871,7 @@
                   </tr>
                   <tr>
                     <td><code class="mono">rc.fmt(v, decimals)</code></td>
-                    <td>Formats number <code class="mono">v</code> to fixed decimal places <code class="mono">decimals</code> with deterministic decimal dots (never scientific notation or locale commas).</td>
+                    <td>Formats number <code class="mono">v</code> to fixed decimal places <code class="mono">decimals</code> with standard decimal dots (never scientific notation or locale commas).</td>
                   </tr>
                   <tr>
                     <td><code class="mono">rc.clamp(v, lo, hi)</code></td>
@@ -1867,9 +1884,13 @@
                 </tbody>
               </table>
             </div>
+              </div>
+            </details>
 
-            <h3 style="color: #fff; font-size: 1.1rem; margin-top: 1.5rem; margin-bottom: 0.5rem;">4. Key <code class="mono">ctx</code> Fields Passed to Hooks</h3>
-            <div class="table-wrap" style="margin: 0.75rem 0;">
+            <details class="doc-fold">
+              <summary>Reference: Complete ctx Fields Passed to Hooks</summary>
+              <div class="doc-fold-body">
+                <div class="table-wrap" style="margin: 0;">
               <table class="doc-table">
                 <thead>
                   <tr>
@@ -1905,6 +1926,8 @@
                 </tbody>
               </table>
             </div>
+              </div>
+            </details>
           </div>
         </article>
 
@@ -1914,15 +1937,18 @@
         <article class="doc-step-card" id="step-3">
           <div class="doc-step-header">
             <span class="doc-step-badge">Step 03</span>
-            <h2 class="doc-step-title">Worked Shop-Floor Example</h2>
+            <h2 class="doc-step-title">Copy a Working Shop-Floor Post</h2>
           </div>
 
           <div class="doc-step-body">
             <p>
-              Copy and paste this complete script directly into RotaryCAM. It uses built-in <code class="mono">mach4_cut_travel_since_last_probe_mm</code> tracking to skip redundant flat-sheet IHS touch-offs within 250 mm, fires <code class="mono">M63 P0</code> / <code class="mono">M62 P0</code> THC sync, handles 3D ramp lead-ins via <code class="mono">ctx.should_emit_vertical_plunge</code>, and switches cleanly between <code class="mono">G94</code> and <code class="mono">G93</code> on 4-axis rotary cuts.
+              Expand and copy this complete script directly into RotaryCAM. It skips redundant flat-sheet IHS touch-offs within 250 mm, fires <code class="mono">M63 P0</code> / <code class="mono">M62 P0</code> THC sync, handles 3D ramp lead-ins via <code class="mono">ctx.should_emit_vertical_plunge</code>, and switches cleanly between <code class="mono">G94</code> and <code class="mono">G93</code> on 4-axis rotary cuts.
             </p>
 
-            <div class="doc-code-block">
+            <details class="doc-fold">
+              <summary>Reference: Complete shop_custom_thc.lua Script (Copy-Paste Ready)</summary>
+              <div class="doc-fold-body">
+                <div class="doc-code-block" style="margin: 0;">
               <div class="doc-code-bar">
                 <span class="doc-code-title"><span class="dot emerald"></span> shop_custom_thc.lua</span>
                 <span class="doc-code-lang">Lua 5.4 &bull; Copy-Paste Ready</span>
@@ -2070,7 +2096,9 @@ function on_torch_off(ctx)
   end
   return { thc_locked = locked }
 end</code></pre>
-            </div>
+                </div>
+              </div>
+            </details>
 
             <div class="doc-callout tip">
               <div class="doc-callout-title">✓ Why Four Details in This Post Protect Your Torch</div>
@@ -2087,20 +2115,20 @@ end</code></pre>
         <article class="doc-step-card" id="step-4">
           <div class="doc-step-header">
             <span class="doc-step-badge">Step 04</span>
-            <h2 class="doc-step-title">Method A: Author, Validate &amp; Assign Inside the Machines UI</h2>
+            <h2 class="doc-step-title">Edit &amp; Test in Machines UI</h2>
           </div>
 
           <div class="doc-step-body">
             <p>
-              The fastest way to build a custom post is directly inside RotaryCAM&rsquo;s <strong>Machines</strong> dialog. Start from the closest built-in controller so you never have to guess probing or rotary framing from scratch:
+              Build and test a custom post right inside RotaryCAM&rsquo;s <strong>Machines</strong> dialog:
             </p>
 
             <ul class="doc-bullet-list">
-              <li><strong>1. Open the Lua editor tab:</strong> Click <span class="ui-chip cyan">⚙ Machines</span> in the top bar, then select the <span class="ui-chip">Post Processors (Lua)</span> tab.</li>
-              <li><strong>2. Start from a template or SheetCam post:</strong> Click <span class="ui-chip">Clone Built-In</span> to copy an existing controller post (such as Mach4, LinuxCNC, or Generic RS-274), click <span class="ui-chip">Import SheetCam (.scpost)</span> to automatically generate a clean <code class="mono">api_version = 2</code> Lua post from a SheetCam file, or click <span class="ui-chip">New Blank Post</span> to start clean.</li>
-              <li><strong>3. Edit your hooks:</strong> Set a unique <code class="mono">id</code> and <code class="mono">name</code> in the <code class="mono">post</code> table, then update your <code class="mono">on_program</code>, <code class="mono">on_pierce</code>, <code class="mono">on_torch_off</code>, or <code class="mono">on_thc</code> hooks.</li>
-              <li><strong>4. Run Validate &amp; Preview:</strong> Click <span class="ui-chip cyan">Validate &amp; Preview</span>. RotaryCAM compiles your Lua post against three real test jobs (<strong>Flat Sheet</strong>, <strong>4-Axis Rotary</strong>, and <strong>Pack Mode</strong>) and runs <code class="mono">GCodeGrammarLinter</code> on all three outputs with instant pass/fail diagnostics.</li>
-              <li><strong>5. Save and assign to a table:</strong> Click <span class="ui-chip emerald">Save Custom Post</span>, then switch to your machine profile&rsquo;s <strong>Controller &amp; Compensation</strong> tab and choose your new post from the <strong>Controller / Post-Processor</strong> dropdown.</li>
+              <li><strong>1. Open the Lua editor tab:</strong> Click <span class="ui-chip cyan">⚙ Machines</span> in the top bar, then select <span class="ui-chip">Post Processors (Lua)</span>.</li>
+              <li><strong>2. Start from a template or SheetCam post:</strong> Click <span class="ui-chip">Clone Built-In</span> to copy an existing controller post, <span class="ui-chip">Import SheetCam (.scpost)</span> to convert a SheetCam file to <code class="mono">api_version = 2</code> Lua, or <span class="ui-chip">New Blank Post</span>.</li>
+              <li><strong>3. Edit your hooks:</strong> Set a unique <code class="mono">id</code> and <code class="mono">name</code> in the <code class="mono">post</code> table, then update <code class="mono">on_program</code>, <code class="mono">on_pierce</code>, <code class="mono">on_torch_off</code>, or <code class="mono">on_thc</code>.</li>
+              <li><strong>4. Run Validate &amp; Preview:</strong> Click <span class="ui-chip cyan">Validate &amp; Preview</span>. RotaryCAM compiles your post against <strong>Flat Sheet</strong>, <strong>4-Axis Rotary</strong>, and <strong>Pack Mode</strong> test jobs and runs the built-in G-code linter with instant pass/fail diagnostics.</li>
+              <li><strong>5. Save and assign:</strong> Click <span class="ui-chip emerald">Save Custom Post</span>, then pick your new post under <strong>Controller &amp; Compensation</strong>.</li>
             </ul>
           </div>
         </article>
@@ -2111,15 +2139,18 @@ end</code></pre>
         <article class="doc-step-card" id="step-5">
           <div class="doc-step-header">
             <span class="doc-step-badge">Step 05</span>
-            <h2 class="doc-step-title">Method B: Edit in VS Code &amp; Automate via Local HTTP API</h2>
+            <h2 class="doc-step-title">Edit in VS Code via HTTP API</h2>
           </div>
 
           <div class="doc-step-body">
             <p>
-              Prefer editing <code class="mono">.lua</code> files in VS Code, storing shop posts in Git, or running automated validation in CI? Talk straight to your running local RotaryCAM instance on <code class="mono">http://localhost:3000</code> with four REST calls.
+              If you prefer editing <code class="mono">.lua</code> files in VS Code or versioning shop posts in Git, talk straight to your local RotaryCAM instance on <code class="mono">http://localhost:3000</code> using four REST endpoints (<code class="mono">GET</code>, <code class="mono">POST /validate</code>, <code class="mono">POST/PUT</code>, and <code class="mono">DELETE</code>).
             </p>
 
-            <h3 style="color: #fff; font-size: 1.05rem; margin-top: 1.25rem; margin-bottom: 0.45rem;">1. List All Posts &amp; Download a Built-In Post to Edit</h3>
+            <details class="doc-fold">
+              <summary>Reference: Local HTTP API curl Commands (List, Validate, Save, Delete)</summary>
+              <div class="doc-fold-body">
+                <h3 style="color: #fff; font-size: 1.05rem; margin-top: 0.25rem; margin-bottom: 0.45rem;">1. List All Posts &amp; Download a Built-In Post to Edit</h3>
             <div class="doc-code-block">
               <div class="doc-code-bar">
                 <span class="doc-code-title"><span class="dot"></span> GET /api/post-processors</span>
@@ -2178,6 +2209,8 @@ curl -s -X PUT http://localhost:3000/machines/my_table_id \
               <pre><code># Remove a custom post (built-in posts are read-only and cannot be deleted)
 curl -s -X DELETE http://localhost:3000/api/post-processors/my_custom_post | jq .</code></pre>
             </div>
+              </div>
+            </details>
           </div>
         </article>
 
@@ -2187,15 +2220,25 @@ curl -s -X DELETE http://localhost:3000/api/post-processors/my_custom_post | jq 
         <article class="doc-step-card" id="step-6">
           <div class="doc-step-header">
             <span class="doc-step-badge">Step 06</span>
-            <h2 class="doc-step-title">Pre-Save Safety Checks &amp; Troubleshooting (<code class="mono">GCodeGrammarLinter</code>)</h2>
+            <h2 class="doc-step-title">Check Safety Rules &amp; Dry-Run</h2>
           </div>
 
           <div class="doc-step-body">
             <p>
-              Before you save a custom post or send G-code to your plasma table, RotaryCAM runs the same <code class="mono">GCodeGrammarLinter</code> used on all built-in controllers. Every check below catches real table hazards automatically:
+              Before saving a custom post or cutting steel, RotaryCAM runs its built-in G-code linter across Flat Sheet, 4-Axis Rotary, and Pack Mode outputs to catch live-torch rapids, stuck <code class="mono">G93</code> modes, missing <code class="mono">M30</code>/<code class="mono">M2</code>, and syntax faults.
             </p>
 
-            <div class="table-wrap" style="margin: 1rem 0;">
+            <div class="doc-callout danger">
+              <div class="doc-callout-title">⚠ Always Dry-Run New Custom Posts With Torch Disabled</div>
+              <p>
+                Even after the G-code linter passes, run your first cut on a new custom post in <strong>Dry-Run</strong> (plasma power off) with one hand near E-Stop. Confirm IHS probe direction, switch offset, safe Z clearance over rotary corners, and <code class="mono">M62/M63</code> THC LED timing before striking your first real arc.
+              </p>
+            </div>
+
+            <details class="doc-fold">
+              <summary>Troubleshooting: Automated Safety Checks &amp; Fixes (7 Checks)</summary>
+              <div class="doc-fold-body">
+                <div class="table-wrap" style="margin: 0;">
               <table class="doc-table">
                 <thead>
                   <tr>
@@ -2243,13 +2286,8 @@ curl -s -X DELETE http://localhost:3000/api/post-processors/my_custom_post | jq 
                 </tbody>
               </table>
             </div>
-
-            <div class="doc-callout danger">
-              <div class="doc-callout-title">⚠ Always Dry-Run New Custom Posts With Torch Disabled</div>
-              <p>
-                Even after <code class="mono">GCodeGrammarLinter</code> passes, run your first cut on a new custom post in <strong>Dry-Run</strong> (plasma power off) with one hand near E-Stop. Confirm IHS probe direction, switch offset, safe Z clearance over rotary corners, and <code class="mono">M62/M63</code> THC LED timing before striking your first real arc.
-              </p>
-            </div>
+              </div>
+            </details>
           </div>
         </article>
 

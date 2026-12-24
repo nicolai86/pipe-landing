@@ -92,7 +92,7 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
 
   <!-- Styles -->
-  <link rel="stylesheet" href="docs.css?v=20261223" />
+  <link rel="stylesheet" href="docs.css?v=20261223b" />
   <style>
     .site-header { position: sticky; top: 0; z-index: 1000; background: rgba(13, 15, 18, 0.92); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid #232833; width: 100%; box-sizing: border-box; }
     .site-header nav { max-width: 1240px; margin: 0 auto; padding: 0.85rem 1.5rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; box-sizing: border-box; min-width: 0; }
@@ -973,19 +973,10 @@
 
         <!-- Intro Card -->
         <div class="doc-intro-card">
-          <h2>Bid the Job, Reconcile the BOM &amp; Send One Verified Cut Packet to the Table</h2>
+          <h2>Quote Jobs, Sync BOMs &amp; Export One Cut Packet</h2>
           <p>
-            Quoting a multi-profile weldment by hand with spreadsheets and scratch paper slows down the front office and invites quantity mistakes on the shop floor. RotaryCAM's Shop Suite pulls cut length, pierce count, arc-on time, and stick/sheet counts straight from your active session.
+            Pull live cut length, pierce count, arc-on time, and stock counts straight from your active job. Build a customer quote PDF, reconcile CSV quantities and buyouts, compile every profile into one <code class="mono">.zip</code>, and print a Shop Traveler stamped with matching <code class="mono">SHA-256</code> hashes.
           </p>
-          <p style="margin-top: 0.75rem;">
-            You generate a branded customer quote PDF, sync CSV quantities and buyout hardware into Pack Mode, compile every tube and plate profile into one <code class="mono">.zip</code> archive, and print a Shop Traveler stamped with matching <code class="mono">SHA-256</code> hashes.
-          </p>
-          <div class="doc-callout info" style="margin-top: 1rem;">
-            <div class="doc-callout-title">Pro Shop License Required</div>
-            <p style="margin-bottom: 0;">
-              All four Commercial Shop Suite features (<code class="mono">Quote</code>, <code class="mono">Import BOM CSV</code>, <code class="mono">Export Whole BOM (.zip)</code>, and <code class="mono">Shop Traveler PDF</code>) require a <strong>Pro Shop</strong> license.
-            </p>
-          </div>
           <div class="doc-intro-grid">
             <div class="doc-intro-stat">
               <span class="label">Quoting Output</span>
@@ -1000,6 +991,14 @@
               <span class="value">SHA-256 Hashes on Shop Traveler PDF</span>
             </div>
           </div>
+          <details class="doc-fold" style="margin-top: 1rem;">
+            <summary>Tier &amp; License Notes: Pro Shop Requirement</summary>
+            <div class="doc-fold-body">
+              <p style="margin-bottom: 0;">
+                All four Commercial Shop Suite tools (<code class="mono">Quote</code>, <code class="mono">Import BOM CSV</code>, <code class="mono">Export Whole BOM (.zip)</code>, and <code class="mono">Shop Traveler PDF</code>) require a <strong>Pro Shop</strong> license.
+              </p>
+            </div>
+          </details>
         </div>
 
         <!-- ==================================================================
@@ -1008,26 +1007,28 @@
         <article class="doc-step-card" id="step-1">
           <div class="doc-step-header">
             <span class="doc-step-badge">Step 01</span>
-            <h2 class="doc-step-title">Build a Job Cost &amp; Customer Quote PDF from <code class="mono">&ctdot;</code> (<code class="mono">Quote</code>)</h2>
+            <h2 class="doc-step-title">Build a Customer Quote PDF</h2>
           </div>
 
           <div class="doc-step-body">
             <p>
-              Load your part or weldment, open the <span class="ui-chip">&ctdot;</span> menu in the active session, and click <span class="ui-chip cyan">Quote</span>. RotaryCAM reads your real kerf path length, pierce count, and stick or sheet usage so your bid starts from actual cut time instead of rough guesses.
+              Open <span class="ui-chip">&ctdot;</span> in the active job and click <span class="ui-chip cyan">Quote</span>. RotaryCAM fills in real kerf length, pierce count, and stick or sheet usage automatically.
             </p>
             <ul class="doc-bullet-list">
-              <li><strong>Adjust Shop Rate Cards:</strong> Set your steel cost per stick or sheet, plasma machine hourly rate, pierce cost, and shop setup or handling fee.</li>
-              <li><strong>Add Customer &amp; PO Details:</strong> Enter the customer name, job title, and PO or RFQ reference number for the quote header.</li>
-              <li><strong>Dial In Markup %:</strong> Change your margin percentage and watch material, machine time, non-CAD buyouts, and grand totals recalculate live.</li>
-              <li><strong>Download Customer PDF:</strong> Export a clean, itemized customer-ready PDF quote without exposing internal machine cost rates.</li>
+              <li><strong>Set shop rates:</strong> Enter your steel cost per stick or sheet, hourly machine rate, pierce fee, and setup fee.</li>
+              <li><strong>Add job details:</strong> Fill in the customer name, job title, and PO or RFQ number.</li>
+              <li><strong>Set markup %:</strong> Adjust margin and verify material, machine time, buyouts, and grand total update live.</li>
+              <li><strong>Export PDF:</strong> Click <strong>Download Customer PDF</strong> to save an itemized quote with internal machine rates hidden.</li>
             </ul>
 
-            <div class="doc-callout tip" style="margin-top: 1.15rem;">
-              <div class="doc-callout-title">✓ Tip: Lock Your Shop Rates Once</div>
-              <p style="margin-bottom: 0;">
-                Dial in your steel rates, pierce fee, and hourly shop rate once, then only tweak markup % and PO numbers when a rush RFQ hits your desk.
-              </p>
-            </div>
+            <details class="doc-fold" style="margin-top: 1rem;">
+              <summary>Optional: Save Default Shop Rates Once</summary>
+              <div class="doc-fold-body">
+                <p style="margin-bottom: 0;">
+                  Set your steel rates, pierce fee, and hourly shop rate once. On repeat RFQs, you only need to update the PO number and markup %.
+                </p>
+              </div>
+            </details>
           </div>
 
           <figure class="doc-figure">
@@ -1081,32 +1082,36 @@
         <article class="doc-step-card" id="step-2">
           <div class="doc-step-header">
             <span class="doc-step-badge">Step 02</span>
-            <h2 class="doc-step-title">Import &amp; Reconcile a <code class="mono">CSV BOM</code> (CAD Parts + Buyout Hardware)</h2>
+            <h2 class="doc-step-title">Import &amp; Reconcile a CSV BOM</h2>
           </div>
 
           <div class="doc-step-body">
             <p>
-              When a customer sends a bill of materials alongside their STEP assembly, open <span class="ui-chip">Import BOM CSV</span> from the <span class="ui-chip">&ctdot;</span> menu instead of typing part counts one by one.
+              If the customer sent a bill of materials with the STEP assembly, open <span class="ui-chip">&ctdot;</span> and click <span class="ui-chip">Import BOM CSV</span>.
             </p>
             <ul class="doc-bullet-list">
-              <li><strong>Grab the Sample CSV Template:</strong> Download the built-in sample template (<code class="mono">part_name,qty,material,thickness,unit_cost,notes</code>) to match the column headers in seconds.</li>
-              <li><strong>Paste or Upload Your Parts List:</strong> Drop in quantities for every CAD body plus optional non-CAD buyout line items like weld-on hinges, latches, gussets, or Grade 8 bolts. Any row whose <code class="mono">part_name</code> does not match a loaded CAD solid automatically becomes a non-CAD buyout item.</li>
-              <li><strong>Reconcile Against Detected CAD Bodies:</strong> RotaryCAM matches CSV rows to your loaded 3D solids so you see matched parts, quantity overrides, and non-CAD line items before cutting steel.</li>
-              <li><strong>Push Counts to Pack Mode &amp; Quote:</strong> Apply the reconciled quantities straight into <strong>Pack Mode</strong> for nesting, and roll both cut steel and non-CAD hardware into your Customer Quote total.</li>
+              <li><strong>Match column headers:</strong> Download the built-in sample template (<code class="mono">part_name,qty,material,thickness,unit_cost,notes</code>) or paste your parts list directly.</li>
+              <li><strong>Check matched parts &amp; buyouts:</strong> Review the reconciliation list. If a row's <code class="mono">part_name</code> does not match a loaded CAD part, RotaryCAM adds it as a non-CAD buyout (hinges, bolts, latches).</li>
+              <li><strong>Push to Pack Mode &amp; Quote:</strong> Apply the reconciled quantities to update <strong>Pack Mode</strong> nesting counts and roll both cut steel and hardware into the quote total.</li>
             </ul>
 
-            <div class="doc-code-block" style="margin-top: 1.25rem;">
-              <div class="doc-code-bar">
-                <span class="doc-code-title"><span class="dot cyan"></span> Example CSV BOM: CAD Solids + Non-CAD Shop Buyouts</span>
-                <span class="doc-code-lang">CSV</span>
-              </div>
-              <pre><code>part_name,qty,material,thickness,unit_cost,notes
+            <details class="doc-fold" style="margin-top: 1rem;">
+              <summary>Reference: Sample CSV BOM Format (CAD Parts + Buyouts)</summary>
+              <div class="doc-fold-body">
+                <div class="doc-code-block" style="margin-top: 0;">
+                  <div class="doc-code-bar">
+                    <span class="doc-code-title"><span class="dot cyan"></span> Example CSV BOM: CAD Solids + Non-CAD Shop Buyouts</span>
+                    <span class="doc-code-lang">CSV</span>
+                  </div>
+                  <pre><code>part_name,qty,material,thickness,unit_cost,notes
 Main_Upright_HSS,4,A500 Gr B,3.2,,Frame uprights
 Crossbar_25x25,6,A500 Gr B,2.0,,Horizontal louvers
 Gusset_Plate_6mm,8,A36,6.35,,Corner gussets
 Weld_On_D_Ring_Pair,2,,,18.50,Non-CAD buyout
 Powder_Coat_Hardware_Kit,1,,,42.00,Non-CAD buyout</code></pre>
-            </div>
+                </div>
+              </div>
+            </details>
           </div>
 
           <figure class="doc-figure">
@@ -1129,25 +1134,28 @@ Powder_Coat_Hardware_Kit,1,,,42.00,Non-CAD buyout</code></pre>
         <article class="doc-step-card" id="step-3">
           <div class="doc-step-header">
             <span class="doc-step-badge">Step 03</span>
-            <h2 class="doc-step-title">Compile Every Profile in One Pass with <code class="mono">Export Whole BOM (.zip)</code></h2>
+            <h2 class="doc-step-title">Export the Whole BOM as .zip</h2>
           </div>
 
           <div class="doc-step-body">
             <p>
-              A multi-profile assembly like the 37-part Headache Rack mixes different tube cross-sections and flat plate thicknesses. Instead of switching profiles and saving <code class="mono">.nc</code> files one group at a time, open <span class="ui-chip">&ctdot;</span> and click <span class="ui-chip cyan">Export Whole BOM (.zip)</span>.
+              If your assembly mixes multiple tube sizes and flat plates, open <span class="ui-chip">&ctdot;</span> and click <span class="ui-chip cyan">Export Whole BOM (.zip)</span> to compile everything in one pass.
             </p>
             <ul class="doc-bullet-list">
-              <li><strong>One-Pass Multi-Profile Nesting &amp; Compile:</strong> RotaryCAM packs and compiles every detected tube profile and flat-plate group across your whole BOM in one shot.</li>
-              <li><strong>Organized Folder Structure:</strong> Each profile lands in its own clean folder with stick-by-stick or sheet-by-sheet <code class="mono">.nc</code> programs ready for your controller USB drive.</li>
-              <li><strong><code class="mono">00_MANIFEST.json</code> Audit File:</strong> Every archive includes a machine-readable manifest listing every generated <code class="mono">.nc</code> filename, part counts, cut length, pierce count, and its <code class="mono">SHA-256</code> file hash.</li>
+              <li><strong>Compile every profile at once:</strong> RotaryCAM nests and compiles every tube cross-section and plate thickness in the BOM without switching groups manually.</li>
+              <li><strong>Copy profile folders to USB:</strong> Unzip the packet to get one folder per profile with stick-by-stick or sheet-by-sheet <code class="mono">.nc</code> files.</li>
+              <li><strong>Check <code class="mono">00_MANIFEST.json</code>:</strong> Confirm every generated <code class="mono">.nc</code> file, part count, cut length, pierce count, and <code class="mono">SHA-256</code> hash is logged at the root of the archive.</li>
             </ul>
 
-            <div class="doc-code-block" style="margin-top: 1.25rem;">
-              <div class="doc-code-bar">
-                <span class="doc-code-title"><span class="dot amber"></span> Inside a Whole-BOM Batch .zip Packet</span>
-                <span class="doc-code-lang">Archive Layout</span>
-              </div>
-              <pre><code>Headache_Rack_Batch.zip
+            <details class="doc-fold" style="margin-top: 1rem;">
+              <summary>Reference: Whole-BOM .zip Archive Layout</summary>
+              <div class="doc-fold-body">
+                <div class="doc-code-block" style="margin-top: 0;">
+                  <div class="doc-code-bar">
+                    <span class="doc-code-title"><span class="dot amber"></span> Inside a Whole-BOM Batch .zip Packet</span>
+                    <span class="doc-code-lang">Archive Layout</span>
+                  </div>
+                  <pre><code>Headache_Rack_Batch.zip
 ├── 00_MANIFEST.json               (Part counts + SHA-256 hashes per .nc)
 ├── 00_SHOP_TRAVELER.pdf           (Printable cut packet &amp; hash checklist)
 ├── 01_HSS_50x50x3.2mm/
@@ -1157,7 +1165,9 @@ Powder_Coat_Hardware_Kit,1,,,42.00,Non-CAD buyout</code></pre>
 │   └── stick_01.nc
 └── 03_Plate_6.35mm/
     └── sheet_01.nc</code></pre>
-            </div>
+                </div>
+              </div>
+            </details>
           </div>
 
           <figure class="doc-figure">
@@ -1180,23 +1190,23 @@ Powder_Coat_Hardware_Kit,1,,,42.00,Non-CAD buyout</code></pre>
         <article class="doc-step-card" id="step-4">
           <div class="doc-step-header">
             <span class="doc-step-badge">Step 04</span>
-            <h2 class="doc-step-title">Print the <code class="mono">Shop Traveler PDF</code> &amp; Verify <code class="mono">SHA-256</code> Revisions</h2>
+            <h2 class="doc-step-title">Print the Shop Traveler &amp; Hashes</h2>
           </div>
 
           <div class="doc-step-body">
             <p>
-              Paperwork that matches the exact G-code on the controller stops expensive scrap runs when a customer changes a bracket last minute.
+              Print the traveler straight from the batch packet so the table operator and welder work from the exact same revision.
             </p>
             <ul class="doc-bullet-list">
-              <li><strong>Standalone or Bundled Packet:</strong> Open <span class="ui-chip">Export Whole BOM (.zip)</span> from <span class="ui-chip">&ctdot;</span> and click <span class="ui-chip">Shop Traveler PDF</span> in the modal footer for a standalone PDF, or let the export embed <code class="mono">00_SHOP_TRAVELER.pdf</code> right beside the <code class="mono">.nc</code> files.</li>
-              <li><strong>Clear Cut List for Table &amp; Bench:</strong> Each profile section lists material stock, stick/sheet count, part names, quantities, total cut time, and non-CAD buyout items to stage at the welding table.</li>
-              <li><strong>Matching <code class="mono">SHA-256</code> Program Fingerprints:</strong> Every <code class="mono">.nc</code> line item prints its <code class="mono">SHA-256</code> hash matching <code class="mono">00_MANIFEST.json</code>, so the operator and fitter know they are cutting the exact revision approved on the quote.</li>
+              <li><strong>Print bundled or standalone:</strong> Print <code class="mono">00_SHOP_TRAVELER.pdf</code> from inside the <code class="mono">.zip</code>, or click <span class="ui-chip">Shop Traveler PDF</span> in the <strong>Export Whole BOM (.zip)</strong> modal footer for a standalone copy.</li>
+              <li><strong>Stage stock &amp; buyouts:</strong> Each profile section lists raw stock, stick or sheet count, part names, quantities, cut time, and non-CAD hardware for the welding bench.</li>
+              <li><strong>Match <code class="mono">SHA-256</code> hashes:</strong> Verify each <code class="mono">.nc</code> program's printed <code class="mono">SHA-256</code> hash matches <code class="mono">00_MANIFEST.json</code> before cutting.</li>
             </ul>
 
             <div class="doc-callout danger" style="margin-top: 1.15rem;">
               <div class="doc-callout-title">⚠ Never Mix Old USB Files with a New Traveler</div>
               <p style="margin-bottom: 0;">
-                When you revise a part or update CSV BOM counts, always re-run <strong>Batch Export (.zip)</strong> and replace the whole folder on your table USB stick so the <code class="mono">00_SHOP_TRAVELER.pdf</code> and <code class="mono">.nc</code> hashes stay in sync.
+                If you revise a part or change CSV BOM quantities, re-run <strong>Export Whole BOM (.zip)</strong> and replace the entire job folder on your table USB stick so <code class="mono">00_SHOP_TRAVELER.pdf</code> and the <code class="mono">.nc</code> hashes stay matched.
               </p>
             </div>
           </div>
@@ -1239,12 +1249,12 @@ Powder_Coat_Hardware_Kit,1,,,42.00,Non-CAD buyout</code></pre>
         <article class="doc-step-card" id="step-5">
           <div class="doc-step-header">
             <span class="doc-step-badge">Step 05</span>
-            <h2 class="doc-step-title">End-to-End Shop Floor Handoff Checklist</h2>
+            <h2 class="doc-step-title">Shop Floor Handoff Checklist</h2>
           </div>
 
           <div class="doc-step-body">
             <p>
-              Run these four checkpoints in order on every multi-part fabrication job to move cleanly from RFQ to welded assembly:
+              Run these four steps in order on every multi-part job:
             </p>
 
             <div style="overflow-x: auto; margin: 0.75rem 0 1rem;">
@@ -1259,23 +1269,23 @@ Powder_Coat_Hardware_Kit,1,,,42.00,Non-CAD buyout</code></pre>
                 <tbody>
                   <tr>
                     <td><strong>1. Quote</strong></td>
-                    <td>Open <code class="mono">&ctdot;</code> &rarr; <strong>Quote</strong> to review rate cards, markup %, customer &amp; PO.</td>
+                    <td>Open <code class="mono">&ctdot;</code> &rarr; <strong>Quote</strong>, verify rates, markup %, customer &amp; PO.</td>
                     <td>Customer Quote PDF sent for sign-off.</td>
                   </tr>
                   <tr>
-                    <td><strong>2. BOM Qty Sync</strong></td>
-                    <td>Open <code class="mono">&ctdot;</code> &rarr; <strong>Import BOM CSV</strong> (CAD parts + buyouts), then push counts to <strong>Pack Mode</strong>.</td>
-                    <td>Exact stick/sheet counts and buyout hardware rolled into the job.</td>
+                    <td><strong>2. BOM Sync</strong></td>
+                    <td>Open <code class="mono">&ctdot;</code> &rarr; <strong>Import BOM CSV</strong>, then push counts to <strong>Pack Mode</strong>.</td>
+                    <td>Stick/sheet counts and buyout hardware locked in.</td>
                   </tr>
                   <tr>
                     <td><strong>3. Batch .zip</strong></td>
-                    <td>Open <code class="mono">&ctdot;</code> &rarr; <strong>Export Whole BOM (.zip)</strong> to nest and compile every tube and plate profile in one pass.</td>
+                    <td>Open <code class="mono">&ctdot;</code> &rarr; <strong>Export Whole BOM (.zip)</strong>.</td>
                     <td>Per-profile <code class="mono">.nc</code> folders + <code class="mono">00_MANIFEST.json</code> on USB.</td>
                   </tr>
                   <tr>
-                    <td><strong>4. Traveler PDF</strong></td>
-                    <td>Print embedded <code class="mono">00_SHOP_TRAVELER.pdf</code> (or standalone Shop Traveler PDF).</td>
-                    <td>Table operator &amp; welder confirm matching <code class="mono">SHA-256</code> revision at the jig.</td>
+                    <td><strong>4. Traveler</strong></td>
+                    <td>Print <code class="mono">00_SHOP_TRAVELER.pdf</code>.</td>
+                    <td>Table operator &amp; welder confirm matching <code class="mono">SHA-256</code> revision.</td>
                   </tr>
                 </tbody>
               </table>

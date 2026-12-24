@@ -3,12 +3,9 @@
 {% block tutorial_body %}
         <!-- Intro Card -->
         <div class="doc-intro-card">
-          <h2>Snap Multi-Part Weldments Together Without Jigs or Layout Lines (<code class="mono">Pro Shop</code>)</h2>
+          <h2>Add Self-Locating Tab &amp; Slot Joinery (<code class="mono">Pro Shop</code>)</h2>
           <p>
-            Measuring, clamping, and squaring 40-piece tube frames eats hours at the weld bench. <strong>Auto Tab &amp; Slot Joinery</strong> (<code class="mono">Pro Shop</code>) scans your multi-part <code class="mono">.step</code> weldment, puts chamfered tabs on mating tube ends, and cuts kerf-cleared receiving slots with corner reliefs into the partner tubes so every piece locks dead-square off the plasma table.
-          </p>
-          <p style="margin-top: 0.75rem;">
-            Need to cut straight to raw CAD later? One click on <strong>Revert to Raw CAD</strong> strips every added tab and slot cleanly without reloading your STEP file.
+            Scan a multi-part <code class="mono">.step</code> weldment to add chamfered tabs on mating tube ends and kerf-cleared receiving slots on partner tubes so frames lock dead-square off the table. Click <strong>Revert to Raw CAD</strong> anytime to strip all added tabs and slots cleanly.
           </p>
           <div class="doc-intro-grid">
             <div class="doc-intro-stat">
@@ -32,18 +29,26 @@
         <article class="doc-step-card" id="step-1">
           <div class="doc-step-header">
             <span class="doc-step-badge">Step 01</span>
-            <h2 class="doc-step-title">Automatic Seam Discovery &amp; Movable Assembly Overview</h2>
+            <h2 class="doc-step-title">Review Discovered Seams &amp; Focus Pairs</h2>
           </div>
 
           <div class="doc-step-body">
-            <p>
-              Drop a multi-part <code class="mono">.step</code> weldment into RotaryCAM and open <strong>2. Multi-Part Assembly</strong> &rarr; <strong>Tab &amp; Slot</strong>. Pro Shop uses a 4-tab workspace (<strong>1. Single Part &amp; Cut Paths</strong>, <strong>2. Multi-Part Assembly</strong>, <strong>3. Stock Nesting</strong>, <strong>4. 3D Cut Simulation</strong>). On single-part files, Tab 2 dims out; on multi-part assemblies, Tab 2 hides the G-Code pane so the 3D assembly pair viewer gets full width next to your seam list (<code class="mono">46 OF 77 SEAMS READY</code>).
-            </p>
             <ul class="doc-bullet-list">
-              <li><strong>Focus Pair &amp; Visibility Modes:</strong> Click <span class="ui-chip emerald">Focus Pair</span> on any seam card (such as <code class="mono">P12 tab -&gt; P16 slot</code>) to highlight the <strong>Male / Tab</strong> tube in green and the <strong>Female / Slot</strong> tube in blue. Switch between <span class="ui-chip cyan">All Parts</span>, <span class="ui-chip">Ghost Others</span>, and <span class="ui-chip">Isolate Pair</span> above the 3D viewport to clear surrounding steel out of your view, then click <span class="ui-chip">Inspect Male in Tab 1</span> or <span class="ui-chip">Inspect Female in Tab 1</span> in the bottom pair bar to jump straight to either tube&rsquo;s toolpaths.</li>
-              <li><strong>Depth Mode &amp; Slot Corner Cut (<code class="mono">Plain Rect + Tab Chamfer</code>):</strong> Leave depth on <code class="mono">Auto: Trough on Plate, Flush on Tube</code> so tube-to-tube tabs sit flush while plate joints get a built-in weld trough. Under <strong>Fit-Up Settings</strong>, <strong>Slot Corner Cut</strong> defaults to <code class="mono">Plain Rect + Tab Chamfer (Plasma Default)</code> so chamfered tab tips clear round plasma kerf corners without extra slot overcuts; if needed, you can switch to <code class="mono">Transverse T-Bone</code> or <code class="mono">Full Stadium / Obround</code>.</li>
-              <li><strong>Slip Clearance, Coating Allowance &amp; 45&deg; Tip Chamfer:</strong> Tune <strong>Slip Clearance</strong> (default <code class="mono">0.5 mm</code>), add <strong>Coating Allowance (mm)</strong> for powder coat or hot-dip galvanizing, and keep <strong>45&deg; Lead-In Tip Chamfer</strong> checked so tubes drop into slots without snagging.</li>
+              <li>Drop a multi-part <code class="mono">.step</code> weldment into RotaryCAM and open <strong>2. Multi-Part Assembly</strong> &rarr; <strong>Tab &amp; Slot</strong> (<code class="mono">46 OF 77 SEAMS READY</code>).</li>
+              <li>Click <span class="ui-chip emerald">Focus Pair</span> on any seam card (such as <code class="mono">P12 tab -&gt; P16 slot</code>) to highlight the <strong>Male / Tab</strong> tube in green and the <strong>Female / Slot</strong> tube in blue. Toggle <span class="ui-chip cyan">All Parts</span>, <span class="ui-chip">Ghost Others</span>, or <span class="ui-chip">Isolate Pair</span> above the 3D viewport.</li>
+              <li>Apply your checked seams, then click <span class="ui-chip">Inspect Male in Tab 1</span> or <span class="ui-chip">Inspect Female in Tab 1</span> in the bottom pair bar to inspect either tube&rsquo;s toolpaths.</li>
             </ul>
+
+            <details class="doc-fold">
+              <summary>Reference: Fit-Up &amp; Slot Corner Settings</summary>
+              <div class="doc-fold-body">
+                <ul class="doc-bullet-list">
+                  <li><strong>Depth Mode:</strong> Keep <code class="mono">Auto: Trough on Plate, Flush on Tube</code> so tube-to-tube tabs sit flush while plate joints get a built-in weld trough.</li>
+                  <li><strong>Slot Corner Cut:</strong> Defaults to <code class="mono">Plain Rect + Tab Chamfer (Plasma Default)</code> so chamfered tab tips clear round plasma kerf corners without extra slot overcuts. Switch to <code class="mono">Transverse T-Bone</code> or <code class="mono">Full Stadium / Obround</code> if needed.</li>
+                  <li><strong>Clearance &amp; Coating:</strong> Tune <strong>Slip Clearance</strong> (default <code class="mono">0.5 mm</code>), add <strong>Coating Allowance (mm)</strong> for powder coat or galvanizing, and keep <strong>45&deg; Lead-In Tip Chamfer</strong> checked.</li>
+                </ul>
+              </div>
+            </details>
           </div>
 
           <figure class="doc-figure">
@@ -66,17 +71,14 @@
         <article class="doc-step-card" id="step-2">
           <div class="doc-step-header">
             <span class="doc-step-badge">Step 02</span>
-            <h2 class="doc-step-title">Inspect the Tabbed End Cut on the Male Tube</h2>
+            <h2 class="doc-step-title">Inspect Tabbed End Cuts on Male</h2>
           </div>
 
           <div class="doc-step-body">
-            <p>
-              Apply your checked seams in <strong>2. Multi-Part Assembly</strong>, then click <span class="ui-chip">Inspect Male in Tab 1</span> to jump straight to <code class="mono">P12</code> in <strong>1. Single Part &amp; Cut Paths</strong> and check the tabbed end cut before nesting.
-            </p>
             <ul class="doc-bullet-list">
-              <li><strong>Spliced Straight Into the End Cut:</strong> The protruding <code class="mono">45&deg;</code>-chamfered tab is spliced directly into the HSS end cut contour with no extra pierces or loose drop pieces.</li>
-              <li><strong>Double-Ended Tubes Supported:</strong> Parts with mating seams on both ends receive clean tabs at both ends without losing stock length tracking.</li>
-              <li><strong>Common-Line Safe in Nesting:</strong> When you pack sticks with <strong>Common-line cutting</strong> turned on, RotaryCAM detects tabbed ends and keeps them protected from shared-sever flattening so your neighbor cut never shears a tab off.</li>
+              <li>Click <span class="ui-chip">Inspect Male in Tab 1</span> to check <code class="mono">P12</code> in <strong>1. Single Part &amp; Cut Paths</strong>.</li>
+              <li>Confirm the <code class="mono">45&deg;</code>-chamfered tab splices straight into the HSS end cut with no extra pierces (double-ended tubes get tabs on both ends).</li>
+              <li>In <strong>Stock Nesting</strong>, tabbed ends are automatically protected from <strong>Common-line cutting</strong> flattening so an adjacent sever never shears off a tab.</li>
             </ul>
           </div>
 
@@ -100,24 +102,23 @@
         <article class="doc-step-card" id="step-3">
           <div class="doc-step-header">
             <span class="doc-step-badge">Step 03</span>
-            <h2 class="doc-step-title">Inspect the Receiving Slot &amp; Corner Relief</h2>
+            <h2 class="doc-step-title">Inspect Receiving Slots &amp; Corner Relief</h2>
           </div>
 
           <div class="doc-step-body">
-            <p>
-              Click <span class="ui-chip">Inspect Female in Tab 1</span> (or switch to <code class="mono">P16</code> in <strong>1. Single Part &amp; Cut Paths</strong>) to verify the mating receiver tube. Your new <code class="mono">Tab Slot -&gt; P12</code> cutout sits on the mating face, sized for your kerf, plasma bevel taper, and slip clearance.
-            </p>
             <ul class="doc-bullet-list">
-              <li><strong>Crisp 4-Corner T-Bone Reliefs:</strong> All four slot corners carry clean <strong>T-Bone</strong> (or <strong>Dog-Bone</strong>) relief lobes with an inside tangent arc lead-in and lead-out so square tabs seat tight without touching a die grinder.</li>
-              <li><strong>Whole-Slot THC Lock &amp; 60% Speed Cap:</strong> Every receiving slot automatically locks Torch Height Control for the full contour and drops travel speed to <code class="mono">60%</code> (matching small bolt-hole physics) to keep slot walls square and dross-free.</li>
+              <li>Click <span class="ui-chip">Inspect Female in Tab 1</span> to check receiver tube <code class="mono">P16</code>. Confirm the <code class="mono">Tab Slot -&gt; P12</code> cutout sits on the mating face, sized for kerf, plasma bevel taper, and slip clearance.</li>
+              <li>Verify the 4-corner <strong>T-Bone</strong> (or <strong>Dog-Bone</strong>) relief lobes with inside tangent arc lead-in/out; every receiving slot automatically locks THC for the full contour and drops cut speed to <code class="mono">60%</code> for square walls.</li>
             </ul>
 
-            <div class="doc-callout tip" style="margin-top: 1.15rem;">
-              <div class="doc-callout-title">✓ Tip: Standalone Slot Corner Relief Is Included in Maker &amp; Pro Shop</div>
-              <p style="margin-bottom: 0;">
-                Already modeled your own tabs and slots in CAD? Standalone <strong>Slot Corner Relief</strong> (<code class="mono">T-Bone</code> / <code class="mono">Dog-Bone</code>) on CAD-drawn slots is included in both <strong>Maker</strong> and <strong>Pro Shop</strong>. Automatic weldment seam detection and tab/slot generation is <strong>Pro Shop Only</strong>.
-              </p>
-            </div>
+            <details class="doc-fold">
+              <summary>Tier Note: Standalone Slot Corner Relief</summary>
+              <div class="doc-fold-body">
+                <p style="margin-bottom: 0;">
+                  If you already modeled tabs and slots in CAD, standalone <strong>Slot Corner Relief</strong> (<code class="mono">T-Bone</code> / <code class="mono">Dog-Bone</code>) is included in both <strong>Maker</strong> and <strong>Pro Shop</strong>. Automatic weldment seam discovery and tab/slot generation is <strong>Pro Shop Only</strong>.
+                </p>
+              </div>
+            </details>
           </div>
 
           <figure class="doc-figure">
@@ -140,46 +141,48 @@
         <article class="doc-step-card" id="step-4">
           <div class="doc-step-header">
             <span class="doc-step-badge">Step 04</span>
-            <h2 class="doc-step-title">Auto Poka-Yoke Anti-Reversal &amp; Zero-Click <code class="mono">Smart CAM Auto</code></h2>
+            <h2 class="doc-step-title">Enable Poka-Yoke &amp; Smart CAM Auto</h2>
           </div>
 
           <div class="doc-step-body">
-            <p>
-              Symmetric tabs still let a tired helper tack an asymmetric tube upside down or backwards. <strong>Auto Poka-Yoke</strong> prevents that on the table, and <strong>Smart CAM Auto</strong> lets Pro Shop teams apply tabs and slots automatically on upload.
-            </p>
             <ul class="doc-bullet-list">
-              <li><strong>Auto Poka-Yoke (<code class="mono">Auto for Asymmetric Parts</code>):</strong> Checks each tube for asymmetric holes, slots, or miter cuts and offsets both the tab and matching slot by <code class="mono">+8.0 mm</code> (badged <code class="mono">Poka-Yoke: +8.0mm</code> on <code class="mono">P12 -&gt; P16</code>). Flip the tube wrong and the tab hits solid wall instead of dropping in.</li>
-              <li><strong>Zero-Click Smart CAM Auto Mode:</strong> Open <span class="ui-chip">Preferences</span> &rarr; <strong>Multi-Part Assembly</strong> and check <strong>Auto Tab &amp; Slot Joinery (Smart CAM Auto)</strong> (with <strong>Default Smart CAM Mode</strong> set to <code class="mono">Auto</code> under <strong>Cut Process &amp; Ordering</strong>). Every new multi-part STEP weldment opens with tabs, slots, and Poka-Yoke offsets ready with zero extra clicks.</li>
+              <li>Keep <strong>Auto Poka-Yoke (<code class="mono">Auto for Asymmetric Parts</code>)</strong> enabled. Asymmetric tubes (with offset holes, slots, or miters) automatically shift both tab and slot by <code class="mono">+8.0 mm</code> (<code class="mono">Poka-Yoke: +8.0mm</code>) so the tube cannot be tacked upside down or backwards.</li>
+              <li>For zero-click joinery on upload, open <span class="ui-chip">Preferences</span> &rarr; <strong>Multi-Part Assembly</strong> and check <strong>Auto Tab &amp; Slot Joinery (Smart CAM Auto)</strong> (with <strong>Default Smart CAM Mode</strong> set to <code class="mono">Auto</code> under <strong>Cut Process &amp; Ordering</strong>).</li>
             </ul>
 
-            <div style="overflow-x: auto; margin: 1rem 0 0.5rem;">
-              <table class="doc-table">
-                <thead>
-                  <tr>
-                    <th>Workflow Option</th>
-                    <th>Where to Enable</th>
-                    <th>What Happens on Upload</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td><strong>Manual Review</strong></td>
-                    <td><strong>2. Multi-Part Assembly</strong> &rarr; <strong>Tab &amp; Slot</strong></td>
-                    <td>Discovers ready, Poka-Yoke, and blocked seams so you can focus pairs and click <strong>Apply</strong></td>
-                  </tr>
-                  <tr>
-                    <td><strong>Zero-Click Smart CAM Auto</strong></td>
-                    <td><strong>Preferences</strong> &rarr; <strong>Multi-Part Assembly</strong></td>
-                    <td>Automatically adds tabs, slots, corner reliefs, and Poka-Yoke offsets the moment your STEP file loads</td>
-                  </tr>
-                  <tr>
-                    <td><strong>Lossless Revert</strong></td>
-                    <td><strong>Revert to Raw CAD</strong> in the Tab &amp; Slot panel</td>
-                    <td>Removes all added tabs and slots cleanly and restores raw STEP geometry anytime</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
+            <details class="doc-fold">
+              <summary>Reference: Tab &amp; Slot Workflow Modes</summary>
+              <div class="doc-fold-body">
+                <div style="overflow-x: auto;">
+                  <table class="doc-table">
+                    <thead>
+                      <tr>
+                        <th>Workflow Option</th>
+                        <th>Where to Enable</th>
+                        <th>What Happens on Upload</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><strong>Manual Review</strong></td>
+                        <td><strong>2. Multi-Part Assembly</strong> &rarr; <strong>Tab &amp; Slot</strong></td>
+                        <td>Discovers ready, Poka-Yoke, and blocked seams so you can focus pairs and click <strong>Apply</strong></td>
+                      </tr>
+                      <tr>
+                        <td><strong>Zero-Click Smart CAM Auto</strong></td>
+                        <td><strong>Preferences</strong> &rarr; <strong>Multi-Part Assembly</strong></td>
+                        <td>Automatically adds tabs, slots, corner reliefs, and Poka-Yoke offsets the moment your STEP file loads</td>
+                      </tr>
+                      <tr>
+                        <td><strong>Lossless Revert</strong></td>
+                        <td><strong>Revert to Raw CAD</strong> in the Tab &amp; Slot panel</td>
+                        <td>Removes all added tabs and slots cleanly and restores raw STEP geometry anytime</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </details>
           </div>
         </article>
 
@@ -189,16 +192,14 @@
         <article class="doc-step-card" id="step-5">
           <div class="doc-step-header">
             <span class="doc-step-badge">Step 05</span>
-            <h2 class="doc-step-title">Verify 3D Cut Simulation, G-Code &amp; Lossless Revert</h2>
+            <h2 class="doc-step-title">Simulate Slots &amp; Verify G-Code</h2>
           </div>
 
           <div class="doc-step-body">
-            <p>
-              Pack your parts in <strong>3. Stock Nesting</strong>, compile G-code, and switch to <strong>4. 3D Cut Simulation</strong> to watch the torch burn every receiving slot and tabbed end cut before loading steel.
-            </p>
             <ul class="doc-bullet-list">
-              <li><strong>Verify THC Lock &amp; Feedrate in Live G-Code:</strong> Scrub to any receiving slot cutout (at <code class="mono">48%</code> below) and confirm <code class="mono">M63 P0 ; Lock THC (lead-in)</code> holds torch height steady through the relief lobes while feedrate drops cleanly for tight corner control.</li>
-              <li><strong>1-Click Revert to Raw CAD:</strong> Need to run a stick without joinery? Return to <strong>2. Multi-Part Assembly</strong> &rarr; <strong>Tab &amp; Slot</strong> and click <span class="ui-chip">Revert to Raw CAD</span> to restore raw CAD geometry with zero leftover slots.</li>
+              <li>Pack your parts in <strong>3. Stock Nesting</strong>, compile G-code, and switch to <strong>4. 3D Cut Simulation</strong>.</li>
+              <li>Scrub to a receiving slot cutout (<code class="mono">48%</code> below) and confirm <code class="mono">M63 P0 ; Lock THC (lead-in)</code> holds torch height steady through the relief lobes at reduced feedrate.</li>
+              <li>If you need to cut a stick without joinery, return to <strong>2. Multi-Part Assembly</strong> &rarr; <strong>Tab &amp; Slot</strong> and click <span class="ui-chip">Revert to Raw CAD</span> to restore raw CAD geometry.</li>
             </ul>
           </div>
 

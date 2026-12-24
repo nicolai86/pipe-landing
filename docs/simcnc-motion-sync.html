@@ -89,7 +89,7 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
 
   <!-- Styles -->
-  <link rel="stylesheet" href="docs.css?v=20261223" />
+  <link rel="stylesheet" href="docs.css?v=20261223b" />
   <style>
     .site-header { position: sticky; top: 0; z-index: 1000; background: rgba(13, 15, 18, 0.92); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid #232833; width: 100%; box-sizing: border-box; }
     .site-header nav { max-width: 1240px; margin: 0 auto; padding: 0.85rem 1.5rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; box-sizing: border-box; min-width: 0; }
@@ -1042,7 +1042,7 @@
         <article class="doc-step-card" id="step-1">
           <div class="doc-step-header">
             <span class="doc-step-badge">Step 01</span>
-            <h2 class="doc-step-title">Unassign Legacy Spindle &amp; Software THC Outputs in <code class="mono">config.xml</code></h2>
+            <h2 class="doc-step-title">Unassign Legacy Spindle &amp; THC Pins</h2>
           </div>
 
           <div class="doc-step-body">
@@ -1054,16 +1054,19 @@
                 <strong>1. Unassign Spindle CW Output:</strong> Open <span class="ui-chip">Configuration → Settings → Spindle</span> (<code class="mono">config.xml:2629-2643</code>). Set <code class="mono">&lt;spindleCwIOSignal&gt;</code> to <code class="mono">&lt;moduleIndex&gt;-1&lt;/moduleIndex&gt;</code> and <code class="mono">&lt;pinNr&gt;-1&lt;/pinNr&gt;</code>.
               </li>
               <li>
-                <strong>2. Unassign Software THC Pins:</strong> Open <span class="ui-chip">Configuration → Settings → THC</span> (<code class="mono">config.xml:4327-4371</code>). Leave <code class="mono">&lt;THCUp&gt;</code>, <code class="mono">&lt;THCDown&gt;</code>, and <code class="mono">&lt;THCTorchOnDigital&gt;</code> set to <code class="mono">pinNr = -1</code>. Your external hardware THC and direct <code class="mono">Arc OK</code> line will run with zero software interference.
+                <strong>2. Unassign Software THC Pins:</strong> Open <span class="ui-chip">Configuration → Settings → THC</span> (<code class="mono">config.xml:4327-4371</code>). Leave <code class="mono">&lt;THCUp&gt;</code>, <code class="mono">&lt;THCDown&gt;</code>, and <code class="mono">&lt;THCTorchOnDigital&gt;</code> set to <code class="mono">pinNr = -1</code>.
               </li>
             </ul>
 
-            <div class="doc-code-block">
-              <div class="doc-code-bar">
-                <span class="doc-code-title"><span class="dot"></span> config.xml (Lines 2629–2643 &amp; 4327–4371): Unassigned Spindle &amp; Software THC</span>
-                <span class="doc-code-lang">XML</span>
-              </div>
-              <pre><code>&lt;!-- Configuration → Settings → Spindle (config.xml:2629-2643) --&gt;
+            <details class="doc-fold">
+              <summary>Reference: config.xml Unassigned Spindle XML Snippet</summary>
+              <div class="doc-fold-body">
+                <div class="doc-code-block" style="margin: 0;">
+                  <div class="doc-code-bar">
+                    <span class="doc-code-title"><span class="dot"></span> config.xml (Lines 2629–2643 &amp; 4327–4371): Unassigned Spindle &amp; Software THC</span>
+                    <span class="doc-code-lang">XML</span>
+                  </div>
+                  <pre><code>&lt;!-- Configuration → Settings → Spindle (config.xml:2629-2643) --&gt;
 &lt;spindleCwIOSignal&gt;
  &lt;ioPinDescriptor&gt;
   &lt;IOPortDescriptor&gt;
@@ -1078,7 +1081,9 @@
  &lt;/ioPinDescriptor&gt;
  &lt;inverted&gt;false&lt;/inverted&gt;
 &lt;/spindleCwIOSignal&gt;</code></pre>
-            </div>
+                </div>
+              </div>
+            </details>
           </div>
         </article>
 
@@ -1088,7 +1093,7 @@
         <article class="doc-step-card" id="step-2">
           <div class="doc-step-header">
             <span class="doc-step-badge">Step 02</span>
-            <h2 class="doc-step-title">Assign Physical Outputs to <code class="mono">ExternalTrajCtrl</code> in <code class="mono">config.xml</code></h2>
+            <h2 class="doc-step-title">Map Sync Outputs in <code class="mono">config.xml</code></h2>
           </div>
 
           <div class="doc-step-body">
@@ -1104,12 +1109,15 @@
               </li>
             </ul>
 
-            <div class="doc-code-block">
-              <div class="doc-code-bar">
-                <span class="doc-code-title"><span class="dot cyan"></span> config.xml (Lines 5046–5074): &lt;axesManager&gt;&lt;ExternalTrajCtrl&gt;</span>
-                <span class="doc-code-lang">XML</span>
-              </div>
-              <pre><code>&lt;ExternalTrajCtrl&gt;
+            <details class="doc-fold">
+              <summary>Reference: config.xml ExternalTrajCtrl Pin Mapping XML</summary>
+              <div class="doc-fold-body">
+                <div class="doc-code-block" style="margin: 0;">
+                  <div class="doc-code-bar">
+                    <span class="doc-code-title"><span class="dot cyan"></span> config.xml (Lines 5046–5074): &lt;axesManager&gt;&lt;ExternalTrajCtrl&gt;</span>
+                    <span class="doc-code-lang">XML</span>
+                  </div>
+                  <pre><code>&lt;ExternalTrajCtrl&gt;
  &lt;ExtTrajSyncOut0&gt;
   &lt;ioPinDescriptor&gt;
    &lt;IOPortDescriptor&gt;
@@ -1139,7 +1147,9 @@
   &lt;inverted&gt;false&lt;/inverted&gt;
  &lt;/ExtTrajSyncOut1&gt;
 &lt;/ExternalTrajCtrl&gt;</code></pre>
-            </div>
+                </div>
+              </div>
+            </details>
           </div>
         </article>
 
@@ -1149,7 +1159,7 @@
         <article class="doc-step-card" id="step-3">
           <div class="doc-step-header">
             <span class="doc-step-badge">Step 03</span>
-            <h2 class="doc-step-title">Create Trajectory-Sync &amp; Hardware Arc-OK Helpers in <code class="mono">___CONF.py</code></h2>
+            <h2 class="doc-step-title">Add Sync Helpers to <code class="mono">___CONF.py</code></h2>
           </div>
 
           <div class="doc-step-body">
@@ -1163,7 +1173,7 @@
               </li>
               <li>
                 <strong>2. Stationary Micro-Wiggle Helpers:</strong>
-                <code class="mono">fire_torch_hardware()</code> and <code class="mono">extinguish_torch_hardware()</code> queue <code class="mono">M62</code>/<code class="mono">M63</code> plus a <code class="mono">G91</code> Z wiggle (<code class="mono">±0.0005"</code> at <code class="mono">F100.0</code> or <code class="mono">±0.01 mm</code> at <code class="mono">F2500.0</code>) in one <code class="mono">d.executeGCodeList()</code> call. Sending one list avoids UDP lag and flips the relay in <code class="mono">&lt;1.5 ms</code>.
+                <code class="mono">fire_torch_hardware()</code> and <code class="mono">extinguish_torch_hardware()</code> queue <code class="mono">M62</code>/<code class="mono">M63</code> plus a <code class="mono">G91</code> Z wiggle (<code class="mono">±0.0005"</code> at <code class="mono">F100.0</code> or <code class="mono">±0.01 mm</code> at <code class="mono">F2500.0</code>) in one <code class="mono">d.executeGCodeList()</code> call so the relay flips in <code class="mono">&lt;1.5 ms</code>.
               </li>
               <li>
                 <strong>3. Direct Hardware Arc OK Check (<code class="mono">check_arc_ok()</code>):</strong>
@@ -1171,12 +1181,15 @@
               </li>
             </ul>
 
-            <div class="doc-code-block">
-              <div class="doc-code-bar">
-                <span class="doc-code-title"><span class="dot emerald"></span> ___CONF.py: Trajectory-Sync &amp; Direct Hardware Arc-OK Helpers</span>
-                <span class="doc-code-lang">PYTHON</span>
-              </div>
-              <pre><code># ___CONF.py: Shared Hardware Trajectory Sync &amp; Direct Arc-OK Helpers
+            <details class="doc-fold">
+              <summary>Reference: Full ___CONF.py Helper Script</summary>
+              <div class="doc-fold-body">
+                <div class="doc-code-block" style="margin: 0;">
+                  <div class="doc-code-bar">
+                    <span class="doc-code-title"><span class="dot emerald"></span> ___CONF.py: Trajectory-Sync &amp; Direct Hardware Arc-OK Helpers</span>
+                    <span class="doc-code-lang">PYTHON</span>
+                  </div>
+                  <pre><code># ___CONF.py: Shared Hardware Trajectory Sync &amp; Direct Arc-OK Helpers
 THC_Sync_Pin = "P0"      # ExtTrajSyncOut0 -&gt; CSMIO/IP-M Digital Output 4 (Hardware THC Lock)
 Arc_Sync_Pin = "P1"      # ExtTrajSyncOut1 -&gt; CSMIO/IP-M Digital Output 0 (Plasma Torch Fire Relay)
 
@@ -1238,7 +1251,9 @@ def check_arc_ok(d):
     if Arc_OK_Inverted:
         return (pin_state == DIOPinVal.PinReset)
     return (pin_state == DIOPinVal.PinSet)</code></pre>
-            </div>
+                </div>
+              </div>
+            </details>
           </div>
         </article>
 
@@ -1248,7 +1263,7 @@ def check_arc_ok(d):
         <article class="doc-step-card" id="step-4">
           <div class="doc-step-header">
             <span class="doc-step-badge">Step 04</span>
-            <h2 class="doc-step-title">Update <code class="mono">m3.py</code> for Synchronized Ignition &amp; Ramp Lead-In</h2>
+            <h2 class="doc-step-title">Update <code class="mono">m3.py</code> for Synced Ignition</h2>
           </div>
 
           <div class="doc-step-body">
@@ -1262,7 +1277,7 @@ def check_arc_ok(d):
               </li>
               <li>
                 <strong>2. Pre-Fire Check &amp; Ignition (<code class="mono">m3.py:500-519</code>):</strong>
-                At <code class="mono">Pierce_height</code>, check <code class="mono">if check_arc_ok(d): emergency(...)</code> to catch shorted wiring. Then call <code class="mono">fire_torch_hardware(d)</code> to close <code class="mono">Output 0</code>.
+                At <code class="mono">Pierce_height</code>, check <code class="mono">if check_arc_ok(d): emergency(...)</code> to catch shorted wiring, then call <code class="mono">fire_torch_hardware(d)</code> to close <code class="mono">Output 0</code>.
               </li>
               <li>
                 <strong>3. Direct 5 ms Arc OK Polling (<code class="mono">m3.py:523-602</code>):</strong>
@@ -1270,16 +1285,19 @@ def check_arc_ok(d):
               </li>
               <li>
                 <strong>4. 3D Ramp Handoff &amp; Stall Removal (<code class="mono">m3.py:604-626</code>):</strong>
-                When <code class="mono">#1113 == 1.0</code>, leave Z at <code class="mono">Pierce_height</code> and reset <code class="mono">#1113</code> to <code class="mono">0.0</code> so the next lead-in ramps down in motion. Delete <code class="mono">d.waitForZeroVelocity(0.1)</code> and <code class="mono">d.setThcState(ThcState.On)</code> at the end of <code class="mono">m3.py</code>; G-code handles THC lock via <code class="mono">M62 P0</code> / <code class="mono">M63 P0</code>.
+                When <code class="mono">#1113 == 1.0</code>, leave Z at <code class="mono">Pierce_height</code> and reset <code class="mono">#1113</code> to <code class="mono">0.0</code>. Delete <code class="mono">d.waitForZeroVelocity(0.1)</code> and <code class="mono">d.setThcState(ThcState.On)</code> at the end of <code class="mono">m3.py</code>; G-code handles THC lock via <code class="mono">M62 P0</code> / <code class="mono">M63 P0</code>.
               </li>
             </ul>
 
-            <div class="doc-code-block">
-              <div class="doc-code-bar">
-                <span class="doc-code-title"><span class="dot"></span> m3.py: Synchronized Torch Ignition, 5ms Arc-OK Poll &amp; Stall-Free Exit</span>
-                <span class="doc-code-lang">PYTHON</span>
-              </div>
-              <pre><code>from ___CONF import *
+            <details class="doc-fold">
+              <summary>Reference: m3.py Synchronized Ignition Code</summary>
+              <div class="doc-fold-body">
+                <div class="doc-code-block" style="margin: 0;">
+                  <div class="doc-code-bar">
+                    <span class="doc-code-title"><span class="dot"></span> m3.py: Synchronized Torch Ignition, 5ms Arc-OK Poll &amp; Stall-Free Exit</span>
+                    <span class="doc-code-lang">PYTHON</span>
+                  </div>
+                  <pre><code>from ___CONF import *
 
 # 1. Pre-Fire Fault Check &amp; Synchronized Torch Fire (m3.py:500-519)
 if check_arc_ok(d):
@@ -1297,7 +1315,9 @@ while not check_arc_ok(d):
 
 # ... (See Part II below for Two-Tier Pierce Dwell &amp; #1113 3D Ramp Handoff) ...
 # NOTE: Do NOT call d.waitForZeroVelocity(0.1) or d.setThcState(ThcState.On) at the end of m3.py!</code></pre>
-            </div>
+                </div>
+              </div>
+            </details>
           </div>
         </article>
 
@@ -1307,7 +1327,7 @@ while not check_arc_ok(d):
         <article class="doc-step-card" id="step-5">
           <div class="doc-step-header">
             <span class="doc-step-badge">Step 05</span>
-            <h2 class="doc-step-title">Update <code class="mono">m5.py</code> for Dual-Path Arc Extinguish</h2>
+            <h2 class="doc-step-title">Update <code class="mono">m5.py</code> for Dual-Path Stop</h2>
           </div>
 
           <div class="doc-step-body">
@@ -1316,21 +1336,24 @@ while not check_arc_ok(d):
             </p>
             <ul class="doc-bullet-list">
               <li>
-                <strong>1. Arc Still Active (<code class="mono">m5.py:54-63</code>):</strong>
-                On an open path or manual stop, <code class="mono">check_arc_ok(d)</code> returns <code class="mono">True</code>. <code class="mono">extinguish_torch_hardware(d)</code> clears <code class="mono">P1</code> and <code class="mono">P0</code> with a Z wiggle, then waits up to <code class="mono">0.5 s</code> for <code class="mono">Arc OK</code> to drop.
+                <strong>1. If Arc Is Still Active (<code class="mono">m5.py:54-63</code>):</strong>
+                <code class="mono">extinguish_torch_hardware(d)</code> clears <code class="mono">P1</code> and <code class="mono">P0</code> with a Z wiggle, then waits up to <code class="mono">0.5 s</code> for <code class="mono">Arc OK</code> to drop.
               </li>
               <li>
-                <strong>2. Arc Already Out (<code class="mono">m5.py:64-75</code>):</strong>
-                When <code class="mono">M63 P1</code> already fired on a lead-out or overburn move, <code class="mono">check_arc_ok(d)</code> is <code class="mono">False</code>. <code class="mono">m5.py</code> skips both the Z wiggle and stock <code class="mono">d.waitForZeroVelocity(1)</code> stall, cleans up <code class="mono">P1</code>/<code class="mono">P0</code>, and retracts straight to Safe Z.
+                <strong>2. If Arc Is Already Out (<code class="mono">m5.py:64-75</code>):</strong>
+                When <code class="mono">M63 P1</code> already fired on a lead-out or overburn move, <code class="mono">m5.py</code> skips both the Z wiggle and stock <code class="mono">d.waitForZeroVelocity(1)</code> stall, cleans up <code class="mono">P1</code>/<code class="mono">P0</code>, and retracts straight to Safe Z.
               </li>
             </ul>
 
-            <div class="doc-code-block">
-              <div class="doc-code-bar">
-                <span class="doc-code-title"><span class="dot cyan"></span> m5.py (Lines 51–75): Dual-Path Stationary vs. On-The-Fly Arc Extinguish</span>
-                <span class="doc-code-lang">PYTHON</span>
-              </div>
-              <pre><code>from ___CONF import *
+            <details class="doc-fold">
+              <summary>Reference: m5.py Dual-Path Extinguish Code</summary>
+              <div class="doc-fold-body">
+                <div class="doc-code-block" style="margin: 0;">
+                  <div class="doc-code-bar">
+                    <span class="doc-code-title"><span class="dot cyan"></span> m5.py (Lines 51–75): Dual-Path Stationary vs. On-The-Fly Arc Extinguish</span>
+                    <span class="doc-code-lang">PYTHON</span>
+                  </div>
+                  <pre><code>from ___CONF import *
 
 # 1. Check Live Hardware Arc State (m5.py:51-52)
 arc_active = check_arc_ok(d)
@@ -1348,7 +1371,9 @@ else:
     d.executeGCode(f"M63 {THC_Sync_Pin}")
 
 d.setSpindleState(SpindleState.OFF)</code></pre>
-            </div>
+                </div>
+              </div>
+            </details>
           </div>
         </article>
 
@@ -1358,7 +1383,7 @@ d.setSpindleState(SpindleState.OFF)</code></pre>
         <article class="doc-step-card" id="step-6">
           <div class="doc-step-header">
             <span class="doc-step-badge">Step 06</span>
-            <h2 class="doc-step-title">Emit Synchronized <code class="mono">M62</code>/<code class="mono">M63</code> in G-Code (RotaryCAM Post-Processor)</h2>
+            <h2 class="doc-step-title">Verify <code class="mono">M62</code>/<code class="mono">M63</code> Output in G-Code</h2>
           </div>
 
           <div class="doc-step-body">
@@ -1367,16 +1392,16 @@ d.setSpindleState(SpindleState.OFF)</code></pre>
             </p>
             <ul class="doc-bullet-list">
               <li>
-                <strong>1. Cut Start:</strong> Emits <code class="mono">M3</code> so <code class="mono">m3.py</code> probes, fires via <code class="mono">M62 P1</code> + wiggle, and dwells (or emits <code class="mono">M62 P1</code> before lead-in when <code class="mono">useM3M5</code> is off).
+                <strong>1. Cut Start:</strong> Emits <code class="mono">M3</code> so <code class="mono">m3.py</code> probes, fires via <code class="mono">M62 P1</code> + wiggle, and dwells (or emits <code class="mono">M62 P1</code> before lead-in if M3/M5 macro firing is turned off).
               </li>
               <li>
-                <strong>2. THC Lock (<code class="mono">P0</code>) &amp; <code class="mono">85%</code> Anti-Dive:</strong> Emits <code class="mono">M63 P0</code> whenever speed drops below <code class="mono">85%</code> (HSS tube corners, small holes, <code class="mono">D &le; 2t</code> True Holes, and lead-outs) and clamps Z on flat faces with ADLS. Larger flat and round contours unlock THC with <code class="mono">M62 P0</code> right after the lead-in ramp.
+                <strong>2. THC Lock (<code class="mono">P0</code>) &amp; <code class="mono">85%</code> Anti-Dive:</strong> Emits <code class="mono">M63 P0</code> whenever speed drops below <code class="mono">85%</code> (HSS tube corners, small holes, <code class="mono">D &le; 2t</code> True Holes, and lead-outs). Larger flat and round contours unlock THC with <code class="mono">M62 P0</code> right after the lead-in ramp.
               </li>
               <li>
-                <strong>3. Zero-Overburn Early Torch-Out (<code class="mono">P1</code>):</strong> Right before the lead-out or overburn <code class="mono">G1</code>/<code class="mono">G2</code>/<code class="mono">G3</code> move, your G-code emits <code class="mono">M63 P0</code> (stops THC dive on voltage drop) and <code class="mono">M63 P1</code> (kills the torch on the first motion step), followed by <code class="mono">M5</code>.
+                <strong>3. Zero-Overburn Early Torch-Out (<code class="mono">P1</code>):</strong> Right before the lead-out or overburn <code class="mono">G1</code>/<code class="mono">G2</code>/<code class="mono">G3</code> move, G-code emits <code class="mono">M63 P0</code> (stops THC dive on voltage drop) and <code class="mono">M63 P1</code> (kills the torch on the first motion step), followed by <code class="mono">M5</code>.
               </li>
               <li>
-                <strong>4. Scribe Routing (<code class="mono">G52</code> + <code class="mono">M8</code>/<code class="mono">M9</code> vs. <code class="mono">#1114=3</code>):</strong> SimCNC pneumatic offset air-scribes run via <code class="mono">G52</code> work offsets plus <code class="mono">M8</code>/<code class="mono">M9</code> with zero swap pause, keeping <code class="mono">#1114=3</code> strictly for Coaxial EasyScribe with a mandatory <code class="mono">M0</code> tool-swap pause.
+                <strong>4. Scribe Routing:</strong> SimCNC pneumatic offset air-scribes run via <code class="mono">G52</code> work offsets plus <code class="mono">M8</code>/<code class="mono">M9</code> with zero swap pause; <code class="mono">#1114=3</code> stays reserved for Coaxial EasyScribe with a mandatory <code class="mono">M0</code> tool-swap pause.
               </li>
             </ul>
 
@@ -1396,19 +1421,18 @@ G1 X48.350 Y0.000 Z13.500 A267.500 F2200.0   ( Torch extinguishes in motion acro
 M5                              ( 3. Fast no-wiggle cleanup &amp; immediate Safe Z retract )</code></pre>
             </div>
 
-            <div class="doc-callout info" style="margin-top: 1.25rem;">
-              <div class="doc-callout-title">🛡 SimCNC 3.6+ (<code class="mono">G93</code> Inverse-Time) Controller-Safe Hardening</div>
-              <p>
-                When you run the <strong>SimCNC 3.6+ (<code class="mono">G93</code> Inverse-Time)</strong> profile, your <code class="mono">G21</code> metric and <code class="mono">G20</code> inch code follows these safety rules automatically:
-              </p>
-              <ul class="doc-bullet-list" style="margin-top: 0.5rem; margin-bottom: 0;">
-                <li><strong>Smooth Blending:</strong> Emits <code class="mono">G69</code> and metric <code class="mono">G64 P0.3</code>/<code class="mono">P0.4</code> even inside <code class="mono">G20</code> inch programs, never <code class="mono">G61</code> exact-stop.</li>
-                <li><strong>G93 Feed Floor:</strong> Formats <code class="mono">G93 F</code> to <code class="mono">4</code> decimals with a <code class="mono">0.0001</code> floor.</li>
-                <li><strong>Sliver &amp; Dwell Cleanup:</strong> Merges <code class="mono">&lt; 0.05 mm</code> / <code class="mono">&lt; 0.02&deg;</code> micro-moves, feathers pure-XYZ to pure-ABC transitions by <code class="mono">0.002 mm</code> (<code class="mono">0.0026 mm</code> in <code class="mono">G20</code>), and drops sub-<code class="mono">1 ms</code> dwells (<code class="mono">G4 P&ge;1</code> ms).</li>
-                <li><strong>Comments &amp; Parameters:</strong> Keeps one <code class="mono">(...)</code> comment per line and stays under <code class="mono">#1999</code> (with <code class="mono">#4061</code> THC allowlist and <code class="mono">G4 P1</code> sync).</li>
-                <li><strong>Clean Arcs &amp; Rotary Unwinds:</strong> Outputs <code class="mono">5</code>-decimal <code class="mono">G20</code> arcs (<code class="mono">I/J/K</code> within <code class="mono">0.005 mm</code>, split full circles, no <code class="mono">G90.1</code>/<code class="mono">G91.1</code>) plus <code class="mono">G92 A</code> unwinds (no <code class="mono">G92.1</code>, explicit <code class="mono">G0</code>/<code class="mono">G1</code> after <code class="mono">G80</code>).</li>
-              </ul>
-            </div>
+            <details class="doc-fold">
+              <summary>Tier &amp; Controller Notes: SimCNC 3.6+ (G93) Hardening Rules</summary>
+              <div class="doc-fold-body">
+                <ul class="doc-bullet-list" style="margin: 0;">
+                  <li><strong>Smooth Blending:</strong> Emits <code class="mono">G69</code> and metric <code class="mono">G64 P0.3</code>/<code class="mono">P0.4</code> even inside <code class="mono">G20</code> inch programs, never <code class="mono">G61</code> exact-stop.</li>
+                  <li><strong>G93 Feed Floor:</strong> Formats <code class="mono">G93 F</code> to <code class="mono">4</code> decimals with a <code class="mono">0.0001</code> floor.</li>
+                  <li><strong>Sliver &amp; Dwell Cleanup:</strong> Merges <code class="mono">&lt; 0.05 mm</code> / <code class="mono">&lt; 0.02&deg;</code> micro-moves, feathers pure-XYZ to pure-ABC transitions by <code class="mono">0.002 mm</code> (<code class="mono">0.0026 mm</code> in <code class="mono">G20</code>), and drops sub-<code class="mono">1 ms</code> dwells (<code class="mono">G4 P&ge;1</code> ms).</li>
+                  <li><strong>Comments &amp; Parameters:</strong> Keeps one <code class="mono">(...)</code> comment per line and stays under <code class="mono">#1999</code> (with <code class="mono">#4061</code> THC allowlist and <code class="mono">G4 P1</code> sync).</li>
+                  <li><strong>Clean Arcs &amp; Rotary Unwinds:</strong> Outputs <code class="mono">5</code>-decimal <code class="mono">G20</code> arcs (<code class="mono">I/J/K</code> within <code class="mono">0.005 mm</code>, split full circles, no <code class="mono">G90.1</code>/<code class="mono">G91.1</code>) plus <code class="mono">G92 A</code> unwinds (no <code class="mono">G92.1</code>, explicit <code class="mono">G0</code>/<code class="mono">G1</code> after <code class="mono">G80</code>).</li>
+                </ul>
+              </div>
+            </details>
           </div>
         </article>
 
@@ -1448,7 +1472,7 @@ M5                              ( 3. Fast no-wiggle cleanup &amp; immediate Safe
         <article class="doc-step-card" id="step-7">
           <div class="doc-step-header">
             <span class="doc-step-badge">Step 07 • Ramp 1</span>
-            <h2 class="doc-step-title">Define Handshake Parameters &amp; Material Thickness Fallback in <code class="mono">m3.py</code></h2>
+            <h2 class="doc-step-title">Define Ramp Parameters in <code class="mono">m3.py</code></h2>
           </div>
 
           <div class="doc-step-body">
@@ -1477,7 +1501,7 @@ Material_thickness_pn = 1110  # Material thickness emitted by RotaryCAM Post-Pro
         <article class="doc-step-card" id="step-8">
           <div class="doc-step-header">
             <span class="doc-step-badge">Step 08 • Ramp 2</span>
-            <h2 class="doc-step-title">Anchor Program Z to <code class="mono">Pierce_height (#2)</code> After Probing</h2>
+            <h2 class="doc-step-title">Anchor Program Z to Pierce Height</h2>
           </div>
 
           <div class="doc-step-body">
@@ -1495,12 +1519,14 @@ d.moveToPosition(CoordMode.Machine, Pierce_height_position, Lifting_velocity)
 d.setAxisProgPosition(Axis.Z, Pierce_height)</code></pre>
             </div>
 
-            <div class="doc-callout info">
-              <div class="doc-callout-title">🔬 Why You Anchor Program Z to Pierce_height (#2)</div>
-              <p>
-                Setting Program Z to <code class="mono">Pierce_height (#2)</code> puts the metal surface at <code class="mono">Program Z = 0.0</code>. When <code class="mono">m3.py</code> exits at <code class="mono">Pierce_height</code>, your next G-code block can command <code class="mono">Z#3</code> (<code class="mono">Cut_height</code>), and SimCNC interpolates the drop alongside X, Y, and A.
-              </p>
-            </div>
+            <details class="doc-fold">
+              <summary>Why this matters: Anchoring Program Z to Pierce_height (#2)</summary>
+              <div class="doc-fold-body">
+                <p style="margin: 0;">
+                  Setting Program Z to <code class="mono">Pierce_height (#2)</code> puts the metal surface at <code class="mono">Program Z = 0.0</code>. When <code class="mono">m3.py</code> exits at <code class="mono">Pierce_height</code>, your next G-code block can command <code class="mono">Z#3</code> (<code class="mono">Cut_height</code>), and SimCNC interpolates the drop alongside X, Y, and A.
+                </p>
+              </div>
+            </details>
           </div>
         </article>
 
@@ -1510,7 +1536,7 @@ d.setAxisProgPosition(Axis.Z, Pierce_height)</code></pre>
         <article class="doc-step-card" id="step-9">
           <div class="doc-step-header">
             <span class="doc-step-badge">Step 09 • Ramp 3</span>
-            <h2 class="doc-step-title">Read the Ramp Flag (<code class="mono">#1113</code>) &amp; Resolve True Material Thickness</h2>
+            <h2 class="doc-step-title">Read Ramp Flag &amp; Wall Thickness</h2>
           </div>
 
           <div class="doc-step-body">
@@ -1546,20 +1572,33 @@ except Exception:
         <article class="doc-step-card" id="step-10">
           <div class="doc-step-header">
             <span class="doc-step-badge">Step 10 • Ramp 4</span>
-            <h2 class="doc-step-title">Implement Two-Tier Pierce Dwell (Flying Thin-Sheet vs. Full-Blowout Plate)</h2>
+            <h2 class="doc-step-title">Add Two-Tier Pierce Dwell Logic</h2>
           </div>
 
           <div class="doc-step-body">
             <p>
               In the pierce delay section (<code class="mono">m3.py:576-602</code>), branch your dwell time by wall thickness and delay:
             </p>
+            <ul class="doc-bullet-list">
+              <li>
+                <strong>Tier 1 (Thin Sheet <code class="mono">&lt;= 0.080"</code> / <code class="mono">2.0 mm</code> &amp; <code class="mono">&lt; 400 ms</code> delay):</strong>
+                Cuts stationary dwell to <code class="mono">60%</code> (min <code class="mono">100 ms</code>) so your diagonal XY+Z ramp launches on the fly.
+              </li>
+              <li>
+                <strong>Tier 2 (Heavy Wall / Plate <code class="mono">&gt; 0.080"</code> / <code class="mono">2.0 mm</code> or <code class="mono">&gt;= 400 ms</code> delay):</strong>
+                Holds <code class="mono">100% Pierce_delay</code> at <code class="mono">Pierce_height</code> for full blow-through, then ramps down to <code class="mono">Cut_height</code> while moving sideways out of rising slag.
+              </li>
+            </ul>
 
-            <div class="doc-code-block">
-              <div class="doc-code-bar">
-                <span class="doc-code-title"><span class="dot emerald"></span> m3.py (Lines 576–602): Two-Tier Pierce Dwell Logic</span>
-                <span class="doc-code-lang">PYTHON</span>
-              </div>
-              <pre><code>if (Pierce_delay &gt; 0):
+            <details class="doc-fold">
+              <summary>Reference: m3.py Two-Tier Pierce Dwell Code</summary>
+              <div class="doc-fold-body">
+                <div class="doc-code-block" style="margin: 0;">
+                  <div class="doc-code-bar">
+                    <span class="doc-code-title"><span class="dot emerald"></span> m3.py (Lines 576–602): Two-Tier Pierce Dwell Logic</span>
+                    <span class="doc-code-lang">PYTHON</span>
+                  </div>
+                  <pre><code>if (Pierce_delay &gt; 0):
     thresh_thin = 0.080 if unit == "inch" else 2.0
     if ramp_lead_in_enabled and Material_thickness &lt;= thresh_thin and Pierce_delay &lt; 400.0:
         # Thin sheet (&lt;= 14 GA / ~0.080" / 2.0mm and short delay &lt; 400ms):
@@ -1578,18 +1617,9 @@ except Exception:
             if not check_arc_ok(d):
                 emergency("Torch went out while piercing")
             time.sleep(0.005)</code></pre>
-            </div>
-
-            <ul class="doc-bullet-list">
-              <li>
-                <strong>Tier 1 (Thin Sheet <code class="mono">&lt;= 0.080"</code> / <code class="mono">2.0 mm</code> &amp; <code class="mono">&lt; 400 ms</code> delay):</strong>
-                Cuts stationary dwell to <code class="mono">60%</code> (min <code class="mono">100 ms</code>) so your diagonal XY+Z ramp launches on the fly.
-              </li>
-              <li>
-                <strong>Tier 2 (Heavy Wall / Plate <code class="mono">&gt; 0.080"</code> / <code class="mono">2.0 mm</code> or <code class="mono">&gt;= 400 ms</code> delay):</strong>
-                Holds <code class="mono">100% Pierce_delay</code> at <code class="mono">Pierce_height</code> for full blow-through, then ramps down to <code class="mono">Cut_height</code> while moving sideways out of rising slag.
-              </li>
-            </ul>
+                </div>
+              </div>
+            </details>
           </div>
         </article>
 
@@ -1599,20 +1629,23 @@ except Exception:
         <article class="doc-step-card" id="step-11">
           <div class="doc-step-header">
             <span class="doc-step-badge">Step 11 • Ramp 5</span>
-            <h2 class="doc-step-title">Skip Stationary Z Plunge &amp; Reset <code class="mono">#1113</code> at the End of <code class="mono">m3.py</code></h2>
+            <h2 class="doc-step-title">Skip Z Plunge &amp; Reset <code class="mono">#1113</code></h2>
           </div>
 
           <div class="doc-step-body">
             <p>
-              In the Move Cut Height block (<code class="mono">m3.py:604-616</code>), replace the stock unconditional plunge (<code class="mono">m3.py:200-205</code>) with this handoff:
+              In the Move Cut Height block (<code class="mono">m3.py:604-616</code>), leave Z at <code class="mono">Pierce_height</code> when <code class="mono">ramp_lead_in_enabled</code> is true and immediately reset <code class="mono">#1113 = 0.0</code>. That way, any manual <code class="mono">M3</code> from MDI still falls back to a safe vertical drop to <code class="mono">Cut_height</code>.
             </p>
 
-            <div class="doc-code-block">
-              <div class="doc-code-bar">
-                <span class="doc-code-title"><span class="dot cyan"></span> m3.py (Lines 604–616): Conditional 3D Ramp Handoff &amp; Flag Reset</span>
-                <span class="doc-code-lang">PYTHON</span>
-              </div>
-              <pre><code>if ramp_lead_in_enabled:
+            <details class="doc-fold">
+              <summary>Reference: m3.py Conditional Ramp Handoff Code</summary>
+              <div class="doc-fold-body">
+                <div class="doc-code-block" style="margin: 0;">
+                  <div class="doc-code-bar">
+                    <span class="doc-code-title"><span class="dot cyan"></span> m3.py (Lines 604–616): Conditional 3D Ramp Handoff &amp; Flag Reset</span>
+                    <span class="doc-code-lang">PYTHON</span>
+                  </div>
+                  <pre><code>if ramp_lead_in_enabled:
     print("  &gt;  3D Ramp Lead-In armed: Z remains at Pierce height for motion-synchronized ramp plunge")
     d.setMachineParam(Ramp_lead_in_pn, 0.0)  # Reset handoff flag
 else:
@@ -1622,14 +1655,9 @@ else:
         Cut_height_position[Axis.Z.value] = Cut_height
         d.moveToPosition(CoordMode.Program, Cut_height_position, Descent_velocity)
         print("  &gt;  Z axis on Cut height")</code></pre>
-            </div>
-
-            <div class="doc-callout tip">
-              <div class="doc-callout-title">✓ Why #1113 Resets to 0.0 Inside m3.py</div>
-              <p>
-                Resetting <code class="mono">#1113 = 0.0</code> clears the flag after one pierce. If you run <code class="mono">M3</code> from MDI without setting <code class="mono">#1113=1</code>, <code class="mono">m3.py</code> falls back to a safe vertical drop to <code class="mono">Cut_height</code>.
-              </p>
-            </div>
+                </div>
+              </div>
+            </details>
           </div>
         </article>
 
@@ -1639,22 +1667,31 @@ else:
         <article class="doc-step-card" id="step-12">
           <div class="doc-step-header">
             <span class="doc-step-badge">Step 12 • Ramp 6</span>
-            <h2 class="doc-step-title">Emit the Coordinated 3D Ramp Sequence in G-Code (RotaryCAM Post-Processor)</h2>
+            <h2 class="doc-step-title">Verify 3D Ramp Sequence in G-Code</h2>
           </div>
 
           <div class="doc-step-body">
             <p>
-              With <strong>3D Ramp Lead-In (Flying Pierce)</strong> enabled, your posted G-code runs these three steps automatically:
+              With <strong>3D Ramp Lead-In (Flying Pierce)</strong> enabled, your posted G-code runs three steps automatically:
             </p>
             <ul class="doc-bullet-list">
               <li>
-                <strong>1. Check Lead-In Length:</strong> Your lead-in must be at least <code class="mono">minLeadInLengthForRampMm</code> (default <code class="mono">4.0 mm</code> / <code class="mono">0.157"</code> on rotary cutouts, capped at <code class="mono">3.5 mm</code> on rotary sever cuts and <code class="mono">2.5 mm</code> on flat sheet). Shorter lead-ins emit <code class="mono">#1113=0</code> so <code class="mono">m3.py</code> plunges vertically instead of diving too steep.
+                <strong>1. Lead-In Length Check:</strong> Lead-ins shorter than the minimum ramp length (default <code class="mono">4.0 mm</code> / <code class="mono">0.157"</code> on rotary cutouts, <code class="mono">3.5 mm</code> on rotary sever cuts, <code class="mono">2.5 mm</code> on flat sheet) emit <code class="mono">#1113=0</code> so <code class="mono">m3.py</code> plunges vertically instead of diving too steep.
               </li>
               <li>
-                <strong>2. Arm <code class="mono">m3.py</code> &amp; Lock Hardware THC:</strong>
-                <div class="doc-code-block">
+                <strong>2. Arm &amp; Lock THC:</strong> Sets <code class="mono">#1113=1</code> and <code class="mono">#1110=&lt;thickness&gt;</code> before <code class="mono">M03</code>, then locks hardware THC with <code class="mono">M63 P0</code> across the ramp.
+              </li>
+              <li>
+                <strong>3. Ramp to <code class="mono">Z#3</code> &amp; Unlock:</strong> SimCNC blends X, Y, Z, and A from <code class="mono">Pierce_height (#2)</code> down to <code class="mono">Cut_height (#3)</code> along the linear or helical lead-in, then unlocks hardware THC with <code class="mono">M62 P0</code> right as the torch meets the contour.
+              </li>
+            </ul>
+
+            <details class="doc-fold">
+              <summary>Reference: Sample 3D Ramp G-Code Sequence</summary>
+              <div class="doc-fold-body">
+                <div class="doc-code-block" style="margin-top: 0;">
                   <div class="doc-code-bar">
-                    <span class="doc-code-title"><span class="dot"></span> RotaryCAM Post-Processor: Arming #1113 &amp; #1110 Before M03</span>
+                    <span class="doc-code-title"><span class="dot"></span> Arming #1113 &amp; #1110 Before M03</span>
                     <span class="doc-code-lang">G-CODE</span>
                   </div>
                   <pre><code>#1113=1         ( Arm 3D ramp handoff in m3.py )
@@ -1662,12 +1699,10 @@ else:
 M03             ( Probes, lifts to Pierce Height #2, fires, dwells, leaves Z at #2 )
 M63 P0          ( Keep hardware THC locked during 3D ramp so high arc V at #2 cannot dive Z )</code></pre>
                 </div>
-              </li>
-              <li>
-                <strong>3. Execute 3D Linear or Helical Lead-In to <code class="mono">Z#3</code>:</strong>
-                <div class="doc-code-block">
+
+                <div class="doc-code-block" style="margin-bottom: 0;">
                   <div class="doc-code-bar">
-                    <span class="doc-code-title"><span class="dot emerald"></span> RotaryCAM Post-Processor: 3D Linear &amp; Helical Arc Ramp Moves to Z#3</span>
+                    <span class="doc-code-title"><span class="dot emerald"></span> 3D Linear &amp; Helical Arc Ramp Moves to Z#3</span>
                     <span class="doc-code-lang">G-CODE</span>
                   </div>
                   <pre><code>( Option A: 3D Linear Ramp Lead-In )
@@ -1679,12 +1714,8 @@ G17 G03 X1.2500 Y0.8000 Z#3 I0.0000 J0.1500 F120.0
 ( Unlock Hardware THC once torch reaches Cut_height #3 on the cut contour )
 M62 P0</code></pre>
                 </div>
-              </li>
-            </ul>
-
-            <p>
-              SimCNC blends X, Y, Z, and rotary A together from <code class="mono">Z = #2</code> (<code class="mono">Pierce_height</code>) down to <code class="mono">Z = #3</code> (<code class="mono">Cut_height</code>). Right as your torch meets the contour, <code class="mono">M62 P0</code> unlocks hardware THC.
-            </p>
+              </div>
+            </details>
           </div>
         </article>
 

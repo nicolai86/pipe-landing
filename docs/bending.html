@@ -89,7 +89,7 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
 
   <!-- Styles -->
-  <link rel="stylesheet" href="docs.css?v=20261223" />
+  <link rel="stylesheet" href="docs.css?v=20261223b" />
   <style>
     .site-header { position: sticky; top: 0; z-index: 1000; background: rgba(13, 15, 18, 0.92); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid #232833; width: 100%; box-sizing: border-box; }
     .site-header nav { max-width: 1240px; margin: 0 auto; padding: 0.85rem 1.5rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; box-sizing: border-box; min-width: 0; }
@@ -974,9 +974,9 @@
 
         <!-- Intro Card -->
         <div class="doc-intro-card">
-          <h2>Cut-and-Bend Kerf Relief Unfolding for HSS &amp; Round Pipe</h2>
+          <h2>Unfold Bent HSS &amp; Pipe for Cut-and-Bend or Mandrel Bending</h2>
           <p>
-            Build roll cages, bumpers, and chassis hoops without a mandrel bender. Drop your 3D bent-tube STEP file in to unroll every centerline bend onto straight square HSS or round pipe (<code class="mono">HSS-O</code>). Your torch cuts pie-slice relief slots through three walls, adds corner relief on square tube or rotary unwrap on pipe so thick walls never bind, and leaves the fourth wall intact as a hinge. Pull each bend shut by hand and weld the seams flush with zero grinder fit-up.
+            Drop a 3D bent-tube STEP file to cut pie-slice kerf relief slots along straight stock (pull shut by hand and weld flush), or switch to <strong>Mandrel Bender</strong> mode (<code class="mono">Pro Shop</code>) to suppress relief cuts, scribe tangent witness marks, and print a 1-page <code class="mono">LRA / YBC</code> setup card.
           </p>
           <div class="doc-intro-grid">
             <div class="doc-intro-stat">
@@ -1000,16 +1000,13 @@
         <article class="doc-step-card" id="step-1">
           <div class="doc-step-header">
             <span class="doc-step-badge">Step 01</span>
-            <h2 class="doc-step-title">Select <code class="mono">HSS Bending</code> (<code class="mono">Cut &amp; Bend</code>) from Quick CAD Fixtures</h2>
+            <h2 class="doc-step-title">Load the HSS Bending Fixture</h2>
           </div>
 
           <div class="doc-step-body">
-            <p>
-              Open the <strong>Home screen</strong> (<span class="ui-chip">New</span> in the top bar) and find <strong>Quick CAD Fixtures</strong> in the left sidebar, or drop your own bent-tube <code class="mono">.step</code> file into <strong>CAD &amp; 2D Ingestion</strong>.
-            </p>
             <ul class="doc-bullet-list">
-              <li>Click <span class="ui-chip">HSS Bending</span> (<span class="ui-chip">Cut &amp; Bend</span> badge) at the bottom of <strong>Quick CAD Fixtures</strong>.</li>
-              <li>Your 3D bent tube loads with all 3 centerline bends detected and unfolded to a <code class="mono">2030.2 mm</code> straight stick.</li>
+              <li>Open the <strong>Home screen</strong> (<span class="ui-chip">New</span> in the top bar) and drop your bent-tube <code class="mono">.step</code> file onto <strong>CAD &amp; 2D Ingestion</strong>, or click <span class="ui-chip">HSS Bending</span> (<span class="ui-chip">Cut &amp; Bend</span>) under <strong>Quick CAD Fixtures</strong>.</li>
+              <li>All 3 centerline bends detect and unfold automatically to a <code class="mono">2030.2 mm</code> straight stick.</li>
             </ul>
           </div>
 
@@ -1033,16 +1030,13 @@
         <article class="doc-step-card" id="step-2">
           <div class="doc-step-header">
             <span class="doc-step-badge">Step 02</span>
-            <h2 class="doc-step-title">Select <code class="mono">Bend #1</code> &amp; Click <code class="mono">▸ Cuts (3)</code> Next to Config</h2>
+            <h2 class="doc-step-title">Select Bend #1 &amp; Expand Cuts</h2>
           </div>
 
           <div class="doc-step-body">
-            <p>
-              Verify the <span class="ui-chip cyan">Bent Tube Unfolded (3 Bends)</span> banner at the top of the <strong>center pane</strong>. Use the <strong>Profile</strong> dropdown next to it to switch between <code class="mono">Rectangular / Square (HSS-R)</code> and <code class="mono">Round Tube (HSS-O)</code>.
-            </p>
             <ul class="doc-bullet-list">
-              <li>The bottom table groups each bend (<code class="mono">Bend #1</code>, <code class="mono">Bend #2</code>, <code class="mono">Bend #3</code>) with its angle (<span class="ui-chip">BEND 32.5°</span>), radius (<code class="mono">R=145.0mm</code>), X range (<code class="mono">1384–1466 mm</code>), and spine angle (<code class="mono">180.0° / Spine 0°</code>).</li>
-              <li>On <span class="ui-chip">Bend #1</span>, click <span class="ui-chip">▸ Cuts (3)</span> next to <code class="mono">⚙ Bend</code> and <code class="mono">Save</code>.</li>
+              <li>Confirm the <span class="ui-chip cyan">Bent Tube Unfolded (3 Bends)</span> banner at the top-center (use the <strong>Profile</strong> dropdown beside it to switch between <code class="mono">Rectangular / Square (HSS-R)</code> and <code class="mono">Round Tube (HSS-O)</code>).</li>
+              <li>In the bottom bend table (<code class="mono">Bend #1</code>: <span class="ui-chip">BEND 32.5°</span>, <code class="mono">R=145.0mm</code>, <code class="mono">1384–1466 mm</code>, <code class="mono">180.0° / Spine 0°</code>), click <span class="ui-chip">▸ Cuts (3)</span> next to <code class="mono">⚙ Bend</code> and <code class="mono">Save</code>.</li>
             </ul>
           </div>
 
@@ -1066,21 +1060,14 @@
         <article class="doc-step-card" id="step-3">
           <div class="doc-step-header">
             <span class="doc-step-badge">Step 03</span>
-            <h2 class="doc-step-title">Inspect the Expanded Relief Cuts &amp; Bend Parameters</h2>
+            <h2 class="doc-step-title">Review Relief Cuts &amp; Spine Width</h2>
           </div>
 
           <div class="doc-step-body">
-            <p>
-              Expanding <code class="mono">▸ Cuts (3)</code> shows the three slots in <code class="mono">Bend #1</code>: <code class="mono">Cut 1/3</code> (<code class="mono">1397.5 mm</code>), <code class="mono">Cut 2/3</code> (<code class="mono">1425.0 mm</code>), and <code class="mono">Cut 3/3</code> (<code class="mono">1452.4 mm</code>).
-            </p>
             <ul class="doc-bullet-list">
-              <li>Tune <strong>Lead-In Strategy</strong> (<code class="mono">Tangent Arc</code>) or <strong>Lead-Out Strategy</strong> (<code class="mono">Circular</code>) per slot if needed.</li>
-              <li>On the <code class="mono">Bend #1</code> row, adjust two controls:
-                <ul>
-                  <li><strong><code class="mono">Cuts</code> (default <code class="mono">3</code>):</strong> Number of wedge relief slots across the bend.</li>
-                  <li><strong><code class="mono">Edge Left</code> (default <code class="mono">13.5 mm</code>):</strong> Uncut spine width on the outer wall so the stick holds together and folds cleanly.</li>
-                </ul>
-              </li>
+              <li>Inspect the expanded slots under <code class="mono">Bend #1</code>: <code class="mono">Cut 1/3</code> (<code class="mono">1397.5 mm</code>), <code class="mono">Cut 2/3</code> (<code class="mono">1425.0 mm</code>), and <code class="mono">Cut 3/3</code> (<code class="mono">1452.4 mm</code>).</li>
+              <li>Adjust <strong><code class="mono">Cuts</code></strong> (default <code class="mono">3</code>, number of wedge slots) and <strong><code class="mono">Edge Left</code></strong> (default <code class="mono">13.5 mm</code>, uncut outer hinge spine width) right on the <code class="mono">Bend #1</code> row.</li>
+              <li>If a specific slot needs custom entry/exit, change <strong>Lead-In Strategy</strong> (<code class="mono">Tangent Arc</code>) or <strong>Lead-Out Strategy</strong> (<code class="mono">Circular</code>) on that slot row.</li>
             </ul>
           </div>
 
@@ -1104,17 +1091,13 @@
         <article class="doc-step-card" id="step-4">
           <div class="doc-step-header">
             <span class="doc-step-badge">Step 04</span>
-            <h2 class="doc-step-title">Change <code class="mono">Cuts</code> from <code class="mono">3</code> to <code class="mono">5</code>, Set <code class="mono">Edge Left</code> to <code class="mono">30 mm</code> &amp; Open Cut Preview</h2>
+            <h2 class="doc-step-title">Set 5 Cuts &amp; 30 mm Spine</h2>
           </div>
 
           <div class="doc-step-body">
-            <p>
-              For a smoother bend curve with smaller wedges and a wider spine, update <code class="mono">Bend #1</code>:
-            </p>
             <ul class="doc-bullet-list">
-              <li>Change <strong><code class="mono">Cuts</code></strong> from <code class="mono">3</code> to <span class="ui-chip">5</span>.</li>
-              <li>Change <strong><code class="mono">Edge Left</code></strong> from <code class="mono">13.5</code> to <span class="ui-chip">30.0 mm</span>.</li>
-              <li>Click <span class="ui-chip cyan">Save</span> until <span class="ui-chip emerald">Saved ✓</span> appears. Five relief slots (<code class="mono">Cut 1/5</code> through <code class="mono">Cut 5/5</code>) recalculate immediately in the 3D view and G-code.</li>
+              <li>On <code class="mono">Bend #1</code>, change <strong><code class="mono">Cuts</code></strong> to <span class="ui-chip">5</span> and <strong><code class="mono">Edge Left</code></strong> to <span class="ui-chip">30.0 mm</span> for a smoother bend curve and wider hinge spine.</li>
+              <li>Click <span class="ui-chip cyan">Save</span>. The badge turns <span class="ui-chip emerald">Saved ✓</span> and 5 relief slots (<code class="mono">Cut 1/5</code> through <code class="mono">Cut 5/5</code>) update immediately in 3D and G-code.</li>
               <li>Click <span class="ui-chip">⚡ 3D Cut Simulation</span> at the top to inspect the straight stick.</li>
             </ul>
           </div>
@@ -1139,16 +1122,13 @@
         <article class="doc-step-card" id="step-5">
           <div class="doc-step-header">
             <span class="doc-step-badge">Step 05</span>
-            <h2 class="doc-step-title">Verify the Unfolded Straight Stick in 3D Cut Preview &amp; Click <code class="mono">⬇ Download</code></h2>
+            <h2 class="doc-step-title">Simulate Stick &amp; Download G-Code</h2>
           </div>
 
           <div class="doc-step-body">
-            <p>
-              The <strong>3D Cut Simulation</strong> shows the straight tube (<code class="mono">2030.2 mm</code> long) exactly as it sits in your rotary chuck:
-            </p>
             <ul class="doc-bullet-list">
-              <li><strong>Inspect the 5-Cut Relief Pattern (Center Viewport):</strong> Scrub or play the simulation to confirm all 5 relief slots wrap three walls while leaving the <code class="mono">30.0 mm</code> spine uncut on top.</li>
-              <li><strong>Download G-Code (Top-Right Header):</strong> Click <span class="ui-chip emerald">⬇ Download</span> in the <strong>G-Code Post-Processor</strong> bar to save your <code class="mono">.nc</code> file (<code class="mono">3349 lines</code>, <code class="mono">167.5s</code> estimated cut time).</li>
+              <li>Play or scrub <strong>3D Cut Simulation</strong> to confirm all 5 relief slots cut three walls across the <code class="mono">2030.2 mm</code> straight stick while leaving the <code class="mono">30.0 mm</code> spine uncut on top.</li>
+              <li>Click <span class="ui-chip emerald">⬇ Download</span> in the top-right <strong>G-Code Post-Processor</strong> bar to save your <code class="mono">.nc</code> program (<code class="mono">3349 lines</code>, <code class="mono">167.5s</code> estimated cut time).</li>
             </ul>
           </div>
 
@@ -1172,17 +1152,17 @@
         <article class="doc-step-card" id="step-6">
           <div class="doc-step-header">
             <span class="doc-step-badge">Step 06</span>
-            <h2 class="doc-step-title">Mandrel / Rotary-Draw Bender Mode (<code class="mono">Pro Shop</code>): Suppress Relief Slots &amp; Scribe Witness Marks</h2>
+            <h2 class="doc-step-title">Switch to Mandrel Bender Mode</h2>
           </div>
 
           <div class="doc-step-body">
             <p>
-              Running the part on a hydraulic or CNC mandrel / rotary-draw bender instead of cut-and-bend folding? Switch the same bent tube into <strong>Mandrel Bender</strong> mode:
+              If bending on a hydraulic or CNC rotary-draw bender (<code class="mono">Pro Shop</code>), switch the same bent tube to <strong>Mandrel Bender</strong> mode:
             </p>
             <ul class="doc-bullet-list">
-              <li><strong>Switch Bend Process Mode:</strong> In the top bar of the <strong>center pane</strong> next to the <strong>Profile</strong> selector, switch from <span class="ui-chip">Cut-and-Bend</span> to <span class="ui-chip cyan">Mandrel Bender</span>. RotaryCAM automatically suppresses all relief-cut slots, recalculates the developed straight length (<code class="mono">2020.9 mm</code>) using your die's achieved Centerline Radius (CLR) and elongation factor, and keeps every end cope, miter, and bolt hole intact.</li>
-              <li><strong>Pick Your Die &amp; Witness Marks:</strong> Select your matching die (such as <code class="mono">1.5" Sq HSS x 5.5" CLR</code>) and toggle <strong>Start Tangent + Intrados</strong>, <strong>Center / End</strong>, or <strong>Bend Labels (B1, B2)</strong> so the plasma scribe marks exact bend-start tangent lines and pull-direction ticks right on the straight tube before it goes to the bender.</li>
-              <li><strong>Reverse Bend Sequence:</strong> Need to feed the tube from the opposite end for clamp-die clearance? Click <span class="ui-chip">Reverse Bend Sequence</span> to mirror all feed lengths and roll angles in one click.</li>
+              <li>In the top-center bar next to <strong>Profile</strong>, switch from <span class="ui-chip">Cut-and-Bend</span> to <span class="ui-chip cyan">Mandrel Bender</span>. Relief slots suppress automatically, developed length recalculates (<code class="mono">2020.9 mm</code>) for your die's CLR and elongation, and end copes/holes stay intact.</li>
+              <li>Pick your die (such as <code class="mono">1.5" Sq HSS x 5.5" CLR</code>) and check <strong>Start Tangent + Intrados</strong>, <strong>Center / End</strong>, or <strong>Bend Labels (B1, B2)</strong> to scribe bend lines directly onto the straight tube.</li>
+              <li>If clamp-die clearance requires feeding from the opposite end, click <span class="ui-chip">Reverse Bend Sequence</span> to mirror all feed lengths and roll angles.</li>
             </ul>
           </div>
 
@@ -1206,16 +1186,13 @@
         <article class="doc-step-card" id="step-7">
           <div class="doc-step-header">
             <span class="doc-step-badge">Step 07</span>
-            <h2 class="doc-step-title">Calibrate Your Shop Dies in the <code class="mono">Bender Die Library</code></h2>
+            <h2 class="doc-step-title">Calibrate Dies in Bender Library</h2>
           </div>
 
           <div class="doc-step-body">
-            <p>
-              Every physical die stretches and springs back slightly differently. Click the <strong>Manage Dies</strong> button next to the Bender Die dropdown to open the <strong>Bender Die Library</strong>:
-            </p>
             <ul class="doc-bullet-list">
-              <li><strong>Built-In &amp; Custom Shop Dies:</strong> RotaryCAM ships with 6 common imperial and metric round/square dies (JD2, RogueFab, Baileigh, and Metric Pipe). Click <span class="ui-chip emerald">+ Add Die</span> or <span class="ui-chip">Edit</span> to dial in your exact shop tooling.</li>
-              <li><strong>Calibrated CLR, Elongation &amp; 2-Parameter Springback:</strong> Store nominal vs. achieved CLR, stretch elongation factor, and affine springback (<code class="mono">Yield Offset + deg/90°</code>) plus minimum clamp grip length so every bend angle overbends accurately and tight inter-bend straights trigger clamp-grip warnings before you cut steel.</li>
+              <li>Click <strong>Manage Dies</strong> beside the Bender Die dropdown to open the <strong>Bender Die Library</strong> (6 built-in JD2, RogueFab, Baileigh, and Metric dies included).</li>
+              <li>Click <span class="ui-chip emerald">+ Add Die</span> or <span class="ui-chip">Edit</span> to enter your physical die's nominal vs. achieved CLR, stretch elongation factor, 2-parameter springback (<code class="mono">Yield Offset + deg/90°</code>), and minimum clamp grip length.</li>
             </ul>
           </div>
 
@@ -1239,26 +1216,25 @@
         <article class="doc-step-card" id="step-8">
           <div class="doc-step-header">
             <span class="doc-step-badge">Step 08</span>
-            <h2 class="doc-step-title">Export the 1-Page Printable <code class="mono">LRA / YBC</code> Shop Setup Card (PDF)</h2>
+            <h2 class="doc-step-title">Print the LRA / YBC Setup Card</h2>
           </div>
 
           <div class="doc-step-body">
-            <p>
-              Click <span class="ui-chip emerald">Print LRA Setup Card</span> in the <strong>Mandrel Bender LRA Setup Summary</strong> bar to open a clean, 1-page landscape setup sheet formatted for the bender operator:
-            </p>
             <ul class="doc-bullet-list">
-              <li><strong>Mandrel &amp; Tooling Guidance:</strong> Automatically calculates D-factor (<code class="mono">CLR / D</code>) and wall factor (<code class="mono">D / t</code>) to recommend mandrel ball count, nose projection past tangent, wiper die requirement, pressure die assist (PDA) boost, and ERW weld-seam clocking.</li>
-              <li><strong>Clamp-Grip &amp; Stub Safety Warnings:</strong> Flags any inter-bend straight or trailing rear collet stub shorter than your die's minimum clamp grip before you load the stick.</li>
-              <li><strong>Witness-Mark Schematic &amp; LRA/YBC Table:</strong> Shows every bend zone, Start Tangent X mark, Intrados pull direction (<code class="mono">0°</code> / <code class="mono">180°</code>), incremental carriage feed (<code class="mono">L / Y</code>), roll (<code class="mono">R / B</code>), and springback-compensated bend angle (<code class="mono">A / C</code>) in <code class="mono">mm</code> or <code class="mono">in</code>.</li>
+              <li>Click <span class="ui-chip emerald">Print LRA Setup Card</span> in the <strong>Mandrel Bender LRA Setup Summary</strong> bar to export a 1-page landscape PDF for the bender operator.</li>
+              <li>Inspect a real sample card from the <code class="mono">HSS Bending</code> fixture: <a href="assets/lra-setup-card-sm0022-example.pdf" target="_blank" rel="noopener noreferrer" style="color: var(--cyan-400); font-weight: 600;">Download Example LRA Setup Card (PDF)</a>.</li>
             </ul>
 
-            <div class="doc-callout tip" style="margin-top: 1rem;">
-              <div class="doc-callout-title">Example LRA Setup Card PDF (SM0022 HSS 1-1/2" x 1-1/2")</div>
-              <p>
-                Inspect a real RotaryCAM setup card exported directly from the <code class="mono">HSS Bending</code> sample fixture:
-                <a href="assets/lra-setup-card-sm0022-example.pdf" target="_blank" rel="noopener noreferrer" style="color: var(--cyan-400); font-weight: 600;">Download Example LRA Setup Card (PDF)</a>.
-              </p>
-            </div>
+            <details class="doc-fold">
+              <summary>Reference: What's on the LRA / YBC Setup Card</summary>
+              <div class="doc-fold-body">
+                <ul class="doc-bullet-list">
+                  <li><strong>Mandrel &amp; Tooling Guidance:</strong> Calculates D-factor (<code class="mono">CLR / D</code>) and wall factor (<code class="mono">D / t</code>) to recommend mandrel ball count, nose projection past tangent, wiper die requirement, pressure die assist (PDA) boost, and ERW weld-seam clocking.</li>
+                  <li><strong>Clamp-Grip &amp; Stub Warnings:</strong> Flags any inter-bend straight or trailing rear collet stub shorter than your die's minimum clamp grip before you cut steel.</li>
+                  <li><strong>Witness-Mark Schematic &amp; LRA/YBC Table:</strong> Lists every bend zone, Start Tangent X mark, Intrados pull direction (<code class="mono">0°</code> / <code class="mono">180°</code>), incremental carriage feed (<code class="mono">L / Y</code>), roll (<code class="mono">R / B</code>), and springback-compensated bend angle (<code class="mono">A / C</code>) in <code class="mono">mm</code> or <code class="mono">in</code>.</li>
+                </ul>
+              </div>
+            </details>
           </div>
 
           <figure class="doc-figure">

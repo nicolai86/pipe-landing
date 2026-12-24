@@ -1283,6 +1283,98 @@ picture {
   color: var(--text-muted);
 }
 
+/* ---------- Collapsible Progressive-Disclosure Folds (<details class="doc-fold">) ---------- */
+details.doc-fold {
+  margin-top: 1rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background: rgba(15, 19, 27, 0.72);
+  overflow: hidden;
+  transition: border-color 0.18s ease, background-color 0.18s ease;
+}
+
+details.doc-fold:hover,
+details.doc-fold[open] {
+  border-color: var(--border-light);
+}
+
+details.doc-fold[open] {
+  background: rgba(18, 22, 31, 0.9);
+}
+
+details.doc-fold > summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-height: 46px;
+  padding: 0.72rem 1rem;
+  cursor: pointer;
+  user-select: none;
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1.35;
+}
+
+details.doc-fold > summary::-webkit-details-marker {
+  display: none;
+}
+
+details.doc-fold > summary::before {
+  content: "";
+  inline-size: 0.55rem;
+  block-size: 0.55rem;
+  flex-shrink: 0;
+  border-inline-end: 2px solid var(--amber-400);
+  border-block-end: 2px solid var(--amber-400);
+  transform: rotate(-45deg);
+  margin-inline-end: 0.15rem;
+  transition: transform 0.2s ease;
+}
+
+details.doc-fold[open] > summary::before {
+  transform: rotate(45deg);
+}
+
+details.doc-fold > summary:hover {
+  color: #fff;
+  background: rgba(245, 158, 11, 0.06);
+}
+
+details.doc-fold > .doc-fold-body {
+  padding: 0.15rem 1.15rem 1rem 1.15rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+
+details.doc-fold > .doc-fold-body > :first-child {
+  margin-top: 0.75rem;
+}
+
+details.doc-fold > .doc-fold-body > :last-child {
+  margin-bottom: 0;
+}
+
+details.doc-fold::details-content {
+  interpolate-size: allow-keywords;
+  overflow: clip;
+  contain: layout;
+}
+
+details.doc-fold:not([open])::details-content {
+  block-size: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  details.doc-fold::details-content {
+    transition: block-size 0.25s ease, content-visibility 0.25s ease;
+    transition-behavior: allow-discrete;
+  }
+}
+
 /* ---------- Fullscreen Image Lightbox (Native <dialog>) ---------- */
 dialog.docs-lightbox {
   max-width: none;

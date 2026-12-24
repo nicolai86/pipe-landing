@@ -89,7 +89,7 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
 
   <!-- Styles -->
-  <link rel="stylesheet" href="docs.css?v=20261223" />
+  <link rel="stylesheet" href="docs.css?v=20261223b" />
   <style>
     .site-header { position: sticky; top: 0; z-index: 1000; background: rgba(13, 15, 18, 0.92); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid #232833; width: 100%; box-sizing: border-box; }
     .site-header nav { max-width: 1240px; margin: 0 auto; padding: 0.85rem 1.5rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; box-sizing: border-box; min-width: 0; }
@@ -966,13 +966,13 @@
 
         <!-- Intro Card -->
         <div class="doc-intro-card">
-          <h2>Instant Version Verification, File Storage &amp; Release Notes</h2>
+          <h2>Check Your Version, Back Up Shop Files &amp; Read Release Notes</h2>
           <p>
-            Whether you are verifying that your shop table is running the latest CAM engine update, locating your saved machine kinematics and Hypertherm cut charts to transfer them to a new shop PC, or copying system diagnostics for support, the built-in <strong>About RotaryCAM</strong> dialog and local storage directories keep your shop cutting without interruption.
+            Use the <strong>About RotaryCAM</strong> dialog to confirm your installed version, grab support diagnostics, or locate your local machine profiles, cut charts, and offline license file when moving to another shop PC.
           </p>
           <div class="doc-intro-grid">
             <div class="doc-intro-stat">
-              <span class="label">Build Provenance</span>
+              <span class="label">Build Info</span>
               <span class="value">Version, Git Commit &amp; UTC Build Date</span>
             </div>
             <div class="doc-intro-stat">
@@ -992,15 +992,12 @@
         <article class="doc-step-card" id="step-1">
           <div class="doc-step-header">
             <span class="doc-step-badge">Step 01</span>
-            <h2 class="doc-step-title">Click <code class="mono">ⓘ About</code> in the Top-Right Header Bar</h2>
+            <h2 class="doc-step-title">Open the About Dialog</h2>
           </div>
 
           <div class="doc-step-body">
-            <p>
-              From anywhere in the RotaryCAM workspace, look at the top-right application header bar (next to <code class="mono">⚙ Machines</code>):
-            </p>
             <ul class="doc-bullet-list">
-              <li>Click the <span class="ui-chip">ⓘ About</span> button (with the version badge) in the top-right header bar.</li>
+              <li>Click <span class="ui-chip">ⓘ About</span> in the top-right header bar next to <code class="mono">⚙ Machines</code>.</li>
             </ul>
           </div>
 
@@ -1024,17 +1021,14 @@
         <article class="doc-step-card" id="step-2">
           <div class="doc-step-header">
             <span class="doc-step-badge">Step 02</span>
-            <h2 class="doc-step-title">Inspect Build Metadata, Release Changelog &amp; Download Diagnostics</h2>
+            <h2 class="doc-step-title">Check Version, Changelog &amp; Diagnostics</h2>
           </div>
 
           <div class="doc-step-body">
-            <p>
-              The <strong>About RotaryCAM</strong> modal opens over the workspace and is divided into three sections:
-            </p>
             <ul class="doc-bullet-list">
-              <li><strong>1. Build Metadata Table (Top):</strong> Displays the active <strong>Version</strong> (<code class="mono">v1.0.4</code>), exact <strong>Git Commit</strong> hash, <strong>Build Date (UTC)</strong>, <strong>CI Build Run ID</strong>, host <strong>Platform</strong> (<code class="mono">darwin/arm64</code>), <strong>Build Mode</strong>, and current <strong>License Status</strong>. Always-on G-code safety checks also surface a red violation badge directly on the <span class="ui-chip">ⓘ About</span> button if an edge case trips a safety rule.</li>
-              <li><strong>2. What Changed: Recent Highlights (Center):</strong> A scrollable, date-stamped engineering changelog detailing newly shipped capabilities, such as <em>v1.0.0-rc2 Parametric CAM Timeline Popovers, SmartCAM Preferences, 3D Sim M0 &amp; Scribing, Flared End-Caps &amp; 110-Fixture QA</em>, <em>v1.0.0-rc1 Adaptive Kerf &amp; True-Slot Physics, Web-Protecting SmartCAM, DXF Auto-Heal, Brake-Safe Nesting &amp; 12-Hook Lua Posts</em>, <em>v0.9.8&ndash;v0.9.9 Weldment Joinery, Egg-Crate Jigs, Calibration Coupon &amp; Sheet Unfolding</em>, <em>v0.9.7 Explicit Chuck Location in Machine Settings</em>, <em>v0.9.6 Fabrication-Aware Smart CAM, Recent Models Search, Commercial Shop Suite &amp; 51-Tool Offline MCP Sync</em>, <em>v0.9.4 21 Built-In Machines (5 New Controller Posts), Per-Post Options &amp; Cut Safety Fixes</em>, <em>v0.9.3 Sandboxed Lua 5.4 Post-Processor Engine (All 14 Dialects), Cut-Geometry &amp; Real-Controller Hardening</em>, <em>v0.9.2 True Chained Common-Line Cutting, Tighter Plate Nests &amp; One-Swap Sheet Scribing</em>, <em>v0.9.1 Hardening (Lead-Ins, Sheet Safety, Post-Processor Modal Hygiene &amp; 65-Fixture QA)</em>, <em>External Audit Hardening (Hardware Kerf, Controller Resets, Dynamic <code class="mono">M108</code>, Tabs &amp; FineCut Marking)</em>, <em>3D Tube Frame Designer (No-CAD Mode)</em>, <em>Walk-Up Parametric Shape &amp; Tube Joint Wizard (No-CAD Mode)</em>, <em>Mandrel / Rotary-Draw Bender Prep Mode</em>, <em>Multi-CAD NURBS Canonicalization &amp; Coplanar Seam Merge</em>, <em>Unlimited Manual Nesting for Maker Licenses</em>, <em>Performance Improvements</em>, <em>Angle-Iron Sever Cuts Without Endpoint Loops</em>, <em>Smooth C-Channel &amp; Angle-Iron Corner Rotations</em>, <em>Instant Top-Bar Machine Switching &amp; Immediate Spinners</em>, <em>Streamlined Sidebar, Top-Bar Machine Switcher &amp; Unit Toggle (<code class="mono">mm</code>/<code class="mono">in</code>)</em>, <em>Inline DXF/SVG Tube Overlay Under 3D Part Preview</em>, <em>Synced Single-Part &amp; Nesting Cut-Path/Marking Settings</em>, <em>Redesigned HSS Rotary &amp; Flat Sheet Nesting UI with Gloved-Friendly <code class="mono">24 px</code> Controls</em>, <em>Apply 2D DXF/SVG onto Loaded STEP Tubes &amp; DXF <code class="mono">TEXT</code>/<code class="mono">MTEXT</code> Scribing (<code class="mono">v0.8-D</code>)</em>, <em>Machine Verification Badges &amp; Lifetime Updates on Existing Paid License (<code class="mono">v0.8-E</code>)</em>, <em>v0.8.0 Interactive Canvas Controls (Move Pierce, Edit Tabs, 2D Sheet Drag/Rotate/Flip &amp; 1D Stick Strip Controls)</em>, <em>Smart <code class="mono">CAMAutoDefaults</code> &amp; Serpentine Scrap-Margin Daisy-Chain / Micro-Bridge Cutting (<code class="mono">v0.8-B</code>)</em>, <em>Spatial Void THC Auto-Lock (<code class="mono">v0.8-A</code>)</em>, <em>Open-Path Left/Right/Center Kerf</em>, <em>Thick-Plate Edge-Start Piercing</em>, <em>Remnant Skeleton Guillotine Crop Cut + 2D Pack Preview</em>, <em>FlashCut 9+ / 8.x Mode 2 Explicit Lift-Axis (<code class="mono">G631</code> / <code class="mono">G630</code>)</em>, <em>ShopSabre WinCNC &amp; SideKick Rotary (<code class="mono">.tap</code>) Hardening</em>, <em>MASSO G3 + DTHC (<code class="mono">.nc</code>) XYZA Hardening</em>, <em>Flat Corner Loop Radius Control</em>, <em>One-Click C-Channel Quick CAD Example</em>, <em>Recursive Part-in-Cutout Nesting &amp; 2D Flat-Sheet Common-Line Cutting</em>, <em>Dynamic Anti-Dive THC Locking on 2D Flat Sheet</em>, <em>Built-In One-Click Flat Sheet DXF Kit</em>, <em>Multi-File DXF &amp; SVG Flat-Sheet Ingestion, Magnetic 2-Point Scaling, 2D Sheet Nesting &amp; Imperial G20 Units</em>, <em>12 Drop-In CNC Plasma Controller Post-Processors</em>, <em>Clean Stationary Pierce Plunge &amp; 3D Ramp Lead-Ins</em>, <em>True Geometric Rectangular HSS Zero-Bevel Miters &amp; Copes</em>, <em>4-Axis Round-Tube Eccentric V-Groove Weld-Prep Beveling</em>, <em>Rotary Small-Hole (<code class="mono">60%</code>) Bolt Speed Scaling</em>, <em>Kerf-Compensated Micro-Joint Tabs &amp; Configurable ERW Weld-Seam Avoidance</em>, <em>I-Beam &amp; C-Channel 4-Axis Beamline Emulation with Dynamic Knee-Clearance Rotation</em>, <em>Stationary Center-Point Dimple &amp; Peck Marking (<code class="mono">Contour</code> vs <code class="mono">Center Point</code>)</em>, <em>Automatic Piece Labeling, Mating Joint Callouts (<code class="mono">P1</code> &harr; <code class="mono">P12</code>) &amp; Multi-Stroke Assembly Weld Witness Marks</em>, <em>Automatic Cut-Chart Interpolation &amp; 1/8&Prime; Structural Wall Presets</em>, <em>Chuck Jaw &amp; Slew-Ring &ldquo;No-Cut&rdquo; Dead Zones &amp; Minimum Stick Load Length</em>, <em>Interlocking Miter &amp; Cope Stick Nesting (180&deg; Flip + A-Axis Roll)</em>, <em>Single-Cut Common-Line Severing</em>, <em>EasyScribe Per-Feature Scribe Mode &amp; Sidecar Markings (<code class="mono">.markings.json</code>)</em>, <em>Batch Feature Selection &amp; Overrides</em>, <em>2D XY Sheet Nesting (VectorNester 2.0)</em>, and <em>100% Offline MCP Stdio Server</em>.</li>
-              <li><strong>3. Download Diagnostics (Bottom-Right):</strong> Click <span class="ui-chip emerald">📦 Download Diagnostics</span> to download a complete <code class="mono">rotarycam-diagnostics.zip</code> bundle containing backend server logs, per-request HTTP timing logs (with no file payloads), browser console telemetry, active model information, and current machine configurations when reporting an issue or requesting support. For geometry, bevel, lead-in, or nesting bugs, also click <span class="ui-chip">🔬 IR Trace</span> in the G-Code preview toolbar to attach a self-contained JSON snapshot of your active part or stick/sheet pack (CAD features, Smart CAM decisions, planned toolpaths, and G-code).</li>
+              <li><strong>Check build info (top):</strong> Confirm your <strong>Version</strong> (<code class="mono">v1.0.4</code>), <strong>Git Commit</strong>, <strong>Build Date (UTC)</strong>, platform, and <strong>License Status</strong>. If an always-on G-code safety check trips, a red count badge appears directly on <span class="ui-chip">ⓘ About</span>.</li>
+              <li><strong>Scan recent highlights (center):</strong> Scroll the date-stamped list to see what changed in your installed build, from <code class="mono">v1.0.0-rc2</code> back through earlier releases.</li>
+              <li><strong>Export diagnostics (bottom-right):</strong> Click <span class="ui-chip emerald">📦 Download Diagnostics</span> to save <code class="mono">rotarycam-diagnostics.zip</code> (logs, request timings with zero CAD files, browser errors, and machine settings). If a specific cut path or nest looks wrong, also click <span class="ui-chip">🔬 IR Trace</span> in the G-Code preview toolbar.</li>
             </ul>
           </div>
 
@@ -1058,129 +1052,105 @@
         <article class="doc-step-card" id="storage-locations">
           <div class="doc-step-header">
             <span class="doc-step-badge">Step 03</span>
-            <h2 class="doc-step-title">System Storage &amp; Local File Locations (macOS, Windows, Linux)</h2>
+            <h2 class="doc-step-title">Back Up Local Files &amp; Licenses</h2>
           </div>
 
           <div class="doc-step-body">
             <p>
-              RotaryCAM keeps all machine settings, plasma charts, and project history entirely local on your machine. When you calibrate a 4-axis chuck, fine-tune cut parameters for thin-wall tubing, or nest parts across raw sticks, your data stays on your local solid-state drive. It is never locked behind cloud servers or lost when the shop Wi-Fi cuts out.
+              All machine setups, cut charts, rate cards, and job history live on your local drive so your table keeps running without internet.
             </p>
 
-            <h3 style="font-size: 1.15rem; color: #fff; margin-top: 0.5rem; margin-bottom: 0.25rem;">
-              What RotaryCAM Stores on Your System
-            </h3>
-            <p>
-              Here is what each file and folder does during daily shop cutting:
-            </p>
+            <ul class="doc-bullet-list">
+              <li><strong>Move your setup to another PC:</strong> Open your OS <code class="mono">pipe-macos</code> folder (see paths below), copy <code class="mono">shop_config.db</code>, <code class="mono">post_processors/</code>, and <code class="mono">shop_rates.json</code> to a USB drive, and paste them into the same folder on the new PC. If you also want past job history, copy <code class="mono">session_metadata.db</code> and <code class="mono">bundles/</code>.</li>
+              <li><strong>Activate offline on an air-gapped table:</strong> Copy your signed <code class="mono">rotarycam.lic</code> into your OS <code class="mono">RotaryCAM</code> folder (or right beside the RotaryCAM executable) and launch the app. It verifies locally on startup with zero internet access.</li>
+            </ul>
 
-            <div style="overflow-x: auto; margin: 0.25rem 0 1rem;">
-              <table style="width: 100%; border-collapse: collapse; font-size: 0.9rem; text-align: left; background: rgba(15, 20, 28, 0.6); border: 1px solid var(--border-subtle); border-radius: 8px;">
-                <thead>
-                  <tr style="border-bottom: 1px solid var(--border-light); background: rgba(255,255,255,0.04);">
-                    <th style="padding: 0.75rem 1rem; font-family: var(--font-mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); width: 220px;">File / Folder</th>
-                    <th style="padding: 0.75rem 1rem; font-family: var(--font-mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted);">Stored Information &amp; Settings</th>
-                    <th style="padding: 0.75rem 1rem; font-family: var(--font-mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); width: 240px;">Shop Floor Purpose</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr style="border-bottom: 1px solid var(--border-subtle);">
-                    <td style="padding: 0.85rem 1rem; vertical-align: top;"><code class="mono" style="color: var(--amber-400);">shop_config.db</code><br /><code class="mono" style="color: var(--amber-400); font-size: 0.75rem;">post_processors/</code></td>
-                    <td style="padding: 0.85rem 1rem; vertical-align: top;"><strong>Machines, Cut Charts &amp; Lua Posts:</strong> SQLite store holding 4-axis chuck gear ratios, motor speeds, Safe Z limits, Torch Height Control M-codes (<code class="mono">M62/M63 P0</code> for SimCNC THC lock/unlock; <code class="mono">M62/M63 P1</code> for torch fire relay), zero-bevel defaults, tuned cut charts, and custom Lua 5.4 post-processors.</td>
-                    <td style="padding: 0.85rem 1rem; vertical-align: top; color: var(--text-secondary);">Your table's motion DNA and cut recipes. Back these up to move your setup to another PC.</td>
-                  </tr>
-                  <tr style="border-bottom: 1px solid var(--border-subtle);">
-                    <td style="padding: 0.85rem 1rem; vertical-align: top;"><code class="mono" style="color: var(--cyan-400);">shop_rates.json</code></td>
-                    <td style="padding: 0.85rem 1rem; vertical-align: top;"><strong>Shop Rate Cards (<code class="mono">Pro Shop</code>):</strong> Saved steel prices per stick/sheet, plasma machine hourly rate, pierce fee, setup fee, and quote markup defaults.</td>
-                    <td style="padding: 0.85rem 1rem; vertical-align: top; color: var(--text-secondary);">Keeps your Commercial Shop Suite quoting numbers consistent across bids.</td>
-                  </tr>
-                  <tr style="border-bottom: 1px solid var(--border-subtle);">
-                    <td style="padding: 0.85rem 1rem; vertical-align: top;"><code class="mono" style="color: var(--emerald-400);">session_metadata.db</code><br /><code class="mono" style="color: var(--emerald-400); font-size: 0.75rem;">bundles/</code></td>
-                    <td style="padding: 0.85rem 1rem; vertical-align: top;"><strong>CAD Sessions &amp; Job Index:</strong> SQLite metadata index (Customer ID, Invoice ID, custom tags) plus <code class="mono">bundles/</code> folders holding uploaded CAD models, extracted parts, and compiled nests.</td>
-                    <td style="padding: 0.85rem 1rem; vertical-align: top; color: var(--text-secondary);">Re-opens your active tubes, nests, and Recent Models search across restarts.</td>
-                  </tr>
-                  <tr>
-                    <td style="padding: 0.85rem 1rem; vertical-align: top;"><code class="mono" style="color: var(--amber-400);">rotarycam.lic</code></td>
-                    <td style="padding: 0.85rem 1rem; vertical-align: top;"><strong>Offline License File:</strong> Signed offline Ed25519 license key for Trial or perpetual Maker &amp; Pro Shop licenses (stamping your shop name in G-code headers and unlocking Pro Shop features locally).</td>
-                    <td style="padding: 0.85rem 1rem; vertical-align: top; color: var(--text-secondary);">Drop in once to cut offline forever on air-gapped shop tables with zero internet access.</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-
-            <h3 style="font-size: 1.15rem; color: #fff; margin-top: 1rem; margin-bottom: 0.25rem;">
-              Exact Local Storage Paths by Operating System
-            </h3>
-            <p>
-              Depending on whether your shop PC runs Windows, macOS, or Linux, RotaryCAM puts its configuration files, cut charts, and license tokens in standard system application directories:
-            </p>
-
-            <!-- macOS Paths -->
-            <div class="doc-code-block">
-              <div class="doc-code-bar">
-                <span class="doc-code-title"><span class="dot"></span> macOS (Shop Mac or Field Laptop)</span>
-                <span class="doc-code-lang">macOS</span>
+            <details class="doc-fold" style="margin-top: 1rem;">
+              <summary>Reference: Local Files &amp; Folder Contents</summary>
+              <div class="doc-fold-body">
+                <div style="overflow-x: auto;">
+                  <table style="width: 100%; border-collapse: collapse; font-size: 0.9rem; text-align: left; background: rgba(15, 20, 28, 0.6); border: 1px solid var(--border-subtle); border-radius: 8px;">
+                    <thead>
+                      <tr style="border-bottom: 1px solid var(--border-light); background: rgba(255,255,255,0.04);">
+                        <th style="padding: 0.75rem 1rem; font-family: var(--font-mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); width: 220px;">File / Folder</th>
+                        <th style="padding: 0.75rem 1rem; font-family: var(--font-mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted);">Stored Settings</th>
+                        <th style="padding: 0.75rem 1rem; font-family: var(--font-mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); width: 240px;">Shop Floor Purpose</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr style="border-bottom: 1px solid var(--border-subtle);">
+                        <td style="padding: 0.85rem 1rem; vertical-align: top;"><code class="mono" style="color: var(--amber-400);">shop_config.db</code><br /><code class="mono" style="color: var(--amber-400); font-size: 0.75rem;">post_processors/</code></td>
+                        <td style="padding: 0.85rem 1rem; vertical-align: top;"><strong>Machines, Cut Charts &amp; Lua Posts:</strong> Chuck gear ratios, motor speeds, Safe Z limits, THC M-codes (<code class="mono">M62/M63 P0</code> lock/unlock; <code class="mono">M62/M63 P1</code> torch fire), zero-bevel defaults, tuned cut charts, and custom Lua 5.4 posts.</td>
+                        <td style="padding: 0.85rem 1rem; vertical-align: top; color: var(--text-secondary);">Back these up to move your table setup and cut recipes to another PC.</td>
+                      </tr>
+                      <tr style="border-bottom: 1px solid var(--border-subtle);">
+                        <td style="padding: 0.85rem 1rem; vertical-align: top;"><code class="mono" style="color: var(--cyan-400);">shop_rates.json</code></td>
+                        <td style="padding: 0.85rem 1rem; vertical-align: top;"><strong>Shop Rate Cards (<code class="mono">Pro Shop</code>):</strong> Saved steel prices per stick/sheet, hourly machine rate, pierce fee, setup fee, and markup defaults.</td>
+                        <td style="padding: 0.85rem 1rem; vertical-align: top; color: var(--text-secondary);">Keeps Commercial Shop Suite quoting numbers consistent across bids.</td>
+                      </tr>
+                      <tr style="border-bottom: 1px solid var(--border-subtle);">
+                        <td style="padding: 0.85rem 1rem; vertical-align: top;"><code class="mono" style="color: var(--emerald-400);">session_metadata.db</code><br /><code class="mono" style="color: var(--emerald-400); font-size: 0.75rem;">bundles/</code></td>
+                        <td style="padding: 0.85rem 1rem; vertical-align: top;"><strong>CAD Sessions &amp; Job Index:</strong> Metadata index (Customer ID, Invoice ID, custom tags) plus <code class="mono">bundles/</code> folders holding uploaded models, parts, and nests.</td>
+                        <td style="padding: 0.85rem 1rem; vertical-align: top; color: var(--text-secondary);">Re-opens active tubes, nests, and Recent Models search across restarts.</td>
+                      </tr>
+                      <tr>
+                        <td style="padding: 0.85rem 1rem; vertical-align: top;"><code class="mono" style="color: var(--amber-400);">rotarycam.lic</code></td>
+                        <td style="padding: 0.85rem 1rem; vertical-align: top;"><strong>Offline License File:</strong> Signed Ed25519 license key for Trial, Maker, or Pro Shop installs.</td>
+                        <td style="padding: 0.85rem 1rem; vertical-align: top; color: var(--text-secondary);">Drop in once to cut offline on air-gapped shop tables.</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
               </div>
-              <pre><code># Configuration, machine profiles, cut charts &amp; session bundles
+            </details>
+
+            <details class="doc-fold" style="margin-top: 0.75rem;">
+              <summary>Reference: Exact Storage Paths (macOS, Windows, Linux)</summary>
+              <div class="doc-fold-body">
+                <!-- macOS Paths -->
+                <div class="doc-code-block" style="margin-top: 0;">
+                  <div class="doc-code-bar">
+                    <span class="doc-code-title"><span class="dot"></span> macOS (Shop Mac or Field Laptop)</span>
+                    <span class="doc-code-lang">macOS</span>
+                  </div>
+                  <pre><code># Configuration, machine profiles, cut charts &amp; session bundles
 ~/Library/Application Support/pipe-macos/
 
 # Offline license drop-in (or place next to the RotaryCAM binary)
 ~/Library/Application Support/RotaryCAM/</code></pre>
-            </div>
+                </div>
 
-            <!-- Windows Paths -->
-            <div class="doc-code-block">
-              <div class="doc-code-bar">
-                <span class="doc-code-title"><span class="dot cyan"></span> Windows (Shop Plasma Table PC)</span>
-                <span class="doc-code-lang">Windows</span>
-              </div>
-              <pre><code># Configuration, machine profiles, cut charts &amp; session bundles
+                <!-- Windows Paths -->
+                <div class="doc-code-block">
+                  <div class="doc-code-bar">
+                    <span class="doc-code-title"><span class="dot cyan"></span> Windows (Shop Plasma Table PC)</span>
+                    <span class="doc-code-lang">Windows</span>
+                  </div>
+                  <pre><code># Configuration, machine profiles, cut charts &amp; session bundles
 %APPDATA%\pipe-macos\
 # (Typically: C:\Users\&lt;Username&gt;\AppData\Roaming\pipe-macos\)
 
 # Offline license drop-in (or place next to RotaryCAM.exe)
 %APPDATA%\RotaryCAM\
 # (Typically: C:\Users\&lt;Username&gt;\AppData\Roaming\RotaryCAM\)</code></pre>
-            </div>
+                </div>
 
-            <!-- Linux Paths -->
-            <div class="doc-code-block">
-              <div class="doc-code-bar">
-                <span class="doc-code-title"><span class="dot emerald"></span> Linux (LinuxCNC &amp; Industrial Touch Controllers)</span>
-                <span class="doc-code-lang">Linux</span>
-              </div>
-              <pre><code># Configuration, machine profiles, cut charts &amp; session bundles
+                <!-- Linux Paths -->
+                <div class="doc-code-block" style="margin-bottom: 0;">
+                  <div class="doc-code-bar">
+                    <span class="doc-code-title"><span class="dot emerald"></span> Linux (LinuxCNC &amp; Industrial Touch Controllers)</span>
+                    <span class="doc-code-lang">Linux</span>
+                  </div>
+                  <pre><code># Configuration, machine profiles, cut charts &amp; session bundles
 ~/.config/pipe-macos/
 # (Or $XDG_CONFIG_HOME/pipe-macos/)
 
 # Offline license drop-in (or place next to the rotarycam binary)
 ~/.config/RotaryCAM/
 # (Or $XDG_CONFIG_HOME/RotaryCAM/)</code></pre>
-            </div>
-
-            <!-- Callout: Backing Up Machine Profiles & Presets -->
-            <div class="doc-callout tip" style="margin-top: 1.25rem;">
-              <div class="doc-callout-title">✓ How to Back Up &amp; Transfer Profiles to a New Plasma Table PC</div>
-              <p>
-                When switching shop computers or setting up a second rotary table, you do not have to re-enter gear ratios or re-tune torch cut speeds by hand:
-              </p>
-              <ul class="doc-bullet-list" style="margin-top: 0.5rem;">
-                <li><strong>1. Plug in a USB thumb drive:</strong> Open the <code class="mono">pipe-macos</code> folder on your old PC (see paths above).</li>
-                <li><strong>2. Copy your tuned files:</strong> Copy <code class="mono">shop_config.db</code> (your machine profiles, chuck ratios, Safe Z limits, and tuned cut charts), <code class="mono">post_processors/</code>, and <code class="mono">shop_rates.json</code> (plus <code class="mono">session_metadata.db</code> and <code class="mono">bundles/</code> if you also want past job history).</li>
-                <li><strong>3. Paste into the new PC:</strong> Install RotaryCAM on the new machine, paste those files into its <code class="mono">pipe-macos</code> folder (and copy <code class="mono">rotarycam.lic</code> into <code class="mono">RotaryCAM</code> if moving your license), and launch RotaryCAM. All your machine kinematics, posts, and plasma charts are ready to cut immediately.</li>
-              </ul>
-            </div>
-
-            <!-- Callout: Air-Gapped Offline License Drop-in -->
-            <div class="doc-callout info" style="margin-top: 1rem;">
-              <div class="doc-callout-title">🔑 Offline License Activation (Air-Gapped Shop Tables)</div>
-              <p>
-                Rotary plasma tables often sit in metal shop buildings with spotty Wi-Fi or on dedicated air-gapped machine computers with zero internet access. RotaryCAM never requires online activation or recurring server pings:
-              </p>
-              <ul class="doc-bullet-list" style="margin-top: 0.5rem;">
-                <li><strong>Drop-in location:</strong> Copy your signed <code class="mono">rotarycam.lic</code> license file into the <code class="mono">RotaryCAM</code> application support folder (or place it directly in the same folder as the RotaryCAM executable).</li>
-                <li><strong>Immediate unlock:</strong> RotaryCAM checks the cryptographic Ed25519 signature locally in under 5 milliseconds on startup, unlocking zero-bevel saddle compensation, multi-stick nesting, and custom kinematics forever without touching the internet.</li>
-              </ul>
-            </div>
+                </div>
+              </div>
+            </details>
           </div>
         </article>
 
@@ -1190,12 +1160,12 @@
         <article class="doc-step-card" id="release-transcript">
           <div class="doc-step-header">
             <span class="doc-step-badge" style="background: rgba(6, 182, 212, 0.15); color: var(--cyan-400); border-color: rgba(6, 182, 212, 0.35);">LOG</span>
-            <h2 class="doc-step-title">Current Release Changelog Entries</h2>
+            <h2 class="doc-step-title">Recent Engine Release Notes</h2>
           </div>
 
           <div class="doc-step-body">
             <p style="color: var(--text-secondary); margin-bottom: 1.25rem;">
-              The built-in changelog view reflects all recent production engine updates. Below is the full transcript of recent engineering releases directly from the application:
+              Latest releases are shown below. Expand the archive fold to browse earlier versions back to October 2026.
             </p>
 
             <!-- Release: Dec 13, 2026 (v1.0.0-rc1) -->
@@ -1227,6 +1197,9 @@
               </ul>
             </div>
 
+            <details class="doc-fold" style="margin-top: 0.25rem;">
+              <summary>Reference: Earlier Release History (v0.9.7 back to Oct 2026)</summary>
+              <div class="doc-fold-body">
             <!-- Release: Dec 4, 2026 (v0.9.7) -->
             <div style="background: rgba(20, 23, 29, 0.95); border: 1px solid var(--surface-border); border-left: 3px solid var(--amber-400); border-radius: 8px; padding: 1.25rem; margin-bottom: 1.25rem;">
               <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.85rem; border-bottom: 1px solid rgba(255,255,255,0.06); padding-bottom: 0.6rem;">
@@ -1763,6 +1736,8 @@
                 <li><strong>3D Uncut Stock Envelope &amp; Simulator Plunge Fix:</strong> Added translucent 3D stock overlays and accurate SimCNC <code class="mono">M3</code> vertical pierce-to-cut plunge in the 3D simulator.</li>
               </ul>
             </div>
+              </div>
+            </details>
           </div>
         </article>
 

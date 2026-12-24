@@ -89,7 +89,7 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
 
   <!-- Styles -->
-  <link rel="stylesheet" href="docs.css?v=20261223" />
+  <link rel="stylesheet" href="docs.css?v=20261223b" />
   <style>
     .site-header { position: sticky; top: 0; z-index: 1000; background: rgba(13, 15, 18, 0.92); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid #232833; width: 100%; box-sizing: border-box; }
     .site-header nav { max-width: 1240px; margin: 0 auto; padding: 0.85rem 1.5rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; box-sizing: border-box; min-width: 0; }
@@ -980,21 +980,10 @@
 
         <!-- Intro Card -->
         <div class="doc-intro-card">
-          <h2>Run Full Plasma CAM &amp; Shop Quoting Offline From Your AI Assistant</h2>
+          <h2>Run Plasma CAM &amp; Quoting Offline From Your AI Assistant</h2>
           <p>
-            Keep customer STEP files and defense weldments off cloud servers, and keep cutting when shop internet drops.
+            Connect Claude Desktop, Cursor, VS Code, or LM Studio directly to <code class="mono">rotarycam-mcp</code>, a local stdio <strong>Model Context Protocol (MCP)</strong> server on macOS, Linux, or Windows. Customer STEP files, weldments, and G-code stay 100% on your shop PC with zero cloud traffic.
           </p>
-          <p style="margin-top: 0.75rem;">
-            Hook Claude Desktop, Cursor, VS Code, or LM Studio straight to <code class="mono">rotarycam-mcp</code>, a local stdio <strong>Model Context Protocol (MCP)</strong> server on macOS, Linux, or Windows. You get 55 offline shop tools, 3 guided workflows, and 3 hardware/post references:
-          </p>
-
-          <ul class="doc-bullet-list" style="margin-top: 0.85rem;">
-            <li><strong>Drive math &amp; XML import:</strong> Compute axis limits (<code class="mono">rack_pinion_travel</code>, <code class="mono">lead_screw_travel</code>, <code class="mono">rotary_travel</code>) or import Mach3, SimCNC, and FlashCut XML configs (<code class="mono">import_machine_xml</code>).</li>
-            <li><strong>CAD inspection, sheet unfolding, joinery &amp; Smart CAM review:</strong> Analyze STEP, DXF, SVG, or ZIP files (<code class="mono">analyze_step</code>), configure sheet metal unfolding (<code class="mono">configure_sheet_unfold</code>), plan/apply tab-and-slot joinery (<code class="mono">get_tab_and_slot_plan</code>, <code class="mono">apply_tab_and_slot</code>), review weld/flap-disc notes and interference alerts (<code class="mono">get_smart_cam_plan</code>), or revert single features to raw CAD while keeping cut safety active.</li>
-            <li><strong>1D/2D nesting &amp; multi-stick G-code:</strong> Configure 1D sticks, 2D sheets, Sheet Indexing tiles, Remnant Guillotine Crops, Chain/Bridge, and Common-Line cuts (<code class="mono">configure_pack</code>, <code class="mono">generate_gcode</code>) with native controller extensions (<code class="mono">.ngc</code>, <code class="mono">.tap</code>, <code class="mono">.nc</code>, <code class="mono">.fgc</code>, <code class="mono">.cnc</code>, <code class="mono">.txt</code>).</li>
-            <li><strong>No-CAD parts, tube wraps &amp; mandrel bends:</strong> Build 2D shapes, 3D joints, and tube frames (<code class="mono">generate_parametric</code>), wrap DXF/SVG art onto tubes (<code class="mono">wrap_tube_overlay</code>), and manage mandrel dies and LRA/YBC bend cards (<code class="mono">configure_bend_mode</code>).</li>
-            <li><strong>Lua 5.4 posts, SheetCam import, cut charts &amp; Shop Suite PDFs:</strong> Edit custom Lua posts (<code class="mono">validate_post_processor</code>), import SheetCam posts (<code class="mono">import_sheetcam_post</code>), import/export CSV cut charts (<code class="mono">import_cut_charts_csv</code>), reconcile BOMs (<code class="mono">reconcile_bom_csv</code>), and export Quote PDFs, Vector Shop Travelers, and whole-BOM <code class="mono">.zip</code> packets.</li>
-          </ul>
 
           <div class="doc-intro-grid">
             <div class="doc-intro-stat">
@@ -1010,6 +999,19 @@
               <span class="value">Claude Desktop, Cursor, VS Code, LM Studio, Browser WebMCP</span>
             </div>
           </div>
+
+          <details class="doc-fold" style="margin-top: 1rem;">
+            <summary>Reference: Full 55-Tool Offline Server Scope</summary>
+            <div class="doc-fold-body">
+              <ul class="doc-bullet-list" style="margin-top: 0;">
+                <li><strong>Drive math &amp; XML import:</strong> Compute axis limits (<code class="mono">rack_pinion_travel</code>, <code class="mono">lead_screw_travel</code>, <code class="mono">rotary_travel</code>) or import Mach3, SimCNC, and FlashCut XML configs (<code class="mono">import_machine_xml</code>).</li>
+                <li><strong>CAD inspection, sheet unfolding, joinery &amp; Smart CAM review:</strong> Analyze STEP, DXF, SVG, or ZIP files (<code class="mono">analyze_step</code>), configure sheet metal unfolding (<code class="mono">configure_sheet_unfold</code>), plan/apply tab-and-slot joinery (<code class="mono">get_tab_and_slot_plan</code>, <code class="mono">apply_tab_and_slot</code>), review weld/flap-disc notes and interference alerts (<code class="mono">get_smart_cam_plan</code>), or revert single features to raw CAD while keeping cut safety active.</li>
+                <li><strong>1D/2D nesting &amp; multi-stick G-code:</strong> Configure 1D sticks, 2D sheets, Sheet Indexing tiles, Remnant Guillotine Crops, Chain/Bridge, and Common-Line cuts (<code class="mono">configure_pack</code>, <code class="mono">generate_gcode</code>) with native controller extensions (<code class="mono">.ngc</code>, <code class="mono">.tap</code>, <code class="mono">.nc</code>, <code class="mono">.fgc</code>, <code class="mono">.cnc</code>, <code class="mono">.txt</code>).</li>
+                <li><strong>No-CAD parts, tube wraps &amp; mandrel bends:</strong> Build 2D shapes, 3D joints, and tube frames (<code class="mono">generate_parametric</code>), wrap DXF/SVG art onto tubes (<code class="mono">wrap_tube_overlay</code>), and manage mandrel dies and LRA/YBC bend cards (<code class="mono">configure_bend_mode</code>).</li>
+                <li><strong>Lua 5.4 posts, SheetCam import, cut charts &amp; Shop Suite PDFs:</strong> Edit custom Lua posts (<code class="mono">validate_post_processor</code>), import SheetCam posts (<code class="mono">import_sheetcam_post</code>), import/export CSV cut charts (<code class="mono">import_cut_charts_csv</code>), reconcile BOMs (<code class="mono">reconcile_bom_csv</code>), and export Quote PDFs, Vector Shop Travelers, and whole-BOM <code class="mono">.zip</code> packets.</li>
+              </ul>
+            </div>
+          </details>
         </div>
 
         <!-- ==================================================================
@@ -1018,39 +1020,49 @@
         <article class="doc-step-card" id="step-1">
           <div class="doc-step-header">
             <span class="doc-step-badge">Step 01</span>
-            <h2 class="doc-step-title">Locate the Binary &amp; Activate Your Offline License (<code class="mono">rotarycam.lic</code>)</h2>
+            <h2 class="doc-step-title">Locate the Binary &amp; Activate License</h2>
           </div>
 
           <div class="doc-step-body">
             <p>
-              The <code class="mono">rotarycam-mcp</code> binary sits right inside your app folder. You need no Python install, Node runtime, or package manager.
+              <code class="mono">rotarycam-mcp</code> ships inside your RotaryCAM install folder with no Python, Node, or package manager required.
             </p>
 
             <ul class="doc-bullet-list">
-              <li>
-                <strong>Binary Locations by Platform:</strong>
-                <ul>
+              <li><strong>Verify the binary:</strong> Run <code class="mono">./rotarycam-mcp -version</code> in a terminal and confirm it prints <code class="mono">rotarycam-mcp v1.0.4</code>.</li>
+              <li><strong>Activate your offline license:</strong> Drop <code class="mono">rotarycam.lic</code> into your OS config folder (<code class="mono">RotaryCAM/rotarycam.lic</code>) or beside the binary. If your license lives elsewhere, pass <code class="mono">-license /path/to/rotarycam.lic</code> or set <code class="mono">PIPE_LICENSE_FILE</code>, then call <code class="mono">get_license_info</code> to confirm.</li>
+            </ul>
+
+            <details class="doc-fold" style="margin-top: 1rem;">
+              <summary>Reference: Binary Paths &amp; Shell Verification Commands</summary>
+              <div class="doc-fold-body">
+                <ul class="doc-bullet-list" style="margin-top: 0; margin-bottom: 0.85rem;">
                   <li><strong style="color: var(--amber-400);">macOS:</strong> <code class="mono">/Applications/RotaryCAM.app/Contents/MacOS/rotarycam-mcp</code> (or <code class="mono">./dist/bundle/rotarycam-mcp</code> in source builds)</li>
                   <li><strong style="color: var(--cyan-400);">Windows:</strong> <code class="mono">C:\Program Files\RotaryCAM\rotarycam-mcp.exe</code></li>
                   <li><strong style="color: var(--emerald-400);">Linux:</strong> <code class="mono">/opt/RotaryCAM/rotarycam-mcp</code></li>
                 </ul>
-              </li>
-              <li>
-                <strong>Offline License Activation &amp; G-Code Gate:</strong> Place your signed <code class="mono">rotarycam.lic</code> in the OS config directory (<code class="mono">RotaryCAM/rotarycam.lic</code>), next to the <code class="mono">rotarycam-mcp</code> binary, or pass <code class="mono">-license</code> / <code class="mono">PIPE_LICENSE_FILE</code> (call <code class="mono">get_license_info</code> to check status). Headless MCP G-code export (<code class="mono">generate_gcode</code>) and batch ZIP export (<code class="mono">export_batch_zip</code>) require a <strong>Pro Shop</strong> license; Maker and Trial can inspect CAD, run drive math, and preview nests, but cannot export G-code over MCP.
-              </li>
-            </ul>
-
-            <div class="doc-code-block">
-              <div class="doc-code-bar">
-                <span class="doc-code-title"><span class="dot"></span> Terminal / Shell Verification</span>
-              </div>
-              <pre><code># Test that rotarycam-mcp starts and reports version
+                <div class="doc-code-block" style="margin-top: 0;">
+                  <div class="doc-code-bar">
+                    <span class="doc-code-title"><span class="dot"></span> Terminal / Shell Verification</span>
+                  </div>
+                  <pre><code># Test that rotarycam-mcp starts and reports version
 $ ./rotarycam-mcp -version
 rotarycam-mcp v1.0.4 (commit de808aa, built 2026-10-23, run local)
 
 # Verify license discovery (reads -license, PIPE_LICENSE_FILE, OS config dir RotaryCAM/rotarycam.lic, or next to the binary)
 $ ./rotarycam-mcp -license /path/to/rotarycam.lic</code></pre>
-            </div>
+                </div>
+              </div>
+            </details>
+
+            <details class="doc-fold" style="margin-top: 0.75rem;">
+              <summary>Tier &amp; License Notes: Pro Shop vs. Maker / Trial MCP Gate</summary>
+              <div class="doc-fold-body">
+                <p style="margin-bottom: 0;">
+                  Headless MCP G-code export (<code class="mono">generate_gcode</code>) and batch ZIP export (<code class="mono">export_batch_zip</code>) require a <strong>Pro Shop</strong> license. Maker and Trial licenses can inspect CAD, run drive math, and preview nests over MCP, but cannot export G-code.
+                </p>
+              </div>
+            </details>
           </div>
         </article>
 
@@ -1060,19 +1072,13 @@ $ ./rotarycam-mcp -license /path/to/rotarycam.lic</code></pre>
         <article class="doc-step-card" id="step-2">
           <div class="doc-step-header">
             <span class="doc-step-badge">Step 02</span>
-            <h2 class="doc-step-title">Configure Claude Desktop (<code class="mono">claude_desktop_config.json</code>)</h2>
+            <h2 class="doc-step-title">Connect Claude Desktop via JSON</h2>
           </div>
 
           <div class="doc-step-body">
             <p>
-              Point Claude Desktop to your local <code class="mono">rotarycam-mcp</code> binary by adding this block to your config file:
+              Add the <code class="mono">rotarycam</code> server block to <code class="mono">claude_desktop_config.json</code>, then restart Claude Desktop and confirm the hammer (<span class="mono">🔨</span>) icon shows all 55 tools.
             </p>
-
-            <ul class="doc-bullet-list">
-              <li><strong>macOS:</strong> <code class="mono">~/Library/Application Support/Claude/claude_desktop_config.json</code></li>
-              <li><strong>Windows:</strong> <code class="mono">%APPDATA%\Claude\claude_desktop_config.json</code></li>
-              <li><strong>Linux:</strong> <code class="mono">~/.config/Claude/claude_desktop_config.json</code></li>
-            </ul>
 
             <div class="doc-code-block">
               <div class="doc-code-bar">
@@ -1087,9 +1093,16 @@ $ ./rotarycam-mcp -license /path/to/rotarycam.lic</code></pre>
 }</code></pre>
             </div>
 
-            <p style="margin-top: 0.75rem;">
-              Restart Claude Desktop. Check for the hammer (<span class="mono">🔨</span>) icon in the chat box to verify all 55 tools loaded.
-            </p>
+            <details class="doc-fold" style="margin-top: 0.85rem;">
+              <summary>Reference: Claude Desktop Config Paths (macOS, Windows, Linux)</summary>
+              <div class="doc-fold-body">
+                <ul class="doc-bullet-list" style="margin-top: 0;">
+                  <li><strong>macOS:</strong> <code class="mono">~/Library/Application Support/Claude/claude_desktop_config.json</code></li>
+                  <li><strong>Windows:</strong> <code class="mono">%APPDATA%\Claude\claude_desktop_config.json</code></li>
+                  <li><strong>Linux:</strong> <code class="mono">~/.config/Claude/claude_desktop_config.json</code></li>
+                </ul>
+              </div>
+            </details>
           </div>
         </article>
 
@@ -1099,29 +1112,14 @@ $ ./rotarycam-mcp -license /path/to/rotarycam.lic</code></pre>
         <article class="doc-step-card" id="step-3">
           <div class="doc-step-header">
             <span class="doc-step-badge">Step 03</span>
-            <h2 class="doc-step-title">Configure Cursor IDE &amp; VS Code</h2>
+            <h2 class="doc-step-title">Connect Cursor IDE &amp; VS Code</h2>
           </div>
 
           <div class="doc-step-body">
-            <p>
-              If you run shop automation scripts in Cursor IDE or VS Code, register your local stdio server in three clicks:
-            </p>
-
             <ul class="doc-bullet-list">
-              <li>
-                <strong>1. Open Cursor Settings:</strong> Press <code class="mono">Ctrl + Shift + J</code> (or <code class="mono">Cmd + ,</code> on macOS) and open <strong>Features → MCP Servers</strong>.
-              </li>
-              <li>
-                <strong>2. Click "+ Add New MCP Server":</strong>
-                <ul>
-                  <li><strong>Name:</strong> <code class="mono">rotarycam</code></li>
-                  <li><strong>Type:</strong> <code class="mono">stdio</code></li>
-                  <li><strong>Command:</strong> <code class="mono">/path/to/RotaryCAM/rotarycam-mcp</code> (or <code class="mono">C:\Program Files\RotaryCAM\rotarycam-mcp.exe</code> on Windows)</li>
-                </ul>
-              </li>
-              <li>
-                <strong>3. Refresh Connection:</strong> Click the green refresh button. A green status dot shows your editor is talking to the local CAM engine.
-              </li>
+              <li><strong>Open MCP settings:</strong> Press <code class="mono">Ctrl + Shift + J</code> (or <code class="mono">Cmd + ,</code> on macOS) and go to <strong>Features → MCP Servers</strong>.</li>
+              <li><strong>Add the server:</strong> Click <strong>+ Add New MCP Server</strong>, set <strong>Name</strong> to <code class="mono">rotarycam</code>, <strong>Type</strong> to <code class="mono">stdio</code>, and <strong>Command</strong> to <code class="mono">/path/to/RotaryCAM/rotarycam-mcp</code> (or <code class="mono">C:\Program Files\RotaryCAM\rotarycam-mcp.exe</code> on Windows).</li>
+              <li><strong>Verify connection:</strong> Click the green refresh button and confirm the status dot turns green.</li>
             </ul>
           </div>
         </article>
@@ -1132,24 +1130,17 @@ $ ./rotarycam-mcp -license /path/to/rotarycam.lic</code></pre>
         <article class="doc-step-card" id="step-4">
           <div class="doc-step-header">
             <span class="doc-step-badge">Step 04</span>
-            <h2 class="doc-step-title">Run Fully Air-Gapped With Local LLMs (LM Studio / Ollama)</h2>
+            <h2 class="doc-step-title">Run Air-Gapped With Local LLMs</h2>
           </div>
 
           <div class="doc-step-body">
             <p>
-              For ITAR work or remote job sites with zero internet, pair <code class="mono">rotarycam-mcp</code> with a local model (such as Qwen 2.5 Coder or Llama 3.3) in LM Studio:
+              If your shop is air-gapped or handles ITAR work, pair <code class="mono">rotarycam-mcp</code> with a local model (such as Qwen 2.5 Coder or Llama 3.3) in LM Studio or Ollama:
             </p>
-
             <ul class="doc-bullet-list">
-              <li>
-                <strong>1. Open LM Studio:</strong> Go to the <strong>Developer / MCP</strong> tab.
-              </li>
-              <li>
-                <strong>2. Add Stdio Server:</strong> Paste the full path to your <code class="mono">rotarycam-mcp</code> binary.
-              </li>
-              <li>
-                <strong>3. Cut Off-Grid:</strong> Your language model and CAM solver both run on your own PC. Zero CAD files or G-code ever leave your shop.
-              </li>
+              <li><strong>Open MCP settings:</strong> Go to the <strong>Developer / MCP</strong> tab in LM Studio.</li>
+              <li><strong>Register the binary:</strong> Add a <code class="mono">stdio</code> server pointing to your full <code class="mono">rotarycam-mcp</code> path.</li>
+              <li><strong>Run offline:</strong> Both the model and CAM engine run on your local PC with zero files leaving the shop.</li>
             </ul>
           </div>
         </article>
@@ -1160,19 +1151,26 @@ $ ./rotarycam-mcp -license /path/to/rotarycam.lic</code></pre>
         <article class="doc-step-card" id="step-5">
           <div class="doc-step-header">
             <span class="doc-step-badge">Step 05</span>
-            <h2 class="doc-step-title">Calculate Axis Limits From Your Drive Hardware</h2>
+            <h2 class="doc-step-title">Calculate Axis Limits From Drive Specs</h2>
           </div>
 
           <div class="doc-step-body">
             <p>
-              Stop guessing axis velocity, acceleration, and jerk limits in your controller. Ask your assistant to compute exact numbers from your gearbox, pinion, and motor specs:
+              Give your assistant your motor RPM, gearbox ratio, and drive hardware to compute exact travel, velocity, acceleration, and jerk limits instead of guessing.
             </p>
+            <ul class="doc-bullet-list">
+              <li><strong>Compute drive travel &amp; speed:</strong> Call <code class="mono">rack_pinion_travel</code>, <code class="mono">lead_screw_travel</code>, or <code class="mono">rotary_travel</code>, then feed the result into <code class="mono">axis_max_velocity</code>, <code class="mono">axis_max_acceleration</code>, and <code class="mono">axis_jerk_from_ramp</code>.</li>
+              <li><strong>Save to your machine profile:</strong> Use <code class="mono">list_machines</code>, <code class="mono">get_machine</code>, <code class="mono">create_machine</code>, <code class="mono">update_machine</code>, and <code class="mono">set_default_machine</code> to store the numbers directly in RotaryCAM.</li>
+            </ul>
 
-            <div class="doc-code-block">
-              <div class="doc-code-bar">
-                <span class="doc-code-title"><span class="dot"></span> Example: Rack-and-Pinion X-Axis Calculation</span>
-              </div>
-              <pre><code>// User asks: "My X axis uses a 3000 RPM servo, 10:1 planetary gearbox, and a 20-tooth Module 1.5 pinion.
+            <details class="doc-fold" style="margin-top: 1rem;">
+              <summary>Reference: Example Rack-and-Pinion JSON Tool Call &amp; Output</summary>
+              <div class="doc-fold-body">
+                <div class="doc-code-block" style="margin-top: 0;">
+                  <div class="doc-code-bar">
+                    <span class="doc-code-title"><span class="dot"></span> Example: Rack-and-Pinion X-Axis Calculation</span>
+                  </div>
+                  <pre><code>// User asks: "My X axis uses a 3000 RPM servo, 10:1 planetary gearbox, and a 20-tooth Module 1.5 pinion.
 // What are my travel per revolution and maximum linear velocity?"
 
 // Assistant calls rack_pinion_travel:
@@ -1203,11 +1201,9 @@ $ ./rotarycam-mcp -license /path/to/rotarycam.lic</code></pre>
   "max_velocity_units_per_min": 24033.2,
   "theoretical_units_per_min": 28274.3
 }</code></pre>
-            </div>
-
-            <p style="margin-top: 0.75rem;">
-              You get matching drive-math tools for ballscrews (<code class="mono">lead_screw_travel</code>), rotary chucks (<code class="mono">rotary_travel</code>), acceleration (<code class="mono">axis_max_acceleration</code>), and S-curve jerk ramps (<code class="mono">axis_jerk_from_ramp</code>), plus <code class="mono">list_machines</code>, <code class="mono">get_machine</code>, <code class="mono">create_machine</code>, <code class="mono">update_machine</code>, and <code class="mono">set_default_machine</code> to save your shop profile.
-            </p>
+                </div>
+              </div>
+            </details>
           </div>
         </article>
 
@@ -1217,19 +1213,28 @@ $ ./rotarycam-mcp -license /path/to/rotarycam.lic</code></pre>
         <article class="doc-step-card" id="step-6">
           <div class="doc-step-header">
             <span class="doc-step-badge">Step 06</span>
-            <h2 class="doc-step-title">Inspect &amp; Edit CAD Jobs Locally (<code class="mono">analyze_step</code>, <code class="mono">batch_update_features</code> &amp; <code class="mono">scale_part</code>)</h2>
+            <h2 class="doc-step-title">Inspect &amp; Edit Local CAD Jobs</h2>
           </div>
 
           <div class="doc-step-body">
             <p>
-              Point your assistant to any <code class="mono">.step</code>, <code class="mono">.stp</code>, <code class="mono">.dxf</code>, <code class="mono">.svg</code>, or <code class="mono">.zip</code> file on disk. It reads every tube or flat plate, measures wall thickness and OD, and tags each cut feature.
+              Pass any local <code class="mono">.step</code>, <code class="mono">.stp</code>, <code class="mono">.dxf</code>, <code class="mono">.svg</code>, or <code class="mono">.zip</code> path to <code class="mono">analyze_step</code> to detect every tube or plate, wall thickness, OD, and cut feature.
             </p>
 
-            <div class="doc-code-block">
-              <div class="doc-code-bar">
-                <span class="doc-code-title"><span class="dot"></span> Example: analyze_step Tool Call</span>
-              </div>
-              <pre><code>// Assistant calls analyze_step (works on STEP, DXF, SVG, or ZIP):
+            <ul class="doc-bullet-list">
+              <li><strong>Recall &amp; inspect jobs:</strong> Call <code class="mono">list_recent_sessions</code> to find a job and <code class="mono">get_process</code> to inspect its solids and features.</li>
+              <li><strong>Edit features or stock profiles:</strong> Update lead-ins, holding tabs, corner loops, scribe mode, or open-path kerf with <code class="mono">update_feature</code> or <code class="mono">batch_update_features</code>, or override detected profiles with <code class="mono">update_profile</code>.</li>
+              <li><strong>Fix scale &amp; cut defaults:</strong> If a DXF or SVG imports in the wrong units, call <code class="mono">scale_part</code> with <code class="mono">25.4</code> or <code class="mono">0.03937</code>. Adjust kerf or tip-up settings via <code class="mono">update_session_settings</code>, and manage shop defaults with <code class="mono">get_user_preferences</code> / <code class="mono">update_user_preferences</code>.</li>
+            </ul>
+
+            <details class="doc-fold" style="margin-top: 1rem;">
+              <summary>Reference: Example analyze_step JSON Input &amp; Output</summary>
+              <div class="doc-fold-body">
+                <div class="doc-code-block" style="margin-top: 0;">
+                  <div class="doc-code-bar">
+                    <span class="doc-code-title"><span class="dot"></span> Example: analyze_step Tool Call</span>
+                  </div>
+                  <pre><code>// Assistant calls analyze_step (works on STEP, DXF, SVG, or ZIP):
 {
   "path": "/Users/operator/Desktop/rollcage-main-hoop.step"
 }
@@ -1250,13 +1255,9 @@ $ ./rotarycam-mcp -license /path/to/rotarycam.lic</code></pre>
     }
   ]
 }</code></pre>
-            </div>
-
-            <ul class="doc-bullet-list" style="margin-top: 0.85rem;">
-              <li><strong>Recall &amp; inspect jobs:</strong> List recent models with <code class="mono">list_recent_sessions</code> and inspect full solid/feature status with <code class="mono">get_process</code>.</li>
-              <li><strong>Edit single or batch features:</strong> Update lead-ins, holding tabs, corner loops, scribe mode, or open-path kerf across one feature (<code class="mono">update_feature</code>) or a selection (<code class="mono">batch_update_features</code>), or override detected stock profiles (<code class="mono">update_profile</code>).</li>
-              <li><strong>Fix drawing scale &amp; cut settings:</strong> Scale inch/metric DXF/SVG mix-ups (<code class="mono">scale_part</code> with <code class="mono">25.4</code> or <code class="mono">0.03937</code>), adjust kerf or tip-up avoidance (<code class="mono">update_session_settings</code>), and manage saved defaults (<code class="mono">get_user_preferences</code>, <code class="mono">update_user_preferences</code>).</li>
-            </ul>
+                </div>
+              </div>
+            </details>
           </div>
         </article>
 
@@ -1266,19 +1267,28 @@ $ ./rotarycam-mcp -license /path/to/rotarycam.lic</code></pre>
         <article class="doc-step-card" id="step-7">
           <div class="doc-step-header">
             <span class="doc-step-badge">Step 07</span>
-            <h2 class="doc-step-title">Review Smart CAM Recommendations &amp; Browser WebMCP Parity</h2>
+            <h2 class="doc-step-title">Review Smart CAM &amp; Browser Parity</h2>
           </div>
 
           <div class="doc-step-body">
             <p>
-              Before cutting steel, inspect Smart CAM recommendations in Preview Only (<code class="mono">advisoryOnly</code>) or Auto (<code class="mono">active</code>) mode. Check weld root gaps, flap-disc heel grind notes (<code class="mono">&gt; 0.1 mm</code>), and assembly interference alerts, then dial in your real shop inputs or revert single features to raw CAD without losing cut safety.
+              Inspect Smart CAM adjustments before cutting steel so you catch weld root gaps, flap-disc heel notes (<code class="mono">&gt; 0.1 mm</code>), and interference warnings up front.
             </p>
 
-            <div class="doc-code-block">
-              <div class="doc-code-bar">
-                <span class="doc-code-title"><span class="dot"></span> Example: Smart CAM Review, Shop Inputs &amp; Raw-CAD Revert</span>
-              </div>
-              <pre><code>// 1. Update shop inputs &amp; inspect Smart CAM plan:
+            <ul class="doc-bullet-list">
+              <li><strong>Set shop inputs:</strong> Call <code class="mono">update_smart_cam_settings</code> with <code class="mono">advisoryOnly</code> (Preview Only) or <code class="mono">active</code> (Auto), weld intent, gas mix, caliper wall thickness, ERW seam angle, and cosmetic show faces.</li>
+              <li><strong>Read warnings &amp; notes:</strong> Call <code class="mono">get_smart_cam_plan</code> to review per-feature notes and assembly interference alerts.</li>
+              <li><strong>Override or revert a feature:</strong> If you want raw CAD geometry on one cut, call <code class="mono">override_smart_cam_feature</code> with <code class="mono">revert_to_raw_cad: true</code> (THC lock and chuck safety stay active). For manual round-tube saddle bevels outside Smart CAM, call <code class="mono">apply_zero_bevel</code>.</li>
+            </ul>
+
+            <details class="doc-fold" style="margin-top: 1rem;">
+              <summary>Reference: Smart CAM JSON Tool Calls</summary>
+              <div class="doc-fold-body">
+                <div class="doc-code-block" style="margin-top: 0;">
+                  <div class="doc-code-bar">
+                    <span class="doc-code-title"><span class="dot"></span> Example: Smart CAM Review, Shop Inputs &amp; Raw-CAD Revert</span>
+                  </div>
+                  <pre><code>// 1. Update shop inputs &amp; inspect Smart CAM plan:
 update_smart_cam_settings({
   "process_id": "1B8C4779-9924-43AD-B636-7E1B4B829DEA",
   "execution_mode": "advisoryOnly",
@@ -1302,12 +1312,18 @@ override_smart_cam_feature({
   "feature_id": "feat_02",
   "revert_to_raw_cad": true
 })</code></pre>
-            </div>
+                </div>
+              </div>
+            </details>
 
-            <ul class="doc-bullet-list" style="margin-top: 0.85rem;">
-              <li><strong>Manual Zero-Bevel option:</strong> For round-tube saddle joints outside Smart CAM, you can still call <code class="mono">apply_zero_bevel</code> directly with your intensity, fade angle, and root side gap.</li>
-              <li><strong>WebMCP browser status parity:</strong> When inspecting a job in Chrome with experimental WebMCP enabled, <code class="mono">rotarycam_get_session_state</code> returns a compact <code class="mono">smart_cam</code> summary right from the live page: active mode, warning and blocked counts, flip-and-rechuck flag, top shop messages, and estimated cut/rapid times.</li>
-            </ul>
+            <details class="doc-fold" style="margin-top: 0.75rem;">
+              <summary>Optional: Chrome WebMCP Browser Status Parity</summary>
+              <div class="doc-fold-body">
+                <p style="margin-bottom: 0;">
+                  If you inspect a job in Chrome with experimental WebMCP enabled, <code class="mono">rotarycam_get_session_state</code> returns a compact <code class="mono">smart_cam</code> summary straight from the live page: active mode, warning and blocked counts, flip-and-rechuck flag, top shop messages, and estimated cut/rapid times.
+                </p>
+              </div>
+            </details>
           </div>
         </article>
 
@@ -1317,19 +1333,24 @@ override_smart_cam_feature({
         <article class="doc-step-card" id="step-8">
           <div class="doc-step-header">
             <span class="doc-step-badge">Step 08</span>
-            <h2 class="doc-step-title">Nest 1D Sticks &amp; 2D Sheets, Index Plate &amp; Export G-Code</h2>
+            <h2 class="doc-step-title">Nest Sticks or Sheets &amp; Export G-Code</h2>
           </div>
 
           <div class="doc-step-body">
-            <p>
-              Inspect and configure full 1D tube stick or 2D flat-sheet nesting with <code class="mono">get_pack</code> and <code class="mono">configure_pack</code>, then write ready-to-cut files in your controller's native extension (<code class="mono">.ngc</code>, <code class="mono">.tap</code>, <code class="mono">.nc</code>, <code class="mono">.fgc</code>, <code class="mono">.cnc</code>, <code class="mono">.txt</code>) and open the 3D simulator.
-            </p>
+            <ul class="doc-bullet-list">
+              <li><strong>Configure &amp; check the nest:</strong> Call <code class="mono">configure_pack</code> to set stick/sheet size, spacing, common-line sever, guillotine crop, chain/bridge mode, or Sheet Indexing tiles. Call <code class="mono">get_pack</code> to check remnant rectangles and chuck keep-out warnings before exporting.</li>
+              <li><strong>Export G-code:</strong> Call <code class="mono">generate_gcode</code> to write all sticks or sheets using your controller's native extension (<code class="mono">.ngc</code>, <code class="mono">.tap</code>, <code class="mono">.nc</code>, <code class="mono">.fgc</code>, <code class="mono">.cnc</code>, <code class="mono">.txt</code>).</li>
+              <li><strong>Verify in 3D:</strong> Call <code class="mono">open_in_rotarycam</code> to pop open the 3D simulator in your browser.</li>
+            </ul>
 
-            <div class="doc-code-block">
-              <div class="doc-code-bar">
-                <span class="doc-code-title"><span class="dot"></span> Nesting, Sheet Indexing &amp; Multi-Stick G-Code Export</span>
-              </div>
-              <pre><code>// 1. Configure 2D flat-sheet pack (or oversized Sheet Indexing tiles):
+            <details class="doc-fold" style="margin-top: 1rem;">
+              <summary>Reference: Nesting, Sheet Indexing &amp; G-Code JSON Calls</summary>
+              <div class="doc-fold-body">
+                <div class="doc-code-block" style="margin-top: 0;">
+                  <div class="doc-code-bar">
+                    <span class="doc-code-title"><span class="dot"></span> Nesting, Sheet Indexing &amp; Multi-Stick G-Code Export</span>
+                  </div>
+                  <pre><code>// 1. Configure 2D flat-sheet pack (or oversized Sheet Indexing tiles):
 configure_pack({
   "process_id": "1B8C4779-9924-43AD-B636-7E1B4B829DEA",
   "sheet_length_mm": 2438.4,
@@ -1354,11 +1375,9 @@ generate_gcode({
 open_in_rotarycam({
   "process_id": "1B8C4779-9924-43AD-B636-7E1B4B829DEA"
 })</code></pre>
-            </div>
-
-            <p style="margin-top: 0.75rem;">
-              Check <code class="mono">get_pack</code> anytime to inspect usable remnant rectangles, guillotine crop lines, chain/bridge links, and chuck keep-out warnings before running <code class="mono">generate_gcode</code>.
-            </p>
+                </div>
+              </div>
+            </details>
           </div>
         </article>
 
@@ -1368,18 +1387,14 @@ open_in_rotarycam({
         <article class="doc-step-card" id="step-9">
           <div class="doc-step-header">
             <span class="doc-step-badge">Step 09</span>
-            <h2 class="doc-step-title">Generate No-CAD Parts, Wrap Tube Art &amp; Prep Mandrel Bends</h2>
+            <h2 class="doc-step-title">Build No-CAD Parts, Wraps &amp; Bends</h2>
           </div>
 
           <div class="doc-step-body">
-            <p>
-              Build shop parts without opening external CAD, wrap DXF/SVG artwork or labels onto loaded tubes, and switch bent tubes to calibrated mandrel bender LRA/YBC cards.
-            </p>
-
             <ul class="doc-bullet-list">
-              <li><strong>No-CAD Parametric Parts &amp; Tube Frames (<code class="mono">generate_parametric</code>):</strong> Generate any of the 50 built-in 2D flat-plate shapes (flanges, gussets, shock tabs, wrenches, screens), 3D parametric tube joints (miter, saddle cope, slotted end, bolt holes), or full 3D tube frames straight into a CAM session or exported <code class="mono">.dxf</code>/<code class="mono">.step</code>/<code class="mono">.zip</code> file.</li>
-              <li><strong>Tube Surface Overlays (<code class="mono">wrap_tube_overlay</code> &amp; <code class="mono">remove_tube_overlay</code>):</strong> Wrap 2D <code class="mono">.dxf</code> or <code class="mono">.svg</code> cutouts, logos, or single-stroke text onto round pipe and rectangular HSS with axial offset, rotary clock angle, 1:1 or wrap-to-circumference scaling, and Cut, Scribe, or Plasma Mark mode.</li>
-              <li><strong>Mandrel Bender Dies &amp; LRA/YBC Cards (<code class="mono">list_bender_dies</code>, <code class="mono">manage_bender_die</code>, <code class="mono">configure_bend_mode</code>):</strong> Create and calibrate rotary-draw dies (CLR, elongation factor, springback, clamp grip, mandrel/wiper/PDA tooling), suppress plasma relief notches on bent tubes, scribe <code class="mono">B1</code>/<code class="mono">B2</code> tangent witness marks, and generate LRA/YBC shop bend cards.</li>
+              <li><strong>Generate No-CAD parts (<code class="mono">generate_parametric</code>):</strong> Build any of the 50 flat-plate shapes, 3D tube joints (miter, saddle cope, slotted end, bolt holes), or full 3D tube frames directly into a CAM session or <code class="mono">.dxf</code>/<code class="mono">.step</code>/<code class="mono">.zip</code> file.</li>
+              <li><strong>Wrap tube art or text (<code class="mono">wrap_tube_overlay</code>, <code class="mono">remove_tube_overlay</code>):</strong> Project 2D <code class="mono">.dxf</code> or <code class="mono">.svg</code> logos, cutouts, or single-stroke labels onto round pipe and rectangular HSS in Cut, Scribe, or Plasma Mark mode.</li>
+              <li><strong>Prep mandrel bends (<code class="mono">list_bender_dies</code>, <code class="mono">manage_bender_die</code>, <code class="mono">configure_bend_mode</code>):</strong> Manage calibrated rotary-draw dies, suppress plasma relief notches on bent tubes, scribe <code class="mono">B1</code>/<code class="mono">B2</code> witness marks, and output LRA/YBC bend cards.</li>
             </ul>
           </div>
         </article>
@@ -1390,53 +1405,54 @@ open_in_rotarycam({
         <article class="doc-step-card" id="step-10">
           <div class="doc-step-header">
             <span class="doc-step-badge">Step 10</span>
-            <h2 class="doc-step-title">Edit Lua 5.4 Post-Processors, Import XML &amp; Manage Cut Charts</h2>
+            <h2 class="doc-step-title">Manage Lua Posts, XML &amp; Cut Charts</h2>
           </div>
 
           <div class="doc-step-body">
-            <p>
-              Inspect or customize post-processors, pull kinematics from existing controller setups, and keep your shop's plasma cut charts in sync via CSV.
-            </p>
-
             <ul class="doc-bullet-list">
-              <li><strong>Lua 5.4 Post-Processor Suite &amp; SheetCam Import (<code class="mono">list_post_processors</code>, <code class="mono">get_post_processor</code>, <code class="mono">validate_post_processor</code>, <code class="mono">save_post_processor</code>, <code class="mono">delete_post_processor</code>, <code class="mono">import_sheetcam_post</code>):</strong> Inspect built-in or custom posts, import legacy SheetCam posts into Lua 5.4, run live syntax and G-code safety validation before saving, and query the <code class="mono">rotarycam://post-processors/api</code> reference for hook fields.</li>
-              <li><strong>One-Shot Controller XML Import (<code class="mono">import_machine_xml</code>):</strong> Parse ArtSoft Mach3 (<code class="mono">.xml</code>), CSLab SimCNC 3.6 (<code class="mono">config.xml</code>), or FlashCut (<code class="mono">.xml</code>) files to extract axis limits, units, and torch wiring warnings automatically.</li>
-              <li><strong>Unit-Aware Cut Charts &amp; CSV Sync (<code class="mono">list_cut_charts</code>, <code class="mono">import_cut_charts_csv</code>, <code class="mono">export_cut_charts_csv</code>):</strong> Filter the 1,025 built-in presets by torch family, material, amperage, or wall thickness, and import or export Metric or Imperial CSV tables without overwriting factory entries.</li>
+              <li><strong>Edit &amp; validate Lua 5.4 posts:</strong> Use <code class="mono">list_post_processors</code>, <code class="mono">get_post_processor</code>, <code class="mono">validate_post_processor</code>, <code class="mono">save_post_processor</code>, <code class="mono">delete_post_processor</code>, and <code class="mono">import_sheetcam_post</code>. Read <code class="mono">rotarycam://post-processors/api</code> for hook fields.</li>
+              <li><strong>Import controller XML:</strong> Call <code class="mono">import_machine_xml</code> on Mach3 (<code class="mono">.xml</code>), SimCNC 3.6 (<code class="mono">config.xml</code>), or FlashCut (<code class="mono">.xml</code>) to pull axis limits, units, and torch wiring warnings automatically.</li>
+              <li><strong>Sync cut charts via CSV:</strong> Filter the 1,025 built-in presets with <code class="mono">list_cut_charts</code>, or sync Metric/Imperial shop tables with <code class="mono">import_cut_charts_csv</code> and <code class="mono">export_cut_charts_csv</code>.</li>
             </ul>
 
-            <div style="overflow-x: auto; margin: 1.15rem 0 0.25rem;">
-              <table class="doc-table">
-                <thead>
-                  <tr>
-                    <th>Tool (Part of 55 Offline Tools)</th>
-                    <th>Domain</th>
-                    <th>What It Does</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td><code class="mono">import_sheetcam_post</code></td>
-                    <td>Post-Processors</td>
-                    <td>Converts a SheetCam <code class="mono">.scpost</code> file into a sandboxed Lua 5.4 post-processor.</td>
-                  </tr>
-                  <tr>
-                    <td><code class="mono">configure_sheet_unfold</code></td>
-                    <td>CAD &amp; Sheet Metal</td>
-                    <td>Configures bent sheet-metal K-factor, bend allowance, and flat-pattern unfolding parameters.</td>
-                  </tr>
-                  <tr>
-                    <td><code class="mono">get_tab_and_slot_plan</code></td>
-                    <td>Joinery</td>
-                    <td>Inspects detected mating seams, slip clearance, slot corner style, and interlock readiness.</td>
-                  </tr>
-                  <tr>
-                    <td><code class="mono">apply_tab_and_slot</code></td>
-                    <td>Joinery</td>
-                    <td>Generates kerf-compensated tabs and matching slots across selected assembly seams.</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
+            <details class="doc-fold" style="margin-top: 1rem;">
+              <summary>Reference: Post-Processor, Sheet Unfold &amp; Joinery Tools</summary>
+              <div class="doc-fold-body">
+                <div style="overflow-x: auto;">
+                  <table class="doc-table">
+                    <thead>
+                      <tr>
+                        <th>Tool (Part of 55 Offline Tools)</th>
+                        <th>Domain</th>
+                        <th>What It Does</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><code class="mono">import_sheetcam_post</code></td>
+                        <td>Post-Processors</td>
+                        <td>Converts a SheetCam <code class="mono">.scpost</code> file into a sandboxed Lua 5.4 post-processor.</td>
+                      </tr>
+                      <tr>
+                        <td><code class="mono">configure_sheet_unfold</code></td>
+                        <td>CAD &amp; Sheet Metal</td>
+                        <td>Configures bent sheet-metal K-factor, bend allowance, and flat-pattern unfolding parameters.</td>
+                      </tr>
+                      <tr>
+                        <td><code class="mono">get_tab_and_slot_plan</code></td>
+                        <td>Joinery</td>
+                        <td>Inspects detected mating seams, slip clearance, slot corner style, and interlock readiness.</td>
+                      </tr>
+                      <tr>
+                        <td><code class="mono">apply_tab_and_slot</code></td>
+                        <td>Joinery</td>
+                        <td>Generates kerf-compensated tabs and matching slots across selected assembly seams.</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </details>
           </div>
         </article>
 
@@ -1446,19 +1462,31 @@ open_in_rotarycam({
         <article class="doc-step-card" id="step-11">
           <div class="doc-step-header">
             <span class="doc-step-badge">Step 11</span>
-            <h2 class="doc-step-title">Reconcile CSV BOMs, Quote Jobs &amp; Export Shop Packets Offline</h2>
+            <h2 class="doc-step-title">Quote Jobs &amp; Export Shop Packets</h2>
           </div>
 
           <div class="doc-step-body">
-            <p>
-              Turn cut stats and shop CSV bills of materials into customer quotes, operator travelers, and ready-to-cut multi-profile archives right from your terminal or assistant.
-            </p>
+            <ul class="doc-bullet-list">
+              <li><strong>Reconcile CSV BOM:</strong> Call <code class="mono">reconcile_bom_csv</code> with <code class="mono">apply_to_pack: true</code> to match CAD parts and buyouts and update nest counts.</li>
+              <li><strong>Price the job:</strong> Check saved rates with <code class="mono">list_shop_rate_cards</code> and price the job with <code class="mono">calculate_job_quote</code>.</li>
+              <li><strong>Export PDFs &amp; batch archive:</strong> Call <code class="mono">export_quote_pdf</code>, <code class="mono">export_shop_traveler_pdf</code>, and <code class="mono">export_batch_zip</code> to write the complete cut packet to disk.</li>
+            </ul>
 
-            <div class="doc-code-block">
-              <div class="doc-code-bar">
-                <span class="doc-code-title"><span class="dot"></span> Commercial Shop Suite Offline Export</span>
-              </div>
-              <pre><code>// 1. Reconcile a shop CSV BOM against loaded CAD solids &amp; apply pack quantities:
+            <div class="doc-callout warning" style="margin-top: 1rem;">
+              <div class="doc-callout-title">⚠ Always Dry-Run Before Striking an Arc</div>
+              <p style="margin-bottom: 0;">
+                Inspect your 3D cut paths in the browser or run a quick dry run on the table before firing the torch to confirm chuck clearance, torch retract height, and IHS/THC settings.
+              </p>
+            </div>
+
+            <details class="doc-fold" style="margin-top: 1rem;">
+              <summary>Reference: Offline Quoting &amp; Batch Export JSON Calls</summary>
+              <div class="doc-fold-body">
+                <div class="doc-code-block" style="margin-top: 0;">
+                  <div class="doc-code-bar">
+                    <span class="doc-code-title"><span class="dot"></span> Commercial Shop Suite Offline Export</span>
+                  </div>
+                  <pre><code>// 1. Reconcile a shop CSV BOM against loaded CAD solids &amp; apply pack quantities:
 reconcile_bom_csv({
   "process_id": "1B8C4779-9924-43AD-B636-7E1B4B829DEA",
   "path": "/Users/operator/Desktop/job-402-bom.csv",
@@ -1476,11 +1504,9 @@ calculate_job_quote({
 export_quote_pdf({ "process_id": "...", "variant": "customer", "output_path": "./quote.pdf" })
 export_shop_traveler_pdf({ "process_id": "...", "output_path": "./00_SHOP_TRAVELER.pdf" })
 export_batch_zip({ "process_id": "...", "include_traveler_pdf": true, "output_path": "./job-402.zip" })</code></pre>
-            </div>
-
-            <p style="margin-top: 0.75rem;">
-              Always inspect your 3D cut paths in the browser or do a quick dry run on the table before striking an arc to confirm chuck clearance, torch retract height, and IHS/THC settings.
-            </p>
+                </div>
+              </div>
+            </details>
           </div>
         </article>
 

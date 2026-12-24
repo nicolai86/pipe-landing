@@ -5,7 +5,7 @@
         <div class="doc-intro-card">
           <h2>Send Exact Diagnostics Instead of Guessing Over Email</h2>
           <p>
-            When something goes wrong on a shop job, screenshots rarely show the real cause. RotaryCAM gives you two one-click local export files so support can see your exact logs or replay your exact cut path without guessing.
+            Export one of two local files so support can read your exact logs or replay your exact cut path without back-and-forth screenshots. Both files save locally and never upload automatically.
           </p>
           <div class="doc-intro-grid">
             <div class="doc-intro-stat">
@@ -29,43 +29,50 @@
         <article class="doc-step-card" id="when-to-send">
           <div class="doc-step-header">
             <span class="doc-step-badge">Step 01</span>
-            <h2 class="doc-step-title">When to Send a Debug Archive vs. an IR Trace</h2>
+            <h2 class="doc-step-title">Pick Debug Archive vs. IR Trace</h2>
           </div>
 
           <div class="doc-step-body">
-            <p>
-              Pick the file that matches what broke on your table. When in doubt, attach both.
-            </p>
+            <ul class="doc-bullet-list">
+              <li><strong>If the app crashes, freezes, fails to load a file, or shows a red safety badge on <span class="ui-chip">ⓘ About</span>:</strong> Export the <strong>Debug Archive</strong> (<code class="mono">rotarycam-diagnostics.zip</code>).</li>
+              <li><strong>If a cut path, lead-in, kerf offset, pierce, SmartCAM choice, or G-code looks wrong on a part or stick:</strong> Export an <strong>IR Trace</strong> (<code class="mono">rotarycam-ir-trace-*.json</code>).</li>
+              <li><strong>If you are not sure:</strong> Attach both files.</li>
+            </ul>
 
-            <div style="overflow-x: auto; margin: 0.5rem 0 0.75rem;">
-              <table style="width: 100%; border-collapse: collapse; font-size: 0.9rem; text-align: left; background: rgba(15, 20, 28, 0.6); border: 1px solid var(--border-subtle); border-radius: 8px;">
-                <thead>
-                  <tr style="border-bottom: 1px solid var(--border-light); background: rgba(255,255,255,0.04);">
-                    <th style="padding: 0.75rem 1rem; font-family: var(--font-mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); width: 220px;">File &amp; Button</th>
-                    <th style="padding: 0.75rem 1rem; font-family: var(--font-mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted);">Use It For</th>
-                    <th style="padding: 0.75rem 1rem; font-family: var(--font-mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); width: 240px;">What It Captures</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr style="border-bottom: 1px solid var(--border-subtle);">
-                    <td style="padding: 0.85rem 1rem; vertical-align: top;">
-                      <strong style="color: var(--amber-400);">Debug Archive</strong><br />
-                      <code class="mono" style="font-size: 0.78rem;">rotarycam-diagnostics.zip</code>
-                    </td>
-                    <td style="padding: 0.85rem 1rem; vertical-align: top;">App crashes, UI glitches, slow or failing file loads, or a red safety violation badge on <span class="ui-chip">ⓘ About</span>.</td>
-                    <td style="padding: 0.85rem 1rem; vertical-align: top; color: var(--text-secondary);">Engine logs, version &amp; commit metadata, HTTP timings, browser errors, machine settings &amp; safety alerts (zero CAD payloads).</td>
-                  </tr>
-                  <tr>
-                    <td style="padding: 0.85rem 1rem; vertical-align: top;">
-                      <strong style="color: var(--cyan-400);">IR Trace</strong><br />
-                      <code class="mono" style="font-size: 0.78rem;">rotarycam-ir-trace-*.json</code>
-                    </td>
-                    <td style="padding: 0.85rem 1rem; vertical-align: top;">Wrong cut path, lead-in, kerf offset, pierce placement, SmartCAM choice, or G-code bug on a part or nested stick.</td>
-                    <td style="padding: 0.85rem 1rem; vertical-align: top; color: var(--text-secondary);">Exact contour geometry, machine &amp; cut-chart settings, SmartCAM decisions, planned toolpaths &amp; emitted G-code.</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
+            <details class="doc-fold" style="margin-top: 1rem;">
+              <summary>Reference: What Each Diagnostic File Captures</summary>
+              <div class="doc-fold-body">
+                <div style="overflow-x: auto;">
+                  <table style="width: 100%; border-collapse: collapse; font-size: 0.9rem; text-align: left; background: rgba(15, 20, 28, 0.6); border: 1px solid var(--border-subtle); border-radius: 8px;">
+                    <thead>
+                      <tr style="border-bottom: 1px solid var(--border-light); background: rgba(255,255,255,0.04);">
+                        <th style="padding: 0.75rem 1rem; font-family: var(--font-mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); width: 220px;">File &amp; Button</th>
+                        <th style="padding: 0.75rem 1rem; font-family: var(--font-mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted);">Use It For</th>
+                        <th style="padding: 0.75rem 1rem; font-family: var(--font-mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); width: 240px;">What It Captures</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr style="border-bottom: 1px solid var(--border-subtle);">
+                        <td style="padding: 0.85rem 1rem; vertical-align: top;">
+                          <strong style="color: var(--amber-400);">Debug Archive</strong><br />
+                          <code class="mono" style="font-size: 0.78rem;">rotarycam-diagnostics.zip</code>
+                        </td>
+                        <td style="padding: 0.85rem 1rem; vertical-align: top;">App crashes, UI glitches, slow or failing file loads, or a red safety violation badge on <span class="ui-chip">ⓘ About</span>.</td>
+                        <td style="padding: 0.85rem 1rem; vertical-align: top; color: var(--text-secondary);">Engine logs, version &amp; commit info, HTTP timings, browser errors, machine settings &amp; safety alerts (zero CAD files).</td>
+                      </tr>
+                      <tr>
+                        <td style="padding: 0.85rem 1rem; vertical-align: top;">
+                          <strong style="color: var(--cyan-400);">IR Trace</strong><br />
+                          <code class="mono" style="font-size: 0.78rem;">rotarycam-ir-trace-*.json</code>
+                        </td>
+                        <td style="padding: 0.85rem 1rem; vertical-align: top;">Wrong cut path, lead-in, kerf offset, pierce placement, SmartCAM choice, or G-code bug on a part or nested stick.</td>
+                        <td style="padding: 0.85rem 1rem; vertical-align: top; color: var(--text-secondary);">Exact contour geometry, machine &amp; cut-chart settings, SmartCAM decisions, planned toolpaths &amp; emitted G-code.</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </details>
           </div>
         </article>
 
@@ -75,25 +82,26 @@
         <article class="doc-step-card" id="debug-archive">
           <div class="doc-step-header">
             <span class="doc-step-badge">Step 02</span>
-            <h2 class="doc-step-title">Option 1: <code class="mono">ⓘ About</code> &rarr; <code class="mono">📦 Send Debug Archive</code></h2>
+            <h2 class="doc-step-title">Export a Local Debug Archive</h2>
           </div>
 
           <div class="doc-step-body">
-            <p>
-              Use the Debug Archive whenever RotaryCAM crashes, freezes, throws a loading error, or flags a G-code safety warning.
-            </p>
             <ul class="doc-bullet-list">
-              <li><strong>1. Open <span class="ui-chip">ⓘ About</span>:</strong> Click <span class="ui-chip">ⓘ About</span> in the top-right header bar (next to <code class="mono">⚙ Machines</code>). If a background check caught a safety violation, a red number badge appears right on this button.</li>
-              <li><strong>2. Export the Archive:</strong> Click <span class="ui-chip">📦 Send Debug Archive</span> in the red alert banner at the top of the window, or click <span class="ui-chip emerald">📦 Download Diagnostics</span> at the bottom-right. Both save <code class="mono">rotarycam-diagnostics.zip</code> to your Downloads folder and clear the red badge.</li>
-              <li><strong>What is inside:</strong> Engine and server logs, installed version and Git commit hash, HTTP request timings, browser console errors (<code class="mono">window.RotaryErrors</code>), active machine profiles, and any safety violation records.</li>
+              <li><strong>Open About:</strong> Click <span class="ui-chip">ⓘ About</span> in the top-right header bar (next to <code class="mono">⚙ Machines</code>). If a safety rule tripped, a red count badge appears on this button.</li>
+              <li><strong>Save the archive:</strong> Click <span class="ui-chip">📦 Send Debug Archive</span> in the red alert banner, or click <span class="ui-chip emerald">📦 Download Diagnostics</span> at the bottom-right. RotaryCAM writes <code class="mono">rotarycam-diagnostics.zip</code> to your Downloads folder and clears the red badge.</li>
             </ul>
 
-            <div class="doc-callout info" style="margin-top: 1rem;">
-              <div class="doc-callout-title">🔒 Saved Locally, Never Uploaded Automatically</div>
-              <p style="margin-bottom: 0;">
-                Clicking <code class="mono">Send Debug Archive</code> or <code class="mono">Download Diagnostics</code> never sends data over the internet. It writes <code class="mono">rotarycam-diagnostics.zip</code> locally so you stay in control on air-gapped shop PCs. See <a href="changelog.html" style="color: var(--cyan-400);">Build Info &amp; Changelog</a> for screenshots of the <code class="mono">ⓘ About</code> dialog.
-              </p>
-            </div>
+            <details class="doc-fold" style="margin-top: 1rem;">
+              <summary>Reference: Debug Archive Contents &amp; Offline Privacy</summary>
+              <div class="doc-fold-body">
+                <p style="margin-top: 0;">
+                  <strong>What is inside:</strong> Engine and server logs, installed version and Git commit hash, HTTP request timings, browser console errors (<code class="mono">window.RotaryErrors</code>), active machine profiles, and any safety violation records (zero CAD payloads).
+                </p>
+                <p style="margin-bottom: 0;">
+                  <strong>100% local:</strong> Clicking <code class="mono">Send Debug Archive</code> or <code class="mono">Download Diagnostics</code> never sends data over the internet. See <a href="changelog.html" style="color: var(--cyan-400);">Build Info &amp; Changelog</a> for screenshots of the <code class="mono">ⓘ About</code> dialog.
+                </p>
+              </div>
+            </details>
           </div>
         </article>
 
@@ -103,25 +111,26 @@
         <article class="doc-step-card" id="ir-trace">
           <div class="doc-step-header">
             <span class="doc-step-badge">Step 03</span>
-            <h2 class="doc-step-title">Option 2: G-Code Preview &rarr; <code class="mono">🔬 IR Trace</code></h2>
+            <h2 class="doc-step-title">Export an IR Trace Snapshot</h2>
           </div>
 
           <div class="doc-step-body">
-            <p>
-              Use an IR Trace when the app runs fine, but the toolpath or G-code on a specific part, sheet, or stick looks wrong.
-            </p>
             <ul class="doc-bullet-list">
-              <li><strong>1. Generate G-Code for the Problem View:</strong> Open the single part or Stock Nesting stick/sheet that shows the issue and click <span class="ui-chip emerald">Generate G-Code</span> (or let live compile finish).</li>
-              <li><strong>2. Click <span class="ui-chip">🔬 IR Trace</span>:</strong> In the G-Code Preview toolbar (next to <code class="mono">📋 Copy</code> and <code class="mono">↻</code>), click <span class="ui-chip">🔬 IR Trace</span> to save <code class="mono">rotarycam-ir-trace-&lt;session&gt;-&lt;mode&gt;.json</code>.</li>
-              <li><strong>What is inside:</strong> One lightweight JSON snapshot holding the exact contour geometry, machine and cut-chart settings, SmartCAM policy decisions, planned toolpaths, and generated G-code so we can replay the exact bug in seconds.</li>
+              <li><strong>Compile the problem view:</strong> Open the single part or Stock Nesting stick/sheet showing the issue and click <span class="ui-chip emerald">Generate G-Code</span> (or wait for live compile to finish).</li>
+              <li><strong>Download the trace:</strong> In the G-Code Preview toolbar (next to <code class="mono">📋 Copy</code> and <code class="mono">↻</code>), click <span class="ui-chip">🔬 IR Trace</span> to save <code class="mono">rotarycam-ir-trace-&lt;session&gt;-&lt;mode&gt;.json</code>.</li>
             </ul>
 
-            <div class="doc-callout tip" style="margin-top: 1rem;">
-              <div class="doc-callout-title">💡 Evaluation Mode Note</div>
-              <p style="margin-bottom: 0;">
-                <code class="mono">🔬 IR Trace</code> is unlocked for all licensed installs and all built-in Quick CAD sample fixtures. If you are testing on an unlicensed install with your own CAD file, send <code class="mono">rotarycam-diagnostics.zip</code> plus your source STEP/DXF file instead.
-              </p>
-            </div>
+            <details class="doc-fold" style="margin-top: 1rem;">
+              <summary>Tier &amp; Reference Notes: IR Trace Contents &amp; Evaluation Mode</summary>
+              <div class="doc-fold-body">
+                <p style="margin-top: 0;">
+                  <strong>What is inside:</strong> One lightweight JSON snapshot holding the exact contour geometry, machine and cut-chart settings, SmartCAM decisions, planned toolpaths, and generated G-code so support can replay the bug directly.
+                </p>
+                <p style="margin-bottom: 0;">
+                  <strong>Evaluation mode:</strong> <code class="mono">🔬 IR Trace</code> is unlocked for all licensed installs and all built-in Quick CAD sample parts. If you are testing on an unlicensed install with your own CAD file, send <code class="mono">rotarycam-diagnostics.zip</code> plus your source STEP/DXF file instead.
+                </p>
+              </div>
+            </details>
           </div>
         </article>
 
@@ -131,17 +140,17 @@
         <article class="doc-step-card" id="how-to-send">
           <div class="doc-step-header">
             <span class="doc-step-badge">Step 04</span>
-            <h2 class="doc-step-title">How to Send Your Report</h2>
+            <h2 class="doc-step-title">Email Your Support Report</h2>
           </div>
 
           <div class="doc-step-body">
             <p>
-              Email <a href="mailto:support@rotarycam.app" style="color: var(--amber-400); font-weight: 600;">support@rotarycam.app</a> with:
+              Email <a href="mailto:support@rotarycam.app" style="color: var(--amber-400); font-weight: 600;">support@rotarycam.app</a> with three items:
             </p>
             <ul class="doc-bullet-list">
-              <li><strong>1. The exported file(s):</strong> Attach <code class="mono">rotarycam-diagnostics.zip</code> and/or <code class="mono">rotarycam-ir-trace-*.json</code>.</li>
-              <li><strong>2. Your machine &amp; controller:</strong> One line stating which controller profile you cut with (for example, <em>SimCNC Rotary</em>, <em>LinuxCNC QTPlasmaC</em>, or <em>FireControl</em>).</li>
-              <li><strong>3. What looked wrong:</strong> One or two sentences describing what you expected on the table versus what RotaryCAM generated (for example, <em>"lead-in on the 12 mm hole cut into the part wall"</em>).</li>
+              <li><strong>Attach the file(s):</strong> Include <code class="mono">rotarycam-diagnostics.zip</code> and/or <code class="mono">rotarycam-ir-trace-*.json</code>.</li>
+              <li><strong>Name your controller:</strong> One line with your machine profile (e.g., <em>SimCNC Rotary</em>, <em>LinuxCNC QTPlasmaC</em>, or <em>FireControl</em>).</li>
+              <li><strong>State what looked wrong:</strong> One or two sentences comparing what you expected on the table against what RotaryCAM generated (e.g., <em>"lead-in on the 12 mm hole cut into the part wall"</em>).</li>
             </ul>
           </div>
         </article>
