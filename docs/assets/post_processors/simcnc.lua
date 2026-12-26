@@ -411,8 +411,11 @@ function on_feature(ctx)
     if p == "swirl_comment" then
         local prefix = (ctx.tcp_adls_str and ctx.tcp_adls_str ~= "") and (ctx.tcp_adls_str .. " | ") or ""
         local kh = ctx.hardware_kerf_mode or "none"
+        local is_ccw = (ctx.contour_is_ccw ~= nil) and (ctx.contour_is_ccw == true) or (ctx.contour_is_ccw == nil and ctx.is_internal)
+        local dir_word = is_ccw and "CCW" or "CW"
+        local kind_word = ctx.is_internal and "Internal" or "External"
         if ctx.is_simcnc_36 then
-            local swirl_label = ctx.is_internal and "CCW - Internal" or "CW - External"
+            local swirl_label = dir_word .. " - " .. kind_word
             local comp_str
             if kh == "g41" then
                 comp_str = "Comp: Hardware - G41.1"
@@ -423,7 +426,7 @@ function on_feature(ctx)
             end
             return "; " .. prefix .. "Swirl Comp: " .. swirl_label .. " | Tangential OB | " .. comp_str
         else
-            local direction_str = ctx.is_internal and "CCW (Internal)" or "CW (External)"
+            local direction_str = dir_word .. " (" .. kind_word .. ")"
             local comp_str
             if kh == "g41" then
                 comp_str = "Comp: Hardware (G41.1)"
