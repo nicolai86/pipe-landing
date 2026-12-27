@@ -161,17 +161,25 @@ local function emit_mach4_surface_probe(ctx, datum_zm)
     local search_dist = math.max(5.0, s.probe_search_distance_mm or 75.0)
     local probe_feed = math.max(50.0, s.probe_feed_rate_mm_min or 1000.0)
     local probe_idx = normalize_probe_index(s.mach4_probe_index)
-    local probe_target_zm = datum_zm - search_dist
+    local switch_offset_mm = math.max(0.0, s.float_switch_offset_mm or 0.0)
+    local min_margin = math.max(15.0, switch_offset_mm + 10.0)
 
     local current_z = ctx.emitted_z or ctx.safe_z
     if (current_z - datum_zm) < 0.50 then
         local retract_z = datum_zm + math.max(0.50, s.safe_height or 25.0)
         ctx.emit("G0 Z" .. fmt_u(ctx, retract_z))
         ctx.set_state("emitted_z", retract_z)
+        current_z = retract_z
+    elseif (current_z - datum_zm) > (search_dist - min_margin) then
+        local approach_z = datum_zm + math.min(15.0, math.max(5.0, s.safe_height or 25.0))
+        ctx.emit("G0 Z" .. fmt_u(ctx, approach_z))
+        ctx.set_state("emitted_z", approach_z)
+        current_z = approach_z
     end
 
+    local effective_search = math.max(search_dist, math.max(0.0, current_z - datum_zm) + min_margin)
+    local probe_target_zm = datum_zm - effective_search
     ctx.emit("G31." .. tostring(probe_idx) .. " Z" .. fmt_u(ctx, probe_target_zm) .. " F" .. fmt_feed(ctx, probe_feed))
-    local switch_offset_mm = math.max(0.0, s.float_switch_offset_mm or 0.0)
     if switch_offset_mm > 1e-6 then
         ctx.emit("G91 G00 Z" .. fmt_u(ctx, switch_offset_mm))
         ctx.emit("G90")
@@ -215,12 +223,15 @@ function on_capabilities(ctx)
     local s = ctx.settings
     local prof = ctx.stock.profile
     local can_mod = true
-    if prof ~= "flat" and prof ~= "round" then
+    if prof == "round" and (s.eccentric_cutting_enabled or ctx.stock.has_eccentric_feature) then
         can_mod = false
-    elseif prof == "round" and (s.eccentric_cutting_enabled or ctx.stock.has_eccentric_feature) then
-        can_mod = false
-    else
+    elseif prof == "flat" or prof == "round" then
         can_mod = not ((ctx.feat_dynamic_z == true) and (ctx.current_feature_has_contour_z_motion == true))
+    else
+        -- Structural 4-axis profiles (Rect/IBeam/Channel/Angle): 5-rule THC mask locks corners,
+        -- rotations, dynamic Z, oblique webs/bevels, small holes, and voids, unlocking only on
+        -- long straight constant-A flat faces.
+        can_mod = true
     end
     return {
         uses_explicit_ihs_for_edge_start = true,
@@ -233,9 +244,12 @@ function on_capabilities(ctx)
     }
 end
 
+local failsafe_m65_emitted_this_feature = false
+
 function on_program(ctx)
     local p = ctx.phase
     if p == "preamble" then
+        failsafe_m65_emitted_this_feature = false
         local s = ctx.settings
         ctx.emit(ctx.unit_word)
         ctx.emit("G90 G17 G54 G40 G49 G80")
@@ -447,6 +461,28 @@ function on_pierce(ctx)
     return nil
 end
 
+function on_early_torch_off(ctx)
+    local s = ctx.settings
+    if ctx.kind ~= "zero_overburn" then
+        return nil
+    end
+    if effective_torch_control_mode(s) ~= "m62_m63" then
+        return nil
+    end
+    local locked = ctx.thc_locked == true
+    if not locked then
+        ctx.emit(thc_lock_command(s))
+        locked = true
+    end
+    local pin = torch_pin(s)
+    ctx.emit("M63 P" .. tostring(pin) .. " (Early Arc Extinguish)")
+    return {
+        thc_locked = locked,
+        synchronized_torch_off_fired = true,
+        should_break = false,
+    }
+end
+
 function on_torch_off(ctx)
     local p = ctx.phase
     if p == "torch_off" then
@@ -460,7 +496,19 @@ function on_torch_off(ctx)
             ctx.emit(thc_lock_command(s))
             locked = true
         end
-        ctx.emit(torch_off_cmd)
+        if torch_mode == "m62_m63" and ctx.synchronized_torch_off_fired == true then
+            ctx.emit("M65 P" .. tostring(pin) .. " (Torch Fire Fail-Safe OFF)")
+            failsafe_m65_emitted_this_feature = true
+        else
+            ctx.emit(torch_off_cmd)
+            failsafe_m65_emitted_this_feature = false
+        end
+
+        if ctx.is_rotary_g93 and ctx.active_feed_is_g93 then
+            ctx.emit(g94_restore_line(ctx))
+            ctx.set_state("active_feed_is_g93", false)
+            ctx.set_state("invalidate_modal", true)
+        end
 
         local post_dwell = (s.enable_thc_unwind_dwell and (s.thc_unwind_dwell_ms or 0.0) > 0.0)
             and (s.thc_unwind_dwell_seconds or 0.0)
@@ -482,7 +530,9 @@ function on_torch_off(ctx)
         return { thc_locked = locked }
     elseif p == "post_safe_z_retract" then
         local s = ctx.settings
-        if effective_torch_control_mode(s) == "m62_m63" then
+        local already_emitted = failsafe_m65_emitted_this_feature
+        failsafe_m65_emitted_this_feature = false
+        if effective_torch_control_mode(s) == "m62_m63" and not already_emitted then
             ctx.emit("M65 P" .. tostring(torch_pin(s)) .. " (Torch Fire Fail-Safe OFF)")
         end
         return {}
@@ -563,7 +613,7 @@ function on_scribe(ctx)
     elseif p == "coaxial_touch_off" then
         ctx.set_state("mach4_needs_probe_on_next_pierce", true)
         ctx.set_state("mach4_cut_travel_since_last_probe_mm", 0.0)
-        emit_mach4_surface_probe(ctx, 0.0)
+        emit_mach4_surface_probe(ctx, ctx.entry_surface_zm or 0.0)
         return {}
     elseif p == "pneumatic_on" then
         ctx.emit(ctx.settings.scribe_mcode_on .. " (SCRIBE ON)")

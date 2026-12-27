@@ -159,6 +159,7 @@ function on_capabilities(ctx)
     local z_off = z_origin_offset_mm(ctx.stock, s)
     local tracked = is_4d_z_tracked(ctx)
     local prof = ctx.stock.profile
+    local is_structural_4d = (prof ~= "flat" and prof ~= "round")
     return {
         z_origin_offset_mm = z_off,
         allows_intentional_status_comments = s.planetcnc_emit_status_comments == true,
@@ -166,7 +167,7 @@ function on_capabilities(ctx)
         splits_final_cut_segment_before_m5 = true,
         suppresses_mid_contour_thc_toggling = (s.planetcnc_use_m54_qr1_lookahead == true) and (prof == "flat" or prof == "round"),
         uses_explicit_ihs_for_edge_start = true,
-        can_modulate_mid_contour_thc = not tracked,
+        can_modulate_mid_contour_thc = (not tracked) or is_structural_4d,
         post_ramp_thc_unlock = "constant_z_first_segment",
         g94_restore_line = g94_restore_line(ctx),
         hardware_kerf_format = "dynamic_diameter",
@@ -342,7 +343,8 @@ function on_scribe(ctx)
         ctx.set_state("emitted_z", ctx.safe_z)
         return {}
     elseif p == "coaxial_touch_off" then
-        emit_planetcnc_surface_probe(ctx, 0.0, false)
+        local z_off = z_origin_offset_mm(ctx.stock, ctx.settings)
+        emit_planetcnc_surface_probe(ctx, z_off + (ctx.entry_surface_zm or 0.0), true)
         return {}
     elseif p == "pneumatic_on" then
         ctx.emit(ctx.settings.scribe_mcode_on .. " ; Pneumatic Scribe ON")

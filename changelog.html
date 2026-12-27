@@ -1095,7 +1095,7 @@
     <nav>
       <a href="./" class="brand">
         <span>RotaryCAM</span>
-        <span class="brand-tag">v1.0.5</span>
+        <span class="brand-tag">v1.0.6</span>
       </a>
       <div class="nav-links">
         <a href="./">Overview</a>
@@ -1113,7 +1113,7 @@
         <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
         </svg>
-        Download v1.0.5
+        Download v1.0.6
       </a>
     </nav>
   </header>
@@ -1812,20 +1812,38 @@
   <main class="changelog-section">
     <div class="timeline-wrap">
       <!-- ================================================================
-           WEEK OF DECEMBER 21 - 27, 2026 (v1.0.2 - v1.0.5)
+           WEEK OF DECEMBER 21 - 27, 2026 (v1.0.2 - v1.0.6)
            ================================================================ -->
-      <article class="release-entry" id="v1.0.5">
-        <span id="v1.0.4"></span><span id="v1.0.3"></span><span id="v1.0.2"></span>
+      <article class="release-entry" id="v1.0.6">
+        <span id="v1.0.5"></span><span id="v1.0.4"></span><span id="v1.0.3"></span><span id="v1.0.2"></span>
         <div class="release-marker"></div>
         <div class="release-card" style="border-color: rgba(6, 182, 212, 0.35);">
           <div class="release-meta">
             <div class="release-date-wrap">
               <span class="release-date">Week of December 21, 2026</span>
-              <span class="release-version-pill">v1.0.2 &ndash; v1.0.5 &bull; LATEST</span>
+              <span class="release-version-pill">v1.0.2 &ndash; v1.0.6 &bull; LATEST</span>
             </div>
-            <span class="mono" style="font-size: 0.78rem; color: var(--text-dim);">v1.0.5 SimCNC G64 &amp; Early Torch-Off Fixes &bull; v1.0.4 Windows File Loading &bull; v1.0.3 Sheet-Metal &amp; Quoting &bull; v1.0.2 8.8x Faster 2D Ingest</span>
+            <span class="mono" style="font-size: 0.78rem; color: var(--text-dim);">v1.0.6 Faster 1D Nesting &amp; Rotary Cut Quality &bull; v1.0.5 SimCNC G64 &amp; Early Torch-Off &bull; v1.0.4 Windows File Loading &bull; v1.0.3 Sheet-Metal &amp; Quoting &bull; v1.0.2 8.8x Faster 2D Ingest</span>
           </div>
           <ul class="change-list">
+            <li class="change-item">
+              <span class="badge-tag badge-improvement">IMPROVED</span>
+              <div class="change-content">
+                <strong>Faster 1D Stick Nesting &amp; Smoother 4-Axis Motion (v1.0.6):</strong> Sped up 1D rotary stick nesting by over 40% with tighter, smoother coupled XYZA velocity profiling across tube faces and corners.
+              </div>
+            </li>
+            <li class="change-item">
+              <span class="badge-tag badge-fix">FIXED</span>
+              <div class="change-content">
+                <strong>Rotary &amp; Flat-Sheet Plasma Cut Quality (v1.0.6):</strong> Improved plasma swirl chirality on inverted rotary axes and flat-face holes, kept THC unlocked more reliably across straight runs, refined flat outer-perimeter scrap lead-ins and structural I-beam/channel pierce heights, and hardened DXF gap healing and <code>CHUCK=LEFT</code> rotary cut ordering.
+              </div>
+            </li>
+            <li class="change-item">
+              <span class="badge-tag badge-fix">FIXED</span>
+              <div class="change-content">
+                <strong>Multi-Controller Post-Processor Polish (v1.0.6):</strong> Tightened modal <code>G93</code>/<code>G94</code>, IHS/Z-datum, and unwind safety across SimCNC, LinuxCNC QTPlasmaC, Mach3/Mach4 ESS, MASSO G3, EdingCNC, FlashCut, ShopSabre WinCNC, UCCNC, grblHAL, and custom Lua posts.
+              </div>
+            </li>
             <li class="change-item">
               <span class="badge-tag badge-fix">FIXED</span>
               <div class="change-content">
@@ -2730,7 +2748,7 @@
 <script src="version.js"></script>
 <script>
   (function () {
-    var v = window.ROTARYCAM_VERSION_BETA || 'v1.0.5';
+    var v = window.ROTARYCAM_VERSION_BETA || 'v1.0.6';
     document.querySelectorAll('.brand-tag').forEach(function (el) { el.textContent = v; });
     var d = document.getElementById('disclaimer-version');
     if (d) { d.textContent = v; }

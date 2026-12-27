@@ -204,12 +204,14 @@ end
 function on_capabilities(ctx)
     local s = ctx.settings
     local bare = uses_bare_g200(ctx)
+    local prof = ctx.stock.profile
+    local is_structural_4d = (prof ~= "flat" and prof ~= "round")
     local feat_dyn_z = (ctx.feat_dynamic_z == true)
     local can_mod_mid = false
     if s.masso_thc_mode == "masso_dthc_auto_ihs" then
         can_mod_mid = not bare
     elseif s.masso_thc_mode == "external_up_down_thc" then
-        can_mod_mid = not feat_dyn_z
+        can_mod_mid = (not feat_dyn_z) or is_structural_4d
     end
     local cut_z_mode = "none"
     if ctx.program_requires_dynamic_z == true then
@@ -249,7 +251,7 @@ function on_program(ctx)
         return {}
     elseif p == "footer" then
         local s = ctx.settings
-        if ctx.is_rotary_g93 and ctx.active_feed_is_g93 then
+        if ctx.is_rotary_g93 then
             ctx.emit("G94")
             ctx.set_state("active_feed_is_g93", false)
             ctx.active_feed_is_g93 = false
@@ -495,11 +497,6 @@ function on_scribe(ctx)
         end
         ctx.emit("T111 M6 (Select MASSO Air Scribe Tool 111)")
         ctx.set_state("active_tool", 111)
-        if ctx.is_rotary_g93 then
-            ctx.emit("G93")
-            ctx.set_state("active_feed_is_g93", true)
-            ctx.set_state("invalidate_modal", true)
-        end
         return {}
     elseif p == "pneumatic_on" then
         ctx.emit("M3 (Air Scribe ON)")
@@ -510,11 +507,6 @@ function on_scribe(ctx)
     elseif p == "pneumatic_restore" then
         ctx.emit("T112 M6 (Restore MASSO Plasma Tool 112)")
         ctx.set_state("active_tool", 112)
-        if ctx.is_rotary_g93 then
-            ctx.emit("G93")
-            ctx.set_state("active_feed_is_g93", true)
-            ctx.set_state("invalidate_modal", true)
-        end
         return {}
     end
     return nil

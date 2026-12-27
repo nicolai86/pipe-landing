@@ -246,12 +246,14 @@ function on_capabilities(ctx)
             extra_sim_tokens = { "MYPLASM_MODE=legacy_2d" },
         }
     end
+    local prof = ctx.stock.profile
+    local is_structural_4d = (prof ~= "flat" and prof ~= "round")
     return {
         forces_metric_output = true,
         sim_z_model = "EXPLICIT",
         cut_z_mode = "surface_plus_cut",
         should_omit_safe_z_retract = false,
-        can_modulate_mid_contour_thc = not (ctx.feat_dynamic_z == true),
+        can_modulate_mid_contour_thc = (not (ctx.feat_dynamic_z == true)) or is_structural_4d,
         force_rotary_y_wrap = (opts.rotary_use_y_wrap == true),
         uses_explicit_ihs_for_edge_start = true,
         extra_sim_tokens = { "MYPLASM_MODE=" .. mode },
@@ -442,7 +444,7 @@ function on_scribe(ctx)
         ctx.set_state("invalidate_modal", true)
         return {}
     elseif p == "coaxial_touch_off" then
-        emit_myplasm_probe(ctx, 0.0)
+        emit_myplasm_probe(ctx, ctx.entry_surface_zm or 0.0)
         ctx.set_state("invalidate_modal", true)
         return {}
     end

@@ -108,8 +108,10 @@ end
 
 function on_capabilities(ctx)
     local s = ctx.settings
+    local prof = ctx.stock.profile
+    local is_structural_4d = (prof ~= "flat" and prof ~= "round")
     local mode = s.mach3_thc_mode or "m11_m10_sync"
-    local can_mod = (not ctx.feat_dynamic_z) and (mode == "m11_m10_sync" or mode == "candcnc_dthc_dcc")
+    local can_mod = ((not ctx.feat_dynamic_z) or is_structural_4d) and (mode == "m11_m10_sync" or mode == "candcnc_dthc_dcc")
     return {
         uses_explicit_ihs_for_edge_start = true,
         forces_g31_before_every_pierce = (mode == "ess_proma_sd"),

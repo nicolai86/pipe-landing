@@ -333,9 +333,11 @@ function on_scribe(ctx)
         end
         local macro = normalize_touch_off_macro(s.acorn_rotary_touch_off_macro)
         local offset_mm = math.max(0.0, s.acorn_post_probe_z_offset_mm or 0.0)
+        local surf_z = z_origin_offset_mm(ctx.stock, s) + (ctx.entry_surface_zm or 0.0)
         ctx.emit(macro .. " ; Touch-off macro")
-        ctx.emit("G92 Z" .. fmt_u(ctx, offset_mm))
+        ctx.emit("G92 Z" .. fmt_u(ctx, surf_z + offset_mm))
         ctx.set_state("invalidate_modal", true)
+        ctx.set_state("emitted_z", surf_z)
         return {}
     elseif p == "pneumatic_on" then
         ctx.emit("M39 ; Pneumatic Scribe ON")

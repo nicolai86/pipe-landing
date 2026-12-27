@@ -150,6 +150,8 @@ function on_capabilities(ctx)
     local s = ctx.settings
     local neuron = is_neuron_lite(s)
     local tracked_4d = is_4d_z_tracked(ctx)
+    local prof = ctx.stock.profile
+    local is_structural_4d = (prof ~= "flat" and prof ~= "round")
     return {
         sim_z_model = "EXPLICIT",
         uses_external_z_datum = neuron,
@@ -161,7 +163,7 @@ function on_capabilities(ctx)
         cut_z_mode = neuron and "none" or "surface_plus_cut",
         uses_explicit_ihs_for_edge_start = not neuron,
         routes_coaxial_scribe_to_pneumatic_marker = neuron,
-        can_modulate_mid_contour_thc = (not neuron) and (not tracked_4d),
+        can_modulate_mid_contour_thc = (not neuron) and ((not tracked_4d) or is_structural_4d),
         post_ramp_thc_unlock = ((not neuron) and (not tracked_4d)) and "can_modulate_first_segment" or "none",
         requires_initial_arc_ok_check_move = (not neuron)
             and (ctx.is_plasma_cut == true)
@@ -425,7 +427,7 @@ function on_scribe(ctx)
             ctx.emit("M31")
             return {}
         end
-        ctx.emit_explicit_probe(0.0)
+        ctx.emit_explicit_probe(ctx.entry_surface_zm or 0.0)
         return {}
     elseif p == "pneumatic_on" then
         ctx.emit(ctx.settings.scribe_mcode_on .. " (SCRIBE ON)")

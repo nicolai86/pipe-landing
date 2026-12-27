@@ -146,12 +146,14 @@ function on_capabilities(ctx)
     if dry_run then
         table.insert(extra, "DRY_RUN=1")
     end
+    local prof = ctx.stock.profile
+    local is_structural_4d = (prof ~= "flat" and prof ~= "round")
     return {
         dwell_unit = (s.generic_g94_dwell_format == "milliseconds_p") and "milliseconds" or "seconds",
         extra_sim_tokens = extra,
         rotary_g94_feed_unit = s.generic_g94_rotary_feed_unit,
         uses_explicit_ihs_for_edge_start = ctx.is_flat and (not dry_run) and has_explicit_touch_off(s),
-        can_modulate_mid_contour_thc = (not dry_run) and (s.thc_output_mode ~= "none") and (not ctx.feat_dynamic_z),
+        can_modulate_mid_contour_thc = (not dry_run) and (s.thc_output_mode ~= "none") and ((not ctx.feat_dynamic_z) or is_structural_4d),
         cut_z_mode = "surface_plus_cut",
     }
 end
@@ -348,7 +350,12 @@ function on_scribe(ctx)
         if ctx.settings.generic_g94_dry_run then
             return {}
         end
-        ctx.emit_raw_probe_zero()
+        local surf_z = ctx.entry_surface_zm or 0.0
+        if math.abs(surf_z) > 1e-6 then
+            ctx.emit_explicit_probe(surf_z)
+        else
+            ctx.emit_raw_probe_zero()
+        end
         return {}
     elseif p == "pneumatic_on" then
         local s = ctx.settings

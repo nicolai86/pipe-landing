@@ -95,6 +95,8 @@ end
 
 function on_capabilities(ctx)
     local s = ctx.settings
+    local prof = ctx.stock.profile
+    local is_structural_4d = (prof ~= "flat" and prof ~= "round")
     local prog_dyn_z = (ctx.program_requires_dynamic_z == true)
     local feat_dyn_z = (ctx.feat_dynamic_z == true)
     local continuous = is_v3106d(s)
@@ -104,7 +106,7 @@ function on_capabilities(ctx)
         uses_inline_thc_suffix = continuous,
         uses_inline_thc_suffix_only_mid_cut = continuous,
         post_ramp_thc_unlock = continuous and "constant_z_first_segment" or "none",
-        can_modulate_mid_contour_thc = not feat_dyn_z,
+        can_modulate_mid_contour_thc = (not feat_dyn_z) or is_structural_4d,
         cut_z_mode = feat_dyn_z and "surface_plus_cut" or "none",
         uses_explicit_ihs_for_edge_start = (s.wincnc_z_control_strategy == "pattern2_direct_l38_bypass"),
     }
@@ -237,9 +239,21 @@ function on_pierce(ctx)
                 ctx.emit(format_dwell(ctx.effective_dwell_sec))
             end
             if ctx.feat_dynamic_z then
-                -- entry_z on ramped entries already includes pierceRampLift = pierceHeight - cutHeight,
-                -- so entry_z + cut_height == pierce_surface_z + pierce_height.
-                ctx.emit("G92 Z" .. fmt_u(ctx, ctx.entry_z + s.cut_height))
+                -- M61 probes the physical steel surface (`pierce_surface_z`), fires, and leaves
+                -- the torch at `pierce_surface_z + pierce_height` on Pattern 1 zero-plunge ramps
+                -- (where L38.1 sets Z == R == pierce_height), or at `pierce_surface_z + cut_height`
+                -- on normal M61 cycles. Always anchor G92 Z to that exact physical position —
+                -- NEVER `entry_z + cut_height`, which would corrupt the Z work datum on tilted
+                -- or beveled I-beam webs where `entry_z != pierce_surface_z`.
+                local physical_z = (ctx.is_entry_ramped == true)
+                    and (ctx.pierce_surface_z + s.pierce_height)
+                    or (ctx.pierce_surface_z + s.cut_height)
+                local target_z = ctx.entry_z + s.cut_height
+                ctx.emit("G92 Z" .. fmt_u(ctx, physical_z))
+                if math.abs(target_z - physical_z) > 1e-4 then
+                    ctx.emit("G1 Z" .. fmt_u(ctx, target_z) .. " F" .. fmt_feed(ctx, ctx.plunge_rate))
+                    ctx.set_state("invalidate_modal", true)
+                end
             end
             if ctx.is_rotary_g93 then
                 ctx.emit("G93")

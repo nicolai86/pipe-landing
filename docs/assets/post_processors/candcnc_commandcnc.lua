@@ -191,12 +191,14 @@ end
 
 function on_capabilities(ctx)
     local opts = ctx.options or {}
+    local prof = ctx.stock.profile
+    local is_structural_4d = (prof ~= "flat" and prof ~= "round")
     local feat_dyn_z = (ctx.feat_dynamic_z == true)
     return {
         z_origin_offset_mm = z_origin_offset_mm(ctx.stock, opts),
         sim_z_model = "EXPLICIT",
         should_omit_safe_z_retract = false,
-        can_modulate_mid_contour_thc = not feat_dyn_z,
+        can_modulate_mid_contour_thc = (not feat_dyn_z) or is_structural_4d,
         cut_z_mode = "surface_plus_cut_with_z_origin",
         uses_explicit_ihs_for_edge_start = true,
         hardware_kerf_format = "dynamic_diameter",
@@ -419,7 +421,7 @@ function on_scribe(ctx)
         ctx.emit("G4 P0.1")
         return {}
     elseif p == "coaxial_touch_off" then
-        emit_explicit_g38_probe(ctx, 0.0)
+        emit_explicit_g38_probe(ctx, ctx.entry_surface_zm or 0.0)
         ctx.set_state("invalidate_modal", true)
         return {}
     elseif p == "pneumatic_on" then

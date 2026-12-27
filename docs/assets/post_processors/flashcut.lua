@@ -15,7 +15,7 @@ post = {
     preserve_coord_lines_over_max = false,
     converts_parens_to_semicolon = false,
     rotary_feed_mode = "inverse_time_g93",
-    g93_scope = "program",
+    g93_scope = "stroke_only",
     rotary_axis_letter = "A",
     force_rotary_y_wrap = false,
     dwell_unit = "seconds",
@@ -28,7 +28,7 @@ post = {
     ensure_safe_z_before_rotary_rapid = false,
     micro_move_min_mm = 0.0,
     g93_linear_deadband_mm = 0.0,
-    restores_g94_before_safe_z = false,
+    restores_g94_before_safe_z = true,
     emits_program_end_safe_z_before_footer = false,
     probes_relative_to_pierce_surface = false,
     uses_direct_g92_switch_offset = false,
@@ -106,11 +106,13 @@ end
 
 function on_capabilities(ctx)
     local prog_mode2 = uses_explicit_z_mode2(ctx)
+    local prof = ctx.stock.profile
+    local is_structural_4d = (prof ~= "flat" and prof ~= "round")
     local feat_dyn_z = (ctx.feat_dynamic_z == true)
     return {
         sim_z_model = prog_mode2 and "EXPLICIT" or "PIERCE_DELTA",
         should_omit_safe_z_retract = should_omit_safe_z(ctx),
-        can_modulate_mid_contour_thc = not feat_dyn_z,
+        can_modulate_mid_contour_thc = (not feat_dyn_z) or is_structural_4d,
         cut_z_mode = prog_mode2 and (feat_dyn_z and "surface_plus_cut" or "none") or "explicit_delta_when_dynamic",
         uses_explicit_ihs_for_edge_start = prog_mode2,
         post_ramp_thc_unlock = prog_mode2 and "constant_z_first_segment" or "none",
@@ -139,11 +141,9 @@ function on_program(ctx)
             end
         end
         ctx.emit("G94")
+        ctx.set_state("active_feed_is_g93", false)
         if not ctx.is_flat then
             ctx.emit(ctx.rotary_zero_line)
-        end
-        if ctx.is_rotary_g93 then
-            ctx.emit("G93")
         end
         if mode2 and (not should_omit_safe_z(ctx)) then
             ctx.emit("G0 Z" .. fmt_u(ctx, ctx.safe_z))
@@ -153,6 +153,10 @@ function on_program(ctx)
     elseif p == "footer" then
         local s = ctx.settings
         local mode2 = uses_explicit_z_mode2(ctx)
+        if ctx.is_rotary_g93 and ctx.active_feed_is_g93 then
+            ctx.emit("G94")
+            ctx.set_state("active_feed_is_g93", false)
+        end
         if not mode2 then
             -- Mode 1 (Cut2D) omits trailing G0 Z retracts after the final G1 cut; M80 completion
             -- requires explicit G600 + M<torchOff> at program end.
@@ -168,9 +172,6 @@ function on_program(ctx)
                 ctx.emit("G0 Z" .. fmt_u(ctx, ctx.safe_z))
                 ctx.set_state("emitted_z", ctx.safe_z)
             end
-        end
-        if ctx.is_rotary_g93 then
-            ctx.emit("G94")
         end
         modulo_rotary_reset(ctx)
         if mode2 then
@@ -194,11 +195,9 @@ function on_piece(ctx)
             ctx.emit("M" .. tostring(torch_off_mcode(s)))
             if ctx.is_rotary_g93 and ctx.active_feed_is_g93 then
                 ctx.emit("G94")
+                ctx.set_state("active_feed_is_g93", false)
             end
             ctx.emit("G92 " .. ctx.rotary_axis_letter .. ctx.mod_deg_formatted)
-            if ctx.is_rotary_g93 and ctx.active_feed_is_g93 then
-                ctx.emit("G93")
-            end
             return {}
         end
         if ctx.is_rotary_g93 and ctx.active_feed_is_g93 then
@@ -299,11 +298,20 @@ function on_pierce(ctx)
         end
 
         -- Mode 1: FlashCut FabHead Cut2D (M80 executes automatically on first cut move)
+        -- Enter G93 strictly AFTER G0 rapid positioning so G0 rapids never execute in G93 mode.
         if should_suspend_thc then
             ctx.emit("G602 (Suspend THC)")
+            if ctx.is_rotary_g93 then
+                ctx.emit("G93")
+                ctx.set_state("active_feed_is_g93", true)
+            end
             return { initial_thc_locked = true }
         end
         ctx.emit("G603 (Resume THC)")
+        if ctx.is_rotary_g93 then
+            ctx.emit("G93")
+            ctx.set_state("active_feed_is_g93", true)
+        end
         return { initial_thc_locked = false }
     end
     return nil
@@ -317,9 +325,19 @@ function on_torch_off(ctx)
                 ctx.emit("G602 (Suspend THC)")
             end
             ctx.emit("M" .. tostring(torch_off_mcode(ctx.settings)))
+            if ctx.is_rotary_g93 and ctx.active_feed_is_g93 then
+                ctx.emit("G94")
+                ctx.set_state("active_feed_is_g93", false)
+                ctx.set_state("invalidate_modal", true)
+            end
             return { thc_locked = true }
         end
-        -- In FabHead Cut2D mode, the subsequent G0 rapid move executes M81 automatically.
+        -- In FabHead Cut2D mode, restore G94 before the subsequent G0 rapid (which executes M81).
+        if ctx.is_rotary_g93 and ctx.active_feed_is_g93 then
+            ctx.emit("G94")
+            ctx.set_state("active_feed_is_g93", false)
+            ctx.set_state("invalidate_modal", true)
+        end
         return {}
     end
     return nil
@@ -344,7 +362,12 @@ function on_scribe(ctx)
             ctx.emit("G94")
             ctx.set_state("active_feed_is_g93", false)
         end
+        local surf_z = ctx.entry_surface_zm or 0.0
         ctx.emit("G605")
+        if math.abs(surf_z) > 1e-6 then
+            ctx.emit("G92 Z" .. fmt_u(ctx, surf_z))
+        end
+        ctx.set_state("emitted_z", surf_z)
         return {}
     elseif p == "center_spot" then
         local s = ctx.settings

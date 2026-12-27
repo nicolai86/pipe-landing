@@ -120,10 +120,12 @@ end
 
 function on_capabilities(ctx)
     local s = ctx.settings
+    local prof = ctx.stock.profile
+    local is_structural_4d = (prof ~= "flat" and prof ~= "round")
     return {
         uses_controller_small_hole_feed_override = s.grblhal_emit_feed_override_e3 == true,
         uses_explicit_ihs_for_edge_start = true,
-        can_modulate_mid_contour_thc = not ctx.feat_dynamic_z,
+        can_modulate_mid_contour_thc = (not ctx.feat_dynamic_z) or is_structural_4d,
         g94_restore_line = g94_restore_line(ctx),
         cut_z_mode = "surface_plus_cut",
     }
@@ -310,7 +312,12 @@ function on_scribe(ctx)
             ctx.emit(g94_restore_line(ctx))
             ctx.set_state("active_feed_is_g93", false)
         end
-        ctx.emit_raw_probe_zero()
+        local surf_z = ctx.entry_surface_zm or 0.0
+        if math.abs(surf_z) > 1e-6 then
+            ctx.emit_explicit_probe(surf_z)
+        else
+            ctx.emit_raw_probe_zero()
+        end
         return {}
     elseif p == "pneumatic_on" then
         ctx.emit(ctx.settings.scribe_mcode_on .. " (SCRIBE ON)")

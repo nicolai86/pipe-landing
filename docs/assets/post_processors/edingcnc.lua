@@ -112,7 +112,10 @@ local function can_modulate_mid_contour(ctx)
         return false
     end
     if prof ~= "flat" and prof ~= "round" then
-        return s.edingcnc_enable_thc_on_4d_flat_faces == true
+        -- Structural 4-axis profiles (Rect/IBeam/Channel/Angle): 5-rule THC mask locks corners,
+        -- rotations, dynamic Z, oblique webs/bevels, small holes, and voids, unlocking only on
+        -- long straight constant-A flat faces.
+        return true
     end
     return not ((ctx.feat_dynamic_z == true) and (ctx.current_feature_has_contour_z_motion == true))
 end
@@ -126,8 +129,17 @@ local function emit_edingcnc_surface_probe(ctx, datum_zm)
     end
     local search_dist = math.max(5.0, s.probe_search_distance_mm or 75.0)
     local probe_feed = math.max(50.0, s.probe_feed_rate_mm_min or 1000.0)
-    local probe_target_zm = datum_zm - search_dist
     local switch_offset_mm = s.float_switch_offset_mm or 0.0
+    local min_margin = math.max(15.0, math.max(0.0, switch_offset_mm) + 10.0)
+    local current_z = ctx.emitted_z or ctx.safe_z
+    if (current_z - datum_zm) > (search_dist - min_margin) then
+        local approach_z = datum_zm + math.min(15.0, math.max(5.0, s.safe_height or 25.0))
+        ctx.emit("G0 Z" .. fmt_u(ctx, approach_z))
+        ctx.set_state("emitted_z", approach_z)
+        current_z = approach_z
+    end
+    local effective_search = math.max(search_dist, math.max(0.0, current_z - datum_zm) + min_margin)
+    local probe_target_zm = datum_zm - effective_search
 
     ctx.emit("If [[#5380 == 0] AND [#5397 == 0]]")
     ctx.emit("  G38.2 Z" .. fmt_u(ctx, probe_target_zm) .. " F" .. fmt_feed(ctx, probe_feed))
@@ -137,6 +149,7 @@ local function emit_edingcnc_surface_probe(ctx, datum_zm)
     ctx.emit("  G92 Z" .. fmt_u(ctx, datum_zm - switch_offset_mm))
     ctx.emit("Endif")
     ctx.set_state("invalidate_modal", true)
+    ctx.set_state("emitted_z", datum_zm)
 end
 
 local function modulo_rotary_reset(ctx, safe_z, current_ez, current_g93)
@@ -336,14 +349,14 @@ function on_torch_off(ctx)
             locked = true
         end
         ctx.emit("M5")
-        local dwell_sec = normalize_post_cut_dwell(s.edingcnc_post_cut_dwell_sec)
-        if dwell_sec > 1e-6 then
-            ctx.emit("G4 P" .. rc.fmt(dwell_sec, 3))
-        end
         if ctx.is_rotary_g93 and ctx.active_feed_is_g93 then
             ctx.emit(g94_restore_line(ctx))
             ctx.set_state("active_feed_is_g93", false)
             ctx.set_state("invalidate_modal", true)
+        end
+        local dwell_sec = normalize_post_cut_dwell(s.edingcnc_post_cut_dwell_sec)
+        if dwell_sec > 1e-6 then
+            ctx.emit("G4 P" .. rc.fmt(dwell_sec, 3))
         end
         return { thc_locked = locked }
     end
@@ -398,7 +411,8 @@ function on_scribe(ctx)
         ctx.set_state("emitted_z", ctx.safe_z)
         return {}
     elseif p == "coaxial_touch_off" then
-        emit_edingcnc_surface_probe(ctx, 0.0)
+        local z_origin = z_origin_offset_mm(ctx.stock, ctx.settings)
+        emit_edingcnc_surface_probe(ctx, z_origin + (ctx.entry_surface_zm or 0.0))
         return {}
     elseif p == "pneumatic_on" then
         ctx.emit(ctx.settings.scribe_mcode_on .. " ; Pneumatic Scribe ON")

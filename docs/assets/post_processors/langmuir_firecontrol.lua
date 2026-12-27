@@ -219,6 +219,10 @@ function on_scribe(ctx)
         return {}
     elseif p == "coaxial_touch_off" then
         ctx.emit_firecontrol_probe()
+        local surf_z = ctx.entry_surface_zm or 0.0
+        if math.abs(surf_z) > 1e-6 then
+            ctx.emit("G92 Z" .. fmt_u(ctx, surf_z))
+        end
         ctx.set_state("invalidate_modal", true)
         return {}
     elseif p == "pneumatic_on" then

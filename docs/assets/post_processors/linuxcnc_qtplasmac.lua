@@ -80,7 +80,7 @@ local function uses_tube_cut(ctx)
     return (not ctx.is_flat)
         or (ctx.program_requires_dynamic_z == true)
         or (ctx.program_has_edge_start_pierce == true)
-        or ((ctx.program_has_coaxial_scribe == true) and (ctx.program_has_plasma_cut == true))
+        or (ctx.program_has_coaxial_scribe == true and ctx.program_has_plasma_cut == true)
 end
 
 local function uses_rotary_or_3d_ramp_filter(ctx)
@@ -149,18 +149,20 @@ end
 
 function on_capabilities(ctx)
     local s = ctx.settings
+    local prof = ctx.stock.profile
+    local is_structural_4d = (prof ~= "flat" and prof ~= "round")
     local feat_dyn_z = (ctx.feat_dynamic_z == true)
     return {
         uses_controller_small_hole_feed_override = true,
         z_origin_offset_mm = z_origin_offset_mm(ctx.stock, s),
-        sim_z_model = uses_rotary_or_3d_ramp_filter(ctx) and "EXPLICIT" or "PIERCE_DELTA",
+        sim_z_model = uses_tube_cut(ctx) and "EXPLICIT" or "PIERCE_DELTA",
         should_omit_safe_z_retract = should_omit_safe_z(ctx),
         uses_dynamic_g94_lookahead = (s.qtplasmac_optimize_lookahead == true),
         uses_controller_hal_cut_feed = ctx.is_flat
             and (not feat_dyn_z)
             and (ctx.is_plasma_cut == true)
             and (s.qtplasmac_emit_hal_cut_feed == true),
-        can_modulate_mid_contour_thc = not feat_dyn_z,
+        can_modulate_mid_contour_thc = (not feat_dyn_z) or is_structural_4d,
         cut_z_mode = ((not ctx.is_flat) or feat_dyn_z) and "surface_plus_cut_with_z_origin" or "none",
         uses_explicit_ihs_for_edge_start = true,
         hardware_kerf_format = "dynamic_diameter",
@@ -188,9 +190,12 @@ function on_program(ctx)
             ctx.emit("M190 P" .. tostring(mat_num))
             ctx.emit("M66 P3 L3 Q2")
         else
-            local ph_str = fmt_u(ctx, s.pierce_height)
-            local pd_str = rc.fmt(math.max(0.0, ctx.effective_pierce_time_sec or s.pierce_time_seconds), 3)
             local ch_str = fmt_u(ctx, s.cut_height)
+            -- Under `#<tube_cut> = 1`, this post owns explicit G38.2 probing, G0 Z(pierce_h),
+            -- and post-M3 G1 Z(cut_h) plunge. Emit `ph == ch` so QTPlasmaC's internal plunge
+            -- delta (`ph - ch`) is 0.000 and never stacks a second downward Z eoffset plunge.
+            local ph_str = uses_tube_cut(ctx) and ch_str or fmt_u(ctx, s.pierce_height)
+            local pd_str = rc.fmt(math.max(0.0, ctx.effective_pierce_time_sec or s.pierce_time_seconds), 3)
             local fr_val = ctx.is_imperial and (s.feed_rate / 25.4) or s.feed_rate
             local fr_str = tostring(math.floor(rc.round(math.max(1.0, fr_val))))
             local kw_str = fmt_u(ctx, s.kerf_width)
@@ -205,6 +210,7 @@ function on_program(ctx)
         ctx.emit("M68 E3 Q0")
         ctx.set_state("active_feed_is_g93", false)
         ctx.active_feed_is_g93 = false
+        ctx.set_state("qtplasmac_hal_feed_dirty", false)
 
         if ctx.is_flat and (not ctx.program_requires_dynamic_z) and s.qtplasmac_emit_hal_cut_feed then
             ctx.emit("F#<_hal[plasmac.cut-feed-rate]>")
@@ -313,11 +319,13 @@ function on_pierce(ctx)
                     ctx.emit("M67 E3 Q60")
                 end
                 ctx.emit("M3 " .. spindle .. " S1")
-                if ctx.should_emit_vertical_plunge and (not is_mark) then
-                    ctx.emit("G1 Z" .. fmt_u(ctx, z_origin + ctx.entry_z + s.cut_height) .. " F" .. fmt_feed(ctx, ctx.plunge_rate))
-                end
+                -- Flat edge-start already positioned to `fire_z = cut_height` before M3;
+                -- never stack an explicit post-M3 G1 Z plunge here.
                 if (not is_mark) and s.qtplasmac_emit_hal_cut_feed then
                     ctx.emit("F#<_hal[plasmac.cut-feed-rate]>")
+                    ctx.set_state("qtplasmac_hal_feed_dirty", false)
+                elseif is_mark then
+                    ctx.set_state("qtplasmac_hal_feed_dirty", true)
                 end
                 ctx.set_state("invalidate_modal", true)
                 return { initial_thc_locked = not defer_thc_to_native_vad }
@@ -331,6 +339,14 @@ function on_pierce(ctx)
                     ctx.emit("M67 E3 Q60")
                 end
                 ctx.emit("M3 " .. spindle .. " S1")
+                if is_mark then
+                    -- Plasma Mark (`$2`) emits its own explicit mark feedrate (e.g. `F3000.0`),
+                    -- clobbering modal `F#<_hal[plasmac.cut-feed-rate]>`; force restore on the next plasma cut.
+                    ctx.set_state("qtplasmac_hal_feed_dirty", true)
+                elseif s.qtplasmac_emit_hal_cut_feed and ctx.qtplasmac_hal_feed_dirty == true then
+                    ctx.emit("F#<_hal[plasmac.cut-feed-rate]>")
+                    ctx.set_state("qtplasmac_hal_feed_dirty", false)
+                end
                 return { initial_thc_locked = not defer_thc_to_native_vad }
             end
         end
@@ -360,16 +376,22 @@ function on_pierce(ctx)
         ctx.emit("M3 " .. spindle .. " S1")
 
         if ctx.should_emit_vertical_plunge and (not is_mark) then
-            if not did_restore_g94 then
-                ctx.emit("G94")
+            local cut_z = z_origin + ctx.entry_z + s.cut_height
+            if math.abs(cut_z - fire_z) > 1e-4 then
+                if not did_restore_g94 then
+                    ctx.emit("G94")
+                end
+                ctx.emit("G1 Z" .. fmt_u(ctx, cut_z) .. " F" .. fmt_feed(ctx, ctx.plunge_rate))
             end
-            ctx.emit("G1 Z" .. fmt_u(ctx, z_origin + ctx.entry_z + s.cut_height) .. " F" .. fmt_feed(ctx, ctx.plunge_rate))
         end
         if ctx.is_small_hole then
             ctx.emit("M67 E3 Q60")
         end
         if ctx.is_flat and (not ctx.feat_dynamic_z) and (not is_mark) and s.qtplasmac_emit_hal_cut_feed then
             ctx.emit("F#<_hal[plasmac.cut-feed-rate]>")
+            ctx.set_state("qtplasmac_hal_feed_dirty", false)
+        elseif is_mark then
+            ctx.set_state("qtplasmac_hal_feed_dirty", true)
         end
         if ctx.is_rotary_g93 and (not s.qtplasmac_optimize_lookahead) then
             ctx.emit("G93")
@@ -388,6 +410,9 @@ function on_torch_off(ctx)
     if p == "torch_off" then
         local spindle = ctx.qtplasmac_active_spindle or "$0"
         ctx.emit("M5 " .. spindle)
+        if spindle == "$2" or spindle == "$1" then
+            ctx.set_state("qtplasmac_hal_feed_dirty", true)
+        end
         ctx.set_state("qtplasmac_active_spindle", "$0")
         -- LinuxCNC RS274NGC forbids M62/M63/M67 while cutter radius compensation (G41.1/G42.1) is active,
         -- so cancel G40 right after M5 $0 and before M67 E3 Q0 / M63 P2.
@@ -430,6 +455,7 @@ function on_scribe(ctx)
         local s = ctx.settings
         if ctx.is_flat and (not ctx.program_requires_dynamic_z) and s.qtplasmac_emit_hal_cut_feed then
             ctx.emit("F#<_hal[plasmac.cut-feed-rate]>")
+            ctx.set_state("qtplasmac_hal_feed_dirty", false)
         end
         return {}
     elseif p == "center_spot" then
@@ -460,6 +486,7 @@ function on_scribe(ctx)
         end
         if ctx.is_flat and (not ctx.program_requires_dynamic_z) and s.qtplasmac_emit_hal_cut_feed then
             ctx.emit("F#<_hal[plasmac.cut-feed-rate]>")
+            ctx.set_state("qtplasmac_hal_feed_dirty", false)
         end
         ctx.set_state("invalidate_modal", true)
         return {}
@@ -485,16 +512,32 @@ function on_scribe(ctx)
             ctx.emit("G94")
             ctx.set_state("active_feed_is_g93", false)
         end
+        local z_origin = z_origin_offset_mm(ctx.stock, s)
+        local datum_z = z_origin + (ctx.entry_surface_zm or 0.0)
         local search_dist = math.max(5.0, s.probe_search_distance_mm or 50.0)
         local probe_feed = math.max(50.0, s.probe_feed_rate_mm_min or 1000.0)
         local settle_feed = math.min(300.0, probe_feed)
         local float_offset = math.max(0.0, s.float_switch_offset_mm or 0.0)
+        local min_margin = math.max(15.0, float_offset + 10.0)
+        local current_z = ctx.emitted_z or ctx.safe_z
+        if (current_z - datum_z) > (search_dist - min_margin) then
+            local approach_z = datum_z + math.min(15.0, math.max(5.0, s.safe_height or 25.0))
+            ctx.emit("G0 Z" .. fmt_u(ctx, approach_z))
+            ctx.set_state("emitted_z", approach_z)
+            current_z = approach_z
+        end
+        local req_stroke = math.max(search_dist, math.max(0.0, current_z - datum_z) + min_margin)
         ctx.emit("G91")
-        ctx.emit("G38.2 Z-" .. fmt_u(ctx, search_dist) .. " F" .. fmt_feed(ctx, probe_feed))
+        ctx.emit("G38.2 Z-" .. fmt_u(ctx, req_stroke) .. " F" .. fmt_feed(ctx, probe_feed))
         ctx.emit("G90")
         ctx.emit("G1 Z#5063 F" .. fmt_feed(ctx, settle_feed))
-        ctx.emit("G10 L20 P0 Z" .. fmt_u(ctx, -float_offset))
+        ctx.emit("G10 L20 P0 Z" .. fmt_u(ctx, datum_z - float_offset))
+        -- Coaxial EasyScribe probe/scribe moves clobber the modal F word (F1000/F300/F2500);
+        -- flag dirty so the first plasma pierce after the M0 consumables swap explicitly
+        -- restores `F#<_hal[plasmac.cut-feed-rate]>`.
+        ctx.set_state("qtplasmac_hal_feed_dirty", true)
         ctx.set_state("invalidate_modal", true)
+        ctx.set_state("emitted_z", datum_z)
         return {}
     end
     return nil
