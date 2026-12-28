@@ -155,6 +155,14 @@ COMPARE_PAGES = [
         "meta_description": "Factual comparison of RotaryCAM and AlmaCAM Tube (Almacam PASS): quote-only tiered industrial subscription vs. automated weldment synthesis, jigs, origami, and $399 perpetual Pro Shop CAM (intro pricing until Jan 4, 2027).",
         "has_lightbox": False,
     },
+    {
+        "slug": "qcad",
+        "sidebar_label": "QCAD / QCAD/CAM",
+        "footer_label": "RotaryCAM vs. QCAD/CAM",
+        "meta_title": "QCAD/CAM Plasma Alternative: RotaryCAM vs. QCAD/CAM",
+        "meta_description": "Factual comparison of RotaryCAM and QCAD / QCAD/CAM for CNC plasma cutting: 2D DXF drafting and JS posts vs. plasma cut charts, THC anti-dive, 3D STEP assemblies, and 4-axis rotary tube CAM.",
+        "has_lightbox": False,
+    },
 ]
 
 # Fixed documentation categories (per-category ordering; NEVER use one global 01..NN order

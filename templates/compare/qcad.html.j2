@@ -1,0 +1,369 @@
+{% extends "base.html.j2" %}
+
+{% block structured_data %}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "RotaryCAM",
+        "item": "https://rotarycam.app/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "RotaryCAM vs. QCAD / QCAD/CAM",
+        "item": {{ canonical_url | tojson }}
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": {{ page.meta_title | tojson }},
+    "description": {{ page.meta_description | tojson }},
+    "url": {{ canonical_url | tojson }},
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "RotaryCAM",
+      "url": "https://rotarycam.app/"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Can I draw 2D parts in QCAD and cut them with RotaryCAM?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. QCAD is a fast, affordable 2D DXF/DWG drafting tool on Linux, macOS, and Windows. Save your drawing as DXF or SVG and drop it straight into RotaryCAM for automatic gap healing, 1,025 plasma cut charts, corner THC Auto-Lock, 60% small-hole speed rules, and ready-to-run G-code."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How does QCAD/CAM compare on LinuxCNC and QTPlasmaC plasma tables?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Both run natively on Linux right beside LinuxCNC. QCAD/CAM relies on general-purpose JavaScript post-processors that you customize for plasma torch control, or hands off cut rules to QTPlasmaC material tables. RotaryCAM ships a dedicated LinuxCNC QTPlasmaC dialect out of the box with 2D flat, 4-axis rotary (#<tube_cut>=1), and non-M3 scribing modes plus M62/M63 kerf void THC protection."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does QCAD/CAM support 3D STEP files or 4-axis rotary tube cutting?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. QCAD and QCAD/CAM are strictly 2D/2.5D CAD/CAM tools for DXF, DWG, and SVG drawings. They do not import 3D STEP/IGES assemblies, unfold 3D bent sheet-metal brackets, or generate 4-axis rotary toolpaths for round pipe, square/rect HSS, angle iron, C-channel, or I-beam."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What plasma-specific features does RotaryCAM add over QCAD/CAM?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "RotaryCAM is built around plasma physics first: 1,025 built-in cut charts (Hypertherm SYNC, Duramax, Air Plasma), Spatial Kerf-Crossing THC Auto-Lock, swirl gas cut-direction enforcement across flipped machine axes, 60% small-hole speed scaling with center-spot downgrade, an 8-slot Kerf and Taper Calibration Coupon, and a 3D machine and chuck collision simulator."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do QCAD/CAM and RotaryCAM pricing and licensing compare?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Both use one-time perpetual offline licensing with 1 year of updates included. QCAD Community Edition is free for basic 2D DXF drafting, QCAD Professional is about $48 USD (~EUR 40-44 excl. VAT), and QCAD/CAM is about $128 USD (~EUR 103-128 excl. VAT). RotaryCAM has a free unlimited-time Restricted Trial (100-line preview on your own files, full export on built-in samples) and perpetual offline keys at $199 Maker (2 PCs) or $399 Pro Shop (3 PCs) until Jan 4, 2027 (then $249 / $499)."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "When is QCAD or QCAD/CAM the better choice?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Pick QCAD Pro or QCAD/CAM if you mainly need a lightweight 2D DXF/DWG drafting editor on Linux, macOS, or Windows, cut simple 2D flat parts across mill/router/laser/plasma with JavaScript posts, or want an inexpensive 2D CAD companion to feed DXF files into RotaryCAM."
+        }
+      }
+    ]
+  }
+  </script>
+{% endblock %}
+
+{% block main %}
+    <section class="docs-hero">
+      <div class="container">
+        <div class="docs-breadcrumb">
+          <a href="{{ root_prefix }}">RotaryCAM</a>
+          <span class="sep">/</span>
+          <span>Compare</span>
+          <span class="sep">/</span>
+          <span class="current">vs. QCAD / QCAD/CAM</span>
+        </div>
+
+        <h1 class="docs-title">RotaryCAM vs. <span class="text-gradient-amber">QCAD / QCAD/CAM</span></h1>
+        <p class="docs-subtitle">
+          QCAD is a lightweight, cross-platform 2D DXF/DWG drafting staple, and QCAD/CAM adds 2D nesting and JavaScript G-code posts popular with LinuxCNC builders. Here is how general-purpose 2D CAD/CAM compares to dedicated plasma and 4-axis tube CAM.
+        </p>
+
+        <div class="docs-meta-bar">
+          <span class="docs-meta-pill amber"><strong>Comparison</strong> &bull; Plasma &amp; 4-Axis STEP CAM vs. 2D CAD/CAM</span>
+          <span class="docs-meta-pill cyan"><strong>OS Support:</strong> Native macOS, Windows &amp; Linux (Both Offline)</span>
+          <span class="docs-meta-pill"><strong>Pricing:</strong> QCAD/CAM ~$128 vs. RotaryCAM $199 / $399 Perpetual</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="container docs-shell">
+      <aside class="docs-sidebar" aria-label="Comparison Navigation">
+        <div class="docs-sidebar-group">
+          <div class="docs-sidebar-heading">On This Page</div>
+          <ul class="docs-toc-list">
+            <li><a href="#matrix"><span class="docs-toc-step">01</span><span>Side-by-Side Specs</span></a></li>
+            <li><a href="#differences"><span class="docs-toc-step">02</span><span>Key Workflow Differences</span></a></li>
+            <li><a href="#when-to-choose"><span class="docs-toc-step">03</span><span>When to Choose Which</span></a></li>
+            <li><a href="#faq"><span class="docs-toc-step">04</span><span>Fabricator FAQ</span></a></li>
+            <li><a href="#try-offline"><span class="docs-toc-step">05</span><span>Test on Your Parts</span></a></li>
+          </ul>
+        </div>
+
+        <div class="docs-sidebar-group">
+          <div class="docs-sidebar-heading">Other Comparisons</div>
+          <ul class="docs-nav-list">
+            {% for cmp in compare_pages %}
+            <li>
+              <a href="{{ root_prefix }}compare/{{ cmp.slug }}/"{% if cmp.slug == page.slug %} class="active"{% endif %}>
+                <span class="docs-nav-num">VS</span>
+                <span>{{ cmp.sidebar_label }}</span>
+              </a>
+            </li>
+            {% endfor %}
+          </ul>
+        </div>
+      </aside>
+
+      <div class="docs-main">
+        <article class="doc-step-card" id="matrix">
+          <div class="doc-step-header">
+            <span class="doc-step-badge">01 &bull; Specs</span>
+            <h2 class="doc-step-title">Side-by-Side Comparison</h2>
+          </div>
+          <div class="doc-step-body">
+            <p>
+              Both tools run natively offline on Linux, macOS, and Windows with one-time perpetual keys. They solve different jobs on the shop floor: QCAD/CAM is a 2D CAD editor with general 2.5D CAM, while RotaryCAM is built from the ground up for CNC plasma physics and 4-axis tube cutting.
+            </p>
+            <div class="table-wrap">
+              <table class="doc-table">
+                <thead>
+                  <tr>
+                    <th>Capability</th>
+                    <th>QCAD Pro / QCAD/CAM</th>
+                    <th>RotaryCAM</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Primary Role &amp; Input</strong></td>
+                    <td>Full 2D CAD drafting (DXF, DWG, SVG, PDF) plus 2D/2.5D CAM in QCAD/CAM</td>
+                    <td>Dedicated plasma CAM: native 3D multi-body STEP assemblies plus multi-file 2D DXF / SVG / ZIP with auto gap healing</td>
+                  </tr>
+                  <tr>
+                    <td><strong>3D Tube &amp; Structural Steel</strong></td>
+                    <td>None (strictly 2D/2.5D; no STEP import, no 4-axis rotary tube or structural beam CAM)</td>
+                    <td>Round pipe, square/rect HSS, and zero-bevel copes. Pro Shop adds angle iron, C-channel, I-beam, and 4-axis pipe weld bevels</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Plasma Cut Charts</strong></td>
+                    <td>No built-in plasma cut-chart database (managed manually per tool or inside controller material tables)</td>
+                    <td>1,025 built-in presets (Hypertherm SYNC, Duramax, Air Plasma) with wall auto-match and CSV import/export</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Plasma Physics &amp; Hole Quality</strong></td>
+                    <td>General-purpose 2D profile offsets, lead-ins, and holding tabs (no built-in plasma THC, swirl, or hole-speed rules)</td>
+                    <td>Spatial Kerf-Crossing THC Auto-Lock, swirl chirality lock across flipped axes, 60% small-hole speed, center-spot downgrade, and 8-slot Kerf/Taper Coupon</td>
+                  </tr>
+                  <tr>
+                    <td><strong>2D Nesting &amp; Sheet Prep</strong></td>
+                    <td>Built-in 2D true-shape nesting in QCAD/CAM (part-in-part placement, rotation angles, multi-sheet, text labels)</td>
+                    <td>2D sheet nesting, 50-shape No-CAD library, and sheet indexing (G68). Pro Shop adds Matryoshka cutout nesting, common-line cuts, remnant crops, and Photo Remnant Nesting</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Post-Processors &amp; Controllers</strong></td>
+                    <td>Customizable ECMAScript (JavaScript) posts (e.g. LinuxCNC, generic G-code); complex plasma IHS/THC/scriber cycles require custom JS editing</td>
+                    <td>{{ total_controllers }} hardened plasma dialects ({{ total_profiles }} profiles: LinuxCNC QTPlasmaC, CommandCNC, SimCNC, Mach3/4, MASSO, Acorn, FireControl, Torchmate VMD, MyPlasm, Hypertherm EIA, Starfire, FlashCut, EdingCNC, UCCNC, WinCNC, PlanetCNC, grblHAL, Generic G94) + built-in Lua 5.4 post editor</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Cut Simulation</strong></td>
+                    <td>2.5D toolpath simulation viewer on flat stock</td>
+                    <td>Real-time 3D WebGL torch, chuck, and stock cut simulator with live DRO and chuck jaw keep-out collision checks</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Sheet Unfolding &amp; Weldment Prep</strong></td>
+                    <td>2D drawing only (no 3D bent-bracket unfolding, press-brake checks, or weldment joinery automation)</td>
+                    <td>Pro Shop: 3D STEP bracket unfolding with dross-side control and V-die guard, auto Tab-and-Slot + Poka-Yoke, ASTM A385 galv vents, Tube Origami, flat-pack welding jigs, and 1D stick nesting</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Operating Systems</strong></td>
+                    <td>Native Windows, macOS, and Linux (offline)</td>
+                    <td>Native macOS (Apple Silicon), Windows, and Linux (100% offline)</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Pricing &amp; Licensing</strong></td>
+                    <td>QCAD CE free (GPLv3, basic DXF); QCAD Pro ~$48 USD (~&euro;40&ndash;44 excl. VAT); QCAD/CAM ~$128 USD (~&euro;103&ndash;128 excl. VAT). Perpetual key + 1 yr updates (optional 30% renewal discount)</td>
+                    <td>Free Restricted Trial (no time limit; 100-line preview on your own files, full export on samples); Maker $199 (2 PCs) / Pro Shop $399 (3 PCs) perpetual offline key until Jan 4, 2027 (then $249 / $499), 1 yr updates included</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </article>
+
+        <article class="doc-step-card" id="differences">
+          <div class="doc-step-header">
+            <span class="doc-step-badge">02 &bull; Workflow</span>
+            <h2 class="doc-step-title">Where the Two Workflows Differ</h2>
+          </div>
+          <div class="doc-step-body">
+            <div class="compare-feature-grid">
+              <div class="compare-feature-box">
+                <h3>Draft in QCAD, Cut in RotaryCAM</h3>
+                <p>
+                  You do not have to give up QCAD to use RotaryCAM. Draw brackets and gussets in QCAD Pro on Linux, macOS, or Windows, then drop the DXF into RotaryCAM for automatic gap healing, plasma cut rules, and controller-ready G-code.
+                </p>
+              </div>
+              <div class="compare-feature-box">
+                <h3>Plasma Physics Built In, Not Scripted</h3>
+                <p>
+                  QCAD/CAM treats plasma like a generic 2D toolpath. RotaryCAM locks THC across kerf voids, keeps swirl gas cutting square on the good part even on inverted axes, slows small bolt holes to 60%, and downgrades tiny holes to center-spot dimples automatically.
+                </p>
+              </div>
+              <div class="compare-feature-box">
+                <h3>Direct 3D STEP &amp; 4-Axis Rotary Tube</h3>
+                <p>
+                  QCAD/CAM stops at flat 2D plates. RotaryCAM imports multi-body 3D STEP weldments directly for round pipe, square/rect HSS, zero-bevel saddle copes, angle iron, C-channel, I-beam, 4-axis pipe weld bevels, and 1D mill-stick nesting.
+                </p>
+              </div>
+              <div class="compare-feature-box">
+                <h3>{{ total_controllers }} Plasma Posts Ready Out of the Box</h3>
+                <p>
+                  Instead of debugging JavaScript post-processors for ohmic probing, pierce delays, THC lock codes, and coaxial scribing, pick from <a href="{{ docs_prefix }}machine-configuration.html">{{ total_profiles }} tested plasma profiles</a> including LinuxCNC QTPlasmaC, CommandCNC, SimCNC, MASSO, Mach4, and Acorn.
+                </p>
+              </div>
+              <div class="compare-feature-box">
+                <h3>3D Sheet Unfolding, Tab &amp; Slot &amp; Jigs</h3>
+                <p>
+                  On Pro Shop, <a href="{{ docs_prefix }}sheet-metal-unfolding.html">unfold 3D bent STEP brackets</a> with dross hidden inside bends and press-brake V-die checks, and generate <a href="{{ docs_prefix }}tab-and-slot-joinery.html">self-squaring tab-and-slot joints</a> and <a href="{{ docs_prefix }}weldment-fabrication-synthesis.html">flat-pack welding jigs</a> without manual 2D CAD work.
+                </p>
+              </div>
+              <div class="compare-feature-box">
+                <h3>8-Slot Kerf Coupon &amp; Remnant Photos</h3>
+                <p>
+                  Dial in real top kerf, bevel taper, and bottom slip clearance in 3 minutes with the <a href="{{ docs_prefix }}kerf-taper-calibration-coupon.html">8-slot Calibration Coupon</a>, and on Pro Shop nest flat parts onto odd scrap drops from a phone photo with <a href="{{ docs_prefix }}photo-remnant-nesting.html">Photo Remnant Nesting</a>.
+                </p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="doc-step-card" id="when-to-choose">
+          <div class="doc-step-header">
+            <span class="doc-step-badge">03 &bull; Honest Fit</span>
+            <h2 class="doc-step-title">When to Choose QCAD / QCAD/CAM vs. RotaryCAM</h2>
+          </div>
+          <div class="doc-step-body">
+            <p>
+              QCAD earns its reputation in budget and Linux CNC shops. Pick the right tool for the job, or pair both together.
+            </p>
+            <div class="compare-verdict-grid">
+              <div class="compare-card competitor">
+                <div class="compare-card-kicker">Best Fit For 2D Drafting &amp; General 2D CAM</div>
+                <h3>Choose QCAD / QCAD/CAM if:</h3>
+                <ul class="doc-bullet-list">
+                  <li><strong>You need a fast, low-cost 2D DXF/DWG drafting editor</strong> on Linux, macOS, or Windows (around $48 for QCAD Pro, or free Community Edition for basic DXF).</li>
+                  <li><strong>You run simple 2D flat cuts across a router, laser, mill, and plasma</strong> and are comfortable tuning JavaScript posts or letting QTPlasmaC handle cut rules.</li>
+                  <li><strong>You want a clean 2D CAD front-end to draft flat parts</strong> and drop those DXFs straight into RotaryCAM for plasma G-code.</li>
+                </ul>
+              </div>
+
+              <div class="compare-card rotarycam">
+                <div class="compare-card-kicker">Best Fit For Plasma Tables &amp; 3D Tube Shops</div>
+                <h3>Choose RotaryCAM if:</h3>
+                <ul class="doc-bullet-list">
+                  <li><strong>You want plasma-first CAM right out of the box:</strong> 1,025 cut charts, kerf-crossing THC Auto-Lock, swirl direction lock, 60% small-hole rules, 8-slot kerf/taper coupon, and {{ total_controllers }} hardened plasma dialects.</li>
+                  <li><strong>You cut 3D STEP assemblies on a 4-axis rotary table</strong> (round pipe, square/rect HSS, zero-bevel copes, angle iron, C-channel, I-beam, and 1D mill-stick nesting).</li>
+                  <li><strong>You fabricate bent brackets or welded frames</strong> and want 3D sheet unfolding with press-brake V-die checks, auto tab-and-slot joinery, flat-pack welding jigs, and 3D cut simulation offline.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="doc-step-card" id="faq">
+          <div class="doc-step-header">
+            <span class="doc-step-badge">04 &bull; FAQ</span>
+            <h2 class="doc-step-title">Common Fabricator Questions</h2>
+          </div>
+          <div class="doc-step-body">
+            <div class="compare-faq-list">
+              <div class="compare-faq-item">
+                <h3>Can I draw 2D parts in QCAD and cut them with RotaryCAM?</h3>
+                <p>
+                  Yes. Many Linux and macOS fabricators use QCAD for quick 2D drafting and drop the exported <code>.dxf</code> or <code>.svg</code> files directly into RotaryCAM. RotaryCAM auto-heals small gaps or duplicate lines, applies your plasma cut chart and THC rules, and posts G-code for your table (<a href="{{ docs_prefix }}dxf-svg-flat-sheet.html">2D Flat-Sheet Guide</a>).
+                </p>
+              </div>
+              <div class="compare-faq-item">
+                <h3>How does QCAD/CAM compare on LinuxCNC / QTPlasmaC plasma tables?</h3>
+                <p>
+                  Both run natively on Linux beside LinuxCNC. With QCAD/CAM, you typically customize a JavaScript post-processor (such as a plasma variant of <code>LinuxCNCMM.js</code>) and lean on QTPlasmaC material tables for cut rules. RotaryCAM ships a dedicated <a href="{{ docs_prefix }}machine-configuration/LinuxCNC/">LinuxCNC QTPlasmaC post</a> covering 2D flat plate, 4-axis rotary (<code>#&lt;tube_cut&gt;=1</code>), non-<code>M3</code> scribing, and <code>M62/M63</code> kerf-void THC locks with zero scripting required.
+                </p>
+              </div>
+              <div class="compare-faq-item">
+                <h3>Does QCAD/CAM support 3D STEP files or 4-axis rotary tube cutting?</h3>
+                <p>
+                  No. QCAD and QCAD/CAM are strictly 2D/2.5D tools built around DXF, DWG, and SVG drawings. RotaryCAM opens multi-body 3D <code>.step</code> and <code>.stp</code> assemblies directly, recognizes round pipe, square/rect HSS, angle iron, C-channel, I-beam, and bent sheet brackets, and simulates full 4-axis XYZA cuts before you load steel.
+                </p>
+              </div>
+              <div class="compare-faq-item">
+                <h3>What plasma features does RotaryCAM add over general-purpose 2D CAM?</h3>
+                <p>
+                  You get 1,025 built-in plasma presets (Hypertherm SYNC, Duramax, and Air Plasma), automatic Spatial Kerf-Crossing THC Auto-Lock, swirl gas direction control that stays right even when a table axis is inverted, 60% small-hole speed scaling with automatic center-spot downgrade, edge-start pierces on thick plate, and an <a href="{{ docs_prefix }}kerf-taper-calibration-coupon.html">8-slot Kerf &amp; Taper Calibration Coupon</a>.
+                </p>
+              </div>
+              <div class="compare-faq-item">
+                <h3>How do QCAD/CAM and RotaryCAM pricing and licensing compare?</h3>
+                <p>
+                  Both sell one-time perpetual offline licenses with 1 year of updates included. RibbonSoft offers QCAD Community Edition free (GPLv3, basic 2D DXF), QCAD Professional around $48 USD (~&euro;40&ndash;44 excl. VAT), and QCAD/CAM around $128 USD (~&euro;103&ndash;128 excl. VAT). RotaryCAM offers a free unlimited-time Restricted Trial and perpetual offline keys at $199 Maker (2 PCs) or $399 Pro Shop (3 PCs) until Jan 4, 2027 (then $249 / $499).
+                </p>
+              </div>
+              <div class="compare-faq-item">
+                <h3>Can I still customize my G-code output in RotaryCAM like QCAD/CAM's JS posts?</h3>
+                <p>
+                  Yes. Start from any of the {{ total_controllers }} built-in controller dialects and clone or tweak it inside RotaryCAM's built-in <a href="{{ docs_prefix }}custom-post-processors.html">Lua 5.4 Post Editor</a> with live Flat, 4-Axis Rotary, and Pack Mode G-code previews and automatic syntax safety checks.
+                </p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <div class="compare-cta-box" id="try-offline">
+          <div class="compare-cta-copy">
+            <h2>Drop a QCAD DXF or 3D STEP File In and Test Offline</h2>
+            <p>
+              Download the offline desktop app for Linux, macOS, or Windows. Load your own QCAD DXF kit or a 3D STEP tube weldment and inspect the cut paths, THC locks, and 3D simulation before spending a dollar. The free trial has no time limit and exports full G-code on the built-in sample parts.
+            </p>
+          </div>
+          <div class="compare-cta-actions">
+            <a href="{{ root_prefix }}#download" class="compare-btn-primary">Download Free Trial &rarr;</a>
+            <a href="{{ docs_prefix or './' }}" class="compare-btn-secondary">Browse {{ total_tutorials }} Guides</a>
+          </div>
+        </div>
+
+        <p class="trademark-disclaimer">
+          <strong>Trademark &amp; Fair-Use Notice:</strong> QCAD and QCAD/CAM are trademarks of RibbonSoft GmbH. All other product names, controller names, and trademarks mentioned on this page belong to their respective owners. RotaryCAM is an independent software product and is not affiliated with, sponsored by, or endorsed by RibbonSoft GmbH. Feature and pricing summaries are provided for factual comparison based on publicly available product information.
+        </p>
+      </div>
+    </section>
+{% endblock %}
