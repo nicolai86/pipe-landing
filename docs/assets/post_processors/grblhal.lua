@@ -151,15 +151,11 @@ function on_program(ctx)
             end
         end
         -- Standalone M-code blocks only (combining M-codes on one line triggers grblHAL error:36).
-        if s.grblhal_use_virtual_ports_p2 then
-            if s.use_controller_material_table then
-                ctx.emit("M190 P" .. tostring(math.max(1, rc.round(s.controller_material_number))))
-            else
-                ctx.emit("M190 P-1")
-            end
-            ctx.emit("M65 P3")
-        elseif s.use_controller_material_table then
+        if s.use_controller_material_table then
             ctx.emit("M190 P" .. tostring(math.max(1, rc.round(s.controller_material_number))))
+        end
+        if s.grblhal_use_virtual_ports_p2 then
+            ctx.emit("M65 P3")
         end
         if s.grblhal_emit_feed_override_e3 then
             ctx.emit("M68 E3 Q100")

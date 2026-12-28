@@ -392,9 +392,9 @@ function on_pierce(ctx)
                 ctx.emit("G1 Z" .. fmt_u(ctx, (ctx.entry_z - ctx.pierce_surface_z) + s.cut_height) .. " F" .. fmt_feed(ctx, ctx.plunge_rate))
                 ctx.set_state("invalidate_modal", true)
             end
-        elseif (not s.enable_dynamic_thc) and (not ctx.is_small_hole) and (not is_mark) then
-            ctx.emit(thc_unlock_command(ctx))
-            initial_locked = false
+        -- Never unlock DTHC (`M667`) directly over the pierce puddle before lead-in travel:
+        -- keep DTHC held (`M666`) through pierce and let lead-in / post-ramp THC control unlock
+        -- once the torch has moved off the pierce blow-back (prevents duplicate `M667` too).
         else
             ctx.emit("M666 (DTHC OFF - lead-in)")
         end

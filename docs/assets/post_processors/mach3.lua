@@ -169,11 +169,24 @@ function on_program(ctx)
         ctx.set_state("active_feed_is_g93", false)
         return {}
     elseif p == "footer" then
+        local s = ctx.settings
         if ctx.is_rotary_g93 then
             ctx.emit(g94_restore_line(ctx))
             ctx.set_state("active_feed_is_g93", false)
         end
         modulo_rotary_reset_lines(ctx)
+        local mode = s.mach3_thc_mode or "m11_m10_sync"
+        if mode == "m11_m10_sync" then
+            -- Mach3 M10P# latches synchronously on the next axis move; emit unlock + upward
+            -- safe-Z trigger move before M30 so Output #P is never left locked active at EOF.
+            ctx.emit(m11m10_unlock_code(s))
+            local trigger_z = ctx.safe_z
+            if ctx.emitted_z ~= nil and math.abs(ctx.emitted_z - trigger_z) < 1e-4 then
+                trigger_z = ctx.safe_z + 0.050
+            end
+            ctx.emit("G0 Z" .. fmt_u(ctx, trigger_z))
+            ctx.set_state("emitted_z", trigger_z)
+        end
         if ctx.pause_at_program_end then
             ctx.emit("M0 (pause)")
         end

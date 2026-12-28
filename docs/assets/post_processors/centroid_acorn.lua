@@ -175,6 +175,11 @@ function on_program(ctx)
         ctx.emit("G90 ; absolute positioning")
         ctx.emit("G94")
         ctx.emit("G64 ON ; Centroid CNC12 Plasma Smoothing ON")
+        local post_probe_offset_mm = math.max(0.0, s.acorn_post_probe_z_offset_mm or 0.0)
+        if post_probe_offset_mm > 1e-6 then
+            local unit_label = ctx.is_imperial and "in" or "mm"
+            ctx.emit("; Post-probe Z switch offset: " .. fmt_u(ctx, post_probe_offset_mm) .. " " .. unit_label)
+        end
         if (not is_regime_b) or s.use_controller_material_table then
             ctx.emit("M65 ; Load active Material Profile from CNC12 Profile Manager")
         end
@@ -338,6 +343,14 @@ function on_scribe(ctx)
         ctx.emit("G92 Z" .. fmt_u(ctx, surf_z + offset_mm))
         ctx.set_state("invalidate_modal", true)
         ctx.set_state("emitted_z", surf_z)
+        return {}
+    elseif p == "coaxial_postamble" then
+        -- Executed post-retract (after G0 Z<safe_z>): cancel coaxial scribe G92 Z offset on flat
+        -- sheet before M0 / Regime A M61 (never on rotary where G92.1 wipes G92 A0.000).
+        if ctx.is_flat then
+            ctx.emit("G92.1 ; Cancel coaxial scribe Z offset")
+            ctx.set_state("invalidate_modal", true)
+        end
         return {}
     elseif p == "pneumatic_on" then
         ctx.emit("M39 ; Pneumatic Scribe ON")

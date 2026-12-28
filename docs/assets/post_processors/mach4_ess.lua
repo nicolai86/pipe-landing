@@ -489,18 +489,23 @@ function on_torch_off(ctx)
         local s = ctx.settings
         local torch_mode = effective_torch_control_mode(s)
         local pin = torch_pin(s)
-        local torch_off_cmd = (torch_mode == "m62_m63") and ("M63 P" .. tostring(pin) .. " (Torch Fire OFF)") or "M5"
 
         local locked = ctx.thc_locked == true
         if not locked then
             ctx.emit(thc_lock_command(s))
             locked = true
         end
-        if torch_mode == "m62_m63" and ctx.synchronized_torch_off_fired == true then
-            ctx.emit("M65 P" .. tostring(pin) .. " (Torch Fire Fail-Safe OFF)")
+        if torch_mode == "m62_m63" then
+            if ctx.synchronized_torch_off_fired == true then
+                ctx.emit("M65 P" .. tostring(pin) .. " (Torch Fire Fail-Safe OFF)")
+            else
+                -- M63 P<pin> only fires on a subsequent feed move; emit immediate M65 P<pin>
+                -- before retract (including on tab breaks) so torch never stays latched ON.
+                ctx.emit("M65 P" .. tostring(pin) .. " (Torch Fire OFF)")
+            end
             failsafe_m65_emitted_this_feature = true
         else
-            ctx.emit(torch_off_cmd)
+            ctx.emit("M5")
             failsafe_m65_emitted_this_feature = false
         end
 

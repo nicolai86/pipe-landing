@@ -950,6 +950,15 @@ function on_tab(ctx)
     table.insert(ops, { kind = "line", text = "M" .. tostring(ctx.m_code_tab_torch_on or 33) .. " ; torch on (tab)" })
     table.insert(ops, { kind = "invalidate", z_expr = true, g_word = true, f_string = true })
 
+    if rel_pierce_zm > (ctx.next_rel_zm or 0.0) + 1e-4 then
+        if ctx.active_feed_is_g93 == true then
+            table.insert(ops, { kind = "line", text = "G94 ; restore units-per-minute feed mode for post-tab Z plunge" })
+        end
+        local cut_z_expr = format_target_z(ctx, ctx.next_rel_zm or 0.0)
+        local plunge_f = ctx.plunge_feed_str or "1000.0"
+        table.insert(ops, { kind = "line", text = "G1 " .. cut_z_expr .. " F" .. plunge_f .. " ; plunge to cut height (post-tab)" })
+    end
+
     if ctx.enable_dynamic_thc then
         if ctx.thc_output_mode == "digitalOutput" then
             table.insert(ops, { kind = "line", text = "M63 P" .. tostring(ctx.thc_digital_output_pin or 0) .. " ; Lock THC (post-tab re-pierce)" })
