@@ -3,9 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
   <title>404 Page Not Found | RotaryCAM</title>
   <meta name="robots" content="noindex, follow" />
-  <meta name="theme-color" content="#0d0f12" />
+  <meta name="theme-color" content="#0d0f12" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#f8fafc" media="(prefers-color-scheme: light)" />
 
   <!-- Favicon -->
   <link rel="icon" href="/favicon.ico" sizes="any" />
@@ -16,19 +18,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
 
+  <link rel="stylesheet" href="/assets/theme.css?v=20261228b" />
   <style>
     :root {
-      --bg: #0d0f12;
-      --surface: #14171d;
-      --surface-border: #232833;
-      --surface-hover: #1c212b;
-      --plasma-amber: #f59e0b;
-      --plasma-glow: rgba(245, 158, 11, 0.2);
-      --cyan-arc: #06b6d4;
-      --emerald-cut: #10b981;
-      --text: #e2e8f0;
-      --text-muted: #94a3b8;
-      --text-dim: #64748b;
       --radius: 8px;
     }
 
@@ -47,15 +39,15 @@
       display: flex;
       flex-direction: column;
       background-image:
-        radial-gradient(circle at 20% 20%, rgba(245, 158, 11, 0.08), transparent 45%),
-        radial-gradient(circle at 80% 75%, rgba(6, 182, 212, 0.06), transparent 45%);
+        radial-gradient(circle at 20% 20%, var(--accent-soft), transparent 45%),
+        radial-gradient(circle at 80% 75%, var(--info-soft), transparent 45%);
       -webkit-font-smoothing: antialiased;
     }
 
     h1, h2, h3 {
       font-family: 'Space Grotesk', sans-serif;
       font-weight: 700;
-      color: #fff;
+      color: var(--ink-strong);
       line-height: 1.15;
     }
 
@@ -65,7 +57,7 @@
 
     .site-header {
       border-bottom: 1px solid var(--surface-border);
-      background: rgba(13, 15, 18, 0.9);
+      background: var(--header);
       backdrop-filter: blur(12px);
     }
 
@@ -86,16 +78,16 @@
       font-family: 'Space Grotesk', sans-serif;
       font-size: 1.2rem;
       font-weight: 700;
-      color: #fff;
+      color: var(--ink-strong);
       text-decoration: none;
     }
 
     .brand-tag {
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.7rem;
-      background: rgba(245, 158, 11, 0.15);
-      color: var(--plasma-amber);
-      border: 1px solid rgba(245, 158, 11, 0.35);
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--accent-border);
       padding: 2px 7px;
       border-radius: 4px;
       font-weight: 600;
@@ -106,7 +98,7 @@
       align-items: center;
       background: var(--surface);
       border: 1px solid var(--surface-border);
-      color: #fff;
+      color: var(--ink-strong);
       padding: 0.45rem 0.9rem;
       border-radius: var(--radius);
       font-size: 0.85rem;
@@ -116,7 +108,7 @@
     }
 
     .nav-cta:hover {
-      border-color: var(--plasma-amber);
+      border-color: var(--accent);
       background: var(--surface-hover);
     }
 
@@ -135,7 +127,7 @@
       border: 1px solid var(--surface-border);
       border-radius: 12px;
       padding: 2.5rem;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+      box-shadow: var(--shadow-elevated);
     }
 
     .error-badge {
@@ -145,9 +137,9 @@
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.76rem;
       font-weight: 700;
-      color: var(--plasma-amber);
-      background: rgba(245, 158, 11, 0.12);
-      border: 1px solid rgba(245, 158, 11, 0.32);
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
       padding: 0.3rem 0.75rem;
       border-radius: 9999px;
       margin-bottom: 1.25rem;
@@ -157,7 +149,7 @@
       font-family: 'JetBrains Mono', monospace;
       font-size: clamp(2.5rem, 6vw, 3.75rem);
       font-weight: 700;
-      color: var(--plasma-amber);
+      color: var(--accent);
       letter-spacing: -0.02em;
       margin-bottom: 0.35rem;
     }
@@ -186,19 +178,20 @@
       align-items: center;
       justify-content: center;
       gap: 0.5rem;
-      background: var(--plasma-amber);
-      color: #0d0f12;
+      background: var(--accent);
+      color: var(--accent-ink);
       font-weight: 700;
       font-size: 0.92rem;
       padding: 0.8rem 1.15rem;
       border-radius: var(--radius);
       text-decoration: none;
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
     }
 
     .btn-primary:hover {
+      background: var(--accent-hover);
       transform: translateY(-1px);
-      box-shadow: 0 8px 24px var(--plasma-glow);
+      box-shadow: 0 8px 24px var(--accent-glow);
     }
 
     .btn-secondary {
@@ -206,9 +199,9 @@
       align-items: center;
       justify-content: center;
       gap: 0.5rem;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid var(--surface-border);
-      color: #fff;
+      background: var(--surface-alt);
+      border: 1px solid var(--border-strong);
+      color: var(--ink-strong);
       font-weight: 600;
       font-size: 0.92rem;
       padding: 0.8rem 1.15rem;
@@ -218,8 +211,8 @@
     }
 
     .btn-secondary:hover {
-      border-color: var(--plasma-amber);
-      background: var(--surface-hover);
+      border-color: var(--accent);
+      background: var(--accent-soft);
     }
 
     .quick-links {

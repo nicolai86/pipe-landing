@@ -45,7 +45,7 @@ TEMPLATES_DIR = ROOT_DIR / "templates" / "docs"
 PAGES_TEMPLATE_DIR = TEMPLATES_DIR / "pages"
 DOCS_OUT_DIR = ROOT_DIR / "docs"
 
-CSS_VERSION = "20261228a"
+CSS_VERSION = "20261228b"
 VERSION = version.resolve_version()
 BETA_LABEL = version.beta_label(VERSION)
 FOOTER_TECH_STRIP = "G93 + G94 • G20/G21 • ZERO-BEVEL • CUT-AND-BEND • 1D STICK & 2D DXF/SVG NESTING"
@@ -1979,7 +1979,7 @@ def verify_links_and_assets(blog_posts=None):
 
 
 def verify_zero_em_dashes(blog_posts=None):
-    extra = [DOCS_OUT_DIR / "docs.css", ROOT_DIR / "blog" / "blog.css", ROOT_DIR / "blog" / "feed.xml", ROOT_DIR / "assets" / "conversion.css"]
+    extra = [ROOT_DIR / "assets" / "theme.css", DOCS_OUT_DIR / "docs.css", ROOT_DIR / "blog" / "blog.css", ROOT_DIR / "blog" / "feed.xml", ROOT_DIR / "assets" / "conversion.css", ROOT_DIR / "assets" / "email-capture.css"]
     html_files = site_html_files(blog_posts) + extra + sorted((ROOT_DIR / "blog" / "posts").glob("*.md"))
 
     # Copywriting Rule #5: strictly ban em-dashes

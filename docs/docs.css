@@ -4,35 +4,6 @@
    ========================================================================== */
 
 :root {
-  color-scheme: dark;
-  accent-color: #f59e0b;
-  --bg-void: #07090d;
-  --bg-deep: #0d0f12;
-  --bg-panel: #14171d;
-  --surface: #14171d;
-  --surface-border: #232833;
-  --surface-hover: #1c212b;
-
-  --amber-400: #fbbf24;
-  --amber-500: #f59e0b;
-  --plasma-amber: #f59e0b;
-  --plasma-glow: rgba(245, 158, 11, 0.22);
-
-  --cyan-400: #22d3ee;
-  --cyan-500: #06b6d4;
-  --cyan-arc: #06b6d4;
-
-  --emerald-400: #34d399;
-  --emerald-cut: #10b981;
-  --rose-400: #fb7185;
-
-  --text-primary: #f1f5f9;
-  --text-secondary: #94a3b8;
-  --text-muted: #64748b;
-
-  --border-subtle: #232833;
-  --border-light: #2e3646;
-
   --font-display: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-sans: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
@@ -40,7 +11,6 @@
   --radius-sm: 6px;
   --radius-md: 8px;
   --radius-lg: 12px;
-  --shadow-card: 0 18px 40px -12px rgba(0, 0, 0, 0.65);
 }
 
 html {
@@ -65,7 +35,7 @@ html {
 }
 
 :focus-visible {
-  outline: 2px solid var(--amber-500);
+  outline: 2px solid var(--focus);
   outline-offset: 2px;
 }
 
@@ -103,8 +73,8 @@ picture {
   inset: 0;
   z-index: -1;
   background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
   background-size: 40px 40px;
   pointer-events: none;
 }
@@ -116,7 +86,7 @@ picture {
 }
 
 .text-gradient-amber {
-  background: linear-gradient(135deg, #ffffff 25%, var(--amber-400) 100%);
+  background: linear-gradient(135deg, var(--hero-grad-start) 25%, var(--accent) 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
@@ -126,7 +96,7 @@ picture {
   position: sticky;
   top: 0;
   z-index: 1000;
-  background: rgba(13, 15, 18, 0.9);
+  background: var(--header);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--surface-border);
@@ -149,7 +119,7 @@ picture {
   gap: 0.5rem;
   font-size: 1.15rem;
   font-weight: 700;
-  color: #fff;
+  color: var(--ink-strong);
   text-decoration: none;
   font-family: 'Space Grotesk', sans-serif;
   white-space: nowrap;
@@ -158,9 +128,9 @@ picture {
 
 .brand-tag {
   font-size: 0.68rem;
-  background: rgba(245, 158, 11, 0.15);
+  background: var(--accent-soft);
   color: var(--plasma-amber);
-  border: 1px solid rgba(245, 158, 11, 0.3);
+  border: 1px solid var(--accent-border);
   padding: 2px 6px;
   border-radius: 4px;
   letter-spacing: 0.5px;
@@ -186,11 +156,11 @@ picture {
 }
 
 .nav-links a:hover {
-  color: #fff;
+  color: var(--ink-strong);
 }
 
 .nav-links a.active:not(.nav-back-link) {
-  color: #fff;
+  color: var(--ink-strong);
   font-weight: 600;
 }
 
@@ -232,15 +202,15 @@ picture {
 
 .nav-cta:hover {
   border-color: var(--plasma-amber);
-  color: #fff;
+  color: var(--ink-strong);
 }
 
 /* ---------- Documentation Layout Shell ---------- */
 .docs-hero {
   padding: 4.25rem 0 3.25rem;
   border-bottom: 1px solid var(--border-subtle);
-  background: radial-gradient(circle at 75% 15%, rgba(245, 158, 11, 0.08), transparent 45%),
-              radial-gradient(circle at 20% 80%, rgba(6, 182, 212, 0.06), transparent 50%);
+  background: radial-gradient(circle at 75% 15%, var(--accent-soft), transparent 45%),
+              radial-gradient(circle at 20% 80%, var(--info-soft), transparent 50%);
 }
 
 .docs-breadcrumb {
@@ -303,7 +273,7 @@ picture {
   font-size: 0.76rem;
   padding: 0.38rem 0.8rem;
   border-radius: 6px;
-  background: rgba(20, 23, 29, 0.9);
+  background: var(--surface);
   border: 1px solid var(--border-subtle);
   color: var(--text-secondary);
 }
@@ -314,21 +284,21 @@ picture {
 }
 
 .docs-meta-pill.amber {
-  border-color: rgba(245, 158, 11, 0.35);
-  background: rgba(245, 158, 11, 0.08);
-  color: var(--amber-400);
+  border-color: var(--accent-border);
+  background: var(--accent-soft);
+  color: var(--accent);
 }
 
 .docs-meta-pill.cyan {
-  border-color: rgba(6, 182, 212, 0.35);
-  background: rgba(6, 182, 212, 0.08);
-  color: var(--cyan-400);
+  border-color: var(--info-border);
+  background: var(--info-soft);
+  color: var(--info);
 }
 
 .docs-meta-pill.emerald {
-  border-color: rgba(16, 185, 129, 0.35);
-  background: rgba(16, 185, 129, 0.08);
-  color: var(--emerald-400);
+  border-color: var(--ok-border);
+  background: var(--ok-soft);
+  color: var(--ok);
 }
 
 /* ---------- Two-Column Guide Layout ---------- */
@@ -392,13 +362,13 @@ picture {
 
 .docs-nav-list a:hover {
   color: var(--text-primary);
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--row-hover);
 }
 
 .docs-nav-list a.active {
   color: var(--text-primary);
-  background: rgba(245, 158, 11, 0.11);
-  border-color: rgba(245, 158, 11, 0.35);
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
   font-weight: 600;
 }
 
@@ -406,8 +376,8 @@ picture {
   font-family: var(--font-mono);
   font-size: 0.72rem;
   font-weight: 600;
-  color: var(--amber-400);
-  background: rgba(245, 158, 11, 0.12);
+  color: var(--accent);
+  background: var(--accent-soft);
   padding: 0.12rem 0.42rem;
   border-radius: 4px;
   flex-shrink: 0;
@@ -433,14 +403,14 @@ picture {
 }
 
 .docs-toc-list a:hover {
-  color: var(--cyan-400);
-  background: rgba(6, 182, 212, 0.06);
+  color: var(--info);
+  background: var(--info-soft);
 }
 
 .docs-toc-step {
   font-family: var(--font-mono);
   font-size: 0.7rem;
-  color: var(--cyan-400);
+  color: var(--info);
   flex-shrink: 0;
 }
 
@@ -453,8 +423,8 @@ picture {
 }
 
 .doc-intro-card {
-  background: linear-gradient(145deg, rgba(22, 27, 36, 0.92), rgba(16, 20, 27, 0.96));
-  border: 1px solid var(--border-light);
+  background: var(--surface);
+  border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
   padding: 1.75rem 2rem;
   box-shadow: var(--shadow-card);
@@ -516,7 +486,7 @@ picture {
 }
 
 .doc-step-card:hover {
-  border-color: rgba(245, 158, 11, 0.32);
+  border-color: var(--accent-border);
 }
 
 .doc-step-header {
@@ -535,9 +505,9 @@ picture {
   text-transform: uppercase;
   padding: 0.32rem 0.75rem;
   border-radius: 6px;
-  background: linear-gradient(135deg, rgba(245, 158, 11, 0.2), rgba(217, 119, 6, 0.12));
-  color: var(--amber-400);
-  border: 1px solid rgba(245, 158, 11, 0.4);
+  background: var(--accent-soft);
+  color: var(--accent);
+  border: 1px solid var(--accent-border);
 }
 
 .doc-step-title {
@@ -568,22 +538,22 @@ picture {
   font-size: 0.82rem;
   padding: 0.16rem 0.48rem;
   border-radius: 4px;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  color: var(--amber-400);
+  background: var(--chip-bg);
+  border: 1px solid var(--border-subtle);
+  color: var(--accent);
   white-space: nowrap;
 }
 
 .ui-chip.cyan {
-  color: var(--cyan-400);
-  background: rgba(6, 182, 212, 0.09);
-  border-color: rgba(6, 182, 212, 0.25);
+  color: var(--info);
+  background: var(--info-soft);
+  border-color: var(--info-border);
 }
 
 .ui-chip.emerald {
-  color: var(--emerald-400);
-  background: rgba(16, 185, 129, 0.1);
-  border-color: rgba(16, 185, 129, 0.28);
+  color: var(--ok);
+  background: var(--ok-soft);
+  border-color: var(--ok-border);
 }
 
 .doc-bullet-list {
@@ -616,35 +586,35 @@ picture {
   border-radius: var(--radius-md);
   padding: 1.15rem 1.35rem;
   margin: 0.5rem 0;
-  border-left: 4px solid var(--amber-500);
-  background: rgba(245, 158, 11, 0.07);
-  border-top: 1px solid rgba(245, 158, 11, 0.18);
-  border-right: 1px solid rgba(245, 158, 11, 0.18);
-  border-bottom: 1px solid rgba(245, 158, 11, 0.18);
+  border-left: 4px solid var(--accent);
+  background: var(--accent-soft);
+  border-top: 1px solid var(--accent-border);
+  border-right: 1px solid var(--accent-border);
+  border-bottom: 1px solid var(--accent-border);
 }
 
 .doc-callout.info {
-  border-left-color: var(--cyan-500);
-  background: rgba(6, 182, 212, 0.07);
-  border-top-color: rgba(6, 182, 212, 0.2);
-  border-right-color: rgba(6, 182, 212, 0.2);
-  border-bottom-color: rgba(6, 182, 212, 0.2);
+  border-left-color: var(--info);
+  background: var(--info-soft);
+  border-top-color: var(--info-border);
+  border-right-color: var(--info-border);
+  border-bottom-color: var(--info-border);
 }
 
 .doc-callout.tip {
-  border-left-color: var(--emerald-400);
-  background: rgba(16, 185, 129, 0.07);
-  border-top-color: rgba(16, 185, 129, 0.2);
-  border-right-color: rgba(16, 185, 129, 0.2);
-  border-bottom-color: rgba(16, 185, 129, 0.2);
+  border-left-color: var(--ok);
+  background: var(--ok-soft);
+  border-top-color: var(--ok-border);
+  border-right-color: var(--ok-border);
+  border-bottom-color: var(--ok-border);
 }
 
 .doc-callout.danger {
-  border-left-color: var(--rose-400);
-  background: rgba(244, 63, 94, 0.08);
-  border-top-color: rgba(244, 63, 94, 0.22);
-  border-right-color: rgba(244, 63, 94, 0.22);
-  border-bottom-color: rgba(244, 63, 94, 0.22);
+  border-left-color: var(--err);
+  background: var(--err-soft);
+  border-top-color: var(--err-border);
+  border-right-color: var(--err-border);
+  border-bottom-color: var(--err-border);
 }
 
 .doc-callout-title {
@@ -658,19 +628,19 @@ picture {
   text-transform: uppercase;
   letter-spacing: 0.07em;
   margin-bottom: 0.45rem;
-  color: var(--amber-400);
+  color: var(--accent);
 }
 
 .doc-callout.info .doc-callout-title {
-  color: var(--cyan-400);
+  color: var(--info);
 }
 
 .doc-callout.tip .doc-callout-title {
-  color: var(--emerald-400);
+  color: var(--ok);
 }
 
 .doc-callout.danger .doc-callout-title {
-  color: var(--rose-400);
+  color: var(--err);
 }
 
 .doc-callout p {
@@ -682,16 +652,16 @@ picture {
 
 /* ---------- Code Blocks & Section Dividers (Text/Code Tutorials) ---------- */
 .doc-section-divider {
-  background: linear-gradient(135deg, rgba(245, 158, 11, 0.12), rgba(6, 182, 212, 0.08));
-  border: 1px solid rgba(245, 158, 11, 0.35);
+  background: linear-gradient(135deg, var(--accent-soft), var(--info-soft));
+  border: 1px solid var(--accent-border);
   border-radius: var(--radius-lg);
   padding: 1.5rem 2rem;
   scroll-margin-top: 6rem;
 }
 
 .doc-section-divider.cyan {
-  background: linear-gradient(135deg, rgba(6, 182, 212, 0.12), rgba(16, 185, 129, 0.06));
-  border-color: rgba(6, 182, 212, 0.38);
+  background: linear-gradient(135deg, var(--info-soft), var(--ok-soft));
+  border-color: var(--info-border);
 }
 
 .doc-section-kicker {
@@ -700,12 +670,12 @@ picture {
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.1em;
-  color: var(--amber-400);
+  color: var(--accent);
   margin-bottom: 0.35rem;
 }
 
 .doc-section-divider.cyan .doc-section-kicker {
-  color: var(--cyan-400);
+  color: var(--info);
 }
 
 .doc-section-heading {
@@ -726,9 +696,9 @@ picture {
   margin: 0.65rem 0;
   border-radius: var(--radius-md);
   overflow: hidden;
-  border: 1px solid var(--border-light);
-  background: #070a0f;
-  box-shadow: 0 12px 32px -10px rgba(0, 0, 0, 0.7);
+  border: 1px solid var(--border-subtle);
+  background: var(--code-bg);
+  box-shadow: var(--shadow-card);
 }
 
 .doc-code-bar {
@@ -736,7 +706,7 @@ picture {
   align-items: center;
   justify-content: space-between;
   padding: 0.5rem 0.95rem;
-  background: rgba(15, 21, 32, 0.95);
+  background: var(--code-header);
   border-bottom: 1px solid var(--border-subtle);
   font-family: var(--font-mono);
   font-size: 0.74rem;
@@ -755,18 +725,18 @@ picture {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: var(--amber-500);
-  box-shadow: 0 0 8px var(--amber-500);
+  background: var(--accent);
+  box-shadow: 0 0 8px var(--accent-glow);
 }
 
 .doc-code-title .dot.cyan {
-  background: var(--cyan-400);
-  box-shadow: 0 0 8px var(--cyan-400);
+  background: var(--info);
+  box-shadow: 0 0 8px var(--info-border);
 }
 
 .doc-code-title .dot.emerald {
-  background: var(--emerald-400);
-  box-shadow: 0 0 8px var(--emerald-400);
+  background: var(--ok);
+  box-shadow: 0 0 8px var(--ok-border);
 }
 
 .doc-code-lang {
@@ -777,9 +747,9 @@ picture {
   letter-spacing: 0.08em;
   padding: 0.15rem 0.5rem;
   border-radius: 4px;
-  background: rgba(6, 182, 212, 0.12);
-  color: var(--cyan-400);
-  border: 1px solid rgba(6, 182, 212, 0.28);
+  background: var(--info-soft);
+  color: var(--info);
+  border: 1px solid var(--info-border);
 }
 
 .doc-code-block pre {
@@ -789,7 +759,7 @@ picture {
   font-family: var(--font-mono);
   font-size: 0.81rem;
   line-height: 1.62;
-  color: #e2e8f0;
+  color: var(--code-ink);
   tab-size: 4;
 }
 
@@ -803,37 +773,38 @@ picture {
   white-space: pre;
 }
 
+/* Intentionally always-dark technical preview thumbnail matching CAD screenshots */
 .docs-hub-code-preview {
   width: 100%;
   height: 100%;
   padding: 2.3rem 1.15rem 0.9rem;
   background: radial-gradient(circle at 80% 20%, rgba(245, 158, 11, 0.14), transparent 55%),
               radial-gradient(circle at 20% 85%, rgba(6, 182, 212, 0.12), transparent 55%),
-              #06090e;
+              var(--preview-bg-fixed);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   font-family: var(--font-mono);
   font-size: 0.71rem;
   line-height: 1.48;
-  color: #cbd5e1;
+  color: var(--preview-ink-fixed);
 }
 
 .docs-hub-code-preview .code-line-amber {
-  color: var(--amber-400);
+  color: var(--preview-accent-fixed);
   font-weight: 600;
 }
 
 .docs-hub-code-preview .code-line-cyan {
-  color: var(--cyan-400);
+  color: var(--preview-info-fixed);
 }
 
 .docs-hub-code-preview .code-line-emerald {
-  color: var(--emerald-400);
+  color: var(--preview-ok-fixed);
 }
 
 .docs-hub-code-preview .code-line-muted {
-  color: var(--text-muted);
+  color: var(--preview-muted-fixed);
 }
 
 /* ---------- Annotated Screenshot Figure ---------- */
@@ -841,14 +812,14 @@ picture {
   margin-top: 1.35rem;
   border-radius: var(--radius-md);
   overflow: hidden;
-  border: 1px solid var(--border-light);
-  background: var(--bg-void);
-  box-shadow: 0 18px 45px -12px rgba(0, 0, 0, 0.75);
+  border: 1px solid var(--border-subtle);
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
   transition: border-color 0.2s ease, transform 0.2s ease;
 }
 
 .doc-figure:hover {
-  border-color: rgba(245, 158, 11, 0.45);
+  border-color: var(--accent-border);
 }
 
 .doc-figure-bar {
@@ -856,7 +827,7 @@ picture {
   align-items: center;
   justify-content: space-between;
   padding: 0.55rem 0.95rem;
-  background: rgba(15, 21, 32, 0.95);
+  background: var(--surface-alt);
   border-bottom: 1px solid var(--border-subtle);
   font-family: var(--font-mono);
   font-size: 0.74rem;
@@ -874,15 +845,15 @@ picture {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: var(--amber-500);
-  box-shadow: 0 0 8px var(--amber-500);
+  background: var(--accent);
+  box-shadow: 0 0 8px var(--accent-glow);
 }
 
 .doc-figure-zoom {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  color: var(--cyan-400);
+  color: var(--info);
   font-size: 0.72rem;
   cursor: pointer;
 }
@@ -891,7 +862,7 @@ picture {
   position: relative;
   cursor: zoom-in;
   overflow: hidden;
-  background: #05070a;
+  background: var(--preview-bg-fixed);
 }
 
 .doc-figure-img-wrap img {
@@ -906,14 +877,14 @@ picture {
   margin-top: 1.35rem;
   border-radius: 10px;
   overflow: hidden;
-  border: 1px solid var(--border-light);
-  background: var(--bg-void);
-  box-shadow: 0 18px 45px -12px rgba(0, 0, 0, 0.75);
+  border: 1px solid var(--border-subtle);
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
   transition: border-color 0.2s ease;
 }
 
 .doc-pdf-card:hover {
-  border-color: rgba(6, 182, 212, 0.45);
+  border-color: var(--info-border);
 }
 
 .doc-pdf-card-header {
@@ -923,7 +894,7 @@ picture {
   justify-content: space-between;
   gap: 0.75rem 1rem;
   padding: 0.7rem 1rem;
-  background: rgba(15, 21, 32, 0.96);
+  background: var(--surface-alt);
   border-bottom: 1px solid var(--border-subtle);
 }
 
@@ -949,8 +920,8 @@ picture {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: var(--cyan-400);
-  box-shadow: 0 0 8px var(--cyan-400);
+  background: var(--info);
+  box-shadow: 0 0 8px var(--info-border);
   flex-shrink: 0;
 }
 
@@ -976,8 +947,8 @@ picture {
   font-weight: 600;
   padding: 0.34rem 0.7rem;
   border-radius: 6px;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid var(--border-light);
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
   color: var(--text-secondary);
   text-decoration: none;
   white-space: nowrap;
@@ -985,21 +956,21 @@ picture {
 }
 
 .doc-pdf-action:hover {
-  color: #fff;
-  border-color: var(--cyan-400);
-  background: rgba(6, 182, 212, 0.12);
+  color: var(--ink-strong);
+  border-color: var(--info);
+  background: var(--info-soft);
 }
 
 .doc-pdf-action.primary {
-  background: rgba(245, 158, 11, 0.14);
-  border-color: rgba(245, 158, 11, 0.4);
-  color: var(--amber-400);
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+  color: var(--accent);
 }
 
 .doc-pdf-action.primary:hover {
-  background: rgba(245, 158, 11, 0.24);
-  border-color: var(--amber-400);
-  color: #fff;
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
 }
 
 .doc-pdf-viewer {
@@ -1008,7 +979,7 @@ picture {
   height: 680px;
   border: 0;
   border-radius: 0 0 10px 10px;
-  background: #1e293b;
+  background: var(--surface-alt);
 }
 
 .doc-pdf-viewer.doc-pdf-viewer-tall {
@@ -1017,7 +988,7 @@ picture {
 
 .doc-pdf-fallback {
   padding: 1rem;
-  background: #0b0f17;
+  background: var(--surface-alt);
   display: flex;
   flex-direction: column;
   gap: 0.85rem;
@@ -1122,14 +1093,14 @@ picture {
 
 .docs-hub-card:hover {
   transform: translateY(-4px);
-  border-color: rgba(245, 158, 11, 0.45);
-  box-shadow: 0 24px 50px -12px rgba(0, 0, 0, 0.75), 0 0 28px rgba(245, 158, 11, 0.12);
+  border-color: var(--accent-border);
+  box-shadow: var(--shadow-elevated);
 }
 
 .docs-hub-thumb {
   position: relative;
   border-bottom: 1px solid var(--border-subtle);
-  background: #05070a;
+  background: var(--preview-bg-fixed);
   aspect-ratio: 16 / 9.6;
   overflow: hidden;
 }
@@ -1157,7 +1128,7 @@ picture {
   border-radius: 5px;
   background: rgba(7, 9, 13, 0.9);
   border: 1px solid rgba(245, 158, 11, 0.45);
-  color: var(--amber-400);
+  color: var(--preview-accent-fixed);
   backdrop-filter: blur(8px);
 }
 
@@ -1223,7 +1194,7 @@ picture {
 /* ---------- Footer ---------- */
 .footer {
   border-top: 1px solid var(--border-subtle);
-  background: rgba(9, 11, 14, 0.95);
+  background: var(--footer-bg);
   padding: 3.5rem 0 2.5rem;
 }
 
@@ -1294,18 +1265,18 @@ details.doc-fold {
   margin-top: 1rem;
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
-  background: rgba(15, 19, 27, 0.72);
+  background: var(--surface-alt);
   overflow: hidden;
   transition: border-color 0.18s ease, background-color 0.18s ease;
 }
 
 details.doc-fold:hover,
 details.doc-fold[open] {
-  border-color: var(--border-light);
+  border-color: var(--border-strong);
 }
 
 details.doc-fold[open] {
-  background: rgba(18, 22, 31, 0.9);
+  background: var(--surface);
 }
 
 details.doc-fold > summary {
@@ -1333,8 +1304,8 @@ details.doc-fold > summary::before {
   inline-size: 0.55rem;
   block-size: 0.55rem;
   flex-shrink: 0;
-  border-inline-end: 2px solid var(--amber-400);
-  border-block-end: 2px solid var(--amber-400);
+  border-inline-end: 2px solid var(--accent);
+  border-block-end: 2px solid var(--accent);
   transform: rotate(-45deg);
   margin-inline-end: 0.15rem;
   transition: transform 0.2s ease;
@@ -1345,13 +1316,13 @@ details.doc-fold[open] > summary::before {
 }
 
 details.doc-fold > summary:hover {
-  color: #fff;
-  background: rgba(245, 158, 11, 0.06);
+  color: var(--ink-strong);
+  background: var(--accent-soft);
 }
 
 details.doc-fold > .doc-fold-body {
   padding: 0.15rem 1.15rem 1rem 1.15rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  border-top: 1px solid var(--border-subtle);
   color: var(--text-secondary);
   font-size: 0.9rem;
 }
@@ -1403,7 +1374,7 @@ dialog.docs-lightbox[open] {
 }
 
 dialog.docs-lightbox::backdrop {
-  background: rgba(5, 7, 11, 0.92);
+  background: var(--backdrop);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   overflow: hidden;
@@ -1414,7 +1385,7 @@ dialog.docs-lightbox::backdrop {
   max-width: 95vw;
   max-height: 84vh;
   border-radius: 10px;
-  border: 1px solid var(--border-light);
+  border: 1px solid var(--preview-border-fixed);
   box-shadow: 0 25px 70px rgba(0, 0, 0, 0.9);
 }
 
@@ -1425,17 +1396,17 @@ dialog.docs-lightbox::backdrop {
   gap: 1.25rem;
   font-family: var(--font-mono);
   font-size: 0.82rem;
-  color: var(--text-secondary);
-  background: rgba(17, 23, 34, 0.9);
+  color: var(--preview-ink-fixed);
+  background: var(--preview-surface-fixed);
   padding: 0.55rem 1.15rem;
   border-radius: 999px;
-  border: 1px solid var(--border-subtle);
+  border: 1px solid var(--preview-border-fixed);
 }
 
 .docs-lightbox-close {
-  background: rgba(245, 158, 11, 0.15);
-  border: 1px solid rgba(245, 158, 11, 0.4);
-  color: var(--amber-400);
+  background: rgba(245, 158, 11, 0.18);
+  border: 1px solid rgba(245, 158, 11, 0.45);
+  color: var(--preview-accent-fixed);
   font-family: var(--font-mono);
   font-size: 0.75rem;
   padding: 0.25rem 0.65rem;
@@ -1479,7 +1450,7 @@ dialog.docs-lightbox::backdrop {
   overflow-x: auto;
   border-radius: var(--radius-md);
   border: 1px solid var(--border-subtle);
-  background: #090c12;
+  background: var(--surface);
 }
 
 .doc-table {
@@ -1496,16 +1467,16 @@ dialog.docs-lightbox::backdrop {
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: var(--amber-400);
-  background: rgba(20, 25, 35, 0.96);
+  color: var(--accent);
+  background: var(--surface-alt);
   padding: 0.78rem 0.9rem;
-  border-bottom: 1px solid var(--border-light);
+  border-bottom: 1px solid var(--border-strong);
   white-space: nowrap;
 }
 
 .doc-table tbody td {
   padding: 0.72rem 0.9rem;
-  border-bottom: 1px solid rgba(35, 40, 51, 0.75);
+  border-bottom: 1px solid var(--border-subtle);
   color: var(--text-secondary);
   vertical-align: top;
 }
@@ -1515,7 +1486,7 @@ dialog.docs-lightbox::backdrop {
 }
 
 .doc-table tbody tr:hover {
-  background: rgba(255, 255, 255, 0.025);
+  background: var(--row-hover);
 }
 
 .doc-table tbody td strong {
@@ -1523,14 +1494,14 @@ dialog.docs-lightbox::backdrop {
 }
 
 .doc-table-link {
-  color: var(--cyan-400);
+  color: var(--info);
   font-weight: 600;
   text-decoration: none;
   transition: color 0.15s ease;
 }
 
 .doc-table-link:hover {
-  color: var(--amber-400);
+  color: var(--accent);
   text-decoration: underline;
 }
 
@@ -1547,7 +1518,7 @@ dialog.docs-lightbox::backdrop {
   flex-direction: column;
   gap: 0.65rem;
   padding: 1.15rem 1.2rem;
-  background: linear-gradient(155deg, rgba(18, 22, 30, 0.96), rgba(11, 14, 20, 0.98));
+  background: var(--surface);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
   text-decoration: none;
@@ -1555,19 +1526,19 @@ dialog.docs-lightbox::backdrop {
 }
 
 .controller-card:hover {
-  border-color: rgba(245, 158, 11, 0.55);
+  border-color: var(--accent-border);
   transform: translateY(-2px);
-  box-shadow: 0 14px 32px -12px rgba(0, 0, 0, 0.75), 0 0 18px rgba(245, 158, 11, 0.08);
+  box-shadow: var(--shadow-card);
 }
 
 .controller-card.scribing-card {
-  border-color: rgba(6, 182, 212, 0.32);
-  background: linear-gradient(155deg, rgba(14, 24, 34, 0.95), rgba(10, 14, 20, 0.98));
+  border-color: var(--info-border);
+  background: var(--surface);
 }
 
 .controller-card.scribing-card:hover {
-  border-color: rgba(34, 211, 238, 0.65);
-  box-shadow: 0 14px 32px -12px rgba(0, 0, 0, 0.75), 0 0 18px rgba(6, 182, 212, 0.12);
+  border-color: var(--info);
+  box-shadow: var(--shadow-card);
 }
 
 .controller-card-top {
@@ -1583,18 +1554,18 @@ dialog.docs-lightbox::backdrop {
   font-weight: 700;
   padding: 0.16rem 0.45rem;
   border-radius: 4px;
-  background: rgba(245, 158, 11, 0.12);
-  border: 1px solid rgba(245, 158, 11, 0.3);
-  color: var(--amber-400);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  color: var(--accent);
 }
 
 .controller-card-mode {
   font-family: var(--font-mono);
   font-size: 0.68rem;
   font-weight: 600;
-  color: var(--cyan-400);
-  background: rgba(6, 182, 212, 0.09);
-  border: 1px solid rgba(6, 182, 212, 0.24);
+  color: var(--info);
+  background: var(--info-soft);
+  border: 1px solid var(--info-border);
   padding: 0.16rem 0.45rem;
   border-radius: 4px;
 }
@@ -1613,16 +1584,16 @@ dialog.docs-lightbox::backdrop {
 
 .controller-card-status.emerald,
 .doc-status-pill.emerald {
-  color: var(--emerald-400);
-  background: rgba(16, 185, 129, 0.1);
-  border: 1px solid rgba(16, 185, 129, 0.32);
+  color: var(--ok);
+  background: var(--ok-soft);
+  border: 1px solid var(--ok-border);
 }
 
 .controller-card-status.amber,
 .doc-status-pill.amber {
-  color: var(--amber-400);
-  background: rgba(245, 158, 11, 0.1);
-  border: 1px solid rgba(245, 158, 11, 0.3);
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
 }
 
 .doc-status-pill {
@@ -1637,8 +1608,8 @@ dialog.docs-lightbox::backdrop {
 
 .doc-status-pill.plain {
   color: var(--text-secondary);
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: var(--chip-bg);
+  border: 1px solid var(--border-subtle);
 }
 
 .controller-card-title {
@@ -1661,15 +1632,15 @@ dialog.docs-lightbox::backdrop {
   flex-wrap: wrap;
   gap: 0.35rem;
   padding-top: 0.45rem;
-  border-top: 1px solid rgba(35, 40, 51, 0.8);
+  border-top: 1px solid var(--border-subtle);
 }
 
 .controller-card-spec {
   font-family: var(--font-mono);
   font-size: 0.7rem;
   color: var(--text-secondary);
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--chip-bg);
+  border: 1px solid var(--border-subtle);
   padding: 0.14rem 0.4rem;
   border-radius: 4px;
 }
@@ -1678,7 +1649,7 @@ dialog.docs-lightbox::backdrop {
   font-family: var(--font-mono);
   font-size: 0.76rem;
   font-weight: 600;
-  color: var(--amber-400);
+  color: var(--accent);
   margin-top: 0.25rem;
   display: inline-flex;
   align-items: center;
@@ -1686,7 +1657,7 @@ dialog.docs-lightbox::backdrop {
 }
 
 .controller-card.scribing-card .controller-card-cta {
-  color: var(--cyan-400);
+  color: var(--info);
 }
 
 /* ---------- Per-Controller 6-Phase Cut Cycle Visualization ---------- */
@@ -1749,8 +1720,8 @@ dialog.docs-lightbox::backdrop {
   width: 100%;
   overflow-x: auto;
   border-radius: var(--radius-lg);
-  border: 1px solid var(--border-light);
-  background: #070a0f;
+  border: 1px solid var(--border-subtle);
+  background: var(--surface);
   box-shadow: var(--shadow-card);
 }
 
@@ -1761,10 +1732,11 @@ dialog.docs-lightbox::backdrop {
   flex-direction: column;
 }
 
+/* Intentionally always-dark plasma arc diagram wrapper */
 .cut-cycle-svg-wrap {
   width: 100%;
-  border-bottom: 1px solid var(--border-light);
-  background: radial-gradient(circle at 50% 10%, rgba(6, 182, 212, 0.06), transparent 60%), #070a0f;
+  border-bottom: 1px solid var(--preview-border-fixed);
+  background: radial-gradient(circle at 50% 10%, rgba(6, 182, 212, 0.06), transparent 60%), var(--preview-bg-fixed);
 }
 
 .cut-cycle-svg {
@@ -1778,13 +1750,13 @@ dialog.docs-lightbox::backdrop {
   grid-template-columns: repeat(6, minmax(0, 1fr));
   width: 100%;
   box-sizing: border-box;
-  background: #0b0f17;
+  background: var(--surface);
 }
 
 .cut-stage-col {
   box-sizing: border-box;
   padding: 0.95rem 0.78rem 1.05rem;
-  border-right: 1px solid rgba(35, 40, 51, 0.85);
+  border-right: 1px solid var(--border-subtle);
   display: flex;
   flex-direction: column;
   gap: 0.55rem;
@@ -1800,7 +1772,7 @@ dialog.docs-lightbox::backdrop {
   align-items: center;
   gap: 0.4rem;
   padding-bottom: 0.45rem;
-  border-bottom: 1px solid rgba(35, 40, 51, 0.75);
+  border-bottom: 1px solid var(--border-subtle);
 }
 
 .cut-stage-num {
@@ -1809,40 +1781,40 @@ dialog.docs-lightbox::backdrop {
   font-weight: 700;
   padding: 0.14rem 0.38rem;
   border-radius: 4px;
-  background: rgba(6, 182, 212, 0.14);
-  color: var(--cyan-400);
-  border: 1px solid rgba(6, 182, 212, 0.3);
+  background: var(--info-soft);
+  color: var(--info);
+  border: 1px solid var(--info-border);
   flex-shrink: 0;
 }
 
 .cut-stage-col[data-phase="2"] .cut-stage-num {
-  background: rgba(245, 158, 11, 0.14);
-  color: var(--amber-400);
-  border-color: rgba(245, 158, 11, 0.32);
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-color: var(--accent-border);
 }
 
 .cut-stage-col[data-phase="3"] .cut-stage-num {
-  background: rgba(251, 113, 133, 0.14);
-  color: var(--rose-400);
-  border-color: rgba(251, 113, 133, 0.32);
+  background: var(--err-soft);
+  color: var(--err);
+  border-color: var(--err-border);
 }
 
 .cut-stage-col[data-phase="4"] .cut-stage-num {
-  background: rgba(16, 185, 129, 0.14);
-  color: var(--emerald-400);
-  border-color: rgba(16, 185, 129, 0.32);
+  background: var(--ok-soft);
+  color: var(--ok);
+  border-color: var(--ok-border);
 }
 
 .cut-stage-col[data-phase="5"] .cut-stage-num {
-  background: rgba(245, 158, 11, 0.14);
-  color: var(--amber-400);
-  border-color: rgba(245, 158, 11, 0.32);
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-color: var(--accent-border);
 }
 
 .cut-stage-col[data-phase="6"] .cut-stage-num {
-  background: rgba(148, 163, 184, 0.14);
-  color: #cbd5e1;
-  border-color: rgba(148, 163, 184, 0.3);
+  background: var(--chip-bg);
+  color: var(--ink);
+  border-color: var(--border-subtle);
 }
 
 .cut-stage-title {
@@ -1860,8 +1832,8 @@ dialog.docs-lightbox::backdrop {
 }
 
 .cut-stage-code-item {
-  background: rgba(7, 10, 15, 0.92);
-  border: 1px solid rgba(46, 54, 70, 0.72);
+  background: var(--surface-alt);
+  border: 1px solid var(--border-subtle);
   border-radius: 5px;
   padding: 0.38rem 0.48rem;
 }
@@ -1871,7 +1843,7 @@ dialog.docs-lightbox::backdrop {
   font-family: var(--font-mono);
   font-size: 0.73rem;
   font-weight: 600;
-  color: var(--amber-400);
+  color: var(--accent);
   word-break: break-word;
   line-height: 1.38;
 }
@@ -1914,9 +1886,9 @@ dialog.docs-lightbox::backdrop {
   padding: 0.58rem 0.75rem;
   margin-bottom: 0.7rem;
   border-radius: 6px;
-  background: rgba(6, 182, 212, 0.08);
-  border: 1px solid rgba(6, 182, 212, 0.28);
-  color: var(--cyan-400);
+  background: var(--info-soft);
+  border: 1px solid var(--info-border);
+  color: var(--info);
   font-family: var(--font-mono);
   font-size: 0.76rem;
   font-weight: 600;
@@ -1924,8 +1896,8 @@ dialog.docs-lightbox::backdrop {
 }
 
 .controller-sidebar-back:hover {
-  background: rgba(6, 182, 212, 0.16);
-  color: #fff;
+  background: var(--info);
+  color: var(--accent-ink);
 }
 
 .controller-sidebar-list {
@@ -1950,13 +1922,13 @@ dialog.docs-lightbox::backdrop {
 
 .controller-sidebar-list a:hover {
   color: var(--text-primary);
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--row-hover);
 }
 
 .controller-sidebar-list a.active {
-  color: var(--amber-400);
-  background: rgba(245, 158, 11, 0.1);
-  border-color: rgba(245, 158, 11, 0.32);
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
   font-weight: 600;
 }
 
@@ -1968,7 +1940,7 @@ dialog.docs-lightbox::backdrop {
 }
 
 .controller-sidebar-list a.active .controller-sidebar-ext {
-  color: var(--amber-400);
+  color: var(--accent);
 }
 
 /* ---------- Comparison Pages (/compare/*) ---------- */
@@ -1979,7 +1951,7 @@ dialog.docs-lightbox::backdrop {
 }
 
 .compare-card {
-  background: rgba(11, 14, 20, 0.92);
+  background: var(--surface);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
   padding: 1.35rem 1.45rem;
@@ -1989,13 +1961,13 @@ dialog.docs-lightbox::backdrop {
 }
 
 .compare-card.rotarycam {
-  border-color: rgba(245, 158, 11, 0.4);
-  background: linear-gradient(155deg, rgba(245, 158, 11, 0.08), rgba(11, 14, 20, 0.96));
+  border-color: var(--accent-border);
+  background: linear-gradient(155deg, var(--accent-soft), var(--surface) 65%);
 }
 
 .compare-card.competitor {
-  border-color: rgba(6, 182, 212, 0.35);
-  background: linear-gradient(155deg, rgba(6, 182, 212, 0.06), rgba(11, 14, 20, 0.96));
+  border-color: var(--info-border);
+  background: linear-gradient(155deg, var(--info-soft), var(--surface) 65%);
 }
 
 .compare-card-kicker {
@@ -2004,11 +1976,11 @@ dialog.docs-lightbox::backdrop {
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: var(--cyan-400);
+  color: var(--info);
 }
 
 .compare-card.rotarycam .compare-card-kicker {
-  color: var(--amber-400);
+  color: var(--accent);
 }
 
 .compare-card h3 {
@@ -2025,7 +1997,7 @@ dialog.docs-lightbox::backdrop {
 }
 
 .compare-feature-box {
-  background: rgba(9, 12, 18, 0.9);
+  background: var(--surface-alt);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
   padding: 1.15rem 1.25rem;
@@ -2052,7 +2024,7 @@ dialog.docs-lightbox::backdrop {
 }
 
 .compare-faq-item {
-  background: rgba(9, 12, 18, 0.92);
+  background: var(--surface-alt);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
   padding: 1.15rem 1.35rem;
@@ -2073,8 +2045,8 @@ dialog.docs-lightbox::backdrop {
 }
 
 .compare-cta-box {
-  background: linear-gradient(145deg, rgba(245, 158, 11, 0.1), rgba(6, 182, 212, 0.08));
-  border: 1px solid rgba(245, 158, 11, 0.38);
+  background: linear-gradient(145deg, var(--accent-soft), var(--info-soft));
+  border: 1px solid var(--accent-border);
   border-radius: var(--radius-lg);
   padding: 1.85rem 2rem;
   display: flex;
@@ -2108,8 +2080,8 @@ dialog.docs-lightbox::backdrop {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  background: var(--amber-500);
-  color: #07090d;
+  background: var(--accent);
+  color: var(--accent-ink);
   font-weight: 700;
   font-size: 0.88rem;
   padding: 0.65rem 1.15rem;
@@ -2118,7 +2090,7 @@ dialog.docs-lightbox::backdrop {
 }
 
 .compare-btn-primary:hover {
-  background: var(--amber-400);
+  background: var(--accent-hover);
   transform: translateY(-1px);
 }
 
@@ -2126,8 +2098,8 @@ dialog.docs-lightbox::backdrop {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  background: rgba(20, 23, 29, 0.95);
-  border: 1px solid var(--border-light);
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
   color: var(--text-primary);
   font-weight: 600;
   font-size: 0.88rem;
@@ -2137,8 +2109,8 @@ dialog.docs-lightbox::backdrop {
 }
 
 .compare-btn-secondary:hover {
-  border-color: var(--cyan-400);
-  color: #fff;
+  border-color: var(--info);
+  color: var(--info);
 }
 
 .trademark-disclaimer {

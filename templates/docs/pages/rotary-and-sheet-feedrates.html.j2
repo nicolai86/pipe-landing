@@ -62,7 +62,7 @@
               <p>
                 Linear axes (<code class="mono">X, Y, Z</code>) move in <code class="mono">mm</code> or <code class="mono">in</code>, while your chuck (<code class="mono">A</code>) turns in degrees (<code class="mono">&deg;</code>). How much steel passes under the nozzle depends on your tube radius (<code class="mono">R = OD / 2</code>):
               </p>
-              <div style="background: rgba(0, 0, 0, 0.5); padding: 0.85rem 1.15rem; border-radius: 6px; border: 1px solid rgba(255, 255, 255, 0.08); margin: 0.75rem 0; font-family: var(--font-mono); font-size: 0.86rem; color: var(--amber-400);">
+              <div style="background: var(--code-bg); padding: 0.85rem 1.15rem; border-radius: 6px; border: 1px solid var(--border-subtle); margin: 0.75rem 0; font-family: var(--font-mono); font-size: 0.86rem; color: var(--amber-400);">
                 Surface Distance (&Delta;s) = R &times; &Delta;A_radians = (OD / 2) &times; (&Delta;A_deg &times; &pi; / 180&deg;)
               </div>
               <p style="margin-bottom: 0;">
@@ -98,9 +98,9 @@
               <summary>Reference: Flat-Plate G21 vs. G20 Conversion Table &amp; Sample G-Code</summary>
               <div class="doc-fold-body">
                 <div style="overflow-x: auto; margin: 0 0 1rem;">
-              <table style="width: 100%; border-collapse: collapse; font-size: 0.88rem; text-align: left; background: rgba(15, 20, 28, 0.6); border: 1px solid var(--border-subtle); border-radius: 8px;">
+              <table style="width: 100%; border-collapse: collapse; font-size: 0.88rem; text-align: left; background: var(--surface); border: 1px solid var(--border-subtle); border-radius: 8px;">
                 <thead>
-                  <tr style="border-bottom: 1px solid var(--border-light); background: rgba(255,255,255,0.04);">
+                  <tr style="border-bottom: 1px solid var(--border-light); background: var(--surface-alt);">
                     <th style="padding: 0.65rem 0.95rem; font-family: var(--font-mono); font-size: 0.72rem; text-transform: uppercase; color: var(--text-muted);">Gauge / Thickness</th>
                     <th style="padding: 0.65rem 0.95rem; font-family: var(--font-mono); font-size: 0.72rem; text-transform: uppercase; color: var(--text-muted);">Metric (G21) Speed</th>
                     <th style="padding: 0.65rem 0.95rem; font-family: var(--font-mono); font-size: 0.72rem; text-transform: uppercase; color: var(--text-muted);">Imperial (G20) Speed</th>
@@ -251,11 +251,11 @@ M05 ; Torch off</code></pre>
             <details class="doc-fold">
               <summary>Why this matters: Math Proof That G93 F Stays Identical in G20 &amp; G21</summary>
               <div class="doc-fold-body">
-            <h3 style="font-size: 1.05rem; color: #fff; margin: 0.25rem 0 0.5rem;">What Does an Inverse-Time Feedrate (<code class="mono">G93 F</code>) Actually Mean?</h3>
+            <h3 style="font-size: 1.05rem; color: var(--ink-strong); margin: 0.25rem 0 0.5rem;">What Does an Inverse-Time Feedrate (<code class="mono">G93 F</code>) Actually Mean?</h3>
             <p>
               In <code class="mono">G93</code>, the <code class="mono">F</code> word does <em>not</em> mean distance per minute. It specifies the <strong>inverse of the time in minutes</strong> required to complete the move:
             </p>
-            <div style="background: rgba(0, 0, 0, 0.5); padding: 0.85rem 1.15rem; border-radius: 6px; border: 1px solid rgba(255, 255, 255, 0.08); margin: 0.75rem 0; font-family: var(--font-mono); font-size: 0.88rem; color: var(--amber-400);">
+            <div style="background: var(--code-bg); padding: 0.85rem 1.15rem; border-radius: 6px; border: 1px solid var(--border-subtle); margin: 0.75rem 0; font-family: var(--font-mono); font-size: 0.88rem; color: var(--amber-400);">
               F = 1 / &Delta;t_minutes = 60 / &Delta;t_seconds &emsp;&hArr;&emsp; &Delta;t_seconds = 60 / F
             </div>
             <ul class="doc-bullet-list">
@@ -264,11 +264,11 @@ M05 ; Torch off</code></pre>
               <li>If a G-code line has <code class="mono">F2000.0</code>, the move completes in <code class="mono">60 / 2000 = 0.030 seconds</code>.</li>
             </ul>
 
-            <h3 style="font-size: 1.15rem; color: #fff; margin: 1.5rem 0 0.5rem;">The Step-by-Step Proof: Why <code class="mono">F_G20</code> Equals <code class="mono">F_G21</code></h3>
+            <h3 style="font-size: 1.15rem; color: var(--ink-strong); margin: 1.5rem 0 0.5rem;">The Step-by-Step Proof: Why <code class="mono">F_G20</code> Equals <code class="mono">F_G21</code></h3>
             <p>
               How does CAM software calculate <code class="mono">F</code> in <code class="mono">G93</code>? It divides your desired plasma surface cut speed by the true physical length of the segment along the tube surface:
             </p>
-            <div style="background: rgba(0, 0, 0, 0.5); padding: 0.75rem 1rem; border-radius: 6px; border: 1px solid rgba(255, 255, 255, 0.08); margin: 0.5rem 0; font-family: var(--font-mono); font-size: 0.86rem; color: var(--cyan-400);">
+            <div style="background: var(--code-bg); padding: 0.75rem 1rem; border-radius: 6px; border: 1px solid var(--border-subtle); margin: 0.5rem 0; font-family: var(--font-mono); font-size: 0.86rem; color: var(--cyan-400);">
               F = (Surface Cutting Speed) / (Surface Move Distance)
             </div>
 
@@ -283,9 +283,9 @@ M05 ; Torch off</code></pre>
             </ul>
 
             <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 1rem; margin-top: 0.85rem;">
-              <div style="background: rgba(6, 182, 212, 0.06); border: 1px solid rgba(6, 182, 212, 0.25); border-radius: 8px; padding: 1.15rem;">
+              <div style="background: var(--info-soft); border: 1px solid var(--info-border); border-radius: 8px; padding: 1.15rem;">
                 <div class="mono" style="font-size: 0.75rem; color: var(--cyan-400); font-weight: 700; margin-bottom: 0.5rem;">METRIC CALCULATION (G21)</div>
-                <p style="font-family: var(--font-mono); font-size: 0.84rem; line-height: 1.7; margin: 0; color: #cbd5e1;">
+                <p style="font-family: var(--font-mono); font-size: 0.84rem; line-height: 1.7; margin: 0; color: var(--ink);">
                   Speed = 2540.0 mm/min<br />
                   Surface Distance = 2.540 mm<br />
                   &Delta;t = 2.540 / 2540.0 = 0.001 min (0.060s)<br />
@@ -293,9 +293,9 @@ M05 ; Torch off</code></pre>
                 </p>
               </div>
 
-              <div style="background: rgba(245, 158, 11, 0.06); border: 1px solid rgba(245, 158, 11, 0.25); border-radius: 8px; padding: 1.15rem;">
+              <div style="background: var(--accent-soft); border: 1px solid var(--accent-border); border-radius: 8px; padding: 1.15rem;">
                 <div class="mono" style="font-size: 0.75rem; color: var(--amber-400); font-weight: 700; margin-bottom: 0.5rem;">IMPERIAL CALCULATION (G20)</div>
-                <p style="font-family: var(--font-mono); font-size: 0.84rem; line-height: 1.7; margin: 0; color: #cbd5e1;">
+                <p style="font-family: var(--font-mono); font-size: 0.84rem; line-height: 1.7; margin: 0; color: var(--ink);">
                   Speed = 100.0 in/min (2540 &divide; 25.4)<br />
                   Surface Distance = 0.1000 in (2.540 &divide; 25.4)<br />
                   &Delta;t = 0.1000 / 100.0 = 0.001 min (0.060s)<br />
@@ -314,7 +314,7 @@ M05 ; Torch off</code></pre>
               <p style="margin-top: 0.5rem;">
                 If a CAM post-processor mistakenly divided a <code class="mono">G93</code> <code class="mono">F</code> word by 25.4 when exporting Imperial G-code:
               </p>
-              <div style="background: rgba(0, 0, 0, 0.5); padding: 0.65rem 1rem; border-radius: 6px; border: 1px solid rgba(255, 255, 255, 0.08); margin: 0.5rem 0; font-family: var(--font-mono); font-size: 0.84rem; color: #f43f5e;">
+              <div style="background: var(--code-bg); padding: 0.65rem 1rem; border-radius: 6px; border: 1px solid var(--border-subtle); margin: 0.5rem 0; font-family: var(--font-mono); font-size: 0.84rem; color: var(--err);">
                 Wrong F = 1000.0 &divide; 25.4 = F39.37 &emsp;&rarr;&emsp; Move Time &Delta;t = 60 / 39.37 = 1.524 seconds!
               </div>
               <p style="margin-bottom: 0;">
@@ -425,7 +425,7 @@ G00 Z0.9843</code></pre>
             <ul class="doc-bullet-list" style="margin-top: 0;">
               <li>
                 <strong>SimCNC &lt; 3.6 (e.g. Stable 3.5):</strong> Lacks native <code class="mono">G93</code> inverse-time support. In <code class="mono">G94</code> mode, SimCNC calculates move length across all active axes as a <strong>4D Euclidean vector</strong>:
-                <div style="background: rgba(0, 0, 0, 0.5); padding: 0.85rem 1.15rem; border-radius: 6px; border: 1px solid rgba(255, 255, 255, 0.08); margin: 0.75rem 0; font-family: var(--font-mono); font-size: 0.88rem; color: var(--emerald-400);">
+                <div style="background: var(--code-bg); padding: 0.85rem 1.15rem; border-radius: 6px; border: 1px solid var(--border-subtle); margin: 0.75rem 0; font-family: var(--font-mono); font-size: 0.88rem; color: var(--emerald-400);">
                   L_4D = &radic;(&Delta;X&sup2; + &Delta;Y&sup2; + &Delta;Z&sup2; + &Delta;A&sup2;)
                 </div>
                 Here <code class="mono">X, Y, Z</code> are linear units (mm or in) and <code class="mono">A</code> is degrees (<code class="mono">&deg;</code>). Your G-code outputs the spoofed <code class="mono">F</code> word on every line.
@@ -440,20 +440,20 @@ G00 Z0.9843</code></pre>
               </li>
             </ul>
 
-            <h3 style="font-size: 1.15rem; color: #fff; margin: 1.25rem 0 0.5rem;">How Your SimCNC 4D Feedrate Is Spoofed (SimCNC &lt; 3.6)</h3>
+            <h3 style="font-size: 1.15rem; color: var(--ink-strong); margin: 1.25rem 0 0.5rem;">How Your SimCNC 4D Feedrate Is Spoofed (SimCNC &lt; 3.6)</h3>
             <p>
               SimCNC &lt; 3.6 does not know your physical tube radius. A standard linear <code class="mono">F</code> word makes rotary cuts crawl or race. Your post finds the true move time <code class="mono">&Delta;t</code> from target surface speed, then solves for the exact <code class="mono">F</code> value that makes SimCNC's 4D planner finish on time:
             </p>
-            <div style="background: rgba(0, 0, 0, 0.5); padding: 0.75rem 1rem; border-radius: 6px; border: 1px solid rgba(255, 255, 255, 0.08); margin: 0.5rem 0; font-family: var(--font-mono); font-size: 0.86rem; color: var(--amber-400);">
+            <div style="background: var(--code-bg); padding: 0.75rem 1rem; border-radius: 6px; border: 1px solid var(--border-subtle); margin: 0.5rem 0; font-family: var(--font-mono); font-size: 0.86rem; color: var(--amber-400);">
               F_spoofed = L_4D / &Delta;t = &radic;(&Delta;X&sup2; + &Delta;Y&sup2; + &Delta;Z&sup2; + &Delta;A&sup2;) / &Delta;t
             </div>
 
-            <h3 style="font-size: 1.15rem; color: #fff; margin: 1.5rem 0 0.5rem;">What Happens in <code class="mono">G21</code> vs. <code class="mono">G20</code> Under SimCNC 4D?</h3>
+            <h3 style="font-size: 1.15rem; color: var(--ink-strong); margin: 1.5rem 0 0.5rem;">What Happens in <code class="mono">G21</code> vs. <code class="mono">G20</code> Under SimCNC 4D?</h3>
             <ul class="doc-bullet-list">
               <li>
                 <strong>Pure Rotary Chuck Spins (&Delta;X = &Delta;Y = &Delta;Z = 0):</strong>
                 When only the chuck turns, <code class="mono">L_4D = |&Delta;A|</code> degrees. In <code class="mono">G94</code> / SimCNC &lt; 3.6, <code class="mono">F</code> means degrees per minute:
-                <div style="background: rgba(0, 0, 0, 0.5); padding: 0.5rem 0.85rem; border-radius: 4px; margin: 0.35rem 0; font-family: var(--font-mono); font-size: 0.82rem; color: var(--cyan-400);">
+                <div style="background: var(--code-bg); padding: 0.5rem 0.85rem; border-radius: 4px; border: 1px solid var(--border-subtle); margin: 0.35rem 0; font-family: var(--font-mono); font-size: 0.82rem; color: var(--cyan-400);">
                   F_pure_A = (&Delta;A / &Delta;t) = (Surface Speed / (&pi; &times; OD)) &times; 360&deg;
                 </div>
                 Since chuck RPM for a set surface speed depends only on tube OD, <strong>pure-A moves keep the exact same F value in G21 and G20.</strong>
@@ -523,9 +523,9 @@ G00 Z25.000 ; Retract</code></pre>
               <summary>Reference: All {{ total_controllers }} Controllers G21 vs. G20 Feedrate Matrix</summary>
               <div class="doc-fold-body">
                 <div style="overflow-x: auto; margin: 0;">
-              <table style="width: 100%; border-collapse: collapse; font-size: 0.85rem; text-align: left; background: rgba(15, 20, 28, 0.6); border: 1px solid var(--border-subtle); border-radius: 8px;">
+              <table style="width: 100%; border-collapse: collapse; font-size: 0.85rem; text-align: left; background: var(--surface); border: 1px solid var(--border-subtle); border-radius: 8px;">
                 <thead>
-                  <tr style="border-bottom: 1px solid var(--border-light); background: rgba(255,255,255,0.04);">
+                  <tr style="border-bottom: 1px solid var(--border-light); background: var(--surface-alt);">
                     <th style="padding: 0.65rem 0.85rem; font-family: var(--font-mono); font-size: 0.7rem; text-transform: uppercase; color: var(--text-muted);">Controller Post</th>
                     <th style="padding: 0.65rem 0.85rem; font-family: var(--font-mono); font-size: 0.7rem; text-transform: uppercase; color: var(--text-muted);">Stock Type</th>
                     <th style="padding: 0.65rem 0.85rem; font-family: var(--font-mono); font-size: 0.7rem; text-transform: uppercase; color: var(--text-muted);">Feed Mode</th>

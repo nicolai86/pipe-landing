@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="color-scheme" content="dark" />
+  <meta name="color-scheme" content="light dark" />
   
   <!-- Primary SEO Meta -->
   <title>Downloads &amp; Engineering Changelog | RotaryCAM</title>
@@ -12,7 +12,8 @@
   <meta name="author" content="Raphael Randschau" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <link rel="canonical" href="https://rotarycam.app/changelog.html" />
-  <meta name="theme-color" content="#0d0f12" />
+  <meta name="theme-color" content="#0d0f12" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#f8fafc" media="(prefers-color-scheme: light)" />
 
   <!-- Open Graph / Facebook -->
   <meta property="og:type" content="website" />
@@ -77,23 +78,9 @@
     }
   </script>
 
+  <link rel="stylesheet" href="assets/theme.css?v=20261228b" />
   <style>
     :root {
-      color-scheme: dark;
-      accent-color: #f59e0b;
-      --bg: #0d0f12;
-      --surface: #14171d;
-      --surface-border: #232833;
-      --surface-hover: #1c212b;
-      --plasma-amber: #f59e0b;
-      --plasma-glow: rgba(245, 158, 11, 0.2);
-      --cyan-arc: #06b6d4;
-      --emerald-cut: #10b981;
-      --emerald-glow: rgba(16, 185, 129, 0.2);
-      --text: #e2e8f0;
-      --text-muted: #94a3b8;
-      --text-dim: #64748b;
-      --code-bg: #090b0e;
       --radius: 8px;
     }
 
@@ -119,7 +106,7 @@
     }
 
     :focus-visible {
-      outline: 2px solid var(--plasma-amber);
+      outline: 2px solid var(--focus);
       outline-offset: 2px;
     }
 
@@ -144,7 +131,7 @@
 
     h1, h2, h3, h4, .brand {
       font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
-      color: #fff;
+      color: var(--ink-strong);
     }
 
     .mono {
@@ -156,7 +143,7 @@
       position: sticky;
       top: 0;
       z-index: 1000;
-      background: rgba(13, 15, 18, 0.92);
+      background: var(--header);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--surface-border);
@@ -178,7 +165,7 @@
       gap: 0.5rem;
       font-size: 1.15rem;
       font-weight: 700;
-      color: #fff;
+      color: var(--ink-strong);
       text-decoration: none;
       letter-spacing: -0.01em;
       white-space: nowrap;
@@ -187,9 +174,9 @@
 
     .brand-tag {
       font-size: 0.68rem;
-      background: rgba(245, 158, 11, 0.15);
-      color: var(--plasma-amber);
-      border: 1px solid rgba(245, 158, 11, 0.3);
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--accent-border);
       padding: 2px 6px;
       border-radius: 4px;
       letter-spacing: 0.5px;
@@ -217,11 +204,11 @@
     }
 
     .nav-links a:hover {
-      color: #fff;
+      color: var(--ink-strong);
     }
 
     .nav-links a.active {
-      color: #fff;
+      color: var(--ink-strong);
       font-weight: 600;
     }
 
@@ -232,7 +219,7 @@
       left: 0;
       width: 100%;
       height: 2px;
-      background: var(--plasma-amber);
+      background: var(--accent);
       border-radius: 2px;
       box-shadow: 0 0 8px var(--plasma-glow);
     }
@@ -241,8 +228,8 @@
       display: inline-flex;
       align-items: center;
       gap: 0.45rem;
-      background: var(--plasma-amber);
-      color: #000;
+      background: var(--accent);
+      color: var(--accent-ink);
       padding: 0.48rem 1.05rem;
       border-radius: var(--radius);
       font-size: 0.85rem;
@@ -252,11 +239,11 @@
       white-space: nowrap;
       flex-shrink: 0;
       transition: all 0.2s ease;
-      box-shadow: 0 0 16px var(--plasma-glow);
+      box-shadow: 0 4px 16px var(--accent-glow);
     }
 
     .nav-cta:hover {
-      background: #fbbf24;
+      background: var(--accent-hover);
       transform: translateY(-1px);
     }
 
@@ -271,9 +258,9 @@
       display: inline-flex;
       align-items: center;
       gap: 0.5rem;
-      background: rgba(245, 158, 11, 0.1);
-      border: 1px solid rgba(245, 158, 11, 0.3);
-      color: var(--plasma-amber);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent);
       font-size: 0.8rem;
       padding: 4px 12px;
       border-radius: 9999px;
@@ -288,7 +275,7 @@
     }
 
     .page-hero h1 span {
-      background: linear-gradient(135deg, #fff 40%, var(--plasma-amber));
+      background: linear-gradient(135deg, var(--hero-grad-start) 40%, var(--accent));
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
@@ -302,12 +289,12 @@
 
     /* Public Beta & License Card */
     .beta-card {
-      background: linear-gradient(145deg, rgba(20, 23, 29, 0.98), rgba(26, 31, 41, 0.98));
-      border: 1px solid rgba(245, 158, 11, 0.35);
+      background: var(--surface);
+      border: 1px solid var(--accent-border);
       border-radius: 12px;
       padding: 2.25rem;
       margin: 2rem 0 3.5rem;
-      box-shadow: 0 20px 50px rgba(0,0,0,0.5), 0 0 25px rgba(245, 158, 11, 0.08);
+      box-shadow: var(--shadow-elevated);
       position: relative;
       overflow: hidden;
     }
@@ -319,7 +306,7 @@
       left: 0;
       right: 0;
       height: 3px;
-      background: linear-gradient(90deg, var(--plasma-amber), var(--cyan-arc), var(--emerald-cut));
+      background: linear-gradient(90deg, var(--accent), var(--info), var(--ok));
     }
 
     .beta-header {
@@ -346,9 +333,9 @@
       display: inline-flex;
       align-items: center;
       gap: 0.45rem;
-      background: rgba(16, 185, 129, 0.12);
-      border: 1px solid rgba(16, 185, 129, 0.35);
-      color: var(--emerald-cut);
+      background: var(--ok-soft);
+      border: 1px solid var(--ok-border);
+      color: var(--ok);
       padding: 0.35rem 0.85rem;
       border-radius: 6px;
       font-size: 0.8rem;
@@ -365,7 +352,7 @@
     }
 
     .beta-feat-item {
-      background: rgba(10, 12, 16, 0.6);
+      background: var(--surface-alt);
       border: 1px solid var(--surface-border);
       border-radius: 8px;
       padding: 1rem 1.15rem;
@@ -375,13 +362,13 @@
     }
 
     .beta-feat-icon {
-      color: var(--emerald-cut);
+      color: var(--ok);
       font-size: 1.1rem;
       line-height: 1.2;
     }
 
     .beta-feat-title {
-      color: #fff;
+      color: var(--ink-strong);
       font-weight: 600;
       font-size: 0.88rem;
       margin-bottom: 0.2rem;
@@ -414,14 +401,14 @@
     }
 
     .download-card:hover {
-      border-color: rgba(245, 158, 11, 0.45);
+      border-color: var(--accent-border);
       transform: translateY(-2px);
-      box-shadow: 0 12px 28px rgba(0,0,0,0.4);
+      box-shadow: var(--shadow-card);
     }
 
     .download-card.highlight {
-      border-color: var(--plasma-amber);
-      background: linear-gradient(180deg, rgba(245, 158, 11, 0.05) 0%, rgba(20, 23, 29, 0.95) 100%);
+      border-color: var(--accent);
+      background: linear-gradient(180deg, var(--accent-soft) 0%, var(--surface) 100%);
     }
 
     .download-os-header {
@@ -435,19 +422,19 @@
       width: 36px;
       height: 36px;
       border-radius: 8px;
-      background: rgba(255, 255, 255, 0.05);
+      background: var(--chip-bg);
       border: 1px solid var(--surface-border);
       display: flex;
       align-items: center;
       justify-content: center;
-      color: #fff;
+      color: var(--ink-strong);
       flex-shrink: 0;
     }
 
     .download-os-title {
       font-size: 1.05rem;
       font-weight: 700;
-      color: #fff;
+      color: var(--ink-strong);
     }
 
     .download-os-sub {
@@ -461,8 +448,8 @@
       align-items: center;
       justify-content: center;
       gap: 0.5rem;
-      background: var(--plasma-amber);
-      color: #000;
+      background: var(--accent);
+      color: var(--accent-ink);
       font-weight: 700;
       font-size: 0.88rem;
       padding: 0.75rem 1.25rem;
@@ -470,11 +457,11 @@
       text-decoration: none;
       transition: all 0.15s ease;
       margin-top: 1rem;
-      box-shadow: 0 0 18px var(--plasma-glow);
+      box-shadow: 0 4px 16px var(--accent-glow);
     }
 
     .download-btn:hover {
-      background: #fbbf24;
+      background: var(--accent-hover);
       transform: translateY(-1px);
     }
 
@@ -483,15 +470,15 @@
       font-size: 0.76rem;
       color: var(--text-muted);
       line-height: 1.45;
-      background: rgba(0, 0, 0, 0.35);
-      border: 1px solid rgba(255, 255, 255, 0.05);
+      background: var(--surface-alt);
+      border: 1px solid var(--border-subtle);
       padding: 0.55rem 0.75rem;
       border-radius: 6px;
     }
 
     .download-note code {
-      color: var(--cyan-arc);
-      background: rgba(6, 182, 212, 0.1);
+      color: var(--info);
+      background: var(--info-soft);
       padding: 1px 4px;
       border-radius: 3px;
       font-family: 'JetBrains Mono', monospace;
@@ -501,7 +488,7 @@
 
     /* License Token Block */
     .license-block {
-      background: #090b0e;
+      background: var(--surface-alt);
       border: 1px solid var(--surface-border);
       border-radius: 8px;
       padding: 1.25rem;
@@ -520,7 +507,7 @@
     .license-title {
       font-size: 0.88rem;
       font-weight: 700;
-      color: #fff;
+      color: var(--ink-strong);
       display: flex;
       align-items: center;
       gap: 0.5rem;
@@ -530,9 +517,9 @@
       display: inline-flex;
       align-items: center;
       gap: 0.45rem;
-      background: rgba(245, 158, 11, 0.15);
-      color: var(--plasma-amber);
-      border: 1px solid rgba(245, 158, 11, 0.3);
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--accent-border);
       padding: 0.4rem 0.85rem;
       border-radius: 6px;
       font-size: 0.78rem;
@@ -543,24 +530,24 @@
     }
 
     .copy-btn:hover {
-      background: var(--plasma-amber);
-      color: #000;
+      background: var(--accent);
+      color: var(--accent-ink);
     }
 
     .copy-btn.copied {
-      background: rgba(16, 185, 129, 0.2);
-      color: var(--emerald-cut);
-      border-color: var(--emerald-cut);
+      background: var(--ok-soft);
+      color: var(--ok);
+      border-color: var(--ok);
     }
 
     .license-box {
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.72rem;
-      color: var(--cyan-arc);
-      background: rgba(0, 0, 0, 0.6);
+      color: var(--info);
+      background: var(--code-bg);
       padding: 0.85rem 1rem;
       border-radius: 6px;
-      border: 1px solid rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-subtle);
       word-break: break-all;
       max-height: 85px;
       overflow-y: auto;
@@ -600,21 +587,21 @@
     }
 
     .jump-pill:hover {
-      color: #fff;
-      border-color: rgba(245, 158, 11, 0.4);
+      color: var(--ink-strong);
+      border-color: var(--accent-border);
       background: var(--surface-hover);
     }
 
     .jump-pill.highlight {
-      color: var(--cyan-arc);
-      border-color: rgba(6, 182, 212, 0.35);
-      background: rgba(6, 182, 212, 0.08);
+      color: var(--info);
+      border-color: var(--info-border);
+      background: var(--info-soft);
     }
 
     .jump-pill.highlight:hover {
-      color: #fff;
-      border-color: var(--cyan-arc);
-      background: rgba(6, 182, 212, 0.15);
+      color: var(--accent-ink);
+      border-color: var(--info);
+      background: var(--info);
     }
 
     /* Roadmap Section */
@@ -632,9 +619,9 @@
       display: inline-flex;
       align-items: center;
       gap: 0.45rem;
-      background: rgba(6, 182, 212, 0.12);
-      border: 1px solid rgba(6, 182, 212, 0.35);
-      color: var(--cyan-arc);
+      background: var(--info-soft);
+      border: 1px solid var(--info-border);
+      color: var(--info);
       padding: 0.3rem 0.8rem;
       border-radius: 6px;
       font-size: 0.76rem;
@@ -647,8 +634,8 @@
       width: 7px;
       height: 7px;
       border-radius: 50%;
-      background: var(--cyan-arc);
-      box-shadow: 0 0 6px var(--cyan-arc);
+      background: var(--info);
+      box-shadow: 0 0 6px var(--info-border);
     }
 
     .roadmap-header h2 {
@@ -658,7 +645,7 @@
     }
 
     .roadmap-header h2 span {
-      background: linear-gradient(135deg, #fff 40%, var(--cyan-arc));
+      background: linear-gradient(135deg, var(--hero-grad-start) 40%, var(--info));
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
@@ -681,7 +668,7 @@
       border: 1px solid var(--surface-border);
       border-radius: 10px;
       padding: 1.75rem;
-      box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+      box-shadow: var(--shadow-card);
       display: flex;
       flex-direction: column;
       position: relative;
@@ -690,7 +677,7 @@
     }
 
     .roadmap-card:hover {
-      border-color: rgba(6, 182, 212, 0.4);
+      border-color: var(--info-border);
       transform: translateY(-2px);
     }
 
@@ -701,16 +688,16 @@
       left: 0;
       right: 0;
       height: 3px;
-      background: linear-gradient(90deg, var(--plasma-amber), var(--cyan-arc));
-      opacity: 0.7;
+      background: linear-gradient(90deg, var(--accent), var(--info));
+      opacity: 0.75;
     }
 
     .roadmap-card.upcoming::before {
-      background: linear-gradient(90deg, var(--plasma-amber), var(--cyan-arc));
+      background: linear-gradient(90deg, var(--accent), var(--info));
     }
 
     .roadmap-card.planned::before {
-      background: linear-gradient(90deg, var(--cyan-arc), #38bdf8);
+      background: linear-gradient(90deg, var(--info), var(--syn-ty));
     }
 
     .roadmap-card.horizon {
@@ -718,7 +705,7 @@
     }
 
     .roadmap-card.horizon::before {
-      background: linear-gradient(90deg, var(--cyan-arc), var(--emerald-cut));
+      background: linear-gradient(90deg, var(--info), var(--ok));
     }
 
     .roadmap-card-header {
@@ -728,16 +715,16 @@
       gap: 1rem;
       margin-bottom: 1.25rem;
       padding-bottom: 0.85rem;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      border-bottom: 1px solid var(--border-subtle);
     }
 
     .roadmap-milestone-tag {
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.75rem;
       font-weight: 700;
-      color: var(--plasma-amber);
-      background: rgba(245, 158, 11, 0.12);
-      border: 1px solid rgba(245, 158, 11, 0.3);
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
       padding: 2px 8px;
       border-radius: 4px;
       letter-spacing: 0.03em;
@@ -745,39 +732,39 @@
 
     .roadmap-card.planned .roadmap-milestone-tag,
     .roadmap-card.horizon .roadmap-milestone-tag {
-      color: var(--cyan-arc);
-      background: rgba(6, 182, 212, 0.12);
-      border-color: rgba(6, 182, 212, 0.3);
+      color: var(--info);
+      background: var(--info-soft);
+      border-color: var(--info-border);
     }
 
     .roadmap-status-pill {
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.7rem;
       color: var(--text-dim);
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: var(--chip-bg);
+      border: 1px solid var(--border-subtle);
       padding: 2px 7px;
       border-radius: 4px;
       white-space: nowrap;
     }
 
     .roadmap-card.upcoming .roadmap-status-pill {
-      color: var(--plasma-amber);
-      background: rgba(245, 158, 11, 0.1);
-      border-color: rgba(245, 158, 11, 0.28);
+      color: var(--accent);
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
     }
 
     .roadmap-card.planned .roadmap-status-pill,
     .roadmap-card.horizon .roadmap-status-pill {
-      color: var(--cyan-arc);
-      background: rgba(6, 182, 212, 0.1);
-      border-color: rgba(6, 182, 212, 0.25);
+      color: var(--info);
+      background: var(--info-soft);
+      border-color: var(--info-border);
     }
 
     .roadmap-card-title {
       font-size: 1.15rem;
       font-weight: 700;
-      color: #fff;
+      color: var(--ink-strong);
       margin-top: 0.25rem;
       letter-spacing: -0.01em;
     }
@@ -805,9 +792,9 @@
       width: 22px;
       height: 22px;
       border-radius: 6px;
-      background: rgba(255, 255, 255, 0.05);
+      background: var(--chip-bg);
       border: 1px solid var(--surface-border);
-      color: var(--cyan-arc);
+      color: var(--info);
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.72rem;
       font-weight: 700;
@@ -821,7 +808,7 @@
     .roadmap-feat-body h3 {
       font-size: 0.94rem;
       font-weight: 600;
-      color: #fff;
+      color: var(--ink-strong);
       margin-bottom: 0.25rem;
       line-height: 1.35;
     }
@@ -851,7 +838,7 @@
       top: 15px;
       bottom: 20px;
       width: 2px;
-      background: linear-gradient(180deg, var(--plasma-amber), rgba(35, 40, 51, 0.5));
+      background: linear-gradient(180deg, var(--accent), var(--border-subtle));
     }
 
     .release-entry {
@@ -867,11 +854,11 @@
       height: 24px;
       border-radius: 50%;
       background: var(--bg);
-      border: 2px solid var(--plasma-amber);
+      border: 2px solid var(--accent);
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 0 12px var(--plasma-glow);
+      box-shadow: 0 0 12px var(--accent-glow);
     }
 
     .release-marker::after {
@@ -879,7 +866,7 @@
       width: 8px;
       height: 8px;
       border-radius: 50%;
-      background: var(--plasma-amber);
+      background: var(--accent);
     }
 
     .release-card {
@@ -887,12 +874,12 @@
       border: 1px solid var(--surface-border);
       border-radius: 10px;
       padding: 2rem;
-      box-shadow: 0 12px 30px rgba(0,0,0,0.3);
+      box-shadow: var(--shadow-card);
       transition: border-color 0.2s ease;
     }
 
     .release-card:hover {
-      border-color: rgba(245, 158, 11, 0.3);
+      border-color: var(--accent-border);
     }
 
     .release-meta {
@@ -903,7 +890,7 @@
       flex-wrap: wrap;
       margin-bottom: 0.85rem;
       padding-bottom: 0.85rem;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      border-bottom: 1px solid var(--border-subtle);
     }
 
     .release-date-wrap {
@@ -915,16 +902,16 @@
     .release-date {
       font-size: 1.15rem;
       font-weight: 700;
-      color: #fff;
+      color: var(--ink-strong);
       font-family: 'Space Grotesk', sans-serif;
     }
 
     .release-version-pill {
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.72rem;
-      color: var(--plasma-amber);
-      background: rgba(245, 158, 11, 0.1);
-      border: 1px solid rgba(245, 158, 11, 0.25);
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
       padding: 2px 8px;
       border-radius: 4px;
       font-weight: 600;
@@ -967,38 +954,38 @@
     }
 
     .badge-new {
-      background: rgba(16, 185, 129, 0.15);
-      color: var(--emerald-cut);
-      border: 1px solid rgba(16, 185, 129, 0.35);
+      background: var(--ok-soft);
+      color: var(--ok);
+      border: 1px solid var(--ok-border);
     }
 
     .badge-improvement {
-      background: rgba(6, 182, 212, 0.15);
-      color: var(--cyan-arc);
-      border: 1px solid rgba(6, 182, 212, 0.35);
+      background: var(--info-soft);
+      color: var(--info);
+      border: 1px solid var(--info-border);
     }
 
     .badge-fix {
-      background: rgba(245, 158, 11, 0.15);
-      color: var(--plasma-amber);
-      border: 1px solid rgba(245, 158, 11, 0.35);
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--accent-border);
     }
 
     .badge-performance {
-      background: rgba(168, 85, 247, 0.15);
-      color: #c084fc;
-      border: 1px solid rgba(168, 85, 247, 0.35);
+      background: var(--perf-soft);
+      color: var(--perf);
+      border: 1px solid var(--perf-border);
     }
 
     .change-content strong {
-      color: #fff;
+      color: var(--ink-strong);
     }
 
     .change-content code {
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.82rem;
-      background: rgba(255, 255, 255, 0.06);
-      color: var(--plasma-amber);
+      background: var(--chip-bg);
+      color: var(--accent);
       padding: 1px 5px;
       border-radius: 4px;
     }
@@ -1024,7 +1011,7 @@
     }
 
     .footer-brand {
-      color: #f1f5f9;
+      color: var(--ink-strong);
       font-weight: 600;
       letter-spacing: 0.02em;
     }
@@ -1308,7 +1295,7 @@
           </div>
         </div>
         <div class="license-helper">
-          Every macOS <code class="mono" style="color: #fff;">.dmg</code>, Windows <code class="mono" style="color: #fff;">.zip</code>, and Linux <code class="mono" style="color: #fff;">.zip</code> installer starts in Restricted Trial (Guest) mode with zero internet or account required: inspect any STEP/DXF/SVG file in 3D, run full nesting and simulation, and export complete G-code for built-in Quick CAD samples. To unlock full G-code and healed DXF/SVG export on your own files, grab a perpetual <a href="./#pricing" style="color: var(--plasma-amber); text-decoration: none; font-weight: 600;">Maker ($199) or Pro Shop ($399) license &rarr;</a> before introductory prices go up on January 4th, then paste your <code class="mono" style="color: #fff;">rotarycam.lic</code> key on the <code class="mono" style="color: #fff;">/login</code> screen or drop <code class="mono" style="color: #fff;">rotarycam.lic</code> into <code class="mono" style="color: #fff;">~/Library/Application Support/RotaryCAM/rotarycam.lic</code> (macOS) or next to the executable (Windows/Linux).
+          Every macOS <code class="mono" style="color: var(--ink-strong);">.dmg</code>, Windows <code class="mono" style="color: var(--ink-strong);">.zip</code>, and Linux <code class="mono" style="color: var(--ink-strong);">.zip</code> installer starts in Restricted Trial (Guest) mode with zero internet or account required: inspect any STEP/DXF/SVG file in 3D, run full nesting and simulation, and export complete G-code for built-in Quick CAD samples. To unlock full G-code and healed DXF/SVG export on your own files, grab a perpetual <a href="./#pricing" style="color: var(--plasma-amber); text-decoration: none; font-weight: 600;">Maker ($199) or Pro Shop ($399) license &rarr;</a> before introductory prices go up on January 4th, then paste your <code class="mono" style="color: var(--ink-strong);">rotarycam.lic</code> key on the <code class="mono" style="color: var(--ink-strong);">/login</code> screen or drop <code class="mono" style="color: var(--ink-strong);">rotarycam.lic</code> into <code class="mono" style="color: var(--ink-strong);">~/Library/Application Support/RotaryCAM/rotarycam.lic</code> (macOS) or next to the executable (Windows/Linux).
         </div>
       </div>
     </div>
@@ -2742,7 +2729,7 @@
       <a href="plasma-thc.html" class="footer-link" style="color: var(--plasma-amber); font-weight: 600;">Hardware THC ($249&ndash;$299 USD) ↗</a>
       <a href="hardware-ohmic.html" class="footer-link" style="color: var(--plasma-amber); font-weight: 600;">Smart Ohmic Sensor ↗</a>
       <a href="build-guide.html" class="footer-link" style="color: var(--plasma-amber);">Build Your Own Table ↗</a>
-      <a href="changelog.html" class="footer-link" style="color: #fff;">Changelog</a>
+      <a href="changelog.html" class="footer-link" style="color: var(--ink-strong);">Changelog</a>
       <a href="blog/" class="footer-link" style="color: var(--cyan-arc);">Engineering Blog ↗</a>
       <div class="footer-compare-group" style="display: flex; align-items: center; gap: 0.5rem 1.15rem; flex-wrap: wrap; flex-basis: 100%;">
         <span class="footer-link" style="color: var(--text-muted); cursor: default;">Compare:</span>

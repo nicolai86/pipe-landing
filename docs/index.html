@@ -3,7 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="color-scheme" content="dark" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#0d0f12" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#f8fafc" media="(prefers-color-scheme: light)" />
   <title>RotaryCAM Docs | 4-Axis Rotary & Flat-Sheet Plasma Guides</title>
   <meta name="description" content="Step-by-step RotaryCAM guides for 4-axis tube cutting, zero-bevel copes, stick nesting, DXF/SVG flat sheets, cut charts, and CNC controller setup." />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
@@ -28,6 +30,9 @@
   <link rel="icon" href="../favicon.ico" sizes="any" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='14' fill='%2314171d' stroke='%23f59e0b' stroke-width='2'/><path d='M16 6v20M6 16h20' stroke='%2306b6d4' stroke-width='2' stroke-linecap='round'/><circle cx='16' cy='16' r='4' fill='%23f59e0b'/></svg>" />
   <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png" />
+
+  <!-- Theme Tokens (Pure CSS, 0ms FOUC) -->
+  <link rel="stylesheet" href="../assets/theme.css?v=20261228b" />
 
   
   <script type="application/ld+json">
@@ -82,69 +87,69 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
 
   <!-- Styles -->
-  <link rel="stylesheet" href="docs.css?v=20261228a" />
+  <link rel="stylesheet" href="docs.css?v=20261228b" />
   <style>
-    .site-header { position: sticky; top: 0; z-index: 1000; background: rgba(13, 15, 18, 0.92); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid #232833; width: 100%; box-sizing: border-box; }
+    .site-header { position: sticky; top: 0; z-index: 1000; background: var(--header); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--border-subtle); width: 100%; box-sizing: border-box; }
     .site-header nav { max-width: 1240px; margin: 0 auto; padding: 0.85rem 1.5rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; box-sizing: border-box; min-width: 0; }
     
     .site-header-left { display: flex; align-items: center; gap: 0.85rem; flex-shrink: 0; }
-    .site-header .brand { display: inline-flex; align-items: center; gap: 0.45rem; font-size: 1.15rem; font-weight: 700; color: #fff; text-decoration: none; font-family: 'Space Grotesk', sans-serif; white-space: nowrap; }
-    .site-header .brand-tag { font-size: 0.65rem; background: rgba(245, 158, 11, 0.15); color: #f59e0b; border: 1px solid rgba(245, 158, 11, 0.3); padding: 2px 6px; border-radius: 4px; letter-spacing: 0.5px; white-space: nowrap; line-height: 1.2; font-family: 'JetBrains Mono', monospace; font-weight: 600; }
-    .site-header .nav-back-link { color: #94a3b8 !important; font-size: 0.78rem; text-decoration: none; display: inline-flex; align-items: center; gap: 0.25rem; transition: color 0.15s ease; white-space: nowrap; }
-    .site-header .nav-back-link:hover { color: #f59e0b !important; }
-    .site-header .nav-divider { width: 1px; height: 16px; background: #232833; }
+    .site-header .brand { display: inline-flex; align-items: center; gap: 0.45rem; font-size: 1.15rem; font-weight: 700; color: var(--ink-strong); text-decoration: none; font-family: 'Space Grotesk', sans-serif; white-space: nowrap; }
+    .site-header .brand-tag { font-size: 0.65rem; background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent-border); padding: 2px 6px; border-radius: 4px; letter-spacing: 0.5px; white-space: nowrap; line-height: 1.2; font-family: 'JetBrains Mono', monospace; font-weight: 600; }
+    .site-header .nav-back-link { color: var(--muted) !important; font-size: 0.78rem; text-decoration: none; display: inline-flex; align-items: center; gap: 0.25rem; transition: color 0.15s ease; white-space: nowrap; }
+    .site-header .nav-back-link:hover { color: var(--accent) !important; }
+    .site-header .nav-divider { width: 1px; height: 16px; background: var(--border-subtle); }
 
     .site-header .nav-links { display: flex; align-items: center; gap: 1.1rem; flex-shrink: 0; }
-    .site-header .nav-links > a { position: relative; color: #94a3b8; text-decoration: none; font-size: 0.82rem; line-height: 1.2; white-space: nowrap; transition: color 0.15s ease; padding: 0.35rem 0; font-weight: 500; }
-    .site-header .nav-links > a:hover { color: #fff; }
-    .site-header .nav-links > a.active { color: #fff; font-weight: 600; }
-    .site-header .nav-links > a.active::after { content: ''; position: absolute; bottom: -4px; left: 0; width: 100%; height: 2px; background: #f59e0b; border-radius: 2px; box-shadow: 0 0 8px rgba(245, 158, 11, 0.3); }
+    .site-header .nav-links > a { position: relative; color: var(--muted); text-decoration: none; font-size: 0.82rem; line-height: 1.2; white-space: nowrap; transition: color 0.15s ease; padding: 0.35rem 0; font-weight: 500; }
+    .site-header .nav-links > a:hover { color: var(--ink-strong); }
+    .site-header .nav-links > a.active { color: var(--ink-strong); font-weight: 600; }
+    .site-header .nav-links > a.active::after { content: ''; position: absolute; bottom: -4px; left: 0; width: 100%; height: 2px; background: var(--accent); border-radius: 2px; box-shadow: 0 0 8px var(--accent-glow); }
 
     /* Interactive Tutorials Dropdown (Popover API + CSS Anchor Positioning) */
     .nav-dropdown { position: relative; display: inline-flex; align-items: center; }
-    .nav-dropdown-trigger { background: transparent; border: none; color: #94a3b8; font-size: 0.82rem; font-family: inherit; font-weight: 500; display: inline-flex; align-items: center; gap: 0.4rem; cursor: pointer; padding: 0.35rem 0; transition: color 0.15s ease; }
-    .nav-dropdown-trigger:hover, .nav-dropdown-trigger.active { color: #fff; }
+    .nav-dropdown-trigger { background: transparent; border: none; color: var(--muted); font-size: 0.82rem; font-family: inherit; font-weight: 500; display: inline-flex; align-items: center; gap: 0.4rem; cursor: pointer; padding: 0.35rem 0; transition: color 0.15s ease; }
+    .nav-dropdown-trigger:hover, .nav-dropdown-trigger.active { color: var(--ink-strong); }
     .nav-dropdown-trigger.active { font-weight: 600; }
-    .nav-dropdown-trigger .dropdown-caret { transition: transform 0.2s ease; opacity: 0.7; }
-    .nav-dropdown:has(:popover-open) .dropdown-caret { transform: rotate(180deg); opacity: 1; color: #f59e0b; }
-    .nav-active-badge { font-family: 'JetBrains Mono', monospace; font-size: 0.65rem; background: rgba(245, 158, 11, 0.15); color: #f59e0b; border: 1px solid rgba(245, 158, 11, 0.3); padding: 1px 5px; border-radius: 4px; font-weight: 700; line-height: 1.2; }
-    .nav-count-badge { font-family: 'JetBrains Mono', monospace; font-size: 0.65rem; background: rgba(255, 255, 255, 0.05); color: #94a3b8; border: 1px solid #232833; padding: 1px 5px; border-radius: 4px; font-weight: 600; line-height: 1.2; }
+    .nav-dropdown-trigger .dropdown-caret { transition: transform 0.2s ease; opacity: 0.75; }
+    .nav-dropdown:has(:popover-open) .dropdown-caret { transform: rotate(180deg); opacity: 1; color: var(--accent); }
+    .nav-active-badge { font-family: 'JetBrains Mono', monospace; font-size: 0.65rem; background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent-border); padding: 1px 5px; border-radius: 4px; font-weight: 700; line-height: 1.2; }
+    .nav-count-badge { font-family: 'JetBrains Mono', monospace; font-size: 0.65rem; background: var(--chip-bg); color: var(--muted); border: 1px solid var(--border-subtle); padding: 1px 5px; border-radius: 4px; font-weight: 600; line-height: 1.2; }
 
-    .nav-dropdown-menu { background: rgba(18, 22, 29, 0.98); border: 1px solid #232833; border-radius: 10px; box-shadow: 0 16px 36px rgba(0,0,0,0.7), 0 0 0 1px rgba(255,255,255,0.05); padding: 0.75rem; width: 560px; max-width: calc(100vw - 2rem); color: #cbd5e1; backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
+    .nav-dropdown-menu { background: var(--dropdown-bg); border: 1px solid var(--border-subtle); border-radius: 10px; box-shadow: var(--shadow-elevated); padding: 0.75rem; width: 560px; max-width: calc(100vw - 2rem); color: var(--ink); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
     @supports (position-area: block-end) {
       .nav-dropdown-menu { inset: auto; margin: 0.65rem 0 0 0; position-area: block-end center; position-try-fallbacks: flip-inline, flip-block; }
     }
     @supports not (position-area: block-end) {
       .nav-dropdown-menu { margin: 4.5rem auto auto auto; }
     }
-    .nav-dropdown-header { display: flex; align-items: center; justify-content: space-between; padding: 0.35rem 0.55rem 0.6rem; border-bottom: 1px solid rgba(255,255,255,0.06); margin-bottom: 0.45rem; font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.08em; color: #64748b; font-weight: 700; }
-    .nav-dropdown-count { color: #f59e0b; }
+    .nav-dropdown-header { display: flex; align-items: center; justify-content: space-between; padding: 0.35rem 0.55rem 0.6rem; border-bottom: 1px solid var(--border-subtle); margin-bottom: 0.45rem; font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--dim); font-weight: 700; }
+    .nav-dropdown-count { color: var(--accent); }
     .nav-dropdown-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.3rem 0.5rem; max-height: 380px; overflow-y: auto; }
-    .nav-dropdown-item { display: flex; align-items: center; gap: 0.65rem; padding: 0.45rem 0.6rem; border-radius: 6px; text-decoration: none; color: #cbd5e1; transition: background 0.15s ease, color 0.15s ease; position: relative; }
-    .nav-dropdown-item:hover { background: rgba(255, 255, 255, 0.05); color: #fff; }
-    .nav-dropdown-item.active { background: rgba(245, 158, 11, 0.1); color: #f59e0b; font-weight: 600; border: 1px solid rgba(245, 158, 11, 0.25); }
-    .nav-dropdown-num { font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; color: #64748b; background: rgba(255,255,255,0.04); padding: 2px 5px; border-radius: 4px; font-weight: 600; flex-shrink: 0; }
-    .nav-dropdown-item.active .nav-dropdown-num { color: #f59e0b; background: rgba(245, 158, 11, 0.18); }
+    .nav-dropdown-item { display: flex; align-items: center; gap: 0.65rem; padding: 0.45rem 0.6rem; border-radius: 6px; text-decoration: none; color: var(--ink); transition: background 0.15s ease, color 0.15s ease; position: relative; }
+    .nav-dropdown-item:hover { background: var(--row-hover); color: var(--ink-strong); }
+    .nav-dropdown-item.active { background: var(--accent-soft); color: var(--accent); font-weight: 600; border: 1px solid var(--accent-border); }
+    .nav-dropdown-num { font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; color: var(--dim); background: var(--chip-bg); padding: 2px 5px; border-radius: 4px; font-weight: 600; flex-shrink: 0; }
+    .nav-dropdown-item.active .nav-dropdown-num { color: var(--accent); background: var(--accent-soft); }
     .nav-dropdown-content { display: flex; flex-direction: column; gap: 0.1rem; flex: 1; min-width: 0; }
     .nav-dropdown-title { font-size: 0.78rem; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .nav-dropdown-sub { font-size: 0.66rem; color: #64748b; line-height: 1.2; }
-    .nav-dropdown-dot { width: 6px; height: 6px; border-radius: 50%; background: #f59e0b; box-shadow: 0 0 6px #f59e0b; flex-shrink: 0; }
+    .nav-dropdown-sub { font-size: 0.66rem; color: var(--dim); line-height: 1.2; }
+    .nav-dropdown-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 6px var(--accent-glow); flex-shrink: 0; }
 
     /* Right Section */
     .site-header-right { display: flex; align-items: center; gap: 0.65rem; flex-shrink: 0; }
-    .site-header .nav-cta { display: inline-flex; align-items: center; background: #14171d; border: 1px solid #232833; color: #f1f5f9; padding: 0.42rem 0.85rem; border-radius: 8px; font-size: 0.8rem; line-height: 1.2; text-decoration: none; white-space: nowrap; transition: all 0.2s ease; font-weight: 500; }
-    .site-header .nav-cta:hover { border-color: #f59e0b; color: #fff; }
+    .site-header .nav-cta { display: inline-flex; align-items: center; background: var(--surface); border: 1px solid var(--border-subtle); color: var(--ink); padding: 0.42rem 0.85rem; border-radius: 8px; font-size: 0.8rem; line-height: 1.2; text-decoration: none; white-space: nowrap; transition: all 0.2s ease; font-weight: 500; }
+    .site-header .nav-cta:hover { border-color: var(--accent); color: var(--ink-strong); }
     
-    .nav-mobile-toggle { display: none; background: #14171d; border: 1px solid #232833; color: #94a3b8; border-radius: 8px; width: 36px; height: 36px; align-items: center; justify-content: center; cursor: pointer; transition: all 0.15s ease; padding: 0; }
-    .nav-mobile-toggle:hover { color: #fff; border-color: #f59e0b; }
+    .nav-mobile-toggle { display: none; background: var(--surface); border: 1px solid var(--border-subtle); color: var(--muted); border-radius: 8px; width: 36px; height: 36px; align-items: center; justify-content: center; cursor: pointer; transition: all 0.15s ease; padding: 0; }
+    .nav-mobile-toggle:hover { color: var(--ink-strong); border-color: var(--accent); }
 
     /* Mobile Drawer */
-    .docs-mobile-drawer { display: none; position: fixed; inset: 0; top: 57px; background: rgba(10, 12, 16, 0.95); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); z-index: 999; padding: 1.5rem; overflow-y: auto; flex-direction: column; gap: 1.25rem; }
+    .docs-mobile-drawer { display: none; position: fixed; inset: 0; top: 57px; background: var(--drawer-bg); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); z-index: 999; padding: 1.5rem; overflow-y: auto; flex-direction: column; gap: 1.25rem; }
     .docs-mobile-drawer.open { display: flex; }
-    .docs-mobile-section-title { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: #64748b; font-weight: 700; margin-bottom: 0.5rem; }
+    .docs-mobile-section-title { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--dim); font-weight: 700; margin-bottom: 0.5rem; }
     .docs-mobile-list { display: flex; flex-direction: column; gap: 0.35rem; }
-    .docs-mobile-link { display: flex; align-items: center; gap: 0.75rem; padding: 0.65rem 0.85rem; border-radius: 8px; text-decoration: none; color: #cbd5e1; background: rgba(255,255,255,0.02); border: 1px solid #232833; font-size: 0.88rem; }
-    .docs-mobile-link:hover, .docs-mobile-link.active { background: rgba(245, 158, 11, 0.1); border-color: rgba(245, 158, 11, 0.3); color: #f59e0b; }
+    .docs-mobile-link { display: flex; align-items: center; gap: 0.75rem; padding: 0.65rem 0.85rem; border-radius: 8px; text-decoration: none; color: var(--ink); background: var(--surface); border: 1px solid var(--border-subtle); font-size: 0.88rem; }
+    .docs-mobile-link:hover, .docs-mobile-link.active { background: var(--accent-soft); border-color: var(--accent-border); color: var(--accent); }
 
     @media (max-width: 960px) {
       .site-header .nav-links { display: none; }
@@ -1734,103 +1739,103 @@
         </div>
         <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 0.75rem; margin-top: 1.25rem; margin-bottom: 2.5rem;">
           
-          <a href="machine-configuration/LinuxCNC/" style="display: flex; flex-direction: column; justify-content: space-between; gap: 0.35rem; padding: 0.85rem 1rem; border-radius: 10px; background: rgba(20, 23, 29, 0.78); border: 1px solid var(--border-subtle); text-decoration: none; color: var(--text-primary); transition: border-color 0.15s ease;">
-            <span style="font-weight: 600; font-size: 0.92rem; color: #fff;">LinuxCNC QTPlasmaC</span>
+          <a href="machine-configuration/LinuxCNC/" style="display: flex; flex-direction: column; justify-content: space-between; gap: 0.35rem; padding: 0.85rem 1rem; border-radius: 10px; background: var(--surface); border: 1px solid var(--border-subtle); text-decoration: none; color: var(--text-primary); transition: border-color 0.15s ease;">
+            <span style="font-weight: 600; font-size: 0.92rem; color: var(--ink-strong);">LinuxCNC QTPlasmaC</span>
             <span class="mono" style="font-size: 0.74rem; color: var(--cyan-arc);">Setup &amp; Cut Cycle &rarr;</span>
           </a>
           
-          <a href="machine-configuration/FireControl/" style="display: flex; flex-direction: column; justify-content: space-between; gap: 0.35rem; padding: 0.85rem 1rem; border-radius: 10px; background: rgba(20, 23, 29, 0.78); border: 1px solid var(--border-subtle); text-decoration: none; color: var(--text-primary); transition: border-color 0.15s ease;">
-            <span style="font-weight: 600; font-size: 0.92rem; color: #fff;">Langmuir FireControl</span>
+          <a href="machine-configuration/FireControl/" style="display: flex; flex-direction: column; justify-content: space-between; gap: 0.35rem; padding: 0.85rem 1rem; border-radius: 10px; background: var(--surface); border: 1px solid var(--border-subtle); text-decoration: none; color: var(--text-primary); transition: border-color 0.15s ease;">
+            <span style="font-weight: 600; font-size: 0.92rem; color: var(--ink-strong);">Langmuir FireControl</span>
             <span class="mono" style="font-size: 0.74rem; color: var(--cyan-arc);">Setup &amp; Cut Cycle &rarr;</span>
           </a>
           
-          <a href="machine-configuration/Mach4/" style="display: flex; flex-direction: column; justify-content: space-between; gap: 0.35rem; padding: 0.85rem 1rem; border-radius: 10px; background: rgba(20, 23, 29, 0.78); border: 1px solid var(--border-subtle); text-decoration: none; color: var(--text-primary); transition: border-color 0.15s ease;">
-            <span style="font-weight: 600; font-size: 0.92rem; color: #fff;">Mach4 + ESS / TMC3in1</span>
+          <a href="machine-configuration/Mach4/" style="display: flex; flex-direction: column; justify-content: space-between; gap: 0.35rem; padding: 0.85rem 1rem; border-radius: 10px; background: var(--surface); border: 1px solid var(--border-subtle); text-decoration: none; color: var(--text-primary); transition: border-color 0.15s ease;">
+            <span style="font-weight: 600; font-size: 0.92rem; color: var(--ink-strong);">Mach4 + ESS / TMC3in1</span>
             <span class="mono" style="font-size: 0.74rem; color: var(--cyan-arc);">Setup &amp; Cut Cycle &rarr;</span>
           </a>
           
-          <a href="machine-configuration/MASSO/" style="display: flex; flex-direction: column; justify-content: space-between; gap: 0.35rem; padding: 0.85rem 1rem; border-radius: 10px; background: rgba(20, 23, 29, 0.78); border: 1px solid var(--border-subtle); text-decoration: none; color: var(--text-primary); transition: border-color 0.15s ease;">
-            <span style="font-weight: 600; font-size: 0.92rem; color: #fff;">MASSO G3 + DTHC</span>
+          <a href="machine-configuration/MASSO/" style="display: flex; flex-direction: column; justify-content: space-between; gap: 0.35rem; padding: 0.85rem 1rem; border-radius: 10px; background: var(--surface); border: 1px solid var(--border-subtle); text-decoration: none; color: var(--text-primary); transition: border-color 0.15s ease;">
+            <span style="font-weight: 600; font-size: 0.92rem; color: var(--ink-strong);">MASSO G3 + DTHC</span>
             <span class="mono" style="font-size: 0.74rem; color: var(--cyan-arc);">Setup &amp; Cut Cycle &rarr;</span>
           </a>
           
-          <a href="machine-configuration/Mach3/" style="display: flex; flex-direction: column; justify-content: space-between; gap: 0.35rem; padding: 0.85rem 1rem; border-radius: 10px; background: rgba(20, 23, 29, 0.78); border: 1px solid var(--border-subtle); text-decoration: none; color: var(--text-primary); transition: border-color 0.15s ease;">
-            <span style="font-weight: 600; font-size: 0.92rem; color: #fff;">ArtSoft Mach3</span>
+          <a href="machine-configuration/Mach3/" style="display: flex; flex-direction: column; justify-content: space-between; gap: 0.35rem; padding: 0.85rem 1rem; border-radius: 10px; background: var(--surface); border: 1px solid var(--border-subtle); text-decoration: none; color: var(--text-primary); transition: border-color 0.15s ease;">
+            <span style="font-weight: 600; font-size: 0.92rem; color: var(--ink-strong);">ArtSoft Mach3</span>
             <span class="mono" style="font-size: 0.74rem; color: var(--cyan-arc);">Setup &amp; Cut Cycle &rarr;</span>
           </a>
           
-          <a href="machine-configuration/Acorn/" style="display: flex; flex-direction: column; justify-content: space-between; gap: 0.35rem; padding: 0.85rem 1rem; border-radius: 10px; background: rgba(20, 23, 29, 0.78); border: 1px solid var(--border-subtle); text-decoration: none; color: var(--text-primary); transition: border-color 0.15s ease;">
-            <span style="font-weight: 600; font-size: 0.92rem; color: #fff;">Centroid Acorn CNC12</span>
+          <a href="machine-configuration/Acorn/" style="display: flex; flex-direction: column; justify-content: space-between; gap: 0.35rem; padding: 0.85rem 1rem; border-radius: 10px; background: var(--surface); border: 1px solid var(--border-subtle); text-decoration: none; color: var(--text-primary); transition: border-color 0.15s ease;">
+            <span style="font-weight: 600; font-size: 0.92rem; color: var(--ink-strong);">Centroid Acorn CNC12</span>
             <span class="mono" style="font-size: 0.74rem; color: var(--cyan-arc);">Setup &amp; Cut Cycle &rarr;</span>
           </a>
           
-          <a href="machine-configuration/grblHAL/" style="display: flex; flex-direction: column; justify-content: space-between; gap: 0.35rem; padding: 0.85rem 1rem; border-radius: 10px; background: rgba(20, 23, 29, 0.78); border: 1px solid var(--border-subtle); text-decoration: none; color: var(--text-primary); transition: border-color 0.15s ease;">
-            <span style="font-weight: 600; font-size: 0.92rem; color: #fff;">grblHAL 32-Bit Plasma</span>
+          <a href="machine-configuration/grblHAL/" style="display: flex; flex-direction: column; justify-content: space-between; gap: 0.35rem; padding: 0.85rem 1rem; border-radius: 10px; background: var(--surface); border: 1px solid var(--border-subtle); text-decoration: none; color: var(--text-primary); transition: border-color 0.15s ease;">
+            <span style="font-weight: 600; font-size: 0.92rem; color: var(--ink-strong);">grblHAL 32-Bit Plasma</span>
             <span class="mono" style="font-size: 0.74rem; color: var(--cyan-arc);">Setup &amp; Cut Cycle &rarr;</span>
           </a>
           
-          <a href="machine-configuration/UCCNC/" style="display: flex; flex-direction: column; justify-content: space-between; gap: 0.35rem; padding: 0.85rem 1rem; border-radius: 10px; background: rgba(20, 23, 29, 0.78); border: 1px solid var(--border-subtle); text-decoration: none; color: var(--text-primary); transition: border-color 0.15s ease;">
-            <span style="font-weight: 600; font-size: 0.92rem; color: #fff;">CNCdrive UCCNC</span>
+          <a href="machine-configuration/UCCNC/" style="display: flex; flex-direction: column; justify-content: space-between; gap: 0.35rem; padding: 0.85rem 1rem; border-radius: 10px; background: var(--surface); border: 1px solid var(--border-subtle); text-decoration: none; color: var(--text-primary); transition: border-color 0.15s ease;">
+            <span style="font-weight: 600; font-size: 0.92rem; color: var(--ink-strong);">CNCdrive UCCNC</span>
             <span class="mono" style="font-size: 0.74rem; color: var(--cyan-arc);">Setup &amp; Cut Cycle &rarr;</span>
           </a>
           
-          <a href="machine-configuration/FlashCut/" style="display: flex; flex-direction: column; justify-content: space-between; gap: 0.35rem; padding: 0.85rem 1rem; border-radius: 10px; background: rgba(20, 23, 29, 0.78); border: 1px solid var(--border-subtle); text-decoration: none; color: var(--text-primary); transition: border-color 0.15s ease;">
-            <span style="font-weight: 600; font-size: 0.92rem; color: #fff;">FlashCut CNC</span>
+          <a href="machine-configuration/FlashCut/" style="display: flex; flex-direction: column; justify-content: space-between; gap: 0.35rem; padding: 0.85rem 1rem; border-radius: 10px; background: var(--surface); border: 1px solid var(--border-subtle); text-decoration: none; color: var(--text-primary); transition: border-color 0.15s ease;">
+            <span style="font-weight: 600; font-size: 0.92rem; color: var(--ink-strong);">FlashCut CNC</span>
             <span class="mono" style="font-size: 0.74rem; color: var(--cyan-arc);">Setup &amp; Cut Cycle &rarr;</span>
           </a>
           
-          <a href="machine-configuration/EdingCNC/" style="display: flex; flex-direction: column; justify-content: space-between; gap: 0.35rem; padding: 0.85rem 1rem; border-radius: 10px; background: rgba(20, 23, 29, 0.78); border: 1px solid var(--border-subtle); text-decoration: none; color: var(--text-primary); transition: border-color 0.15s ease;">
-            <span style="font-weight: 600; font-size: 0.92rem; color: #fff;">EdingCNC Plasma</span>
+          <a href="machine-configuration/EdingCNC/" style="display: flex; flex-direction: column; justify-content: space-between; gap: 0.35rem; padding: 0.85rem 1rem; border-radius: 10px; background: var(--surface); border: 1px solid var(--border-subtle); text-decoration: none; color: var(--text-primary); transition: border-color 0.15s ease;">
+            <span style="font-weight: 600; font-size: 0.92rem; color: var(--ink-strong);">EdingCNC Plasma</span>
             <span class="mono" style="font-size: 0.74rem; color: var(--cyan-arc);">Setup &amp; Cut Cycle &rarr;</span>
           </a>
           
-          <a href="machine-configuration/PlanetCNC/" style="display: flex; flex-direction: column; justify-content: space-between; gap: 0.35rem; padding: 0.85rem 1rem; border-radius: 10px; background: rgba(20, 23, 29, 0.78); border: 1px solid var(--border-subtle); text-decoration: none; color: var(--text-primary); transition: border-color 0.15s ease;">
-            <span style="font-weight: 600; font-size: 0.92rem; color: #fff;">PlanetCNC TNG</span>
+          <a href="machine-configuration/PlanetCNC/" style="display: flex; flex-direction: column; justify-content: space-between; gap: 0.35rem; padding: 0.85rem 1rem; border-radius: 10px; background: var(--surface); border: 1px solid var(--border-subtle); text-decoration: none; color: var(--text-primary); transition: border-color 0.15s ease;">
+            <span style="font-weight: 600; font-size: 0.92rem; color: var(--ink-strong);">PlanetCNC TNG</span>
             <span class="mono" style="font-size: 0.74rem; color: var(--cyan-arc);">Setup &amp; Cut Cycle &rarr;</span>
           </a>
           
-          <a href="machine-configuration/WinCNC/" style="display: flex; flex-direction: column; justify-content: space-between; gap: 0.35rem; padding: 0.85rem 1rem; border-radius: 10px; background: rgba(20, 23, 29, 0.78); border: 1px solid var(--border-subtle); text-decoration: none; color: var(--text-primary); transition: border-color 0.15s ease;">
-            <span style="font-weight: 600; font-size: 0.92rem; color: #fff;">ShopSabre WinCNC</span>
+          <a href="machine-configuration/WinCNC/" style="display: flex; flex-direction: column; justify-content: space-between; gap: 0.35rem; padding: 0.85rem 1rem; border-radius: 10px; background: var(--surface); border: 1px solid var(--border-subtle); text-decoration: none; color: var(--text-primary); transition: border-color 0.15s ease;">
+            <span style="font-weight: 600; font-size: 0.92rem; color: var(--ink-strong);">ShopSabre WinCNC</span>
             <span class="mono" style="font-size: 0.74rem; color: var(--cyan-arc);">Setup &amp; Cut Cycle &rarr;</span>
           </a>
           
-          <a href="machine-configuration/SimCNC/" style="display: flex; flex-direction: column; justify-content: space-between; gap: 0.35rem; padding: 0.85rem 1rem; border-radius: 10px; background: rgba(20, 23, 29, 0.78); border: 1px solid var(--border-subtle); text-decoration: none; color: var(--text-primary); transition: border-color 0.15s ease;">
-            <span style="font-weight: 600; font-size: 0.92rem; color: #fff;">CSLab SimCNC</span>
+          <a href="machine-configuration/SimCNC/" style="display: flex; flex-direction: column; justify-content: space-between; gap: 0.35rem; padding: 0.85rem 1rem; border-radius: 10px; background: var(--surface); border: 1px solid var(--border-subtle); text-decoration: none; color: var(--text-primary); transition: border-color 0.15s ease;">
+            <span style="font-weight: 600; font-size: 0.92rem; color: var(--ink-strong);">CSLab SimCNC</span>
             <span class="mono" style="font-size: 0.74rem; color: var(--cyan-arc);">Setup &amp; Cut Cycle &rarr;</span>
           </a>
           
-          <a href="machine-configuration/CommandCNC/" style="display: flex; flex-direction: column; justify-content: space-between; gap: 0.35rem; padding: 0.85rem 1rem; border-radius: 10px; background: rgba(20, 23, 29, 0.78); border: 1px solid var(--border-subtle); text-decoration: none; color: var(--text-primary); transition: border-color 0.15s ease;">
-            <span style="font-weight: 600; font-size: 0.92rem; color: #fff;">CandCNC CommandCNC</span>
+          <a href="machine-configuration/CommandCNC/" style="display: flex; flex-direction: column; justify-content: space-between; gap: 0.35rem; padding: 0.85rem 1rem; border-radius: 10px; background: var(--surface); border: 1px solid var(--border-subtle); text-decoration: none; color: var(--text-primary); transition: border-color 0.15s ease;">
+            <span style="font-weight: 600; font-size: 0.92rem; color: var(--ink-strong);">CandCNC CommandCNC</span>
             <span class="mono" style="font-size: 0.74rem; color: var(--cyan-arc);">Setup &amp; Cut Cycle &rarr;</span>
           </a>
           
-          <a href="machine-configuration/TorchmateVMD/" style="display: flex; flex-direction: column; justify-content: space-between; gap: 0.35rem; padding: 0.85rem 1rem; border-radius: 10px; background: rgba(20, 23, 29, 0.78); border: 1px solid var(--border-subtle); text-decoration: none; color: var(--text-primary); transition: border-color 0.15s ease;">
-            <span style="font-weight: 600; font-size: 0.92rem; color: #fff;">Torchmate VMD</span>
+          <a href="machine-configuration/TorchmateVMD/" style="display: flex; flex-direction: column; justify-content: space-between; gap: 0.35rem; padding: 0.85rem 1rem; border-radius: 10px; background: var(--surface); border: 1px solid var(--border-subtle); text-decoration: none; color: var(--text-primary); transition: border-color 0.15s ease;">
+            <span style="font-weight: 600; font-size: 0.92rem; color: var(--ink-strong);">Torchmate VMD</span>
             <span class="mono" style="font-size: 0.74rem; color: var(--cyan-arc);">Setup &amp; Cut Cycle &rarr;</span>
           </a>
           
-          <a href="machine-configuration/MyPlasm/" style="display: flex; flex-direction: column; justify-content: space-between; gap: 0.35rem; padding: 0.85rem 1rem; border-radius: 10px; background: rgba(20, 23, 29, 0.78); border: 1px solid var(--border-subtle); text-decoration: none; color: var(--text-primary); transition: border-color 0.15s ease;">
-            <span style="font-weight: 600; font-size: 0.92rem; color: #fff;">MyPlasm PRO / CNC</span>
+          <a href="machine-configuration/MyPlasm/" style="display: flex; flex-direction: column; justify-content: space-between; gap: 0.35rem; padding: 0.85rem 1rem; border-radius: 10px; background: var(--surface); border: 1px solid var(--border-subtle); text-decoration: none; color: var(--text-primary); transition: border-color 0.15s ease;">
+            <span style="font-weight: 600; font-size: 0.92rem; color: var(--ink-strong);">MyPlasm PRO / CNC</span>
             <span class="mono" style="font-size: 0.74rem; color: var(--cyan-arc);">Setup &amp; Cut Cycle &rarr;</span>
           </a>
           
-          <a href="machine-configuration/HyperthermEIA/" style="display: flex; flex-direction: column; justify-content: space-between; gap: 0.35rem; padding: 0.85rem 1rem; border-radius: 10px; background: rgba(20, 23, 29, 0.78); border: 1px solid var(--border-subtle); text-decoration: none; color: var(--text-primary); transition: border-color 0.15s ease;">
-            <span style="font-weight: 600; font-size: 0.92rem; color: #fff;">Hypertherm EDGE Connect (EIA)</span>
+          <a href="machine-configuration/HyperthermEIA/" style="display: flex; flex-direction: column; justify-content: space-between; gap: 0.35rem; padding: 0.85rem 1rem; border-radius: 10px; background: var(--surface); border: 1px solid var(--border-subtle); text-decoration: none; color: var(--text-primary); transition: border-color 0.15s ease;">
+            <span style="font-weight: 600; font-size: 0.92rem; color: var(--ink-strong);">Hypertherm EDGE Connect (EIA)</span>
             <span class="mono" style="font-size: 0.74rem; color: var(--cyan-arc);">Setup &amp; Cut Cycle &rarr;</span>
           </a>
           
-          <a href="machine-configuration/StarfireFangling/" style="display: flex; flex-direction: column; justify-content: space-between; gap: 0.35rem; padding: 0.85rem 1rem; border-radius: 10px; background: rgba(20, 23, 29, 0.78); border: 1px solid var(--border-subtle); text-decoration: none; color: var(--text-primary); transition: border-color 0.15s ease;">
-            <span style="font-weight: 600; font-size: 0.92rem; color: #fff;">Starfire / Fangling (EIA)</span>
+          <a href="machine-configuration/StarfireFangling/" style="display: flex; flex-direction: column; justify-content: space-between; gap: 0.35rem; padding: 0.85rem 1rem; border-radius: 10px; background: var(--surface); border: 1px solid var(--border-subtle); text-decoration: none; color: var(--text-primary); transition: border-color 0.15s ease;">
+            <span style="font-weight: 600; font-size: 0.92rem; color: var(--ink-strong);">Starfire / Fangling (EIA)</span>
             <span class="mono" style="font-size: 0.74rem; color: var(--cyan-arc);">Setup &amp; Cut Cycle &rarr;</span>
           </a>
           
-          <a href="machine-configuration/GenericG94/" style="display: flex; flex-direction: column; justify-content: space-between; gap: 0.35rem; padding: 0.85rem 1rem; border-radius: 10px; background: rgba(20, 23, 29, 0.78); border: 1px solid var(--border-subtle); text-decoration: none; color: var(--text-primary); transition: border-color 0.15s ease;">
-            <span style="font-weight: 600; font-size: 0.92rem; color: #fff;">Portable RS-274</span>
+          <a href="machine-configuration/GenericG94/" style="display: flex; flex-direction: column; justify-content: space-between; gap: 0.35rem; padding: 0.85rem 1rem; border-radius: 10px; background: var(--surface); border: 1px solid var(--border-subtle); text-decoration: none; color: var(--text-primary); transition: border-color 0.15s ease;">
+            <span style="font-weight: 600; font-size: 0.92rem; color: var(--ink-strong);">Portable RS-274</span>
             <span class="mono" style="font-size: 0.74rem; color: var(--cyan-arc);">Setup &amp; Cut Cycle &rarr;</span>
           </a>
           
-          <a href="machine-configuration/Scribing/" style="display: flex; flex-direction: column; justify-content: space-between; gap: 0.35rem; padding: 0.85rem 1rem; border-radius: 10px; background: rgba(20, 23, 29, 0.78); border: 1px solid var(--border-subtle); text-decoration: none; color: var(--text-primary); transition: border-color 0.15s ease;">
-            <span style="font-weight: 600; font-size: 0.92rem; color: #fff;">Scribing (EasyScribe / Air)</span>
+          <a href="machine-configuration/Scribing/" style="display: flex; flex-direction: column; justify-content: space-between; gap: 0.35rem; padding: 0.85rem 1rem; border-radius: 10px; background: var(--surface); border: 1px solid var(--border-subtle); text-decoration: none; color: var(--text-primary); transition: border-color 0.15s ease;">
+            <span style="font-weight: 600; font-size: 0.92rem; color: var(--ink-strong);">Scribing (EasyScribe / Air)</span>
             <span class="mono" style="font-size: 0.74rem; color: var(--cyan-arc);">Scribing Guide &rarr;</span>
           </a>
           
@@ -1847,33 +1852,33 @@
         </div>
         <div style="display: flex; flex-wrap: wrap; gap: 0.55rem; margin-top: 1.1rem;">
           
-          <a href="../compare/sheetcam/" class="mono" style="display: inline-flex; align-items: center; padding: 0.45rem 0.8rem; border-radius: 8px; background: rgba(20, 23, 29, 0.78); border: 1px solid var(--border-subtle); font-size: 0.8rem; color: var(--text-secondary); text-decoration: none;">RotaryCAM vs. SheetCAM &rarr;</a>
+          <a href="../compare/sheetcam/" class="mono" style="display: inline-flex; align-items: center; padding: 0.45rem 0.8rem; border-radius: 8px; background: var(--surface); border: 1px solid var(--border-subtle); font-size: 0.8rem; color: var(--text-secondary); text-decoration: none;">RotaryCAM vs. SheetCAM &rarr;</a>
           
-          <a href="../compare/pronest/" class="mono" style="display: inline-flex; align-items: center; padding: 0.45rem 0.8rem; border-radius: 8px; background: rgba(20, 23, 29, 0.78); border: 1px solid var(--border-subtle); font-size: 0.8rem; color: var(--text-secondary); text-decoration: none;">RotaryCAM vs. ProNest &rarr;</a>
+          <a href="../compare/pronest/" class="mono" style="display: inline-flex; align-items: center; padding: 0.45rem 0.8rem; border-radius: 8px; background: var(--surface); border: 1px solid var(--border-subtle); font-size: 0.8rem; color: var(--text-secondary); text-decoration: none;">RotaryCAM vs. ProNest &rarr;</a>
           
-          <a href="../compare/rotary-tube-pro/" class="mono" style="display: inline-flex; align-items: center; padding: 0.45rem 0.8rem; border-radius: 8px; background: rgba(20, 23, 29, 0.78); border: 1px solid var(--border-subtle); font-size: 0.8rem; color: var(--text-secondary); text-decoration: none;">RotaryCAM vs. Rotary Tube Pro &rarr;</a>
+          <a href="../compare/rotary-tube-pro/" class="mono" style="display: inline-flex; align-items: center; padding: 0.45rem 0.8rem; border-radius: 8px; background: var(--surface); border: 1px solid var(--border-subtle); font-size: 0.8rem; color: var(--text-secondary); text-decoration: none;">RotaryCAM vs. Rotary Tube Pro &rarr;</a>
           
-          <a href="../compare/fusion-360/" class="mono" style="display: inline-flex; align-items: center; padding: 0.45rem 0.8rem; border-radius: 8px; background: rgba(20, 23, 29, 0.78); border: 1px solid var(--border-subtle); font-size: 0.8rem; color: var(--text-secondary); text-decoration: none;">RotaryCAM vs. Fusion 360 &rarr;</a>
+          <a href="../compare/fusion-360/" class="mono" style="display: inline-flex; align-items: center; padding: 0.45rem 0.8rem; border-radius: 8px; background: var(--surface); border: 1px solid var(--border-subtle); font-size: 0.8rem; color: var(--text-secondary); text-decoration: none;">RotaryCAM vs. Fusion 360 &rarr;</a>
           
-          <a href="../compare/gc-maker/" class="mono" style="display: inline-flex; align-items: center; padding: 0.45rem 0.8rem; border-radius: 8px; background: rgba(20, 23, 29, 0.78); border: 1px solid var(--border-subtle); font-size: 0.8rem; color: var(--text-secondary); text-decoration: none;">RotaryCAM vs. GCmaker &rarr;</a>
+          <a href="../compare/gc-maker/" class="mono" style="display: inline-flex; align-items: center; padding: 0.45rem 0.8rem; border-radius: 8px; background: var(--surface); border: 1px solid var(--border-subtle); font-size: 0.8rem; color: var(--text-secondary); text-decoration: none;">RotaryCAM vs. GCmaker &rarr;</a>
           
-          <a href="../compare/gcnester/" class="mono" style="display: inline-flex; align-items: center; padding: 0.45rem 0.8rem; border-radius: 8px; background: rgba(20, 23, 29, 0.78); border: 1px solid var(--border-subtle); font-size: 0.8rem; color: var(--text-secondary); text-decoration: none;">RotaryCAM vs. GCnester &rarr;</a>
+          <a href="../compare/gcnester/" class="mono" style="display: inline-flex; align-items: center; padding: 0.45rem 0.8rem; border-radius: 8px; background: var(--surface); border: 1px solid var(--border-subtle); font-size: 0.8rem; color: var(--text-secondary); text-decoration: none;">RotaryCAM vs. GCnester &rarr;</a>
           
-          <a href="../compare/bend-tech-dragon/" class="mono" style="display: inline-flex; align-items: center; padding: 0.45rem 0.8rem; border-radius: 8px; background: rgba(20, 23, 29, 0.78); border: 1px solid var(--border-subtle); font-size: 0.8rem; color: var(--text-secondary); text-decoration: none;">RotaryCAM vs. Bend-Tech Dragon &rarr;</a>
+          <a href="../compare/bend-tech-dragon/" class="mono" style="display: inline-flex; align-items: center; padding: 0.45rem 0.8rem; border-radius: 8px; background: var(--surface); border: 1px solid var(--border-subtle); font-size: 0.8rem; color: var(--text-secondary); text-decoration: none;">RotaryCAM vs. Bend-Tech Dragon &rarr;</a>
           
-          <a href="../compare/sigmatube/" class="mono" style="display: inline-flex; align-items: center; padding: 0.45rem 0.8rem; border-radius: 8px; background: rgba(20, 23, 29, 0.78); border: 1px solid var(--border-subtle); font-size: 0.8rem; color: var(--text-secondary); text-decoration: none;">RotaryCAM vs. SigmaTUBE &rarr;</a>
+          <a href="../compare/sigmatube/" class="mono" style="display: inline-flex; align-items: center; padding: 0.45rem 0.8rem; border-radius: 8px; background: var(--surface); border: 1px solid var(--border-subtle); font-size: 0.8rem; color: var(--text-secondary); text-decoration: none;">RotaryCAM vs. SigmaTUBE &rarr;</a>
           
-          <a href="../compare/tubest/" class="mono" style="display: inline-flex; align-items: center; padding: 0.45rem 0.8rem; border-radius: 8px; background: rgba(20, 23, 29, 0.78); border: 1px solid var(--border-subtle); font-size: 0.8rem; color: var(--text-secondary); text-decoration: none;">RotaryCAM vs. TubesT &rarr;</a>
+          <a href="../compare/tubest/" class="mono" style="display: inline-flex; align-items: center; padding: 0.45rem 0.8rem; border-radius: 8px; background: var(--surface); border: 1px solid var(--border-subtle); font-size: 0.8rem; color: var(--text-secondary); text-decoration: none;">RotaryCAM vs. TubesT &rarr;</a>
           
-          <a href="../compare/flashcut/" class="mono" style="display: inline-flex; align-items: center; padding: 0.45rem 0.8rem; border-radius: 8px; background: rgba(20, 23, 29, 0.78); border: 1px solid var(--border-subtle); font-size: 0.8rem; color: var(--text-secondary); text-decoration: none;">RotaryCAM vs. FlashCut &rarr;</a>
+          <a href="../compare/flashcut/" class="mono" style="display: inline-flex; align-items: center; padding: 0.45rem 0.8rem; border-radius: 8px; background: var(--surface); border: 1px solid var(--border-subtle); font-size: 0.8rem; color: var(--text-secondary); text-decoration: none;">RotaryCAM vs. FlashCut &rarr;</a>
           
-          <a href="../compare/lantek-flex3d/" class="mono" style="display: inline-flex; align-items: center; padding: 0.45rem 0.8rem; border-radius: 8px; background: rgba(20, 23, 29, 0.78); border: 1px solid var(--border-subtle); font-size: 0.8rem; color: var(--text-secondary); text-decoration: none;">RotaryCAM vs. Lantek Flex3d &rarr;</a>
+          <a href="../compare/lantek-flex3d/" class="mono" style="display: inline-flex; align-items: center; padding: 0.45rem 0.8rem; border-radius: 8px; background: var(--surface); border: 1px solid var(--border-subtle); font-size: 0.8rem; color: var(--text-secondary); text-decoration: none;">RotaryCAM vs. Lantek Flex3d &rarr;</a>
           
-          <a href="../compare/fastcam/" class="mono" style="display: inline-flex; align-items: center; padding: 0.45rem 0.8rem; border-radius: 8px; background: rgba(20, 23, 29, 0.78); border: 1px solid var(--border-subtle); font-size: 0.8rem; color: var(--text-secondary); text-decoration: none;">RotaryCAM vs. FastCAM &rarr;</a>
+          <a href="../compare/fastcam/" class="mono" style="display: inline-flex; align-items: center; padding: 0.45rem 0.8rem; border-radius: 8px; background: var(--surface); border: 1px solid var(--border-subtle); font-size: 0.8rem; color: var(--text-secondary); text-decoration: none;">RotaryCAM vs. FastCAM &rarr;</a>
           
-          <a href="../compare/almacam-tube/" class="mono" style="display: inline-flex; align-items: center; padding: 0.45rem 0.8rem; border-radius: 8px; background: rgba(20, 23, 29, 0.78); border: 1px solid var(--border-subtle); font-size: 0.8rem; color: var(--text-secondary); text-decoration: none;">RotaryCAM vs. AlmaCAM Tube &rarr;</a>
+          <a href="../compare/almacam-tube/" class="mono" style="display: inline-flex; align-items: center; padding: 0.45rem 0.8rem; border-radius: 8px; background: var(--surface); border: 1px solid var(--border-subtle); font-size: 0.8rem; color: var(--text-secondary); text-decoration: none;">RotaryCAM vs. AlmaCAM Tube &rarr;</a>
           
-          <a href="../compare/qcad/" class="mono" style="display: inline-flex; align-items: center; padding: 0.45rem 0.8rem; border-radius: 8px; background: rgba(20, 23, 29, 0.78); border: 1px solid var(--border-subtle); font-size: 0.8rem; color: var(--text-secondary); text-decoration: none;">RotaryCAM vs. QCAD/CAM &rarr;</a>
+          <a href="../compare/qcad/" class="mono" style="display: inline-flex; align-items: center; padding: 0.45rem 0.8rem; border-radius: 8px; background: var(--surface); border: 1px solid var(--border-subtle); font-size: 0.8rem; color: var(--text-secondary); text-decoration: none;">RotaryCAM vs. QCAD/CAM &rarr;</a>
           
         </div>
       </div>

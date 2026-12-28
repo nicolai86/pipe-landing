@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="color-scheme" content="dark" />
+  <meta name="color-scheme" content="light dark" />
   
   <!-- Primary SEO Meta -->
   <title>4-Axis Rotary &amp; Flat-Sheet CNC Plasma CAM | RotaryCAM</title>
@@ -12,7 +12,8 @@
   <meta name="author" content="Raphael Randschau" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
   <link rel="canonical" href="https://rotarycam.app/" />
-  <meta name="theme-color" content="#0d0f12" />
+  <meta name="theme-color" content="#0d0f12" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#f8fafc" media="(prefers-color-scheme: light)" />
 
   <!-- Open Graph / Facebook / LinkedIn / Discord -->
   <meta property="og:type" content="website" />
@@ -205,7 +206,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/email-capture.css?v=20261220" />
+  <link rel="stylesheet" href="assets/theme.css?v=20261228b" />
+  <link rel="stylesheet" href="assets/email-capture.css?v=20261228b" />
   <script type="speculationrules">
     {
       "prefetch": [
@@ -225,20 +227,6 @@
   </script>
   <style>
     :root {
-      color-scheme: dark;
-      accent-color: #f59e0b;
-      --bg: #0d0f12;
-      --surface: #14171d;
-      --surface-border: #232833;
-      --surface-hover: #1c212b;
-      --plasma-amber: #f59e0b;
-      --plasma-glow: rgba(245, 158, 11, 0.2);
-      --cyan-arc: #06b6d4;
-      --emerald-cut: #10b981;
-      --text: #e2e8f0;
-      --text-muted: #94a3b8;
-      --text-dim: #64748b;
-      --code-bg: #090b0e;
       --radius: 8px;
     }
 
@@ -264,7 +252,7 @@
     }
 
     :focus-visible {
-      outline: 2px solid var(--plasma-amber);
+      outline: 2px solid var(--focus);
       outline-offset: 2px;
     }
 
@@ -292,7 +280,7 @@
     h1, h2, h3, h4 {
       font-family: 'Space Grotesk', sans-serif;
       font-weight: 700;
-      color: #fff;
+      color: var(--ink-strong);
       line-height: 1.2;
     }
 
@@ -305,7 +293,7 @@
       position: sticky;
       top: 0;
       z-index: 1000;
-      background: rgba(13, 15, 18, 0.85);
+      background: var(--header);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--surface-border);
@@ -330,7 +318,7 @@
       gap: 0.6rem;
       font-size: 1.2rem;
       font-weight: 700;
-      color: #fff;
+      color: var(--ink-strong);
       text-decoration: none;
       font-family: 'Space Grotesk', sans-serif;
       white-space: nowrap;
@@ -339,9 +327,9 @@
 
     .brand-tag {
       font-size: 0.7rem;
-      background: rgba(245, 158, 11, 0.15);
-      color: var(--plasma-amber);
-      border: 1px solid rgba(245, 158, 11, 0.3);
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--accent-border);
       padding: 2px 7px;
       border-radius: 4px;
       letter-spacing: 0.5px;
@@ -371,11 +359,11 @@
     }
 
     .nav-links a:hover {
-      color: #fff;
+      color: var(--ink-strong);
     }
 
     .nav-links a:is(:target-current, .active) {
-      color: #fff;
+      color: var(--ink-strong);
       font-weight: 600;
     }
 
@@ -386,7 +374,7 @@
       left: 0;
       width: 100%;
       height: 2px;
-      background: var(--plasma-amber);
+      background: var(--accent);
       border-radius: 2px;
       box-shadow: 0 0 8px var(--plasma-glow);
     }
@@ -408,8 +396,8 @@
     }
 
     .nav-cta:hover {
-      border-color: var(--plasma-amber);
-      color: #fff;
+      border-color: var(--accent);
+      color: var(--ink-strong);
     }
 
     /* Hero Section */
@@ -427,9 +415,9 @@
       display: inline-flex;
       align-items: center;
       gap: 0.4rem;
-      background: rgba(245, 158, 11, 0.1);
-      border: 1px solid rgba(245, 158, 11, 0.3);
-      color: var(--plasma-amber);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent);
       font-size: 0.72rem;
       padding: 4px 11px;
       border-radius: 9999px;
@@ -446,7 +434,7 @@
     }
 
     .hero h1 span {
-      background: linear-gradient(135deg, #fff 40%, var(--plasma-amber));
+      background: linear-gradient(135deg, var(--hero-grad-start) 40%, var(--accent));
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
@@ -470,19 +458,19 @@
       align-items: center;
       justify-content: center;
       gap: 0.65rem;
-      background: var(--plasma-amber);
-      color: #000;
+      background: var(--accent);
+      color: var(--accent-ink);
       font-weight: 600;
       padding: 0.85rem 1.45rem;
       border-radius: var(--radius);
       text-decoration: none;
-      box-shadow: 0 0 25px var(--plasma-glow);
+      box-shadow: 0 4px 20px var(--accent-glow);
       white-space: nowrap;
       transition: transform 0.15s ease, background 0.15s ease;
     }
 
     .primary-btn:hover {
-      background: #fbbf24;
+      background: var(--accent-hover);
       transform: translateY(-2px);
     }
 
@@ -491,8 +479,8 @@
       align-items: center;
       justify-content: center;
       gap: 0.6rem;
-      background: rgba(20, 23, 29, 0.85);
-      border: 1px solid var(--surface-border);
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
       color: var(--text);
       font-weight: 600;
       padding: 0.85rem 1.35rem;
@@ -503,10 +491,10 @@
     }
 
     .secondary-btn:hover {
-      border-color: var(--plasma-amber);
-      color: #fff;
+      border-color: var(--accent);
+      color: var(--ink-strong);
       transform: translateY(-2px);
-      background: rgba(245, 158, 11, 0.08);
+      background: var(--accent-soft);
     }
 
     .build-guide-card {
@@ -549,10 +537,10 @@
       justify-content: center;
       gap: 0.4rem;
       min-width: 98px;
-      background: var(--plasma-amber);
-      color: #000;
+      background: var(--accent);
+      color: var(--accent-ink);
       border: none;
-      border-left: 1px solid rgba(0, 0, 0, 0.22);
+      border-left: 1px solid rgba(0, 0, 0, 0.2);
       padding: 0.85rem 1.05rem;
       border-top-right-radius: var(--radius);
       border-bottom-right-radius: var(--radius);
@@ -564,7 +552,7 @@
     }
 
     .split-toggle-btn:hover {
-      background: #fbbf24;
+      background: var(--accent-hover);
     }
 
     .os-picker-menu {
@@ -572,11 +560,11 @@
       top: calc(100% + 0.5rem);
       left: 0;
       min-width: 340px;
-      background: #12151b;
+      background: var(--dropdown-bg);
       border: 1px solid var(--surface-border);
       border-radius: var(--radius);
       padding: 0.75rem;
-      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.75);
+      box-shadow: var(--shadow-elevated);
       z-index: 60;
       display: none;
       flex-direction: column;
@@ -600,7 +588,7 @@
       display: inline-flex;
       align-items: center;
       gap: 0.45rem;
-      background: rgba(20, 23, 29, 0.9);
+      background: var(--surface);
       border: 1px solid var(--surface-border);
       color: var(--text-muted);
       padding: 0.48rem 0.85rem;
@@ -612,20 +600,20 @@
     }
 
     .platform-chip:hover {
-      border-color: var(--plasma-amber);
-      color: #fff;
-      background: rgba(245, 158, 11, 0.08);
+      border-color: var(--accent);
+      color: var(--ink-strong);
+      background: var(--accent-soft);
     }
 
     .platform-chip.active {
-      border-color: var(--plasma-amber);
-      color: var(--plasma-amber);
-      background: rgba(245, 158, 11, 0.12);
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
       font-weight: 600;
     }
 
     .platform-notes-box {
-      background: rgba(13, 15, 18, 0.7);
+      background: var(--surface-alt);
       border: 1px solid var(--surface-border);
       border-radius: var(--radius);
       padding: 0.75rem 0.95rem;
@@ -637,7 +625,7 @@
 
     .platform-notes-box code {
       color: var(--cyan-arc);
-      background: rgba(6, 182, 212, 0.1);
+      background: var(--info-soft);
       padding: 1px 4px;
       border-radius: 3px;
       font-family: 'JetBrains Mono', monospace;
@@ -653,7 +641,7 @@
       text-align: center;
       position: relative;
       overflow: hidden;
-      box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+      box-shadow: var(--shadow-card);
     }
 
     .dropzone-box:hover {
@@ -737,7 +725,7 @@
     }
 
     .card:hover {
-      border-color: rgba(245, 158, 11, 0.4);
+      border-color: var(--accent-border);
     }
 
     .card-num {
@@ -770,8 +758,8 @@
     }
 
     .showcase-card:hover {
-      border-color: rgba(245, 158, 11, 0.4);
-      box-shadow: 0 16px 48px rgba(0, 0, 0, 0.5);
+      border-color: var(--accent-border);
+      box-shadow: var(--shadow-elevated);
     }
 
     .showcase-header {
@@ -795,8 +783,8 @@
       border-radius: var(--radius);
       overflow: hidden;
       border: 1px solid var(--surface-border);
-      box-shadow: 0 20px 50px rgba(0,0,0,0.6);
-      background: #000;
+      box-shadow: var(--shadow-card);
+      background: var(--preview-bg-fixed);
     }
 
     .showcase-img-container img {
@@ -812,15 +800,15 @@
 
     /* Offline Shop-Floor Banner */
     .offline-banner {
-      background: linear-gradient(135deg, rgba(20, 23, 29, 0.95), rgba(26, 31, 41, 0.95));
-      border: 1px solid rgba(245, 158, 11, 0.3);
+      background: var(--surface);
+      border: 1px solid var(--accent-border);
       border-radius: var(--radius);
       padding: 2.25rem;
       display: grid;
       grid-template-columns: auto 1fr auto;
       gap: 2rem;
       align-items: center;
-      box-shadow: 0 16px 40px rgba(0,0,0,0.4);
+      box-shadow: var(--shadow-card);
     }
 
     /* Specs & Lists */
@@ -832,7 +820,7 @@
     }
 
     .pill {
-      background: rgba(255, 255, 255, 0.04);
+      background: var(--chip-bg);
       border: 1px solid var(--surface-border);
       border-radius: 9999px;
       padding: 0.3rem 0.75rem;
@@ -860,7 +848,7 @@
 
     /* Kinematics Feature Strip */
     .feature-strip {
-      background: var(--code-bg);
+      background: var(--surface-alt);
       border-top: 1px solid var(--surface-border);
       border-bottom: 1px solid var(--surface-border);
       padding: 5rem 2rem;
@@ -876,15 +864,15 @@
     }
 
     .code-preview {
-      background: #000;
+      background: var(--code-bg);
       border: 1px solid var(--surface-border);
       border-radius: var(--radius);
       padding: 1.5rem;
       font-size: 0.78rem;
-      color: #34d399;
+      color: var(--ok);
       line-height: 1.8;
       overflow-x: auto;
-      box-shadow: 0 16px 36px rgba(0,0,0,0.6);
+      box-shadow: var(--shadow-card);
     }
 
     .code-comment {
@@ -912,7 +900,7 @@
     }
 
     .footer-brand {
-      color: #f1f5f9;
+      color: var(--ink-strong);
       font-weight: 600;
       letter-spacing: 0.02em;
     }
@@ -963,7 +951,7 @@
     }
 
     dialog.modal-overlay::backdrop {
-      background: rgba(10, 12, 16, 0.85);
+      background: var(--backdrop);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
       overflow: hidden;
@@ -979,7 +967,7 @@
       max-height: 85vh;
       display: flex;
       flex-direction: column;
-      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(245, 158, 11, 0.15);
+      box-shadow: var(--shadow-elevated);
       overflow: hidden;
     }
 
@@ -990,7 +978,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 1rem;
-      background: rgba(20, 23, 29, 0.95);
+      background: var(--surface);
       position: sticky;
       top: 0;
       z-index: 2;
@@ -1006,14 +994,14 @@
     .modal-title {
       font-size: 1.2rem;
       font-weight: 700;
-      color: #fff;
+      color: var(--ink-strong);
       margin: 0;
     }
 
     .modal-badge {
-      background: rgba(245, 158, 11, 0.12);
-      color: var(--plasma-amber);
-      border: 1px solid rgba(245, 158, 11, 0.3);
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--accent-border);
       padding: 0.2rem 0.55rem;
       border-radius: 4px;
       font-size: 0.72rem;
@@ -1022,7 +1010,7 @@
     }
 
     .modal-close-btn {
-      background: rgba(255, 255, 255, 0.05);
+      background: var(--chip-bg);
       border: 1px solid var(--surface-border);
       border-radius: 8px;
       color: var(--text-dim);
@@ -1039,9 +1027,9 @@
     }
 
     .modal-close-btn:hover {
-      background: rgba(245, 158, 11, 0.15);
-      color: #fff;
-      border-color: var(--plasma-amber);
+      background: var(--accent-soft);
+      color: var(--ink-strong);
+      border-color: var(--accent);
     }
 
     .modal-body {
@@ -1054,7 +1042,7 @@
 
     .modal-body h3 {
       font-size: 1.05rem;
-      color: #fff;
+      color: var(--ink-strong);
       margin: 1.75rem 0 0.75rem;
       display: flex;
       align-items: center;
@@ -1089,19 +1077,19 @@
     }
 
     .safety-alert-box {
-      background: rgba(239, 68, 68, 0.08);
-      border: 1px solid rgba(239, 68, 68, 0.35);
-      border-left: 4px solid #ef4444;
+      background: var(--err-soft);
+      border: 1px solid var(--err-border);
+      border-left: 4px solid var(--err);
       border-radius: 6px;
       padding: 1.25rem 1.5rem;
       margin: 1.5rem 0;
-      color: #fca5a5;
+      color: var(--ink);
     }
 
     .safety-alert-title {
       font-weight: 700;
       font-size: 0.95rem;
-      color: #f87171;
+      color: var(--err);
       display: flex;
       align-items: center;
       gap: 0.5rem;
@@ -1111,7 +1099,7 @@
     }
 
     .safety-alert-box p {
-      color: #fecaca;
+      color: var(--ink);
       font-size: 0.88rem;
       line-height: 1.55;
       margin-bottom: 0.6rem;
@@ -1127,7 +1115,7 @@
       display: flex;
       justify-content: flex-end;
       gap: 1rem;
-      background: rgba(20, 23, 29, 0.95);
+      background: var(--surface);
       position: sticky;
       bottom: 0;
       z-index: 2;
@@ -1135,10 +1123,10 @@
 
     .modal-footer-btn {
       padding: 0.55rem 1.25rem;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid var(--surface-border);
+      background: var(--chip-bg);
+      border: 1px solid var(--border-strong);
       border-radius: 6px;
-      color: #fff;
+      color: var(--ink);
       font-size: 0.85rem;
       cursor: pointer;
       font-family: inherit;
@@ -1146,15 +1134,15 @@
     }
 
     .modal-footer-btn:hover {
-      background: var(--plasma-amber);
-      color: #000;
-      border-color: var(--plasma-amber);
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-color: var(--accent);
     }
 
     /* Modal Scrollbar */
     .modal-body {
       scrollbar-width: thin;
-      scrollbar-color: rgba(255, 255, 255, 0.25) rgba(0, 0, 0, 0.2);
+      scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
     }
     @supports not (scrollbar-color: auto) {
       .modal-body {
@@ -1164,28 +1152,28 @@
         width: 8px;
       }
       .modal-body::-webkit-scrollbar-track {
-        background: rgba(0, 0, 0, 0.2);
+        background: var(--scrollbar-track);
       }
       .modal-body::-webkit-scrollbar-thumb {
-        background: rgba(255, 255, 255, 0.25);
+        background: var(--scrollbar-thumb);
         border-radius: 4px;
       }
       .modal-body::-webkit-scrollbar-thumb:hover {
-        background: rgba(245, 158, 11, 0.4);
+        background: var(--scrollbar-thumb-hover);
       }
     }
 
     /* Pricing & Founding Fabricator Licensing */
     .pricing-promise-bar {
-      background: linear-gradient(135deg, rgba(20, 23, 29, 0.96), rgba(26, 31, 41, 0.94));
-      border: 1px solid rgba(245, 158, 11, 0.32);
+      background: var(--surface);
+      border: 1px solid var(--accent-border);
       border-radius: 10px;
       padding: 1.5rem 1.75rem;
       margin-bottom: 2.25rem;
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 1.5rem;
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.38);
+      box-shadow: var(--shadow-card);
     }
 
     .pricing-promise-item {
@@ -1198,9 +1186,9 @@
       width: 36px;
       height: 36px;
       border-radius: 8px;
-      background: rgba(245, 158, 11, 0.12);
-      border: 1px solid rgba(245, 158, 11, 0.3);
-      color: var(--plasma-amber);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -1209,7 +1197,7 @@
     }
 
     .pricing-promise-title {
-      color: #fff;
+      color: var(--ink-strong);
       font-weight: 700;
       font-size: 0.92rem;
       margin-bottom: 0.2rem;
@@ -1242,29 +1230,29 @@
     }
 
     .pricing-card:hover {
-      border-color: rgba(245, 158, 11, 0.45);
-      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.45);
+      border-color: var(--accent-border);
+      box-shadow: var(--shadow-elevated);
     }
 
     .pricing-card.featured {
-      border-color: var(--plasma-amber);
-      background: linear-gradient(180deg, rgba(245, 158, 11, 0.07) 0%, rgba(20, 23, 29, 0.98) 38%);
-      box-shadow: 0 22px 52px rgba(0, 0, 0, 0.55), 0 0 28px rgba(245, 158, 11, 0.12);
+      border-color: var(--accent);
+      background: linear-gradient(180deg, var(--accent-soft) 0%, var(--surface) 38%);
+      box-shadow: var(--shadow-elevated);
     }
 
     .pricing-ribbon {
       position: absolute;
       top: -13px;
       left: 1.85rem;
-      background: var(--plasma-amber);
-      color: #000;
+      background: var(--accent);
+      color: var(--accent-ink);
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.69rem;
       font-weight: 700;
       letter-spacing: 0.04em;
       padding: 4px 10px;
       border-radius: 9999px;
-      box-shadow: 0 4px 14px rgba(245, 158, 11, 0.35);
+      box-shadow: 0 4px 14px var(--accent-glow);
       text-transform: uppercase;
     }
 
@@ -1283,7 +1271,7 @@
       font-weight: 700;
       letter-spacing: 0.05em;
       text-transform: uppercase;
-      color: var(--cyan-arc);
+      color: var(--info);
     }
 
     .pricing-save-pill {
@@ -1292,16 +1280,16 @@
       font-weight: 600;
       padding: 2px 8px;
       border-radius: 9999px;
-      background: rgba(16, 185, 129, 0.14);
-      border: 1px solid rgba(16, 185, 129, 0.35);
-      color: var(--emerald-cut);
+      background: var(--ok-soft);
+      border: 1px solid var(--ok-border);
+      color: var(--ok);
       white-space: nowrap;
     }
 
     .pricing-card h3 {
       font-size: 1.5rem;
       margin-bottom: 0.5rem;
-      color: #fff;
+      color: var(--ink-strong);
     }
 
     .pricing-price-row {
@@ -1316,7 +1304,7 @@
       font-family: 'Space Grotesk', sans-serif;
       font-size: 2.65rem;
       font-weight: 700;
-      color: #fff;
+      color: var(--ink-strong);
       line-height: 1;
       letter-spacing: -0.02em;
     }
@@ -1362,11 +1350,11 @@
     }
 
     .pricing-list li strong {
-      color: #fff;
+      color: var(--ink-strong);
     }
 
     .pricing-check {
-      color: var(--emerald-cut);
+      color: var(--ok);
       font-family: 'JetBrains Mono', monospace;
       font-weight: 700;
       flex-shrink: 0;
@@ -1379,9 +1367,9 @@
       font-weight: 700;
       letter-spacing: 0.04em;
       text-transform: uppercase;
-      color: var(--plasma-amber);
-      background: rgba(245, 158, 11, 0.1);
-      border: 1px solid rgba(245, 158, 11, 0.25);
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
       border-radius: 6px;
       padding: 0.35rem 0.65rem;
       margin: 0.15rem 0;
@@ -1402,22 +1390,22 @@
     }
 
     .pricing-cta-maker {
-      border-color: rgba(6, 182, 212, 0.5);
-      color: #fff;
-      background: rgba(6, 182, 212, 0.12);
+      border-color: var(--info-border);
+      color: var(--info);
+      background: var(--info-soft);
     }
 
     .pricing-cta-maker:hover {
-      border-color: var(--cyan-arc);
-      background: rgba(6, 182, 212, 0.22);
-      color: #fff;
+      border-color: var(--info);
+      background: var(--info);
+      color: var(--accent-ink);
     }
 
     .pricing-upgrade-link {
       background: none;
       border: none;
       padding: 0.2rem 0;
-      color: var(--plasma-amber);
+      color: var(--accent);
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.76rem;
       font-weight: 600;
@@ -1428,13 +1416,13 @@
     }
 
     .pricing-upgrade-link:hover {
-      color: #fbbf24;
+      color: var(--accent-hover);
       text-decoration: underline;
     }
 
     .pricing-foot-bar {
       margin-top: 1.5rem;
-      background: rgba(13, 15, 18, 0.75);
+      background: var(--surface-alt);
       border: 1px solid var(--surface-border);
       border-radius: var(--radius);
       padding: 1rem 1.35rem;
@@ -1451,7 +1439,7 @@
       background: none;
       border: none;
       padding: 0;
-      color: var(--cyan-arc);
+      color: var(--info);
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.78rem;
       font-weight: 600;
@@ -1460,26 +1448,26 @@
     }
 
     .pricing-inline-btn:hover {
-      color: #fff;
+      color: var(--ink-strong);
       text-decoration: underline;
     }
 
     .ctrl-inline-link {
-      color: #fff;
+      color: var(--ink-strong);
       font-weight: 700;
       text-decoration: none;
-      border-bottom: 1px dotted rgba(6, 182, 212, 0.45);
+      border-bottom: 1px dotted var(--info-border);
       transition: color 0.15s ease, border-color 0.15s ease;
     }
 
     .ctrl-inline-link:hover {
-      color: var(--cyan-arc);
-      border-bottom-color: var(--cyan-arc);
+      color: var(--info);
+      border-bottom-color: var(--info);
     }
 
     .compare-strip {
       margin-top: 1.25rem;
-      background: rgba(20, 23, 29, 0.72);
+      background: var(--surface-alt);
       border: 1px solid var(--surface-border);
       border-radius: var(--radius);
       padding: 1.15rem 1.35rem;
@@ -1506,7 +1494,7 @@
       align-items: center;
       padding: 0.36rem 0.75rem;
       border-radius: 6px;
-      background: rgba(255, 255, 255, 0.03);
+      background: var(--surface);
       border: 1px solid var(--surface-border);
       color: var(--text);
       font-size: 0.78rem;
@@ -1515,9 +1503,9 @@
     }
 
     .compare-pill:hover {
-      border-color: var(--cyan-arc);
-      color: var(--cyan-arc);
-      background: rgba(6, 182, 212, 0.08);
+      border-color: var(--info);
+      color: var(--info);
+      background: var(--info-soft);
     }
 
     /* Checkout & Claim License Modal */
@@ -1533,7 +1521,7 @@
     }
 
     .lic-plan-tab {
-      background: rgba(13, 15, 18, 0.8);
+      background: var(--surface-alt);
       border: 1px solid var(--surface-border);
       border-radius: 8px;
       padding: 0.65rem 0.8rem;
@@ -1549,14 +1537,14 @@
     }
 
     .lic-plan-tab:hover {
-      border-color: rgba(245, 158, 11, 0.45);
-      color: #fff;
+      border-color: var(--accent-border);
+      color: var(--ink-strong);
     }
 
     .lic-plan-tab.active {
-      background: rgba(245, 158, 11, 0.12);
-      border-color: var(--plasma-amber);
-      color: #fff;
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--ink-strong);
     }
 
     .lic-plan-tab-name {
@@ -1568,14 +1556,14 @@
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.8rem;
       font-weight: 700;
-      color: var(--plasma-amber);
+      color: var(--accent);
       white-space: nowrap;
     }
 
     .lic-summary-box {
-      background: #090b0e;
+      background: var(--surface-alt);
       border: 1px solid var(--surface-border);
-      border-left: 3px solid var(--plasma-amber);
+      border-left: 3px solid var(--accent);
       border-radius: 8px;
       padding: 0.9rem 1.1rem;
       margin-bottom: 1.25rem;
@@ -1597,7 +1585,7 @@
       gap: 0.5rem;
       font-size: 0.83rem;
       font-weight: 600;
-      color: #fff;
+      color: var(--ink-strong);
       margin-bottom: 0.4rem;
     }
 
@@ -1609,11 +1597,11 @@
 
     .lic-input, .lic-textarea {
       width: 100%;
-      background: #090b0e;
-      border: 1px solid var(--surface-border);
+      background: var(--input-bg);
+      border: 1px solid var(--border-strong);
       border-radius: 6px;
       padding: 0.7rem 0.85rem;
-      color: #fff;
+      color: var(--ink);
       font-family: 'Inter', sans-serif;
       font-size: 0.9rem;
       transition: border-color 0.15s ease;
@@ -1628,17 +1616,17 @@
 
     .lic-input:focus, .lic-textarea:focus {
       outline: none;
-      border-color: var(--plasma-amber);
-      box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.15);
+      border-color: var(--focus);
+      box-shadow: 0 0 0 2px var(--accent-soft);
     }
 
     .lic-stamp-preview {
       margin-top: 0.4rem;
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.74rem;
-      color: #34d399;
-      background: rgba(16, 185, 129, 0.07);
-      border: 1px solid rgba(16, 185, 129, 0.22);
+      color: var(--ok);
+      background: var(--ok-soft);
+      border: 1px solid var(--ok-border);
       border-radius: 5px;
       padding: 0.35rem 0.65rem;
       overflow-x: auto;
@@ -1658,9 +1646,9 @@
       display: inline-flex;
       align-items: center;
       gap: 0.4rem;
-      background: rgba(6, 182, 212, 0.12);
-      border: 1px solid rgba(6, 182, 212, 0.35);
-      color: var(--cyan-arc);
+      background: var(--info-soft);
+      border: 1px solid var(--info-border);
+      color: var(--info);
       padding: 0.32rem 0.7rem;
       border-radius: 6px;
       font-family: 'JetBrains Mono', monospace;
@@ -1671,8 +1659,8 @@
     }
 
     .lic-file-btn:hover {
-      background: rgba(6, 182, 212, 0.22);
-      color: #fff;
+      background: var(--info);
+      color: var(--accent-ink);
     }
 
     .lic-status-box {
@@ -1686,23 +1674,23 @@
 
     .lic-status-box.error {
       display: block;
-      background: rgba(239, 68, 68, 0.1);
-      border: 1px solid rgba(239, 68, 68, 0.35);
-      color: #fecaca;
+      background: var(--err-soft);
+      border: 1px solid var(--err-border);
+      color: var(--err);
     }
 
     .lic-status-box.fallback {
       display: block;
-      background: rgba(245, 158, 11, 0.1);
-      border: 1px solid rgba(245, 158, 11, 0.38);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
       color: var(--text);
     }
 
     .lic-claim-token-box {
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.74rem;
-      color: var(--cyan-arc);
-      background: #05070a;
+      color: var(--info);
+      background: var(--code-bg);
       border: 1px solid var(--surface-border);
       border-radius: 6px;
       padding: 0.85rem 1rem;
@@ -1759,15 +1747,15 @@
     .pricing-guarantee-note {
       font-size: 0.75rem;
       line-height: 1.45;
-      color: var(--emerald-cut);
-      background: rgba(16, 185, 129, 0.08);
-      border: 1px solid rgba(16, 185, 129, 0.25);
+      color: var(--ok);
+      background: var(--ok-soft);
+      border: 1px solid var(--ok-border);
       border-radius: 6px;
       padding: 0.45rem 0.65rem;
       text-align: center;
     }
     .pricing-guarantee-note strong {
-      color: #fff;
+      color: var(--ink-strong);
     }
     .pricing-guarantee-note a {
       color: inherit;
@@ -1948,7 +1936,7 @@
     </div>
 
     <!-- Showcase Item: Fabrication-Aware Smart CAM (Pro Shop Only) -->
-    <div class="showcase-card" id="smart-cam" style="background: linear-gradient(135deg, rgba(20, 23, 29, 0.96) 0%, rgba(245, 158, 11, 0.05) 100%); border: 1px solid rgba(245, 158, 11, 0.35); border-radius: var(--radius); padding: 2rem;">
+    <div class="showcase-card" id="smart-cam" style="background: linear-gradient(135deg, var(--surface) 0%, var(--accent-soft) 100%); border: 1px solid var(--accent-border); border-radius: var(--radius); padding: 2rem;">
       <div class="showcase-header">
         <span class="badge mono" style="color: var(--plasma-amber); margin-bottom: 0.75rem;">PRO SHOP ONLY &bull; FABRICATION-AWARE SMART CAM</span>
         <h3>Shop-Aware Fit-Up &amp; Clearance With Zero Silent Magic</h3>
@@ -2102,19 +2090,19 @@
           </a>
         </div>
       </div>
-      <div class="showcase-img-container" style="background: #000; padding: 1.5rem; display: flex; align-items: center; justify-content: center; border-radius: 8px;">
+      <div class="showcase-img-container" style="background: var(--preview-bg-fixed); padding: 1.5rem; display: flex; align-items: center; justify-content: center; border-radius: 8px;">
         <div style="width: 100%; font-family: monospace; font-size: 0.82rem; line-height: 1.8;">
-          <div style="color: var(--text-dim); margin-bottom: 0.25rem;"># Ask Claude Desktop or Cursor:</div>
-          <div style="color: #fff; margin-bottom: 0.85rem; font-weight: 600;">"Analyze rollcage-main-hoop.step in RotaryCAM, apply 60% zero-bevel compensation to round copes, and open in the 3D simulator."</div>
-          <div style="background: #090b0e; border: 1px solid var(--surface-border); border-radius: 6px; padding: 1rem;">
-            <div style="color: var(--plasma-amber); font-weight: 600;">→ analyze_step(path="rollcage-main-hoop.step")</div>
-            <div style="color: #94a3b8; margin-left: 1rem; font-size: 0.76rem;">Detected: Profile_HSS_Round (OD 44.45mm, Wall 3.1mm, 1 Saddle Cope)</div>
-            <div style="color: var(--cyan-arc); font-weight: 600; margin-top: 0.4rem;">→ apply_zero_bevel(intensity=60.0)</div>
-            <div style="color: #94a3b8; margin-left: 1rem; font-size: 0.76rem;">Applied: Dual-curve inner intersection clamping on saddle cope</div>
-            <div style="color: var(--emerald-cut); font-weight: 600; margin-top: 0.4rem;">→ generate_gcode(mode="auto")</div>
-            <div style="color: #94a3b8; margin-left: 1rem; font-size: 0.76rem;">Output: rollcage-main-hoop.nc (1,562 lines, SimCNC 4D velocity scaled)</div>
-            <div style="color: #f59e0b; font-weight: 600; margin-top: 0.4rem;">→ open_in_rotarycam()</div>
-            <div style="color: #94a3b8; margin-left: 1rem; font-size: 0.76rem;">Opened interactive 3D WebGL cut simulation at http://localhost:3000/process/...</div>
+          <div style="color: var(--preview-dim-fixed); margin-bottom: 0.25rem;"># Ask Claude Desktop or Cursor:</div>
+          <div style="color: var(--preview-ink-fixed); margin-bottom: 0.85rem; font-weight: 600;">"Analyze rollcage-main-hoop.step in RotaryCAM, apply 60% zero-bevel compensation to round copes, and open in the 3D simulator."</div>
+          <div style="background: var(--preview-surface-fixed); border: 1px solid var(--preview-border-fixed); border-radius: 6px; padding: 1rem;">
+            <div style="color: var(--preview-accent-fixed); font-weight: 600;">→ analyze_step(path="rollcage-main-hoop.step")</div>
+            <div style="color: var(--preview-muted-fixed); margin-left: 1rem; font-size: 0.76rem;">Detected: Profile_HSS_Round (OD 44.45mm, Wall 3.1mm, 1 Saddle Cope)</div>
+            <div style="color: var(--preview-info-fixed); font-weight: 600; margin-top: 0.4rem;">→ apply_zero_bevel(intensity=60.0)</div>
+            <div style="color: var(--preview-muted-fixed); margin-left: 1rem; font-size: 0.76rem;">Applied: Dual-curve inner intersection clamping on saddle cope</div>
+            <div style="color: var(--preview-ok-fixed); font-weight: 600; margin-top: 0.4rem;">→ generate_gcode(mode="auto")</div>
+            <div style="color: var(--preview-muted-fixed); margin-left: 1rem; font-size: 0.76rem;">Output: rollcage-main-hoop.nc (1,562 lines, SimCNC 4D velocity scaled)</div>
+            <div style="color: var(--preview-accent-fixed); font-weight: 600; margin-top: 0.4rem;">→ open_in_rotarycam()</div>
+            <div style="color: var(--preview-muted-fixed); margin-left: 1rem; font-size: 0.76rem;">Opened interactive 3D WebGL cut simulation at http://localhost:3000/process/...</div>
           </div>
         </div>
       </div>
@@ -2124,14 +2112,14 @@
   <!-- 100% Offline Shop-Floor Guarantee Banner -->
   <section class="section-wrap" style="padding-top: 0; padding-bottom: 2rem;">
     <div class="offline-banner">
-      <div style="width: 56px; height: 56px; border-radius: 50%; background: rgba(245, 158, 11, 0.1); border: 1px solid rgba(245, 158, 11, 0.3); display: flex; align-items: center; justify-content: center; color: var(--plasma-amber); flex-shrink: 0;">
+      <div style="width: 56px; height: 56px; border-radius: 50%; background: var(--accent-soft); border: 1px solid var(--accent-border); display: flex; align-items: center; justify-content: center; color: var(--accent); flex-shrink: 0;">
         <svg width="28" height="28" fill="none" viewBox="0 0 24 24" stroke="currentColor">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
         </svg>
       </div>
       <div>
-        <div class="badge mono" style="margin-bottom: 0.4rem; font-size: 0.75rem;"><span style="color: var(--plasma-amber);">SHOP-FLOOR RELIABILITY &amp; ARCHITECTURE</span></div>
-        <h3 style="font-size: 1.3rem; margin-bottom: 0.3rem; color: #fff;">Zero Cloud. Your Drawings Stay in Your Shop.</h3>
+        <div class="badge mono" style="margin-bottom: 0.4rem; font-size: 0.75rem;"><span style="color: var(--accent);">SHOP-FLOOR RELIABILITY &amp; ARCHITECTURE</span></div>
+        <h3 style="font-size: 1.3rem; margin-bottom: 0.3rem; color: var(--ink-strong);">Zero Cloud. Your Drawings Stay in Your Shop.</h3>
         <p style="color: var(--text-muted); font-size: 0.94rem; line-height: 1.45; margin: 0;">
           Runs 100% offline with zero logins or internet checks, saving every job locally for instant recall. Backed by a local REST API and <code class="mono">rotarycam-mcp</code>, so you can script quoting/ERP workflows or share one local server across shop PCs over LAN.
         </p>
@@ -2471,14 +2459,14 @@
     </div>
 
     <!-- Shop Note Aside: G21 (mm) vs G20 (inch) Feedrates -->
-    <aside style="max-width: 1200px; margin: 2.25rem auto 0; background: var(--surface); border: 1px solid var(--surface-border); border-left: 3px solid var(--plasma-amber); border-radius: var(--radius); padding: 1.75rem 2rem; box-shadow: 0 16px 36px rgba(0,0,0,0.4);">
+    <aside style="max-width: 1200px; margin: 2.25rem auto 0; background: var(--surface); border: 1px solid var(--surface-border); border-left: 3px solid var(--accent); border-radius: var(--radius); padding: 1.75rem 2rem; box-shadow: var(--shadow-card);">
       <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 0.85rem;">
-        <span class="badge" style="background: rgba(245, 158, 11, 0.12); color: var(--plasma-amber); border: 1px solid rgba(245, 158, 11, 0.3); font-size: 0.72rem; letter-spacing: 0.08em;"><span class="mono">SHOP NOTE &bull; G21 (MM) VS G20 (INCH) FEEDRATES</span></span>
+        <span class="badge" style="background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent-border); font-size: 0.72rem; letter-spacing: 0.08em;"><span class="mono">SHOP NOTE &bull; G21 (MM) VS G20 (INCH) FEEDRATES</span></span>
         <a href="docs/rotary-and-sheet-feedrates.html" style="color: var(--cyan-arc); text-decoration: none; font-size: 0.85rem; font-weight: 600; display: inline-flex; align-items: center; gap: 0.35rem; transition: color 0.15s ease;">
           Read the Full Feedrate Guide (G94 vs G93 vs SimCNC 4D) &rarr;
         </a>
       </div>
-      <h3 style="font-size: 1.35rem; margin-bottom: 0.75rem; color: #fff; font-family: 'Space Grotesk', sans-serif;">
+      <h3 style="font-size: 1.35rem; margin-bottom: 0.75rem; color: var(--ink-strong); font-family: 'Space Grotesk', sans-serif;">
         Why does flat-sheet F change in Inches (G20), while rotary G93 F stays identical?
       </h3>
       <p style="color: var(--text-muted); font-size: 0.92rem; line-height: 1.6; margin-bottom: 1.25rem; max-width: 1040px;">
@@ -2486,11 +2474,11 @@
       </p>
 
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem;">
-        <div style="background: rgba(0, 0, 0, 0.45); border: 1px solid rgba(255, 255, 255, 0.06); border-radius: 8px; padding: 1.15rem;">
+        <div style="background: var(--surface-alt); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 1.15rem;">
           <div class="mono" style="font-size: 0.75rem; color: var(--cyan-arc); font-weight: 700; text-transform: uppercase; margin-bottom: 0.45rem;">
             1. Flat Sheet &amp; 3-Axis Surface-Roller Wrap (G94)
           </div>
-          <div style="font-weight: 600; font-size: 0.95rem; margin-bottom: 0.35rem; color: #f1f5f9;">
+          <div style="font-weight: 600; font-size: 0.95rem; margin-bottom: 0.35rem; color: var(--ink-strong);">
             Distance Per Minute (<code class="mono">&divide; 25.4</code>)
           </div>
           <p style="color: var(--text-muted); font-size: 0.84rem; line-height: 1.55; margin: 0;">
@@ -2498,11 +2486,11 @@
           </p>
         </div>
 
-        <div style="background: rgba(0, 0, 0, 0.45); border: 1px solid rgba(255, 255, 255, 0.06); border-radius: 8px; padding: 1.15rem;">
+        <div style="background: var(--surface-alt); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 1.15rem;">
           <div class="mono" style="font-size: 0.75rem; color: var(--plasma-amber); font-weight: 700; text-transform: uppercase; margin-bottom: 0.45rem;">
             2. 4-Axis Rotary (G93 Inverse Time)
           </div>
-          <div style="font-weight: 600; font-size: 0.95rem; margin-bottom: 0.35rem; color: #f1f5f9;">
+          <div style="font-weight: 600; font-size: 0.95rem; margin-bottom: 0.35rem; color: var(--ink-strong);">
             1 / Minutes (<code class="mono">F</code> Stays 100% Identical)
           </div>
           <p style="color: var(--text-muted); font-size: 0.84rem; line-height: 1.55; margin: 0;">
@@ -2510,11 +2498,11 @@
           </p>
         </div>
 
-        <div style="background: rgba(0, 0, 0, 0.45); border: 1px solid rgba(255, 255, 255, 0.06); border-radius: 8px; padding: 1.15rem;">
+        <div style="background: var(--surface-alt); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 1.15rem;">
           <div class="mono" style="font-size: 0.75rem; color: var(--emerald-cut); font-weight: 700; text-transform: uppercase; margin-bottom: 0.45rem;">
             3. SimCNC Rotary (&lt; 3.6 4D Vector / 3.6+ G93)
           </div>
-          <div style="font-weight: 600; font-size: 0.95rem; margin-bottom: 0.35rem; color: #f1f5f9;">
+          <div style="font-weight: 600; font-size: 0.95rem; margin-bottom: 0.35rem; color: var(--ink-strong);">
             Linear Inches + Rotary Degrees
           </div>
           <p style="color: var(--text-muted); font-size: 0.84rem; line-height: 1.55; margin: 0;">
@@ -2525,13 +2513,13 @@
     </aside>
 
     <!-- Hardware THC v2 Banner -->
-    <aside style="max-width: 1200px; margin: 1.5rem auto 0; background: linear-gradient(135deg, rgba(20, 23, 29, 0.98), rgba(14, 18, 25, 0.98)); border: 1px solid rgba(245, 158, 11, 0.38); border-left: 4px solid var(--plasma-amber); border-radius: var(--radius); padding: 1.5rem 2rem; display: flex; align-items: center; justify-content: space-between; gap: 1.75rem; flex-wrap: wrap; box-shadow: 0 16px 36px rgba(0,0,0,0.42);">
+    <aside style="max-width: 1200px; margin: 1.5rem auto 0; background: var(--surface); border: 1px solid var(--accent-border); border-left: 4px solid var(--accent); border-radius: var(--radius); padding: 1.5rem 2rem; display: flex; align-items: center; justify-content: space-between; gap: 1.75rem; flex-wrap: wrap; box-shadow: var(--shadow-card);">
       <div style="flex: 1; min-width: 280px;">
         <div style="display: flex; align-items: center; gap: 0.65rem; flex-wrap: wrap; margin-bottom: 0.45rem;">
-          <span class="badge" style="margin-bottom: 0; background: rgba(245, 158, 11, 0.14); color: var(--plasma-amber); border: 1px solid rgba(245, 158, 11, 0.35); font-size: 0.72rem;"><span class="mono">10 kHz HARDWARE THC &bull; $249&ndash;$299 USD TARGET</span></span>
+          <span class="badge" style="margin-bottom: 0; background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent-border); font-size: 0.72rem;"><span class="mono">10 kHz HARDWARE THC &bull; $249&ndash;$299 USD TARGET</span></span>
           <span class="mono" style="font-size: 0.74rem; color: var(--emerald-cut); font-weight: 600;">10,000 Hz Z Loop &bull; 2.0 ms Ohmic Tip-Up Escape &bull; 4-Plug Install</span>
         </div>
-        <h3 style="font-size: 1.28rem; color: #fff; margin-bottom: 0.35rem; font-family: 'Space Grotesk', sans-serif;">
+        <h3 style="font-size: 1.28rem; color: var(--ink-strong); margin-bottom: 0.35rem; font-family: 'Space Grotesk', sans-serif;">
           THC diving in corners or bottoming out on warped plate?
         </h3>
         <p style="color: var(--text-muted); font-size: 0.89rem; line-height: 1.5; margin: 0;">
@@ -2611,7 +2599,7 @@
       </div>
 
       <div class="pricing-promise-item">
-        <div class="pricing-promise-icon" style="color: var(--emerald-cut); border-color: rgba(16, 185, 129, 0.35); background: rgba(16, 185, 129, 0.12);">
+        <div class="pricing-promise-icon" style="color: var(--ok); border-color: var(--ok-border); background: var(--ok-soft);">
           <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
           </svg>
@@ -2623,7 +2611,7 @@
       </div>
 
       <div class="pricing-promise-item">
-        <div class="pricing-promise-icon" style="color: var(--cyan-arc); border-color: rgba(6, 182, 212, 0.35); background: rgba(6, 182, 212, 0.12);">
+        <div class="pricing-promise-icon" style="color: var(--info); border-color: var(--info-border); background: var(--info-soft);">
           <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
           </svg>
@@ -2642,7 +2630,7 @@
         <div>
           <div class="pricing-tier-meta">
             <span class="pricing-tier-tag" style="color: var(--text-muted);">Restricted Trial &bull; Guest Mode</span>
-            <span class="pricing-save-pill" style="background: rgba(255,255,255,0.05); border-color: var(--surface-border); color: var(--text-muted);">MACOS • WIN • LINUX</span>
+            <span class="pricing-save-pill" style="background: var(--chip-bg); border-color: var(--surface-border); color: var(--text-muted);">MACOS • WIN • LINUX</span>
           </div>
           <h3>Free Trial</h3>
           <div class="pricing-price-row">
@@ -2763,7 +2751,7 @@
     <!-- Existing License Holders / Year 2+ Optional Update Renewal Strip -->
     <div class="pricing-foot-bar">
       <div>
-        <strong style="color: #fff;">Already running a perpetual key?</strong> Upgrade Maker to Pro Shop anytime for the $200 price difference, or add 12 months of newer releases in Year 2+.
+        <strong style="color: var(--ink-strong);">Already running a perpetual key?</strong> Upgrade Maker to Pro Shop anytime for the $200 price difference, or add 12 months of newer releases in Year 2+.
       </div>
       <div style="display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;">
         <button type="button" class="pricing-inline-btn" onclick="openLicenseCheckout('upgrade_pro')">Upgrade Maker &rarr; Pro ($200)</button>
@@ -2824,7 +2812,7 @@
         <div style="padding: 1.65rem; display: flex; flex-direction: column; flex: 1; justify-content: space-between;">
           <div>
             <div class="card-num mono">SETUP 1.1 • 5 STEPS</div>
-            <h3 style="color: #fff;">Basic Machine Configuration</h3>
+            <h3 style="color: var(--ink-strong);">Basic Machine Configuration</h3>
             <p>Configure linear and rotary axis limits across 19 controller dialects (21 profiles), switch between Imperial and Metric units, and set up M62/M63 THC corner locking.</p>
           </div>
           <div class="mono" style="margin-top: 1.25rem; font-size: 0.82rem; color: var(--plasma-amber); font-weight: 700;">Read Guide 1.1 →</div>
@@ -2842,7 +2830,7 @@
         <div style="padding: 1.65rem; display: flex; flex-direction: column; flex: 1; justify-content: space-between;">
           <div>
             <div class="card-num mono" style="color: var(--cyan-arc);">SETUP 1.2 • 7 STEPS</div>
-            <h3 style="color: #fff;">Plasma Cut Charts &amp; Feature Toggling</h3>
+            <h3 style="color: var(--ink-strong);">Plasma Cut Charts &amp; Feature Toggling</h3>
             <p>Access 1,025 cut presets for Hypertherm SYNC, Duramax, and air plasma, auto-pair cut settings to tube wall thickness, and import/export shop CSVs.</p>
           </div>
           <div class="mono" style="margin-top: 1.25rem; font-size: 0.82rem; color: var(--cyan-arc); font-weight: 700;">Read Guide 1.2 →</div>
@@ -2865,7 +2853,7 @@
         <div style="padding: 1.65rem; display: flex; flex-direction: column; flex: 1; justify-content: space-between;">
           <div>
             <div class="card-num mono" style="color: var(--plasma-amber);">SETUP 1.3 • TECHNICAL GUIDE</div>
-            <h3 style="color: #fff;">G94, G93 &amp; G20/G21 Feedrates</h3>
+            <h3 style="color: var(--ink-strong);">G94, G93 &amp; G20/G21 Feedrates</h3>
             <p>Understand flat-sheet G94 vs rotary G93 inverse-time feedrates, SimCNC 4D vector scaling, and how to verify console speeds before cutting.</p>
           </div>
           <div class="mono" style="margin-top: 1.25rem; font-size: 0.82rem; color: var(--plasma-amber); font-weight: 700;">Read Guide 1.3 →</div>
@@ -2889,7 +2877,7 @@
         <div style="padding: 1.65rem; display: flex; flex-direction: column; flex: 1; justify-content: space-between;">
           <div>
             <div class="card-num mono" style="color: var(--plasma-amber);">SETUP 1.4 • 12 STEPS</div>
-            <h3 style="color: #fff;">SimCNC Motion-Sync &amp; 3D Ramp</h3>
+            <h3 style="color: var(--ink-strong);">SimCNC Motion-Sync &amp; 3D Ramp</h3>
             <p>Configure synchronized M62/M63 torch firing, hardware THC locking, and 3D ramp lead-ins in SimCNC for spatter-free pierces and divot-free finishes.</p>
           </div>
           <div class="mono" style="margin-top: 1.25rem; font-size: 0.82rem; color: var(--plasma-amber); font-weight: 700;">Read Guide 1.4 →</div>
@@ -2912,7 +2900,7 @@
         <div style="padding: 1.65rem; display: flex; flex-direction: column; flex: 1; justify-content: space-between;">
           <div>
             <div class="card-num mono" style="color: var(--plasma-amber);">SETUP 1.5 • 6 STEPS</div>
-            <h3 style="color: #fff;">Custom Post-Processors (Lua 5.4)</h3>
+            <h3 style="color: var(--ink-strong);">Custom Post-Processors (Lua 5.4)</h3>
             <p>Write sandboxed Lua post-processors for custom M-codes and probe cycles across 2D flat sheet and 4-axis rotary jobs with pre-save linting.</p>
           </div>
           <div class="mono" style="margin-top: 1.25rem; font-size: 0.82rem; color: var(--plasma-amber); font-weight: 700;">Read Guide 1.5 →</div>
@@ -2930,7 +2918,7 @@
         <div style="padding: 1.65rem; display: flex; flex-direction: column; flex: 1; justify-content: space-between;">
           <div>
             <div class="card-num mono" style="color: var(--cyan-arc);">SETUP 1.6 • 5 STEPS</div>
-            <h3 style="color: #fff;">Kerf &amp; Taper Calibration Coupon</h3>
+            <h3 style="color: var(--ink-strong);">Kerf &amp; Taper Calibration Coupon</h3>
             <p>Cut one two-piece scrap coupon, slide-fit it upright and flipped 180&deg;, and dial in true kerf, bevel taper, and Tab &amp; Slot slip fit.</p>
           </div>
           <div class="mono" style="margin-top: 1.25rem; font-size: 0.82rem; color: var(--cyan-arc); font-weight: 700;">Read Guide 1.6 →</div>
@@ -2948,7 +2936,7 @@
         <div style="padding: 1.65rem; display: flex; flex-direction: column; flex: 1; justify-content: space-between;">
           <div>
             <div class="card-num mono" style="color: var(--cyan-arc);">FLAT SHEET 2.1 • 5 STEPS</div>
-            <h3 style="color: #fff;">Multi-File DXF &amp; SVG Flat-Sheet CAM</h3>
+            <h3 style="color: var(--ink-strong);">Multi-File DXF &amp; SVG Flat-Sheet CAM</h3>
             <p>Drop multi-file DXF/SVG kits, nest parts recursively inside scrap cutouts with 2D common-line cuts, fix scaling with 2-point snap, and export G20/G21 G-code.</p>
           </div>
           <div class="mono" style="margin-top: 1.25rem; font-size: 0.82rem; color: var(--cyan-arc); font-weight: 700;">Read Guide 2.1 →</div>
@@ -2966,7 +2954,7 @@
         <div style="padding: 1.65rem; display: flex; flex-direction: column; flex: 1; justify-content: space-between;">
           <div>
             <div class="card-num mono" style="color: var(--plasma-amber);">FLAT SHEET 2.2 • 4 STEPS</div>
-            <h3 style="color: #fff;">Flat-Plate Pro Cutting &amp; THC Lock</h3>
+            <h3 style="color: var(--ink-strong);">Flat-Plate Pro Cutting &amp; THC Lock</h3>
             <p>Stop torch dives with Kerf-Crossing THC Lock, set Open L/R/Center kerf, Edge-Start thick plate, crop remnants, and chain thin-gauge parts.</p>
           </div>
           <div class="mono" style="margin-top: 1.25rem; font-size: 0.82rem; color: var(--plasma-amber); font-weight: 700;">Read Guide 2.2 →</div>
@@ -2984,7 +2972,7 @@
         <div style="padding: 1.65rem; display: flex; flex-direction: column; flex: 1; justify-content: space-between;">
           <div>
             <div class="card-num mono" style="color: var(--cyan-arc);">FLAT SHEET 2.3 • 5 STEPS</div>
-            <h3 style="color: #fff;">Sheet Indexing &amp; 2-Point G68 Alignment</h3>
+            <h3 style="color: var(--ink-strong);">Sheet Indexing &amp; 2-Point G68 Alignment</h3>
             <p>Split oversized DXF and SVG parts into serpentine tiles on compact 2'&times;2' or 4'&times;4' tables with scrap-only marks and G68 plate alignment.</p>
           </div>
           <div class="mono" style="margin-top: 1.25rem; font-size: 0.82rem; color: var(--cyan-arc); font-weight: 700;">Read Guide 2.3 →</div>
@@ -3002,7 +2990,7 @@
         <div style="padding: 1.65rem; display: flex; flex-direction: column; flex: 1; justify-content: space-between;">
           <div>
             <div class="card-num mono" style="color: var(--emerald-cut);">FLAT SHEET 2.4 • 4 STEPS</div>
-            <h3 style="color: #fff;">Interactive Canvas &amp; Nest Tweaking</h3>
+            <h3 style="color: var(--ink-strong);">Interactive Canvas &amp; Nest Tweaking</h3>
             <p>Move pierces into scrap, drag holding tabs on contours, and drag, 15&deg; snap-rotate, or flip 2D sheet parts with live collision halos.</p>
           </div>
           <div class="mono" style="margin-top: 1.25rem; font-size: 0.82rem; color: var(--emerald-cut); font-weight: 700;">Read Guide 2.4 →</div>
@@ -3020,7 +3008,7 @@
         <div style="padding: 1.65rem; display: flex; flex-direction: column; flex: 1; justify-content: space-between;">
           <div>
             <div class="card-num mono" style="color: var(--cyan-arc);">FLAT SHEET 2.5 • 4 STEPS • PRO SHOP</div>
-            <h3 style="color: #fff;">Automatic Flat Steel Unfolding</h3>
+            <h3 style="color: var(--ink-strong);">Automatic Flat Steel Unfolding</h3>
             <p>Drop bent 3D STEP brackets onto the table, unfold flat blanks with Fixed K-Factor or DIN 6935 Auto, scribe bend lines, and nest them.</p>
           </div>
           <div class="mono" style="margin-top: 1.25rem; font-size: 0.82rem; color: var(--cyan-arc); font-weight: 700;">Read Guide 2.5 →</div>
@@ -3038,7 +3026,7 @@
         <div style="padding: 1.65rem; display: flex; flex-direction: column; flex: 1; justify-content: space-between;">
           <div>
             <div class="card-num mono" style="color: var(--plasma-amber);">FLAT SHEET 2.6 • 4 STEPS • PRO SHOP</div>
-            <h3 style="color: #fff;">Photo-to-Remnant Nesting</h3>
+            <h3 style="color: var(--ink-strong);">Photo-to-Remnant Nesting</h3>
             <p>Snap a phone photo of scrap plate on your slats, align the 4 corners, mask red keep-out zones, and nest parts onto usable steel.</p>
           </div>
           <div class="mono" style="margin-top: 1.25rem; font-size: 0.82rem; color: var(--plasma-amber); font-weight: 700;">Read Guide 2.6 →</div>
@@ -3056,7 +3044,7 @@
         <div style="padding: 1.65rem; display: flex; flex-direction: column; flex: 1; justify-content: space-between;">
           <div>
             <div class="card-num mono" style="color: var(--cyan-arc);">ROTARY 3.1 • 8 STEPS</div>
-            <h3 style="color: #fff;">UI Layout &amp; Cut Path Config</h3>
+            <h3 style="color: var(--ink-strong);">UI Layout &amp; Cut Path Config</h3>
             <p>Navigate multi-body STEP assemblies, apply Zero-Bevel on pipe saddles and HSS miters, configure 4-axis weld prep bevels, and verify toolpaths in 3D simulation.</p>
           </div>
           <div class="mono" style="margin-top: 1.25rem; font-size: 0.82rem; color: var(--cyan-arc); font-weight: 700;">Read Guide 3.1 →</div>
@@ -3074,7 +3062,7 @@
         <div style="padding: 1.65rem; display: flex; flex-direction: column; flex: 1; justify-content: space-between;">
           <div>
             <div class="card-num mono" style="color: var(--emerald-cut);">ROTARY 3.2 • 8 STEPS</div>
-            <h3 style="color: #fff;">Fusion 360 &amp; AI Autodetection</h3>
+            <h3 style="color: var(--ink-strong);">Fusion 360 &amp; AI Autodetection</h3>
             <p>Model tube frames in Fusion 360 so RotaryCAM automatically identifies cross-sections, wall thicknesses, and copes straight from your STEP export.</p>
           </div>
           <div class="mono" style="margin-top: 1.25rem; font-size: 0.82rem; color: var(--emerald-cut); font-weight: 700;">Read Guide 3.2 →</div>
@@ -3092,7 +3080,7 @@
         <div style="padding: 1.65rem; display: flex; flex-direction: column; flex: 1; justify-content: space-between;">
           <div>
             <div class="card-num mono" style="color: var(--cyan-arc);">ROTARY 3.3 • 7 STEPS</div>
-            <h3 style="color: #fff;">No-CAD &amp; 3D Tube Frame Designer</h3>
+            <h3 style="color: var(--ink-strong);">No-CAD &amp; 3D Tube Frame Designer</h3>
             <p>Build 50 flat-plate bracket shapes or sketch multi-plane 3D tube frames with auto copes, miters, and live cut lists straight inside RotaryCAM.</p>
           </div>
           <div class="mono" style="margin-top: 1.25rem; font-size: 0.82rem; color: var(--cyan-arc); font-weight: 700;">Read Guide 3.3 →</div>
@@ -3110,7 +3098,7 @@
         <div style="padding: 1.65rem; display: flex; flex-direction: column; flex: 1; justify-content: space-between;">
           <div>
             <div class="card-num mono" style="color: var(--emerald-cut);">ROTARY 3.4 • 6 STEPS</div>
-            <h3 style="color: #fff;">Multi-Part Stick Nesting</h3>
+            <h3 style="color: var(--ink-strong);">Multi-Part Stick Nesting</h3>
             <p>Pack a 37-part assembly across 6000 mm sticks at 99.8% efficiency with 180° flip interlocking, common-line sever cuts, and per-stick G-code export.</p>
           </div>
           <div class="mono" style="margin-top: 1.25rem; font-size: 0.82rem; color: var(--emerald-cut); font-weight: 700;">Read Guide 3.4 →</div>
@@ -3128,7 +3116,7 @@
         <div style="padding: 1.65rem; display: flex; flex-direction: column; flex: 1; justify-content: space-between;">
           <div>
             <div class="card-num mono" style="color: var(--plasma-amber);">ROTARY 3.5 • 5 STEPS</div>
-            <h3 style="color: #fff;">Bending HSS &amp; HSS-O Sticks</h3>
+            <h3 style="color: var(--ink-strong);">Bending HSS &amp; HSS-O Sticks</h3>
             <p>Unfold 3D bent tube frames onto straight stock with relief slots and living-hinge spines that bend cleanly by hand without a mandrel bender.</p>
           </div>
           <div class="mono" style="margin-top: 1.25rem; font-size: 0.82rem; color: var(--plasma-amber); font-weight: 700;">Read Guide 3.5 →</div>
@@ -3146,7 +3134,7 @@
         <div style="padding: 1.65rem; display: flex; flex-direction: column; flex: 1; justify-content: space-between;">
           <div>
             <div class="card-num mono" style="color: var(--emerald-cut);">ROTARY 3.6 • 5 STEPS</div>
-            <h3 style="color: #fff;">2D Tube Wrap &amp; Open Beamline</h3>
+            <h3 style="color: var(--ink-strong);">2D Tube Wrap &amp; Open Beamline</h3>
             <p>Wrap 2D DXF/SVG art and single-stroke TEXT onto round pipe or HSS, or cut I-Beam, C-Channel, and Angle Iron on a 4-axis table.</p>
           </div>
           <div class="mono" style="margin-top: 1.25rem; font-size: 0.82rem; color: var(--emerald-cut); font-weight: 700;">Read Guide 3.6 →</div>
@@ -3164,7 +3152,7 @@
         <div style="padding: 1.65rem; display: flex; flex-direction: column; flex: 1; justify-content: space-between;">
           <div>
             <div class="card-num mono" style="color: var(--cyan-arc);">ROTARY 3.7 • 4 STEPS • PRO SHOP</div>
-            <h3 style="color: #fff;">Fabrication-Aware Smart CAM</h3>
+            <h3 style="color: var(--ink-strong);">Fabrication-Aware Smart CAM</h3>
             <p>Preview 3D raw-vs-adjusted cut diffs, dial in caliper wall, ERW seam, and show faces, revert any cut in one click, and run across nested sticks.</p>
           </div>
           <div class="mono" style="margin-top: 1.25rem; font-size: 0.82rem; color: var(--cyan-arc); font-weight: 700;">Read Guide 3.7 →</div>
@@ -3182,7 +3170,7 @@
         <div style="padding: 1.65rem; display: flex; flex-direction: column; flex: 1; justify-content: space-between;">
           <div>
             <div class="card-num mono" style="color: var(--plasma-amber);">ROTARY 3.8 • 5 STEPS • PRO SHOP</div>
-            <h3 style="color: #fff;">Auto Tab &amp; Slot Joinery</h3>
+            <h3 style="color: var(--ink-strong);">Auto Tab &amp; Slot Joinery</h3>
             <p>Snap multi-part STEP weldments together without jigs using 45&deg;-chamfered tabs, T-Bone/Dog-Bone slot reliefs, and Auto Poka-Yoke offsets.</p>
           </div>
           <div class="mono" style="margin-top: 1.25rem; font-size: 0.82rem; color: var(--plasma-amber); font-weight: 700;">Read Guide 3.8 →</div>
@@ -3200,7 +3188,7 @@
         <div style="padding: 1.65rem; display: flex; flex-direction: column; flex: 1; justify-content: space-between;">
           <div>
             <div class="card-num mono" style="color: var(--cyan-arc);">ROTARY 3.9 • 8 STEPS • PRO SHOP</div>
-            <h3 style="color: #fff;">Weldment Fab Synthesis &amp; Shop Fit-Up</h3>
+            <h3 style="color: var(--ink-strong);">Weldment Fab Synthesis &amp; Shop Fit-Up</h3>
             <p>Flag ASTM A385 galvanizing traps, add AISC snipes, captive caps, Auto Tube Origami fold notches, and flat-pack welding jigs, then print Build Sheets.</p>
           </div>
           <div class="mono" style="margin-top: 1.25rem; font-size: 0.82rem; color: var(--cyan-arc); font-weight: 700;">Read Guide 3.9 →</div>
@@ -3218,7 +3206,7 @@
         <div style="padding: 1.65rem; display: flex; flex-direction: column; flex: 1; justify-content: space-between;">
           <div>
             <div class="card-num mono" style="color: var(--emerald-cut);">SHOP 4.1 • 5 STEPS</div>
-            <h3 style="color: #fff;">Shop Suite: Quote, BOM &amp; Batch .zip</h3>
+            <h3 style="color: var(--ink-strong);">Shop Suite: Quote, BOM &amp; Batch .zip</h3>
             <p>Generate customer PDF quotes from live cut stats, match CSV BOMs and buyouts, batch-export every profile to .zip, and print SHA-256 Shop Travelers.</p>
           </div>
           <div class="mono" style="margin-top: 1.25rem; font-size: 0.82rem; color: var(--emerald-cut); font-weight: 700;">Read Guide 4.1 →</div>
@@ -3236,7 +3224,7 @@
         <div style="padding: 1.65rem; display: flex; flex-direction: column; flex: 1; justify-content: space-between;">
           <div>
             <div class="card-num mono" style="color: var(--plasma-amber);">SHOP 4.2 • 3 STEPS</div>
-            <h3 style="color: #fff;">Recent Models Search &amp; Metadata</h3>
+            <h3 style="color: var(--ink-strong);">Recent Models Search &amp; Metadata</h3>
             <p>Tag STEP, DXF, and SVG jobs with customer, invoice, and custom fields, then filter Recent Models by text, key = value, or date.</p>
           </div>
           <div class="mono" style="margin-top: 1.25rem; font-size: 0.82rem; color: var(--plasma-amber); font-weight: 700;">Read Guide 4.2 →</div>
@@ -3257,7 +3245,7 @@
         <div style="padding: 1.65rem; display: flex; flex-direction: column; flex: 1; justify-content: space-between;">
           <div>
             <div class="card-num mono" style="color: var(--plasma-amber);">SHOP 4.3 • 8 STEPS</div>
-            <h3 style="color: #fff;">Offline MCP &amp; AI Automation</h3>
+            <h3 style="color: var(--ink-strong);">Offline MCP &amp; AI Automation</h3>
             <p>Connect Claude Desktop or Cursor to RotaryCAM's offline MCP server to inspect CAD solids, apply zero-bevel copes, and emit G-code air-gapped.</p>
           </div>
           <div class="mono" style="margin-top: 1.25rem; font-size: 0.82rem; color: var(--plasma-amber); font-weight: 700;">Read Guide 4.3 →</div>
@@ -3275,7 +3263,7 @@
         <div style="padding: 1.65rem; display: flex; flex-direction: column; flex: 1; justify-content: space-between;">
           <div>
             <div class="card-num mono" style="color: var(--cyan-arc);">SHOP 4.4 • 2 STEPS</div>
-            <h3 style="color: #fff;">Build Info &amp; Changelog</h3>
+            <h3 style="color: var(--ink-strong);">Build Info &amp; Changelog</h3>
             <p>Check your installed version, Git commit, license status, and release updates, or copy diagnostics for support in one click.</p>
           </div>
           <div class="mono" style="margin-top: 1.25rem; font-size: 0.82rem; color: var(--cyan-arc); font-weight: 700;">Read Guide 4.4 →</div>
@@ -3297,7 +3285,7 @@
         <div style="padding: 1.65rem; display: flex; flex-direction: column; flex: 1; justify-content: space-between;">
           <div>
             <div class="card-num mono" style="color: var(--plasma-amber);">SHOP 4.5 • 4 STEPS</div>
-            <h3 style="color: #fff;">Diagnostics &amp; Bug Reports</h3>
+            <h3 style="color: var(--ink-strong);">Diagnostics &amp; Bug Reports</h3>
             <p>Export a local Debug Archive (.zip) for app or safety alerts, or a lightweight IR Trace (.json) to reproduce cut-path and G-code bugs fast.</p>
           </div>
           <div class="mono" style="margin-top: 1.25rem; font-size: 0.82rem; color: var(--plasma-amber); font-weight: 700;">Read Guide 4.5 →</div>
@@ -3365,7 +3353,7 @@
 
   <!-- Open Hardware Machine Build Guide Callout -->
   <section id="build-guide" class="section-wrap" style="padding-top: 1rem; padding-bottom: 2rem;">
-    <div class="card highlight build-guide-card" style="border-color: rgba(245, 158, 11, 0.45); background: linear-gradient(135deg, rgba(20, 23, 29, 0.95) 0%, rgba(245, 158, 11, 0.06) 100%); padding: 2.25rem; border-radius: var(--radius); box-shadow: 0 12px 36px rgba(0,0,0,0.4);">
+    <div class="card highlight build-guide-card" style="border-color: var(--accent-border); background: linear-gradient(135deg, var(--surface) 0%, var(--accent-soft) 100%); padding: 2.25rem; border-radius: var(--radius); box-shadow: var(--shadow-card);">
       <div>
         <div class="badge" style="margin-bottom: 0.75rem;"><span class="mono">OPEN HARDWARE BLUEPRINT</span></div>
         <h2 style="font-size: 1.85rem; margin-bottom: 0.75rem;">Build Your Own 20ft Rotary Plasma Table</h2>
@@ -3376,7 +3364,7 @@
           Open the Build Guide &amp; 3D Model ↗
         </a>
       </div>
-      <div style="background: rgba(13, 15, 18, 0.75); border: 1px solid var(--surface-border); border-radius: var(--radius); padding: 1.5rem;">
+      <div style="background: var(--surface-alt); border: 1px solid var(--surface-border); border-radius: var(--radius); padding: 1.5rem;">
         <div class="mono" style="font-size: 0.8rem; color: var(--plasma-amber); margin-bottom: 0.75rem; font-weight: 700;">WHAT'S INCLUDED:</div>
         <ul style="color: var(--text-muted); font-size: 0.88rem; line-height: 1.7; list-style: none;">
           <li style="margin-bottom: 0.35rem;">✓ Interactive 3D WebGL assembly (315 solids)</li>
@@ -3404,7 +3392,7 @@
       <a href="plasma-thc.html" class="footer-link" style="color: var(--plasma-amber); font-weight: 600;">Hardware THC ($249&ndash;$299 USD) ↗</a>
       <a href="hardware-ohmic.html" class="footer-link" style="color: var(--plasma-amber); font-weight: 600;">Smart Ohmic Sensor ↗</a>
       <a href="build-guide.html" class="footer-link" style="color: var(--plasma-amber);">Build Your Own Table (Open Hardware) ↗</a>
-      <a href="changelog.html" class="footer-link" style="color: #fff;">Changelog &amp; Downloads ↗</a>
+      <a href="changelog.html" class="footer-link" style="color: var(--ink-strong);">Changelog &amp; Downloads ↗</a>
       <a href="blog/" class="footer-link" style="color: var(--cyan-arc);">Engineering Blog ↗</a>
       <div class="footer-compare-group" style="display: flex; align-items: center; gap: 0.5rem 1.15rem; flex-wrap: wrap; flex-basis: 100%;">
         <span class="footer-link" style="color: var(--text-muted); cursor: default;">Compare:</span>
@@ -3747,7 +3735,7 @@
 
         <div class="lic-summary-box">
           <div>
-            <div id="lic-summary-title" style="color: #fff; font-weight: 700; font-size: 0.96rem;">Pro Shop: Founding Fabricator Perpetual License</div>
+            <div id="lic-summary-title" style="color: var(--ink-strong); font-weight: 700; font-size: 0.96rem;">Pro Shop: Founding Fabricator Perpetual License</div>
             <div id="lic-summary-desc" style="color: var(--text-muted); font-size: 0.8rem; margin-top: 0.15rem;">3 Computers &bull; 4-Axis Pipe Weld Bevels, Open Profiles, Unlimited Nesting, Tabs &amp; Auto-Scribe &bull; 1 Yr Updates</div>
           </div>
           <div style="text-align: right;">
@@ -3833,9 +3821,9 @@
 
           <h3 style="margin-top: 1.1rem; margin-bottom: 0.55rem; font-size: 0.96rem;">Activate Offline at Your Plasma Table in 3 Steps</h3>
           <ol style="margin: 0 0 0.5rem 1.25rem; color: var(--text-muted); font-size: 0.85rem; line-height: 1.6;">
-            <li style="margin-bottom: 0.4rem;"><strong style="color: #fff;">Save <code class="mono">rotarycam.lic</code> to a USB drive:</strong> Keep a copy alongside your machine backups so you never have to re-download it.</li>
-            <li style="margin-bottom: 0.4rem;"><strong style="color: #fff;">Drop it into RotaryCAM:</strong> Place <code class="mono">rotarycam.lic</code> right next to the RotaryCAM app executable, or into <code class="mono">%APPDATA%\RotaryCAM\</code> (Windows), <code class="mono">~/Library/Application Support/RotaryCAM/</code> (macOS), or <code class="mono">~/.config/RotaryCAM/</code> (Linux). You can also paste the key directly on the RotaryCAM license screen.</li>
-            <li><strong style="color: #fff;">Start cutting offline:</strong> Relaunch RotaryCAM. Your shop name and perpetual license unlock immediately with zero Wi-Fi required.</li>
+            <li style="margin-bottom: 0.4rem;"><strong style="color: var(--ink-strong);">Save <code class="mono">rotarycam.lic</code> to a USB drive:</strong> Keep a copy alongside your machine backups so you never have to re-download it.</li>
+            <li style="margin-bottom: 0.4rem;"><strong style="color: var(--ink-strong);">Drop it into RotaryCAM:</strong> Place <code class="mono">rotarycam.lic</code> right next to the RotaryCAM app executable, or into <code class="mono">%APPDATA%\RotaryCAM\</code> (Windows), <code class="mono">~/Library/Application Support/RotaryCAM/</code> (macOS), or <code class="mono">~/.config/RotaryCAM/</code> (Linux). You can also paste the key directly on the RotaryCAM license screen.</li>
+            <li><strong style="color: var(--ink-strong);">Start cutting offline:</strong> Relaunch RotaryCAM. Your shop name and perpetual license unlock immediately with zero Wi-Fi required.</li>
           </ol>
         </div>
 
@@ -4171,7 +4159,7 @@
           statusBox.className = 'lic-status-box fallback';
           statusBox.style.display = 'block';
           statusBox.innerHTML =
-            `<strong style="color: #fff;">Online checkout is temporarily unreachable from this browser.</strong><br>` +
+            `<strong style="color: var(--ink-strong);">Online checkout is temporarily unreachable from this browser.</strong><br>` +
             `<span style="color: var(--text-muted);">Lock in your Founding Fabricator rate (${escapeHtml(meta.priceLabel)}) directly by email and we will send your Stripe link + signed <code class="mono">rotarycam.lic</code> key right over:</span>` +
             `<div style="margin-top: 0.7rem;"><a href="mailto:contact@rotarycam.app" id="lic-fallback-mail-btn" class="primary-btn" style="padding: 0.6rem 1.1rem; font-size: 0.84rem; text-decoration: none;">✉️ Request ${escapeHtml(meta.priceLabel)} Checkout Link via Email &rarr;</a></div>`;
           const fbLink = document.getElementById('lic-fallback-mail-btn');
@@ -4280,7 +4268,7 @@
         errorEl.style.display = 'block';
         const supportMail = `mailto:support@rotarycam.app?subject=${encodeURIComponent('Claim rotarycam.lic: Session ' + sessionId)}&body=${encodeURIComponent('Hi Raphael,\n\nI completed Stripe checkout (session: ' + sessionId + '). Could you send my signed rotarycam.lic file?\n\nThanks!')}`;
         errorEl.innerHTML =
-          `<strong style="color: #fff;">Couldn't reach the license server to claim session <code class="mono">${escapeHtml(sessionId)}</code>.</strong><br>` +
+          `<strong style="color: var(--ink-strong);">Couldn't reach the license server to claim session <code class="mono">${escapeHtml(sessionId)}</code>.</strong><br>` +
           `<span style="color: var(--text-muted);">Check your internet connection and click Retry, or email us your session ID and we will send your signed <code class="mono">rotarycam.lic</code> file right away (${escapeHtml(lastErr)}).</span>` +
           `<div style="display: flex; gap: 0.65rem; flex-wrap: wrap; margin-top: 0.75rem;">` +
           `<button type="button" class="primary-btn" id="lic-claim-retry-btn" style="padding: 0.55rem 1rem; font-size: 0.84rem; border: none; cursor: pointer; font-family: inherit;">↻ Retry Claim</button>` +
