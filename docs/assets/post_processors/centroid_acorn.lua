@@ -351,7 +351,7 @@ function on_scribe(ctx)
         ctx.emit(macro .. " ; Touch-off macro")
         ctx.emit("G92 Z" .. fmt_u(ctx, surf_z - offset_mm))
         ctx.set_state("invalidate_modal", true)
-        ctx.set_state("emitted_z", surf_z)
+        ctx.set_state("emitted_z", surf_z - offset_mm)
         return {}
     elseif p == "coaxial_postamble" then
         -- Centroid CNC12 does not support G92.1/G92.2/G92.3; never emit them.

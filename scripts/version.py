@@ -129,11 +129,12 @@ _STATIC_VERSION_RULES = {
         (re.compile(rf'("softwareVersion"\s*:\s*")({_SEMVER_RE})(")'), lambda m, v, lbl: f"{m.group(1)}{v}{m.group(3)}"),
         (re.compile(rf'(<span class="brand-tag">)v{_SEMVER_RE}(</span>)'), lambda m, v, lbl: f"{m.group(1)}{lbl}{m.group(2)}"),
         (re.compile(rf'(Download )v{_SEMVER_RE}'), lambda m, v, lbl: f"{m.group(1)}{lbl}"),
+        (re.compile(rf'(>)V{_SEMVER_RE}( IS LIVE</span>)'), lambda m, v, lbl: f"{m.group(1)}{lbl.upper()}{m.group(2)}"),
         (re.compile(rf'v{_SEMVER_RE}( is live\b)'), lambda m, v, lbl: f"{lbl}{m.group(1)}"),
         (re.compile(rf'(RotaryCAM )v{_SEMVER_RE}(: 3D Tube)'), lambda m, v, lbl: f"{m.group(1)}{lbl}{m.group(2)}"),
         (re.compile(rf'(id="disclaimer-version">)v{_SEMVER_RE}(</span>)'), lambda m, v, lbl: f"{m.group(1)}{lbl}{m.group(2)}"),
         (re.compile(rf"(window\.ROTARYCAM_VERSION\s*\|\|\s*')({_SEMVER_RE})(')"), lambda m, v, lbl: f"{m.group(1)}{v}{m.group(3)}"),
-        (re.compile(rf"(:\s*')v{_SEMVER_RE}(';\s*$)"), lambda m, v, lbl: f"{m.group(1)}{lbl}{m.group(2)}"),
+        (re.compile(rf"(:\s*')v{_SEMVER_RE}(';\s*$)", re.MULTILINE), lambda m, v, lbl: f"{m.group(1)}{lbl}{m.group(2)}"),
     ],
     "404.html": [
         (re.compile(rf'(<span class="brand-tag">)v{_SEMVER_RE}(</span>)'), lambda m, v, lbl: f"{m.group(1)}{lbl}{m.group(2)}"),
@@ -146,8 +147,16 @@ _STATIC_VERSION_RULES = {
         (re.compile(rf"(window\.ROTARYCAM_VERSION_BETA\s*\|\|\s*')v{_SEMVER_RE}(')"), lambda m, v, lbl: f"{m.group(1)}{lbl}{m.group(2)}"),
     ],
     "changelog.html": [
+        (re.compile(rf'(Download RotaryCAM )v{_SEMVER_RE}( offline\b)'), lambda m, v, lbl: f"{m.group(1)}{lbl}{m.group(2)}"),
         (re.compile(rf'(<span class="brand-tag">)v{_SEMVER_RE}(</span>)'), lambda m, v, lbl: f"{m.group(1)}{lbl}{m.group(2)}"),
         (re.compile(rf'(<a href="#downloads" class="nav-cta">[\s\S]*?Download )v{_SEMVER_RE}'), lambda m, v, lbl: f"{m.group(1)}{lbl}"),
+        (re.compile(rf'(<span class="mono">)V{_SEMVER_RE}( RELEASE</span>)'), lambda m, v, lbl: f"{m.group(1)}{lbl.upper()}{m.group(2)}"),
+        (re.compile(rf'(<h1>)v{_SEMVER_RE}( Releases &amp; <span>Engineering Changelog</span></h1>)'), lambda m, v, lbl: f"{m.group(1)}{lbl}{m.group(2)}"),
+        (re.compile(rf'((?:Direct )?Downloads \()v{_SEMVER_RE}(\))'), lambda m, v, lbl: f"{m.group(1)}{lbl}{m.group(2)}"),
+        (re.compile(rf'(<a href="#)v{_SEMVER_RE}(" class="jump-pill">)'), lambda m, v, lbl: f"{m.group(1)}{lbl}{m.group(2)}"),
+        (re.compile(rf'(Release History \()v{_SEMVER_RE}(\))'), lambda m, v, lbl: f"{m.group(1)}{lbl}{m.group(2)}"),
+        (re.compile(rf'(<!-- )v{_SEMVER_RE}( Release & License Card -->)'), lambda m, v, lbl: f"{m.group(1)}{lbl}{m.group(2)}"),
+        (re.compile(rf'(<strong>)v{_SEMVER_RE}( is live\.</strong>)'), lambda m, v, lbl: f"{m.group(1)}{lbl}{m.group(2)}"),
         (re.compile(rf"(window\.ROTARYCAM_VERSION_BETA\s*\|\|\s*')v{_SEMVER_RE}(')"), lambda m, v, lbl: f"{m.group(1)}{lbl}{m.group(2)}"),
     ],
     "hardware-ohmic.html": [
@@ -230,11 +239,50 @@ def verify_version_consistency(root_dir=ROOT, v=None, lbl=None):
             if m.group(1).strip() != v:
                 errors.append(f"{rel}: softwareVersion is '{m.group(1).strip()}', expected '{v}'")
 
+    # 3. Check page-specific hero, meta, download headings, and JS fallbacks
+    lbl_up = lbl.upper()
+    specific_checks = [
+        ("changelog.html", rf'Download RotaryCAM (v{_SEMVER_RE}) offline\b', lbl, "meta/og/twitter/JSON-LD description", 4),
+        ("changelog.html", rf'<span class="mono">(V{_SEMVER_RE}) RELEASE</span>', lbl_up, "hero release badge", 1),
+        ("changelog.html", rf'<h1>(v{_SEMVER_RE}) Releases &amp; <span>Engineering Changelog</span></h1>', lbl, "hero h1", 1),
+        ("changelog.html", rf'Downloads \((v{_SEMVER_RE})\)', lbl, "jump-bar Downloads label", 1),
+        ("changelog.html", rf'Direct Downloads \((v{_SEMVER_RE})\)', lbl, "Direct Downloads h2", 1),
+        ("changelog.html", rf'<a href="#(v{_SEMVER_RE})" class="jump-pill">', lbl, "Release History jump-pill anchor", 1),
+        ("changelog.html", rf'Release History \((v{_SEMVER_RE})\)', lbl, "Release History jump-pill label", 1),
+        ("changelog.html", rf'<strong>(v{_SEMVER_RE}) is live\.</strong>', lbl, "downloads intro live label", 1),
+        ("changelog.html", rf"window\.ROTARYCAM_VERSION_BETA\s*\|\|\s*'(v{_SEMVER_RE})'", lbl, "JS beta fallback", 1),
+        ("index.html", rf'>(V{_SEMVER_RE}) IS LIVE</span>', lbl_up, "pricing badge", 1),
+        ("index.html", rf'(v{_SEMVER_RE}) is live\b', lbl, "live banner", 2),
+        ("index.html", rf'RotaryCAM (v{_SEMVER_RE}): 3D Tube', lbl, "hero caption", 1),
+        ("index.html", rf'id="disclaimer-version">(v{_SEMVER_RE})</span>', lbl, "disclaimer-version", 1),
+        ("index.html", rf":\s*'(v{_SEMVER_RE})';\s*$", lbl, "JS version fallback", 1),
+        ("404.html", rf":\s*'(v{_SEMVER_RE})';", lbl, "JS version fallback", 1),
+        ("build-guide.html", rf'Download RotaryCAM (v{_SEMVER_RE})', lbl, "Download RotaryCAM CTA", 1),
+        ("build-guide.html", rf"window\.ROTARYCAM_VERSION_BETA\s*\|\|\s*'(v{_SEMVER_RE})'", lbl, "JS beta fallback", 1),
+        ("hardware-ohmic.html", rf"window\.ROTARYCAM_VERSION_BETA\s*\|\|\s*'(v{_SEMVER_RE})'", lbl, "JS beta fallback", 1),
+        ("plasma-thc.html", rf"window\.ROTARYCAM_VERSION_BETA\s*\|\|\s*'(v{_SEMVER_RE})'", lbl, "JS beta fallback", 1),
+        ("webmcp.js", rf"launchPricingNote:\s*'(v{_SEMVER_RE}) is live\.", lbl, "launchPricingNote", 1),
+    ]
+    for rel, pat, expected, desc, min_count in specific_checks:
+        p = root / rel
+        if not p.is_file():
+            continue
+        txt = p.read_text(encoding="utf-8")
+        matches = list(re.finditer(pat, txt, re.MULTILINE))
+        if len(matches) < min_count:
+            errors.append(f"{rel}: expected at least {min_count} match(es) for {desc}, found {len(matches)}")
+        for m in matches:
+            found = m.group(1).strip()
+            if found != expected:
+                errors.append(f"{rel}: {desc} is '{found}', expected '{expected}'")
+
+    # Note: changelog.html historical timeline entries after #downloads are intentionally not checked.
+
     if errors:
         for e in errors:
             print(f"[ERROR] Version drift: {e}", file=sys.stderr)
         sys.exit(1)
-    print(f"[verify] Version consistency verified: {lbl} ({v}) across {len(check_files)} pages + version.js!")
+    print(f"[verify] Version consistency verified: {lbl} ({v}) across {len(check_files)} pages + version.js + webmcp.js!")
 
 
 def main() -> int:

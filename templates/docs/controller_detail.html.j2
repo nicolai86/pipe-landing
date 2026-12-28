@@ -81,6 +81,9 @@
 
         <div class="docs-meta-bar">
           <span class="docs-meta-pill amber"><strong>CONTROLLER GUIDE</strong> &bull; {{ controller.badge_label }}</span>
+          {% if controller.show_status_in_hero %}
+          <span class="docs-meta-pill {{ controller.status_pill_class }}"><strong>Status:</strong> {{ controller.status_table_label | safe }}</span>
+          {% endif %}
           {% for pill in controller.meta_pills %}
           <span class="docs-meta-pill{% if pill.style %} {{ pill.style }}{% endif %}">{{ pill.html | safe }}</span>
           {% endfor %}

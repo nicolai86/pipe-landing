@@ -254,7 +254,7 @@
               <summary>Optional: Machine Verification Badges &amp; Lifetime Updates</summary>
               <div class="doc-fold-body">
                 <p style="margin: 0;">
-                  In the Machines modal, <strong>CSLab SimCNC</strong> and <strong>FlashCut CNC</strong> carry the <code class="mono">Hardware Verified</code> badge. All other controller posts show <code class="mono">Beta &middot; Help Verify</code>. On a full-price paid <code class="mono">Maker</code> or <code class="mono">Pro Shop</code> license (no free licenses, discounts, or refunds), submitting test-cut results, your controller XML/config, and cut photos or videos extends your 1-year update window to <strong>Lifetime Updates</strong>. Submitting opens a pre-filled <code class="mono">mailto:contact@rotarycam.app</code> draft (with <strong>Open Email Draft</strong> and <strong>Copy Report</strong> buttons).
+                  In the Machines modal, <strong>CSLab SimCNC</strong> and <strong>FlashCut CNC</strong> carry the <code class="mono">Hardware Verified</code> badge. Top-tier dialects (<strong>LinuxCNC QTPlasmaC</strong>, <strong>grblHAL</strong>, <strong>Mach4 ESS</strong>, and <strong>Langmuir FireControl</strong>) carry no <code class="mono">Beta</code> badge. All other controller posts (including <strong>Mach4 TMC3in1</strong>) show <code class="mono">Spec-Verified (Dry-Run First)</code>. On a full-price paid <code class="mono">Maker</code> or <code class="mono">Pro Shop</code> license (no free licenses, discounts, or refunds), submitting test-cut results, your controller XML/config, and cut photos or videos extends your 1-year update window to <strong>Lifetime Updates</strong>. Submitting opens a pre-filled <code class="mono">mailto:contact@rotarycam.app</code> draft (with <strong>Open Email Draft</strong> and <strong>Copy Report</strong> buttons).
                 </p>
               </div>
             </details>
@@ -400,6 +400,7 @@
                     <thead>
                       <tr>
                         <th>Controller Dialect</th>
+                        <th>Status</th>
                         <th>Ext</th>
                         <th>IHS Touch-Off Probing</th>
                         <th>Torch Fire / Extinguish</th>
@@ -414,6 +415,7 @@
                         <td>
                           <a href="machine-configuration/{{ c.slug }}/" class="doc-table-link">{{ c.name }}</a>
                         </td>
+                        <td><span class="doc-status-pill {{ c.status_pill_class or 'plain' }}">{{ c.status_table_label | safe }}</span></td>
                         <td><code class="mono">{{ c.ext }}</code></td>
                         <td>{{ c.ihs_summary }}</td>
                         <td>{{ c.torch_summary }}</td>
@@ -444,6 +446,9 @@
                   <span class="controller-card-mode">{{ c.rotary_mode }}</span>
                 </div>
                 <div class="controller-card-title">{{ c.name }}</div>
+                {% if c.status_label %}
+                <span class="controller-card-status {{ c.status_pill_class }}">{{ c.status_label }}</span>
+                {% endif %}
                 <p class="controller-card-summary">{{ c.card_summary | safe }}</p>
                 <div class="controller-card-cta">
                   <span>Open Setup &amp; Cut Cycle Guide &rarr;</span>

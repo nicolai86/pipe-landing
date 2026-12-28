@@ -89,7 +89,7 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
 
   <!-- Styles -->
-  <link rel="stylesheet" href="docs.css?v=20261223b" />
+  <link rel="stylesheet" href="docs.css?v=20261228a" />
   <style>
     .site-header { position: sticky; top: 0; z-index: 1000; background: rgba(13, 15, 18, 0.92); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid #232833; width: 100%; box-sizing: border-box; }
     .site-header nav { max-width: 1240px; margin: 0 auto; padding: 0.85rem 1.5rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; box-sizing: border-box; min-width: 0; }
@@ -189,7 +189,7 @@
       <div class="site-header-left">
         <a href="../" class="brand" aria-label="RotaryCAM Home">
           <span>RotaryCAM</span>
-          <span class="brand-tag">v1.0.6</span>
+          <span class="brand-tag">v1.0.7</span>
         </a>
         <div class="nav-divider" aria-hidden="true"></div>
         <a href="../" class="nav-back-link">← rotarycam.app</a>
@@ -475,7 +475,7 @@
       </div>
 
       <div class="site-header-right">
-        <a href="../#download" class="nav-cta">Download v1.0.6</a>
+        <a href="../#download" class="nav-cta">Download v1.0.7</a>
         <button type="button" class="nav-mobile-toggle" id="navMobileToggle" aria-label="Toggle Mobile Menu" aria-expanded="false">
           <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path d="M3 5H17M3 10H17M3 15H17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
@@ -657,7 +657,7 @@
     
 
     <div style="margin-top: 1rem;">
-      <a href="../#download" class="primary-btn" style="width: 100%; justify-content: center; text-decoration: none;">Download v1.0.6 ↗</a>
+      <a href="../#download" class="primary-btn" style="width: 100%; justify-content: center; text-decoration: none;">Download v1.0.7 ↗</a>
     </div>
   </div>
 
@@ -1223,7 +1223,7 @@
               <summary>Optional: Machine Verification Badges &amp; Lifetime Updates</summary>
               <div class="doc-fold-body">
                 <p style="margin: 0;">
-                  In the Machines modal, <strong>CSLab SimCNC</strong> and <strong>FlashCut CNC</strong> carry the <code class="mono">Hardware Verified</code> badge. All other controller posts show <code class="mono">Beta &middot; Help Verify</code>. On a full-price paid <code class="mono">Maker</code> or <code class="mono">Pro Shop</code> license (no free licenses, discounts, or refunds), submitting test-cut results, your controller XML/config, and cut photos or videos extends your 1-year update window to <strong>Lifetime Updates</strong>. Submitting opens a pre-filled <code class="mono">mailto:contact@rotarycam.app</code> draft (with <strong>Open Email Draft</strong> and <strong>Copy Report</strong> buttons).
+                  In the Machines modal, <strong>CSLab SimCNC</strong> and <strong>FlashCut CNC</strong> carry the <code class="mono">Hardware Verified</code> badge. Top-tier dialects (<strong>LinuxCNC QTPlasmaC</strong>, <strong>grblHAL</strong>, <strong>Mach4 ESS</strong>, and <strong>Langmuir FireControl</strong>) carry no <code class="mono">Beta</code> badge. All other controller posts (including <strong>Mach4 TMC3in1</strong>) show <code class="mono">Spec-Verified (Dry-Run First)</code>. On a full-price paid <code class="mono">Maker</code> or <code class="mono">Pro Shop</code> license (no free licenses, discounts, or refunds), submitting test-cut results, your controller XML/config, and cut photos or videos extends your 1-year update window to <strong>Lifetime Updates</strong>. Submitting opens a pre-filled <code class="mono">mailto:contact@rotarycam.app</code> draft (with <strong>Open Email Draft</strong> and <strong>Copy Report</strong> buttons).
                 </p>
               </div>
             </details>
@@ -1369,6 +1369,7 @@
                     <thead>
                       <tr>
                         <th>Controller Dialect</th>
+                        <th>Status</th>
                         <th>Ext</th>
                         <th>IHS Touch-Off Probing</th>
                         <th>Torch Fire / Extinguish</th>
@@ -1383,6 +1384,7 @@
                         <td>
                           <a href="machine-configuration/LinuxCNC/" class="doc-table-link">LinuxCNC 2.9+ QTPlasmaC</a>
                         </td>
+                        <td><span class="doc-status-pill plain">Supported</span></td>
                         <td><code class="mono">.ngc</code></td>
                         <td>2D: plasmac internal | 3D/4D: G91/G38.2/G90/G1 Z#5063/G10 L20 P0</td>
                         <td>M3 $0 S1 / M5 $0 (+ G94 G1 Z on 3D/4D)</td>
@@ -1395,6 +1397,7 @@
                         <td>
                           <a href="machine-configuration/FireControl/" class="doc-table-link">Langmuir Systems FireControl v1.6+ / v24.1.6</a>
                         </td>
+                        <td><span class="doc-status-pill plain">Supported</span></td>
                         <td><code class="mono">.tap</code></td>
                         <td>G92 Z0 -> G38.2 -> G38.4 -> 0.020" Backlash + Springback</td>
                         <td>M3 / M5 (>= 0.55s 3D ramp dwell + Post-Cut Settle)</td>
@@ -1407,6 +1410,7 @@
                         <td>
                           <a href="machine-configuration/Mach4/" class="doc-table-link">ArtSoft Mach4 + Warp9 ESS / TMC3in1</a>
                         </td>
+                        <td><span class="doc-status-pill amber">ESS: Supported &middot; TMC3in1: Spec-Verified (Dry-Run First)</span></td>
                         <td><code class="mono">.tap</code></td>
                         <td>G31.0-G31.3 + switch offset + G92 Z (+ m2020 Lua sync)</td>
                         <td>M62/M63 P3 + M65 P3 fail-safe (or OB1 m3/m5)</td>
@@ -1419,6 +1423,7 @@
                         <td>
                           <a href="machine-configuration/MASSO/" class="doc-table-link">MASSO G3 + DTHC v5.x</a>
                         </td>
+                        <td><span class="doc-status-pill amber">Spec-Verified (Dry-Run First)</span></td>
                         <td><code class="mono">.nc</code></td>
                         <td>G200 + M3 (Auto-IHS) or Bare G200 + G38.2 (4D / Ext THC)</td>
                         <td>M3 / M5 (T112 M6 Plasma | T111 M6 Scribe)</td>
@@ -1431,6 +1436,7 @@
                         <td>
                           <a href="machine-configuration/Mach3/" class="doc-table-link">ArtSoft Mach3 R3.043.062</a>
                         </td>
+                        <td><span class="doc-status-pill amber">Spec-Verified (Dry-Run First)</span></td>
                         <td><code class="mono">.tap</code></td>
                         <td>G31 (ESS 100-127 mm) or G28.1 Z (LPT) + G92 Z</td>
                         <td>M3 / M5 + immediate G94 restore</td>
@@ -1443,6 +1449,7 @@
                         <td>
                           <a href="machine-configuration/Acorn/" class="doc-table-link">Centroid Acorn CNC12 v5.4+</a>
                         </td>
+                        <td><span class="doc-status-pill amber">Spec-Verified (Dry-Run First)</span></td>
                         <td><code class="mono">.nc</code></td>
                         <td>2D: M61 (0 Z words) | 3D/4D: M150 (M115 + G92 Z)</td>
                         <td>2D: M61 / M62 | 3D/4D: M3 / M5</td>
@@ -1455,6 +1462,7 @@
                         <td>
                           <a href="machine-configuration/grblHAL/" class="doc-table-link">grblHAL 32-Bit Plasma + Rotary</a>
                         </td>
+                        <td><span class="doc-status-pill plain">Supported</span></td>
                         <td><code class="mono">.nc</code></td>
                         <td>G38.2 + switch offset + G92 Z (M190 P-1 explicit CAM Z)</td>
                         <td>M3 / M5 + G94 F (+ M65 P3 inhibit clear)</td>
@@ -1467,6 +1475,7 @@
                         <td>
                           <a href="machine-configuration/UCCNC/" class="doc-table-link">CNCdrive UCCNC v1.2115+</a>
                         </td>
+                        <td><span class="doc-status-pill amber">Spec-Verified (Dry-Run First)</span></td>
                         <td><code class="mono">.nc</code></td>
                         <td>G31 + G92 Z<Zm-offset>, Neuron Lite, or Legacy M31</td>
                         <td>M3 / M5 + G94 F (UC100 >= 0.2s dwell floor)</td>
@@ -1479,6 +1488,7 @@
                         <td>
                           <a href="machine-configuration/FlashCut/" class="doc-table-link">FlashCut CNC Plasma</a>
                         </td>
+                        <td><span class="doc-status-pill emerald">Hardware Verified</span></td>
                         <td><code class="mono">.nc / .gc</code></td>
                         <td>Mode 1: M80 internal G605 | Mode 2: Explicit G605</td>
                         <td>Mode 1: M80/M81 | Mode 2: M50 + M101 I<n> / M51</td>
@@ -1491,6 +1501,7 @@
                         <td>
                           <a href="machine-configuration/EdingCNC/" class="doc-table-link">EdingCNC Plasma</a>
                         </td>
+                        <td><span class="doc-status-pill amber">Spec-Verified (Dry-Run First)</span></td>
                         <td><code class="mono">.nc</code></td>
                         <td>Guarded G38.2 (#5380/#5397) + #5067 miss check + G92 Z</td>
                         <td>M3 / M5 + optional M56 P<n> L1 Arc-OK + post-M5 dwell</td>
@@ -1503,6 +1514,7 @@
                         <td>
                           <a href="machine-configuration/PlanetCNC/" class="doc-table-link">PlanetCNC TNG Plasma</a>
                         </td>
+                        <td><span class="doc-status-pill amber">Spec-Verified (Dry-Run First)</span></td>
                         <td><code class="mono">.nc</code></td>
                         <td>G38.2 (+ optional 2-stage) + AL Axis-Lock G91 G01 backoff + G92 Z</td>
                         <td>M3 / M5 + G04 P<sec> + G94 F restore</td>
@@ -1515,6 +1527,7 @@
                         <td>
                           <a href="machine-configuration/WinCNC/" class="doc-table-link">ShopSabre WinCNC + SideKick Rotary</a>
                         </td>
+                        <td><span class="doc-status-pill amber">Spec-Verified (Dry-Run First)</span></td>
                         <td><code class="mono">.tap</code></td>
                         <td>Pattern 1: M61 (+ G92 Z on 4D) | Pattern 2: G31 + G92 Z</td>
                         <td>Pattern 1: M61 / M62 | Pattern 2: L38 T0.0 P100 / M62</td>
@@ -1527,6 +1540,7 @@
                         <td>
                           <a href="machine-configuration/SimCNC/" class="doc-table-link">CSLab SimCNC 3.5 & 3.6+ G93</a>
                         </td>
+                        <td><span class="doc-status-pill emerald">Hardware Verified</span></td>
                         <td><code class="mono">.nc</code></td>
                         <td>Managed inside SimCNC m3.py macro (#1110-#1114 / #1090-#1092)</td>
                         <td>M3 S1 (ExtTrajSyncOut1 M62 P1) / M63 P1 + M5</td>
@@ -1539,6 +1553,7 @@
                         <td>
                           <a href="machine-configuration/CommandCNC/" class="doc-table-link">CandCNC CommandCNC (DTHC IV / V)</a>
                         </td>
+                        <td><span class="doc-status-pill amber">Spec-Verified (Dry-Run First)</span></td>
                         <td><code class="mono">.ngc</code></td>
                         <td>2D: o&lt;touchoff&gt; call | 3D/4D: G38.2 + G1 Z#5063 + G10 L20 P0</td>
                         <td>M3 S100 (positive S required) / M5</td>
@@ -1551,6 +1566,7 @@
                         <td>
                           <a href="machine-configuration/TorchmateVMD/" class="doc-table-link">Lincoln Electric Torchmate VMD (Accumove MVC)</a>
                         </td>
+                        <td><span class="doc-status-pill amber">Spec-Verified (Dry-Run First)</span></td>
                         <td><code class="mono">.gm</code></td>
                         <td>Controller-owned inside M64 (AVHC touch-off &amp; plunge)</td>
                         <td>M06 T1 (Plasma) / M06 T2 (Marker) + M64 (On) / M65 (Off)</td>
@@ -1563,6 +1579,7 @@
                         <td>
                           <a href="machine-configuration/MyPlasm/" class="doc-table-link">Proma Elektronika MyPlasm PRO / CNC</a>
                         </td>
+                        <td><span class="doc-status-pill amber">Spec-Verified (Dry-Run First)</span></td>
                         <td><code class="mono">.gcode</code></td>
                         <td>PRO FW 1.3+: G38.2 + G92.38 | FW 1.2: G38.2 + G92 Z</td>
                         <td>M3 I / M5 I + Arc-OK Wait (M66 Q# on FW 1.3+, M0 S# on FW 1.2)</td>
@@ -1575,6 +1592,7 @@
                         <td>
                           <a href="machine-configuration/HyperthermEIA/" class="doc-table-link">Hypertherm EDGE Connect / ProNest (Industrial EIA)</a>
                         </td>
+                        <td><span class="doc-status-pill amber">Spec-Verified (Dry-Run First)</span></td>
                         <td><code class="mono">.cnc</code></td>
                         <td>Controller-owned Sensor THC inside M07 / RF</td>
                         <td>M07 / M08 (default) or legacy RF / RT</td>
@@ -1587,6 +1605,7 @@
                         <td>
                           <a href="machine-configuration/StarfireFangling/" class="doc-table-link">Starfire / Fangling Industrial EIA (SF-2100C / F2100B / F2300B)</a>
                         </td>
+                        <td><span class="doc-status-pill amber">Spec-Verified (Dry-Run First)</span></td>
                         <td><code class="mono">.txt</code></td>
                         <td>Controller-owned inside M07 (console THC &amp; pierce)</td>
                         <td>M07 (Cut On) / M08 (Cut Off), zero-padded G00-G03 &amp; M02</td>
@@ -1599,6 +1618,7 @@
                         <td>
                           <a href="machine-configuration/GenericG94/" class="doc-table-link">Portable RS-274 (generic_g94)</a>
                         </td>
+                        <td><span class="doc-status-pill amber">Spec-Verified (Dry-Run First)</span></td>
                         <td><code class="mono">.nc</code></td>
                         <td>Pre-zeroed Z0 default (or optional G38.2/G31/G28.1)</td>
                         <td>M03 / M05 (split 3D ramp; Dry-Run suppress option)</td>
@@ -1629,6 +1649,7 @@
                   <span class="controller-card-mode">G94 (2D/HSS Flats) + G93 (Rotary)</span>
                 </div>
                 <div class="controller-card-title">LinuxCNC 2.9+ QTPlasmaC</div>
+                
                 <p class="controller-card-summary">Three clean regimes (2D flat, #&lt;tube_cut&gt;=1 rotary/3D, non-M3 scribe) with M62/M63 kerf void protection.</p>
                 <div class="controller-card-cta">
                   <span>Open Setup &amp; Cut Cycle Guide &rarr;</span>
@@ -1641,6 +1662,7 @@
                   <span class="controller-card-mode">G94 Y-WRAP / X-WRAP (+ L_rev)</span>
                 </div>
                 <div class="controller-card-title">Langmuir Systems FireControl v1.6+ / v24.1.6</div>
+                
                 <p class="controller-card-summary">Hardened .tap output for CrossFire, PRO &amp; XR with dual G38.2/G38.4 IHS, 0.55s 3D ramp dwell &amp; Y/X-WRAP.</p>
                 <div class="controller-card-cta">
                   <span>Open Setup &amp; Cut Cycle Guide &rarr;</span>
@@ -1653,6 +1675,9 @@
                   <span class="controller-card-mode">G93 Inverse-Time (strokes only)</span>
                 </div>
                 <div class="controller-card-title">ArtSoft Mach4 + Warp9 ESS / TMC3in1</div>
+                
+                <span class="controller-card-status amber">TMC3in1: Spec-Verified (Dry-Run First)</span>
+                
                 <p class="controller-card-summary">Modal G90/G91.1 separation, G31.0-G31.3 + refDistance skip-probe, Output #4 TMC3in1 THC &amp; M62/M63 P3 torch.</p>
                 <div class="controller-card-cta">
                   <span>Open Setup &amp; Cut Cycle Guide &rarr;</span>
@@ -1665,6 +1690,9 @@
                   <span class="controller-card-mode">G93 Inverse-Time</span>
                 </div>
                 <div class="controller-card-title">MASSO G3 + DTHC v5.x</div>
+                
+                <span class="controller-card-status amber">Spec-Verified (Dry-Run First)</span>
+                
                 <p class="controller-card-summary">T112 M6 plasma mode, 3 THC modes, mandatory M667 F<zFeed> anti-dive, Bare G200 vs Hybrid C=P ramps &amp; modulo-360 A reset.</p>
                 <div class="controller-card-cta">
                   <span>Open Setup &amp; Cut Cycle Guide &rarr;</span>
@@ -1677,6 +1705,9 @@
                   <span class="controller-card-mode">G93 Inverse-Time (Use Radius OFF)</span>
                 </div>
                 <div class="controller-card-title">ArtSoft Mach3 R3.043.062</div>
+                
+                <span class="controller-card-status amber">Spec-Verified (Dry-Run First)</span>
+                
                 <p class="controller-card-summary">4 THC hardware topologies, ESS G31 vs LPT G28.1 probing, G54-baked scribe offsets, % framing &amp; .xml import.</p>
                 <div class="controller-card-cta">
                   <span>Open Setup &amp; Cut Cycle Guide &rarr;</span>
@@ -1689,6 +1720,9 @@
                   <span class="controller-card-mode">G94 (2D) / G93.1 Smoothed (3D/4D)</span>
                 </div>
                 <div class="controller-card-title">Centroid Acorn CNC12 v5.4+</div>
+                
+                <span class="controller-card-status amber">Spec-Verified (Dry-Run First)</span>
+                
                 <p class="controller-card-summary">Dual-regime CNC12 v5.4+ post: canned M61/M62 2D plate vs. M150/M36/G93.1 3D &amp; 4D rotary with semicolon-only comments.</p>
                 <div class="controller-card-cta">
                   <span>Open Setup &amp; Cut Cycle Guide &rarr;</span>
@@ -1701,6 +1735,7 @@
                   <span class="controller-card-mode">G94 (2D / Y-Wrap) / G93 (4-Axis)</span>
                 </div>
                 <div class="controller-card-title">grblHAL 32-Bit Plasma + Rotary</div>
+                
                 <p class="controller-card-summary">Standalone-line $674 virtual ports (P2/P3/E3), M190 P-1 explicit Z, Core #1027 G94-before-G38.2 safety &amp; <= 80-char blocks.</p>
                 <div class="controller-card-cta">
                   <span>Open Setup &amp; Cut Cycle Guide &rarr;</span>
@@ -1713,6 +1748,9 @@
                   <span class="controller-card-mode">G93 Inverse-Time (strokes only)</span>
                 </div>
                 <div class="controller-card-title">CNCdrive UCCNC v1.2115+</div>
+                
+                <span class="controller-card-status amber">Spec-Verified (Dry-Run First)</span>
+                
                 <p class="controller-card-summary">Integrated G31 / Neuron Lite / M31 modes, ArcOK-safe M205-M212 handshake, 0.200 mm check move + M206 &amp; Checkbox 212.</p>
                 <div class="controller-card-cta">
                   <span>Open Setup &amp; Cut Cycle Guide &rarr;</span>
@@ -1725,6 +1763,9 @@
                   <span class="controller-card-mode">G93 Inverse-Time (2D/3D/4D)</span>
                 </div>
                 <div class="controller-card-title">FlashCut CNC Plasma</div>
+                
+                <span class="controller-card-status emerald">Hardware Verified</span>
+                
                 <p class="controller-card-summary">Fabrication Head Cut2D (Mode 1) vs Explicit Dynamic-Z G631/G605/M50/M101/G630 (Mode 2), G04 X<sec> &amp; Setup.xml import.</p>
                 <div class="controller-card-cta">
                   <span>Open Setup &amp; Cut Cycle Guide &rarr;</span>
@@ -1737,6 +1778,9 @@
                   <span class="controller-card-mode">G93 Inverse-Time (0.005 mm deadband)</span>
                 </div>
                 <div class="controller-card-title">EdingCNC Plasma</div>
+                
+                <span class="controller-card-status amber">Spec-Verified (Dry-Run First)</span>
+                
                 <p class="controller-card-summary">CNC720/760 post with #5150 4THMILL guard, #5067 probe miss check, M22/M23 voltage, M56 Arc-OK &amp; M20/M21 THC.</p>
                 <div class="controller-card-cta">
                   <span>Open Setup &amp; Cut Cycle Guide &rarr;</span>
@@ -1749,6 +1793,9 @@
                   <span class="controller-card-mode">G93 Inverse-Time (optional G94 lookahead)</span>
                 </div>
                 <div class="controller-card-title">PlanetCNC TNG Plasma</div>
+                
+                <span class="controller-card-status amber">Spec-Verified (Dry-Run First)</span>
+                
                 <p class="controller-card-summary">G90.2 rotary absolute mode, AL Axis-Lock G91 G01 probe backoff, lookahead M54 P1 Q R1 THC &amp; semicolon comment safety.</p>
                 <div class="controller-card-cta">
                   <span>Open Setup &amp; Cut Cycle Guide &rarr;</span>
@@ -1761,6 +1808,9 @@
                   <span class="controller-card-mode">G93 Inverse-Time (A / W / B letter)</span>
                 </div>
                 <div class="controller-card-title">ShopSabre WinCNC + SideKick Rotary</div>
+                
+                <span class="controller-card-status amber">Spec-Verified (Dry-Run First)</span>
+                
                 <p class="controller-card-summary">G22 mm / G20 in (never G21!), configurable A/W/B SideKick letter, L37.2 D1/D0 inline THC, L38.1 params &amp; M61/L38 patterns.</p>
                 <div class="controller-card-cta">
                   <span>Open Setup &amp; Cut Cycle Guide &rarr;</span>
@@ -1773,6 +1823,9 @@
                   <span class="controller-card-mode">3.5: 4D Spoofed G94 | 3.6+: Hardened G93</span>
                 </div>
                 <div class="controller-card-title">CSLab SimCNC 3.5 & 3.6+ G93</div>
+                
+                <span class="controller-card-status emerald">Hardware Verified</span>
+                
                 <p class="controller-card-summary">Hardware-verified SimCNC post: config.xml import, G69/G64 P0.3-0.4, 0.002 mm feathering, #1110/#1113 3D ramps &amp; M62/M63 sync.</p>
                 <div class="controller-card-cta">
                   <span>Open Setup &amp; Cut Cycle Guide &rarr;</span>
@@ -1785,6 +1838,9 @@
                   <span class="controller-card-mode">G94 (2D/HSS Flats) + G93 (4-Axis Rotary)</span>
                 </div>
                 <div class="controller-card-title">CandCNC CommandCNC (DTHC IV / V)</div>
+                
+                <span class="controller-card-status amber">Spec-Verified (Dry-Run First)</span>
+                
                 <p class="controller-card-summary">Ready-to-run .ngc files for CandCNC tables with o&lt;touchoff&gt;, DTHC IV/V M67/M68 E0 Q### presets, and 4-axis G93 rotary.</p>
                 <div class="controller-card-cta">
                   <span>Open Setup &amp; Cut Cycle Guide &rarr;</span>
@@ -1797,6 +1853,9 @@
                   <span class="controller-card-mode">2D Flat &amp; Concentric Round Y-Wrap (No A / Z)</span>
                 </div>
                 <div class="controller-card-title">Lincoln Electric Torchmate VMD (Accumove MVC)</div>
+                
+                <span class="controller-card-status amber">Spec-Verified (Dry-Run First)</span>
+                
                 <p class="controller-card-summary">Native .gm files for Torchmate 4400/4800/Growth Series with G70/G71 units, M64/M65 AVHC firing, G04 D&lt;ms&gt;, and Y-wrap round pipe.</p>
                 <div class="controller-card-cta">
                   <span>Open Setup &amp; Cut Cycle Guide &rarr;</span>
@@ -1809,6 +1868,9 @@
                   <span class="controller-card-mode">PRO FW 1.2/1.3+: 4-Axis A | Legacy 2D: Y-Wrap</span>
                 </div>
                 <div class="controller-card-title">Proma Elektronika MyPlasm PRO / CNC</div>
+                
+                <span class="controller-card-status amber">Spec-Verified (Dry-Run First)</span>
+                
                 <p class="controller-card-summary">Metric .gcode post for Proma MyPlasm PRO (FW 1.2 &amp; 1.3+) and Legacy 2D with G92.38 probing, M666/M667 THC, and 4-axis A rotary.</p>
                 <div class="controller-card-cta">
                   <span>Open Setup &amp; Cut Cycle Guide &rarr;</span>
@@ -1821,6 +1883,9 @@
                   <span class="controller-card-mode">2D Flat &amp; Concentric Round Y-Wrap (Zero Z / A)</span>
                 </div>
                 <div class="controller-card-title">Hypertherm EDGE Connect / ProNest (Industrial EIA)</div>
+                
+                <span class="controller-card-status amber">Spec-Verified (Dry-Run First)</span>
+                
                 <p class="controller-card-summary">Industrial .cnc EIA files for Hypertherm EDGE Connect, EDGE Pro, and MicroEDGE with M07/M08, M50/M51 THC, optional G59 cut charts, and Marker 1.</p>
                 <div class="controller-card-cta">
                   <span>Open Setup &amp; Cut Cycle Guide &rarr;</span>
@@ -1833,6 +1898,9 @@
                   <span class="controller-card-mode">2D Flat &amp; Concentric Round Y-Wrap (2-Axis XY)</span>
                 </div>
                 <div class="controller-card-title">Starfire / Fangling Industrial EIA (SF-2100C / F2100B / F2300B)</div>
+                
+                <span class="controller-card-status amber">Spec-Verified (Dry-Run First)</span>
+                
                 <p class="controller-card-summary">Shop-ready .txt EIA files for SF-2100C, F2100B, and F2300B panels with zero-drift G91 incremental moves, 180-deg arc splitting, and bare-EIA mode.</p>
                 <div class="controller-card-cta">
                   <span>Open Setup &amp; Cut Cycle Guide &rarr;</span>
@@ -1845,6 +1913,9 @@
                   <span class="controller-card-mode">Modal G94 (dL_xyz/dt; deg/min or rad/min)</span>
                 </div>
                 <div class="controller-card-title">Portable RS-274 (generic_g94)</div>
+                
+                <span class="controller-card-status amber">Spec-Verified (Dry-Run First)</span>
+                
                 <p class="controller-card-summary">Clean ISO 6983 G94 core with configurable G04 dwells, swing-envelope Safe Z, optional THC/IHS, and Dry-Run mode.</p>
                 <div class="controller-card-cta">
                   <span>Open Setup &amp; Cut Cycle Guide &rarr;</span>
@@ -1857,6 +1928,7 @@
                   <span class="controller-card-mode">All 19 Controllers (Pro Shop)</span>
                 </div>
                 <div class="controller-card-title">Coaxial EasyScribe vs. Pneumatic Air-Scribe</div>
+                
                 <p class="controller-card-summary">Engrave Part IDs, bend lines &amp; weld ticks using coaxial EasyScribe (all controllers, M0 swap) or pneumatic offset air-scribe.</p>
                 <div class="controller-card-cta">
                   <span>Open Setup &amp; Cut Cycle Guide &rarr;</span>

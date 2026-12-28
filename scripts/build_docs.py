@@ -45,7 +45,7 @@ TEMPLATES_DIR = ROOT_DIR / "templates" / "docs"
 PAGES_TEMPLATE_DIR = TEMPLATES_DIR / "pages"
 DOCS_OUT_DIR = ROOT_DIR / "docs"
 
-CSS_VERSION = "20261223b"
+CSS_VERSION = "20261228a"
 VERSION = version.resolve_version()
 BETA_LABEL = version.beta_label(VERSION)
 FOOTER_TECH_STRIP = "G93 + G94 • G20/G21 • ZERO-BEVEL • CUT-AND-BEND • 1D STICK & 2D DXF/SVG NESTING"
@@ -1665,9 +1665,43 @@ def sync_controller_lua_posts():
     print(f"[build] Synced {len(CONTROLLER_LUA_POST_MAP)} built-in .lua posts to docs/assets/post_processors/")
 
 
+def enrich_controller_statuses(controllers):
+    """Apply canonical dialect verification status labels (no Beta on 5 top-tier dialects)."""
+    top_tier_no_beta = {"LinuxCNC", "grblHAL", "FireControl"}
+    verified = {"SimCNC", "FlashCut"}
+    for c in controllers:
+        slug = c["slug"]
+        if c.get("is_scribing"):
+            c["status_label"] = ""
+            c["status_table_label"] = "Multi-Tool Guide"
+            c["status_pill_class"] = "cyan"
+            c["show_status_in_hero"] = False
+        elif slug in verified:
+            c["status_label"] = "Hardware Verified"
+            c["status_table_label"] = "Hardware Verified"
+            c["status_pill_class"] = "emerald"
+            c["show_status_in_hero"] = slug != "SimCNC"
+        elif slug in top_tier_no_beta:
+            c["status_label"] = ""
+            c["status_table_label"] = "Supported"
+            c["status_pill_class"] = ""
+            c["show_status_in_hero"] = False
+        elif slug == "Mach4":
+            c["status_label"] = "TMC3in1: Spec-Verified (Dry-Run First)"
+            c["status_table_label"] = "ESS: Supported &middot; TMC3in1: Spec-Verified (Dry-Run First)"
+            c["status_pill_class"] = "amber"
+            c["show_status_in_hero"] = True
+        else:
+            c["status_label"] = "Spec-Verified (Dry-Run First)"
+            c["status_table_label"] = "Spec-Verified (Dry-Run First)"
+            c["status_pill_class"] = "amber"
+            c["show_status_in_hero"] = True
+
+
 def build_all_docs(include_future: bool = False):
     bootstrap_missing_page_templates()
     sync_controller_lua_posts()
+    enrich_controller_statuses(controllers_data.CONTROLLERS)
     tutorial_categories = enrich_tutorial_categories()
 
     for t in TUTORIALS:
