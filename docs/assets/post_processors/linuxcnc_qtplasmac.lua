@@ -57,6 +57,14 @@ local function fmt_deg(val_deg)
 end
 
 local function g94_restore_line(ctx)
+    if ctx.is_flat then
+        local s = ctx.settings
+        if s and s.qtplasmac_emit_hal_cut_feed == true then
+            return "G94 F#<_hal[plasmac.cut-feed-rate]>"
+        end
+        local feed = (s and s.feed_rate) or 2000.0
+        return "G94 F" .. fmt_feed(ctx, feed)
+    end
     return "G94"
 end
 
@@ -107,7 +115,7 @@ local function rotary_unwind_and_rezero(ctx, safe_z)
         return
     end
     if ctx.active_feed_is_g93 then
-        ctx.emit("G94")
+        ctx.emit(g94_restore_line(ctx))
         ctx.set_state("active_feed_is_g93", false)
         ctx.active_feed_is_g93 = false
     end
@@ -478,7 +486,7 @@ function on_scribe(ctx)
             emit_tube_cut_surface_probe(ctx, ctx.target_z)
             ctx.emit("G0 Z" .. fmt_u(ctx, z_origin + ctx.target_z + ctx.standoff_mm))
         elseif ctx.active_feed_is_g93 then
-            ctx.emit("G94")
+            ctx.emit(g94_restore_line(ctx))
             ctx.set_state("active_feed_is_g93", false)
             ctx.active_feed_is_g93 = false
         end
@@ -517,7 +525,7 @@ function on_scribe(ctx)
     elseif p == "coaxial_touch_off" then
         local s = ctx.settings
         if ctx.active_feed_is_g93 or ctx.is_rotary_g93 then
-            ctx.emit("G94")
+            ctx.emit(g94_restore_line(ctx))
             ctx.set_state("active_feed_is_g93", false)
         end
         local z_origin = z_origin_offset_mm(ctx.stock, s)

@@ -103,6 +103,17 @@ Run the numbers on our opening `30 in` (`762 mm`) 45° mitered `2" x 2"` HSS han
 - **Naive `6 mm` gap bounding-box nesting:** `768 mm` per picket fits **7 pickets per stick** (needing 3 sticks for 20 pickets), firing **40 sever pierces** and dropping **17 loose wedge slugs** into the bed.
 - **RotaryCAM 1D common-line interlocking (`2.12 mm` oblique `kerf / cos(45°)` pitch):** Interlocking flipped miters cuts pitch to `713.3 mm`, fitting **8 pickets per stick** (+1 full picket recovered per stick), dropping sever pierces from **40 down to 23**, and eliminating **every single loose wedge slug**, all computed in milliseconds right at the table, 100% offline.
 
+<div class="blog-inline-cta" role="region" aria-label="Try a 35-degree mitered 1.5x1.5 HSS gate picket in the RotaryCAM Live Editor">
+  <div class="blog-inline-cta-copy">
+    <span class="blog-inline-cta-kicker">LIVE EDITOR IN YOUR BROWSER</span>
+    <strong class="blog-inline-cta-title">Inspect a 35-degree mitered 1.5x1.5 in HSS gate picket on a 1D stick</strong>
+    <span class="blog-inline-cta-text">Open this 38 in ASTM A500 gate railing picket in 3D, click 1D Stick to scrub both opposing miter severs and bolt rows, and check WinCNC or SimCNC G-code live.</span>
+  </div>
+  <div class="blog-inline-cta-footer">
+    <a href="../../live-editor/#v1=bVC7bsMwDNz1FQS6J1Zc9zFo638YtExbQmRKkGjEn1-66VR0IPg6Ho98AXsZjtO6i711kWFFIagYU-QVSvR3EnhECZBLye0s9sNMK2xRqDZYcgX7BU0UCUzqeTU7R2kQ2WzoQ2SCFnJpOFUaH5E9e1Nq9tQalIRtQ8UpWcQE2L8ZH3blSrQI3IlK3sW9KpdpkrUedOqv5kQM_YcGPlemOm55JodNthGHrjsnsYrf5SkakNdE7ucMQzz_35hy0hsW9OSWmlngcO-6gQ_X61vEB2dvms8RXX_V3SbkRE_8hKrzcPbzt2-vijTf" class="blog-cta-primary blog-inline-cta-btn">Open Mitered 1.5" HSS Picket in Live Editor</a>
+  </div>
+</div>
+
 ## References
 
 1. **AWS D1.1/D1.1M.** *Structural Welding Code: Steel (Tubular Fit-Up and Mitered Connection Tolerances).* American Welding Society.

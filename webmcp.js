@@ -487,6 +487,20 @@
     ]
   };
 
+  const LIVE_EDITOR_INFO = {
+    name: 'RotaryCAM Live Editor (Pure-Text Structural Tube & Plate CAM)',
+    url: 'https://rotarycam.app/live-editor/',
+    runtime: '100% client-side WebAssembly + sandboxed PUC-Rio Lua 5.4 (zero cloud uploads)',
+    profiles: ['Round', 'Rectangular', 'Channel', 'IBeam', 'AngleIron', 'Flat'],
+    dialectsSupported: 19,
+    capabilities: [
+      'Author pure-text RotaryScript (.rcam) for round pipe, square/rect HSS, C-channel, I-beam, angle iron, and gusset plates',
+      'Live Three.js WebGL2 3D B-Rep copes, sharp edges, CAM toolpath preview, and 60fps 1D stick / flat-sheet CNC simulator',
+      'Real-time G-code compilation across all 19 built-in plasma Lua 5.4 post-processors with automatic runtime IR invariants',
+      'Watertight AP214/AP242 .STEP export and #v1= shareable URLs'
+    ]
+  };
+
   const HARDWARE_THC_INFO = {
     name: 'RotaryCAM Smart Z-Axis Hardware THC & Motion Interceptor (Hardware v2)',
     url: 'https://rotarycam.app/plasma-thc.html',
@@ -783,6 +797,18 @@
       annotations: { readOnlyHint: true },
       execute: wrapExecute('rotarycam_get_hardware_thc_info', function () {
         return HARDWARE_THC_INFO;
+      })
+    },
+    {
+      name: 'rotarycam_get_live_editor_info',
+      description: 'Get the URL (/live-editor/) and capabilities of the browser-based RotaryCAM Live Editor for pure-text RotaryScript (.rcam) 3D tube/structural steel CAM, STEP export, and 19-dialect plasma G-code compilation.',
+      inputSchema: {
+        type: 'object',
+        properties: {}
+      },
+      annotations: { readOnlyHint: true },
+      execute: wrapExecute('rotarycam_get_live_editor_info', function () {
+        return LIVE_EDITOR_INFO;
       })
     }
   ];

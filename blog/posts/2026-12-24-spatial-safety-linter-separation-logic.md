@@ -106,6 +106,17 @@ Static `.nc` verification draws a clean boundary: **it eliminates software and p
 - **Catches real 4-axis and open-beam traps:** Overhanging I-beam flanges, spinning HSS corners, and `G92` Z-datum shifts after IHS probes are the exact failure modes that break torches on rotary tables.
 - **Pinpoint fixes instead of guesswork:** When something is wrong (like a clamp inside a lead-in arc or a safe-Z setting that is 4 mm too low for a 2"x2" tube), you get the exact line number and the exact clearance needed to fix it.
 
+<div class="blog-inline-cta" role="region" aria-label="Inspect a 4 in Sch40 process pipe Y-manifold in the RotaryCAM Live Editor">
+  <div class="blog-inline-cta-copy">
+    <span class="blog-inline-cta-kicker">LIVE EDITOR IN YOUR BROWSER</span>
+    <strong class="blog-inline-cta-title">Inspect live G-code and safety checks on a 4" Sch40 pipe Y-manifold</strong>
+    <span class="blog-inline-cta-text">Click any line in the G-code pane to highlight the oblique 45-degree branch cope in 3D, scrub the 1D Stick torch path, and compare emitted code across all 19 plasma Lua post-processors.</span>
+  </div>
+  <div class="blog-inline-cta-footer">
+    <a href="../../live-editor/#v1=hZFfa8IwFMXf8yku24vC1FarqNAx3IvvPu1Jrultk5k_XZJOP_7S2grCxiA0cHJy8runz5BJAwcusgToKrDxAWZQO8vJe6hlTfAx0WhkaVWxhWxZUAX2pORXQ3ByaLiAiwwCSoWmipJVAYRV5FljZPAgDdPIhTQEXmpuOLuHK_Qa42kgJ1EBLlaMi4afQVEZ4ExU2ybkkS9eoW9Jl_5BxowtCPYJjJIXaNe4V1IYZWtpHsRdKya9OJ9LM2ZMkz6RA0FYxK2bMnuCw_s-tlA6q9vsYGPelkE3DRQS8zSdpavY1jVvv1xZfs6T2Md_nnT9tyub322bzjWw9d12bIsHthv1WxoHbSF3j5CbIbk7_x3yN88dkkzBmwA-OJSVCIx9WmkCcFsPP3zqA7oAk9ehwArrPJkmyy6MsDXRUcfy89uFo8P4rGI_" class="blog-cta-primary blog-inline-cta-btn">Open 4" Sch40 Pipe Y-Manifold in Live Editor</a>
+  </div>
+</div>
+
 ## References
 
 - Lee, Y. (2026). *"Separation Logic for Verifying Physical Collisions of CNC Programs."* arXiv preprint [arXiv:2605.10437](https://arxiv.org/abs/2605.10437).

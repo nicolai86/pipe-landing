@@ -82,6 +82,17 @@ This verification is not just locked away in our pre-release test harness:
 - **Before every RotaryCAM release:** All 110 CAD fixtures, 21 machine profiles, 19 dialects, containerized Docker shadow runs, and all 39 mutation-verified physics checks run before we tag a build so a fix for one controller cannot silently break another.
 - **Every time you export on your shop PC (Offline):** RotaryCAM runs its built-in modal G-code and 3D spatial safety verifier directly on the final emitted `.nc` file (including when you edit a custom [Lua 5.4 post-processor](../../docs/custom-post-processors.html)), catching missing torch-offs, unsafe rapids, and rotary clearance crashes in milliseconds before the file ever touches your USB stick.
 
+<div class="blog-inline-cta" role="region" aria-label="Compare all 19 plasma Lua 5.4 post-processors live in the RotaryCAM Live Editor">
+  <div class="blog-inline-cta-copy">
+    <span class="blog-inline-cta-kicker">LIVE EDITOR IN YOUR BROWSER</span>
+    <strong class="blog-inline-cta-title">Compare live G-code across all 19 plasma Lua 5.4 post-processors</strong>
+    <span class="blog-inline-cta-text">This metric DN50 SCH40 handrail post and dual coped rails open on LinuxCNC QTPlasmaC. Switch dialects in the G-code pane to compare SimCNC, grblHAL, Mach4, WinCNC, MASSO, and FireControl side by side.</span>
+  </div>
+  <div class="blog-inline-cta-footer">
+    <a href="../../live-editor/#v1=fZJRT8MgFIXf-RU38WUmusDSJtuSGqM-mEx9mL43SO9WLBQE6vbzpWXVzZgRnk7P4Xy9cAHPGJwU8PCSU3i9f8wo1LytHJcKrPEBdjLUUHVcgTAWq2iMlv6zX0ZFW-4QuFLAFmAV95rDU8eHqCddK4MHrYnmopYtgpJttxetKD9DMgtinRHo_SEcnQGdjG1aqqr0AVERUXeiAYWbAA2iNV0o5jSeah1-SdxBMLbsiQhpTYVwR2FCr6Dfl0l5-1EYnY_iisFkkSc5z0Z1faQyOosy0ajf0aVpDMtKi8cD2zij-9ZgYtOSANRGIVSSF2ymNeyLRaQFoYxoClrh9ryDzQfPobVpEct0G6k1O2ntoW4jfUzH9hUbY-NI4Eys_72UW7NTajowZfkfbPJhZBuGd_DLNfWBuwDXN2lAW24LNu1v58g80hy8_5i_AQ" class="blog-cta-primary blog-inline-cta-btn">Compare 19 Plasma Posts in Live Editor</a>
+  </div>
+</div>
+
 <details>
 <summary>Under the hood: two-boundary mutation consistency, void-aware AST diffing & clean-room Rust verifier</summary>
 

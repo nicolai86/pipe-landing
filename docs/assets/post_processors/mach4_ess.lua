@@ -423,8 +423,22 @@ function on_pierce(ctx)
             ctx.set_state("invalidate_modal", true)
             ctx.set_state("emitted_z", pierce_z)
             local skip_dwell = (s.mach4_thc_mode == "warp9_tmc3in1") and (s.mach4_use_ess_delay_after_arc_okay == true)
-            if (not is_mark) and (not skip_dwell) and ctx.effective_dwell_sec >= 0.002 then
-                ctx.emit("G04 P" .. rc.fmt(ctx.effective_dwell_sec, 3))
+            if (not is_mark) and (not skip_dwell) then
+                if ctx.effective_dwell_sec >= 0.002 then
+                    ctx.emit("G04 P" .. rc.fmt(ctx.effective_dwell_sec, 3))
+                elseif ctx.has_edge_start_move or ctx.is_edge_start_pierce then
+                    -- M62 P<pin> is a non-blocking motion-synchronized output (no M3 Arc-OK wait).
+                    -- Always hold a brief pilot-to-main arc-transfer dwell (0.10..0.15 s) before
+                    -- feeding across the edge air gap into plate material so the main arc transfers
+                    -- cleanly without leaving an unsevered edge ligament.
+                    local raw_pierce = (s.pierce_time_seconds and s.pierce_time_seconds > 0.0)
+                        and s.pierce_time_seconds
+                        or ((ctx.base_settings and ctx.base_settings.pierce_time_seconds and ctx.base_settings.pierce_time_seconds > 0.0)
+                            and ctx.base_settings.pierce_time_seconds
+                            or 0.15)
+                    local edge_dwell = math.min(0.15, math.max(0.10, raw_pierce))
+                    ctx.emit("G04 P" .. rc.fmt(edge_dwell, 3) .. " (Edge-start arc transfer dwell)")
+                end
             end
             if ctx.should_emit_vertical_plunge and (not is_mark) then
                 local cut_z = ctx.entry_z + s.cut_height
@@ -590,7 +604,9 @@ function on_scribe(ctx)
             if ctx.spot_sec >= 0.002 then
                 ctx.emit("G04 P" .. rc.fmt(ctx.spot_sec, 3))
             end
-            ctx.emit("M63 P" .. tostring(pin) .. " (Torch Fire OFF)")
+            -- F-43a: Immediate M65 (not motion-synchronized M63) so torch extinguishes strictly
+            -- BEFORE G0 Z safe-height retract.
+            ctx.emit("M65 P" .. tostring(pin) .. " (Torch Fire OFF)")
         else
             ctx.emit("G0 Z" .. fmt_u(ctx, spot_z))
             local thc_inhibit = inhibit_pin(s)

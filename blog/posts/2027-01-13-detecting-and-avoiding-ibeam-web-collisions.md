@@ -93,6 +93,17 @@ RotaryCAM's open-section cross-section model, conical torch-body flange clearanc
 
 Cutting structural beams on a rotary plasma table saves hours of mag-drilling and torch-coping by hand, as long as your CAM actually knows how wide your torch body is. Modeling the 15° bounding cone, the rolled `k`-zone fillet, and the `±v_inner` web bounds turns flange crashes from an expensive shop-floor surprise into a zero-cost warning before you ever hit Cycle Start.
 
+<div class="blog-inline-cta" role="region" aria-label="Try a coped W10x22 cantilever crane bracket in the RotaryCAM Live Editor">
+  <div class="blog-inline-cta-copy">
+    <span class="blog-inline-cta-kicker">LIVE EDITOR IN YOUR BROWSER</span>
+    <strong class="blog-inline-cta-title">Inspect a W10x22 cantilever crane bracket with double copes and web cutouts</strong>
+    <span class="blog-inline-cta-text">Edit web bolt grids, 4 in circular web cutouts, AISC J1.6 cope fillets, or the 30-degree skewed miter in your browser and inspect 4-axis QTPlasmaC G-code live.</span>
+  </div>
+  <div class="blog-inline-cta-footer">
+    <a href="../../live-editor/#v1=dZHRbsMgDEXf8xWWJu2pyhLSbuokvmOPFXHcFJVABs5G_36mzbRK256Ay_XlYD_AW9tkpQCNZ-vogyJgNJ6gjwbPxK8whKV3BBhm2kDXDDTCZJniBj6phz5ESvAIR2f8KFXBcaoWbzmB9dVk8GQlzFm_ZPR4eOfZmSRyNceAlBLczuKUSGscmP1eVXha8AyOjgxnojksrJ8lrkocRF-RHXl4UTfZRMaFoSczHQopcJivG72td7mt1c56gWMO0y856qaWtbqyw9Eg6fKzrFXdyPUY7aBV7mC2jCcRS81oRjrcC4M1uu2e2oIpJEIMaCNK4-4D5RYuuln925L_v3v7l_sOsnxxbXvW5WHwWXfgL1p9szYrqu5-INsbJPmhdOw6SpAQJ6Yy3OoL" class="blog-cta-primary blog-inline-cta-btn">Open W10x22 Crane Bracket in Live Editor</a>
+  </div>
+</div>
+
 ## References
 
 1. **AISC (2023).** *Steel Construction Manual* (16th ed., Part 1: Dimensions and Properties of W-Shapes, S-Shapes, and C-Channels; `k_det` Detailing Dimensions). American Institute of Steel Construction.

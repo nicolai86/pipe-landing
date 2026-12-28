@@ -120,6 +120,17 @@ RotaryCAM's tube origami detector, stock-bounded 1D dynamic program, geodesic cu
 
 You should not have to rebuild a customer's 3D weldment as a sheet-metal part just to take advantage of fold-and-weld tube cutting. Drop in the standard mitered STEP assembly, toggle Tube Origami on, and let the topology engine figure out which corners fold into one stick, where the heavy-wall stitch perforations belong, and how to cut the bar from the far end back to the chuck so every joint lands dead square on the welding table.
 
+<div class="blog-inline-cta" role="region" aria-label="Try an asymmetric 2x3x0.120 in cantilever cart origami frame in the RotaryCAM Live Editor">
+  <div class="blog-inline-cta-copy">
+    <span class="blog-inline-cta-kicker">LIVE EDITOR IN YOUR BROWSER</span>
+    <strong class="blog-inline-cta-title">Edit an asymmetric 2x3x0.120 in cantilever cart origami frame right now</strong>
+    <span class="blog-inline-cta-text">Tweak K-factor, 45 mm fold radius, or tube wall on this 2-bend 60-degree + 120-degree cart frame, then switch to 1D Stick view to inspect the unfolded fold notches and SimCNC G-code.</span>
+  </div>
+  <div class="blog-inline-cta-footer">
+    <a href="../../live-editor/#v1=lZLdbtwgEIXveYqRerNRGguzazeNSqW-QF_BYvHsLl0GLGCzztt3sPPXXDWShdABzsx3PF_gV34iwpKcBTVvZ9m0SroA1oTiPD5i4m0qcEiG8AHU3R7DCL0c8Qi3wHfrJiZ3NOTgEP0Im6R3HdGNuARXMhAJMvbkAkJ2ZIMVU4oWc4bJm0yGTwsmZzyQ8-OQC6IX9nSxZ_B4KHBGnOKl6HvJTlPCR4dXyBP7CRHiiPBbwkZ-hfrdPCvti9KrV03BplOr-v1N3cKmVf07WRDSnqHJ5AJw4jY72dzP3_qG02kkg4GNKWAaiA0036LBdFJyQJFqLyVy_QcBsI-e8Q_GouazUGDWHBe_D7PewuSKPem2q8LojG5l09Wo1urJZV4_Xb1dqqsXlyWlz7uoxWVbGbKPZUUocWIAjoofewzLL4YrE3HT_7CuF3f9R1L5gVT8iY5DWUamht3UuYIfdz9X-CaXOna5PHnuMNmhtjJccTwirAMGZy2bnXrvs76sRtVnwf9_n78" class="blog-cta-primary blog-inline-cta-btn">Open Cantilever Cart Origami Frame in Live Editor</a>
+  </div>
+</div>
+
 ## References
 
 1. **DIN 6935:2011.** *Cold bending of flat rolled steel products (neutral-axis K-factor and bend allowance).* [DIN Standard](https://www.din.de/en)

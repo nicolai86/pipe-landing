@@ -111,4 +111,15 @@ In the 3D Simulator toolbar, you can already save your preferred default **Backp
 
 You do not have to wait for a scrapped sheet of plate to see what real geometry verification looks like. RotaryCAM runs completely offline on macOS, Windows, and Linux with no cloud lock-in, and handles both flat-sheet DXF/STEP nests and 4-axis rotary tube coping from the same workspace.
 
+<div class="blog-inline-cta" role="region" aria-label="Simulate an HSS4x4x1/4 trailer hitch receiver crossbeam in the RotaryCAM Live Editor">
+  <div class="blog-inline-cta-copy">
+    <span class="blog-inline-cta-kicker">LIVE EDITOR IN YOUR BROWSER</span>
+    <strong class="blog-inline-cta-title">Scrub an HSS4x4x1/4 trailer hitch crossbeam in the live 3D and 1D Stick simulator</strong>
+    <span class="blog-inline-cta-text">Click any line in the compiled G-code pane to highlight its 20-degree miter, receiver cutout, or pin hole on the 3D tube, switch to 1D Stick to scrub the torch path, and inspect live diagnostics with zero install.</span>
+  </div>
+  <div class="blog-inline-cta-footer">
+    <a href="../../live-editor/#v1=bVBNb4MwDL3nV1iatNNEKQXWTsp99_4CEwxEDUmUmI3--5l1H520i2W_9_z07Ad4PZ_rtV73uxo4oXWUYLJsJkhkyL7JaFLIuSOcX6AqexphtkwpP_0qupAIHiFaD1NwlNXiLWewXs1oJusJsp2NNyqmYChniA7zjMKKkUUHeGiVmRZzAUcDw4UohoV1LQ4qcxD8LqYjD80XhYnNwrdEgH50pD8zKvL9_4SgYr1lZxjQkB5S8Ayrrp4l_lWXUt91VbRVs53z0yVdFlujtgtvmxzi373eom52RxF1wckD7lQnob2IwV-lxO3D-tAKOOIo0Yrv9dNuL6j6AA" class="blog-cta-primary blog-inline-cta-btn">Open HSS4x4x1/4 Hitch Beam in Live Editor</a>
+  </div>
+</div>
+
 [Download the Free Trial](../../download/thanks.html) and run your own STEP or DXF parts through the 3D Simulator to inspect your cut order, kerf compensation, and G-code before you ever strike an arc.

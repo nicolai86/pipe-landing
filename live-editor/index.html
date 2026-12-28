@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#0d0f12" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#f8fafc" media="(prefers-color-scheme: light)" />
+
+  <title>RotaryCAM Live Editor | Pure-Text 3D Tube &amp; Structural Steel CAM</title>
+  <meta name="description" content="Write plain-text RotaryScript (.rcam) for round pipe, square HSS, C-channel, I-beam, and angle iron. Inspect live 3D copes, export watertight STEP, and compile cut-ready G-code across 19 plasma CNC controllers right in your browser." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://rotarycam.app/live-editor/" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://rotarycam.app/live-editor/" />
+  <meta property="og:site_name" content="RotaryCAM" />
+  <meta property="og:title" content="RotaryCAM Live Editor | Pure-Text 3D Tube &amp; Structural Steel CAM" />
+  <meta property="og:description" content="Pure-text structural steel and tube CAM workbench running 100% client-side in WebAssembly with live 3D copes, STEP export, and 19 plasma CNC post-processors." />
+  <meta property="og:image" content="https://rotarycam.app/assets/og-cad-inspection.jpg" />
+
+  <!-- Favicon -->
+  <link rel="icon" href="../favicon.ico" sizes="any" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='14' fill='%2314171d' stroke='%23f59e0b' stroke-width='2'/><path d='M16 6v20M6 16h20' stroke='%2306b6d4' stroke-width='2' stroke-linecap='round'/><circle cx='16' cy='16' r='4' fill='%23f59e0b'/></svg>" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png" />
+
+  <!-- Automatic Light/Dark Theme Tokens (Pure CSS, 0ms FOUC) -->
+  <link rel="stylesheet" href="../assets/theme.css?v=20261228f" />
+  <link rel="stylesheet" href="./live-editor.css?v=20261228f" />
+
+  <!-- Import map pinning Three.js locally with zero external runtime CDN -->
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "./vendor/three.module.js"
+    }
+  }
+  </script>
+  <script src="../webmcp.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sticky Header -->
+    <header class="site-header" id="navbar">
+      <nav aria-label="Live Editor Navigation">
+        <div class="site-header-left">
+          <a href="../" class="brand" aria-label="RotaryCAM Home">
+            <span>RotaryCAM</span>
+            <span class="brand-tag">Live Editor</span>
+          </a>
+          <div class="nav-divider" aria-hidden="true"></div>
+          <a href="../" class="nav-back-link">&larr; rotarycam.app</a>
+          <a href="../docs/" class="nav-back-link">Docs</a>
+          <a href="../docs/rotaryscript-syntax.html" class="nav-back-link">Syntax Guide</a>
+        </div>
+
+        <div class="site-header-right">
+          <span class="timing-readout" id="timingReadout" title="Last compile latency">0.0 ms</span>
+          <span class="status-pill" id="compileStatusPill" data-state="booting" role="status" aria-live="polite">Initializing...</span>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Action Toolbar -->
+    <div class="editor-toolbar" role="toolbar" aria-label="Workbench Controls">
+      <div class="toolbar-group">
+        <label class="toolbar-label" for="exampleSelect">Example</label>
+        <select class="tb-select" id="exampleSelect" aria-label="Load shop example"></select>
+
+        <label class="toolbar-label" for="memberSelect">Member</label>
+        <select class="tb-select" id="memberSelect" aria-label="Active member to compile"></select>
+
+        <div class="view-mode-toggle" id="viewModeToggle" role="group" aria-label="Viewport view mode">
+          <button type="button" class="view-mode-btn active" data-view-mode="3d" aria-pressed="true">3D Model</button>
+          <button type="button" class="view-mode-btn" data-view-mode="sim" aria-pressed="false" id="viewModeSimBtn">1D Stick</button>
+        </div>
+
+        <div class="tablet-pane-toggle" role="group" aria-label="Switch right pane">
+          <button type="button" class="tb-btn active" data-tablet-tab="3d" aria-pressed="true">3D View</button>
+          <button type="button" class="tb-btn" data-tablet-tab="gcode" aria-pressed="false">G-Code</button>
+        </div>
+      </div>
+
+      <div class="toolbar-group">
+        <button type="button" class="tb-btn" id="exportStepBtn">Export .STEP</button>
+        <button type="button" class="tb-btn" id="shareUrlBtn">Share URL</button>
+      </div>
+    </div>
+
+    <!-- 3-Pane Real-Time Workbench -->
+    <main class="workbench" id="liveWorkbench" data-tablet-tab="3d" data-mobile-tab="code">
+      <!-- Left Pane: CodeMirror 6 RotaryScript Editor -->
+      <section class="pane pane-editor" id="editorPane" aria-label="RotaryScript Code Editor">
+        <div class="pane-header">
+          <span class="pane-title">RotaryScript (.rcam)</span>
+          <span class="pane-hint">Alt+Drag any number to scrub</span>
+        </div>
+        <div class="cm-mount le-scroller" id="cmEditorMount"></div>
+      </section>
+
+      <div class="pane-splitter" id="splitterLeft" role="separator" aria-orientation="vertical" aria-label="Resize code pane"></div>
+
+      <!-- Center Pane: Always-Dark Three.js WebGL2 3D Viewport -->
+      <section class="pane pane-viewport" id="viewportPane" aria-label="3D B-Rep and Toolpath Viewport">
+        <div class="pane-header">
+          <span class="pane-title" id="viewportPaneTitle">3D Model</span>
+          <div class="viewport-cam-group" role="group" aria-label="Camera presets">
+            <button type="button" class="vp-btn active" id="torchFollowBtn" aria-pressed="true" title="Focus camera on torch and follow cut" hidden>Follow</button>
+            <button type="button" class="vp-btn" data-cam-preset="iso">Iso</button>
+            <button type="button" class="vp-btn" data-cam-preset="front">Front</button>
+            <button type="button" class="vp-btn" data-cam-preset="top">Top</button>
+            <button type="button" class="vp-btn" data-cam-preset="fit">Fit</button>
+          </div>
+        </div>
+
+        <div class="viewport-canvas-wrap">
+          <div class="viewport-stage" data-viewport-canvas></div>
+          <div class="viewport-stage" data-sim-canvas-wrap hidden>
+            <canvas id="cncSimCanvas" class="viewport-webgl-canvas"></canvas>
+          </div>
+          <div class="viewport-legend" id="viewportLegend" aria-hidden="true" hidden>
+            <span><i class="legend-dot" style="background: #00ff77;"></i>Start Cut</span>
+            <span><i class="legend-dot" style="background: #ff00aa;"></i>End Cut</span>
+            <span><i class="legend-dot" style="background: #ffcc00;"></i>Feature</span>
+            <span><i class="legend-dot" style="background: #ff5533;"></i>Rapid</span>
+          </div>
+          <div class="viewport-loader" id="viewportLoader" role="status" aria-live="polite">
+            <div class="viewport-spinner" aria-hidden="true"></div>
+            <span class="viewport-loader-text" id="viewportLoaderText">Loading WebAssembly CAM kernel &amp; Lua 5.4...</span>
+          </div>
+        </div>
+
+        <div class="torch-scrubber-bar" id="torchScrubberBar" aria-label="1D Stick Simulation Controls" hidden>
+          <button type="button" class="torch-play-btn" id="torchPlayBtn" aria-label="Play torch simulation" aria-pressed="false" disabled>&#9654;</button>
+          <button type="button" class="torch-ctrl-btn" id="torchResetBtn" aria-label="Reset simulation" title="Reset to start" disabled>&#8634;</button>
+          <input type="range" class="torch-range" id="torchScrubber" min="0" max="1000" value="0" aria-label="Scrub torch position along toolpath" disabled />
+          <select class="torch-speed-select" id="torchSpeedSelect" aria-label="Simulation playback speed" disabled>
+            <option value="1" selected>1x</option>
+            <option value="2">2x</option>
+            <option value="5">5x</option>
+            <option value="10">10x</option>
+          </select>
+          <span class="torch-readout" id="torchReadout">L0 | A=0.0&deg; | 0.0/0.0s</span>
+        </div>
+      </section>
+
+      <div class="pane-splitter" id="splitterRight" role="separator" aria-orientation="vertical" aria-label="Resize G-code pane"></div>
+
+      <!-- Right Pane: Virtualized G-Code Preview -->
+      <section class="pane pane-gcode" id="gcodePane" aria-label="Compiled G-Code Preview">
+        <div class="pane-header">
+          <span class="pane-title">Compiled G-Code</span>
+          <span class="pane-hint" id="gcodePaneHint">Click any line to highlight in 3D</span>
+        </div>
+
+        <div class="dialect-bar">
+          <div class="dialect-pills" data-dialect-pills role="group" aria-label="Flagship CNC controllers"></div>
+          <div class="dialect-select-row">
+            <label class="toolbar-label" for="allDialectSelect">All 19</label>
+            <select class="tb-select" id="allDialectSelect" data-dialect-select aria-label="All 19 plasma CNC controller post-processors"></select>
+          </div>
+        </div>
+
+        <div class="validate-banner" data-validate-banner hidden role="alert"></div>
+
+        <div class="gcode-stats-bar">
+          <div class="gcode-stats-metrics">
+            <span>Time: <strong data-stat-time>0.0 s</strong></span>
+            <span>Pierces: <strong data-stat-pierces>0</strong></span>
+            <span>Cuts: <strong data-stat-cuts>0</strong></span>
+            <span class="ir-badge" data-stat-ir data-ir-status="pass">IR PASS</span>
+          </div>
+          <div class="gcode-actions">
+            <button type="button" class="tb-btn" data-gcode-copy disabled>Copy</button>
+            <button type="button" class="tb-btn tb-btn-info" data-gcode-download disabled>Download .nc</button>
+          </div>
+        </div>
+
+        <div class="gcode-scroller le-scroller" data-gcode-scroller tabindex="0" aria-label="Virtualized G-code listing">
+          <div class="gcode-spacer" data-gcode-spacer>
+            <div class="gcode-rows" data-gcode-rows></div>
+          </div>
+          <div class="gcode-empty" data-gcode-empty>
+            Compiled G-code appears here in real time as you edit RotaryScript.
+          </div>
+        </div>
+
+        <div class="gcode-desktop-cta">
+          <span>Need STEP, DXF, or DSTV import, custom cut charts, flat-plate nesting, or offline shop-floor execution?</span>
+          <a href="../#download">Get RotaryCAM Desktop &rarr;</a>
+        </div>
+      </section>
+    </main>
+
+    <!-- Collapsible Diagnostics Strip -->
+    <footer class="diag-strip" id="diagStrip">
+      <div class="diag-bar">
+        <button type="button" class="diag-toggle-btn" id="diagToggleBtn" aria-expanded="false" aria-controls="diagList">
+          <span>Diagnostics</span>
+          <span class="diag-count" id="diagCount" data-has-errors="false">0</span>
+        </button>
+        <div class="diag-footer-links">
+          <span>100% client-side WebAssembly + Lua 5.4</span>
+          <a href="../docs/machine-configuration.html">Controller Docs</a>
+          <a href="../#download">Offline Desktop App</a>
+        </div>
+      </div>
+      <div class="diag-list le-scroller" id="diagList" role="log" aria-live="polite"></div>
+    </footer>
+
+    <!-- Mobile Bottom Tab Bar -->
+    <nav class="mobile-tab-bar" role="tablist" aria-label="Workbench mobile tabs">
+      <button type="button" class="mobile-tab-btn active" role="tab" data-mobile-tab="code" aria-selected="true">Code</button>
+      <button type="button" class="mobile-tab-btn" role="tab" data-mobile-tab="3d" aria-selected="false">3D View</button>
+      <button type="button" class="mobile-tab-btn" role="tab" data-mobile-tab="gcode" aria-selected="false">G-Code</button>
+    </nav>
+  </div>
+
+  <script src="./sim/keepout-collisions.js?v=20261228d"></script>
+  <script src="./sim/rotary-cam-wasm.js?v=20261228d" data-wasm-url="./sim/rotary_cam.wasm"></script>
+  <script type="module" src="./js/app.js?v=20261228f"></script>
+</body>
+</html>

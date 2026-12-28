@@ -75,3 +75,14 @@ Running locally on shop-floor workstations means data integrity and supply-chain
 ## Test RotaryCAM on Your Own Custom Posts and STEP Assemblies
 
 Load your own Lua posts, STEP assemblies, and DXF nests into RotaryCAM offline to debug post hooks line-by-line, verify baseline G-code in the Post Certification Lab, and run pre-flight DFM audits directly on your shop computer. [Download the Free Trial](../../download/thanks.html)
+
+<div class="blog-inline-cta" role="region" aria-label="Inspect live Lua 5.4 post output and 3D feature provenance on an EN IPE160 mezzanine joist in the RotaryCAM Live Editor">
+  <div class="blog-inline-cta-copy">
+    <span class="blog-inline-cta-kicker">LIVE EDITOR IN YOUR BROWSER</span>
+    <strong class="blog-inline-cta-title">Trace G-code lines back to 3D features across 19 plasma Lua 5.4 posts</strong>
+    <span class="blog-inline-cta-text">Open this metric EN IPE160 mezzanine joist on MASSO G3, click any G-code block to highlight its source cope, bore, or bolt row in 3D, and verify diagnostics live across all 19 plasma dialects.</span>
+  </div>
+  <div class="blog-inline-cta-footer">
+    <a href="../../live-editor/#v1=XVDLasNADLz7KwZ6LtjOo0lhD4WG0EPaQj4gbNaKs80-zK5Mk3x95Tyg7U0ajWZGesCKOFmDxTvePhfVtISn81kHGwhf0WZGDFi9rNcfWI6ewUkbwvLRxIbghJTBEaNX7Ehzn6TVJsWcUc3ROZ29Rhcz56IPljO8L7w2-0Hc65zjph0VXYqGZONKlzlTstrBW9dsMhO5wux7c4CjHeNA1MWeVVWXIlZkjjK5JXcUUM3K20AnNj1jS9pvTOxIgnaXQs3LY117j21kjv4vllQ1kf1tdBJ3J8eqb9riqMaCok22UfWxRmfZ7NXkgumWNtd-Ks5orFbVTCTEXILC2GQc_ZaaDwlxUnf20z_DIefO6dCSkEcXcpAACCd1dx5f0MFajcd3UykKCs1wtLfyRIiEI1WXDbXFDw" class="blog-cta-primary blog-inline-cta-btn">Open EN IPE160 Joist in Live Editor</a>
+  </div>
+</div>

@@ -88,4 +88,15 @@ From there, the rest of the shop workflow connects automatically:
 
 Native DSTV (`.nc1`) structural import ships in RotaryCAM v1.2 (Pro Shop tier, with full 3D inspection and truncated G-code preview in the free evaluation, plus full G-code preview on the bundled `W12x26 Coped Beam (.nc1)` Quick CAD Fixture). While we put the finishing touches on v1.2, you can run RotaryCAM completely offline on your own STEP assemblies, DXF brackets, and rotary tube jobs right now.
 
+<div class="blog-inline-cta" role="region" aria-label="Try a C6x8.2 stair stringer header assembly in the RotaryCAM Live Editor">
+  <div class="blog-inline-cta-copy">
+    <span class="blog-inline-cta-kicker">LIVE EDITOR IN YOUR BROWSER</span>
+    <strong class="blog-inline-cta-title">Inspect 4-axis beamline mapping on a C6x8.2 stair stringer header assembly</strong>
+    <span class="blog-inline-cta-text">See right-handed web and flange tread-bolt arrays, 0.875 in AISC flange copes, and anchor slots compile straight to Mach4 ESS G-code in your browser.</span>
+  </div>
+  <div class="blog-inline-cta-footer">
+    <a href="../../live-editor/#v1=bZLfTuwgEMbveYpJTE40emrp_jnVBGPijfc-wGbKzrYcKTRA3fbthW6bddWkATrMN_y-gSt42Q5lVoAPqFwcnTI1OWgI93FC76mt9PgIFWGrlSGorA6AzuHo4Q8cdO-bOGJUgbQdedYbFTwow1qUTVKkeb0j71nnrIwzdBp9izEhkFOoAVdbJptevoOmQ4B3os72Qaxjkc7Rh6LjDMSYsXuCtxyu8ztI380c4XBdxvyL4GsMrosUXJXT1g1jbfRDX4zKBo0hvbTh4GybygebSgZLXtyOjwwm2x4OKEkcqYJB8FgYzCC20Kkgm9P_KPI47hWKh3u-jfgXwmC73dyqQZQn-XqWF0leY02CZ7zYXFZZqOdb-Y15MfScDCf81wV_-BV_lW1OABzMKIrp6N2Mki3Hc7648NqGk7yyIdj27IM_fAfXZOI6rY7nNpDZyz4kTFR1Exj7b5UJ07PapXcze8viO3QB_j6dbyh1LWVErmIz5Fn5L5WeMX5uOJFPZ9fYxdUqxdgn" class="blog-cta-primary blog-inline-cta-btn">Open C6x8.2 Stair Header in Live Editor</a>
+  </div>
+</div>
+
 [Download the Free Trial](../../download/thanks.html) and see how fast your shop can go from CAD to verified G-code.

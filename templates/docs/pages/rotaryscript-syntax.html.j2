@@ -1,0 +1,584 @@
+{% extends "tutorial_base.html.j2" %}
+
+{% block tutorial_body %}
+        <!-- Intro Card -->
+        <div class="doc-intro-card">
+          <h2>Plain-Text Structural Steel &amp; Tube CAM</h2>
+          <p>
+            RotaryScript (<code class="mono">.rcam</code>) describes round pipe, rectangular HSS, C-channel, I-beam, angle iron, and flat plates in readable shop text. Open any script in the <a href="../live-editor/" style="color: var(--amber-400);"><strong>Live Editor</strong></a> to inspect 3D copes, scrub the 1D stick simulation, export watertight STEP, and compile cut-ready plasma G-code across all 19 plasma controllers in milliseconds.
+          </p>
+          <div class="doc-intro-grid">
+            <div class="doc-intro-stat">
+              <span class="label">Profiles Supported</span>
+              <span class="value">Round Pipe &bull; HSS &bull; C-Channel &bull; I-Beam &bull; Angle Iron &bull; Flat Plate</span>
+            </div>
+            <div class="doc-intro-stat">
+              <span class="label">Shop Units &amp; Catalogs</span>
+              <span class="value"><code class="mono">in</code> / <code class="mono">mm</code> &bull; Fractions (<code class="mono">3/8in</code>) &bull; Gauges (<code class="mono">11ga</code>) &bull; AISC / EN / NPS</span>
+            </div>
+            <div class="doc-intro-stat">
+              <span class="label">Plasma Controllers</span>
+              <span class="value">19 Built-In Lua 5.4 Post-Processors (5 Flagship + 14 More)</span>
+            </div>
+          </div>
+          <div style="margin-top: 1.1rem; display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center;">
+            <a href="../live-editor/" class="compare-btn-primary">Open Live Editor &rarr;</a>
+            <a href="#examples" class="compare-btn-secondary">Jump to Copy-Paste Examples</a>
+          </div>
+        </div>
+
+        <!-- ==================================================================
+             SECTION 1: FILE ANATOMY
+             ================================================================== -->
+        <article class="doc-step-card" id="anatomy">
+          <div class="doc-step-header">
+            <span class="doc-step-badge">01</span>
+            <h2 class="doc-step-title">Anatomy of a <code class="mono">.rcam</code> File</h2>
+          </div>
+
+          <div class="doc-step-body">
+            <p>
+              RotaryScript is line-oriented with zero curly braces or semicolons. Start comments with <code class="mono">#</code> and indent child features under a <code class="mono">member ...:</code> header with 2 or more spaces (tabs are rejected with a 1-click auto-fix).
+            </p>
+            <p>
+              Pick the <strong>Single-Part Fast Path</strong> (<code class="mono">stock</code>) for one stick or plate, or the <strong>Multi-Member Assembly</strong> path (<code class="mono">node</code> + <code class="mono">member</code> + <code class="mono">joint</code>) for 3D welded frames.
+            </p>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; margin-top: 1rem;">
+              <div class="doc-code-block">
+                <div class="doc-code-bar">
+                  <span class="doc-code-title"><span class="dot cyan"></span> Single-Part Fast Path (<code class="mono">stock</code>)</span>
+                  <span class="doc-code-lang">.rcam</span>
+                </div>
+                <pre><code>units in
+machine simcnc
+process plasma
+material a36
+chuck left keepout=3in
+
+stock pipe 3" SCH40 len 32in
+startcut miter angle=30deg
+endcut straight
+hole dia=9/16in x=6in clock=0deg</code></pre>
+              </div>
+
+              <div class="doc-code-block">
+                <div class="doc-code-bar">
+                  <span class="dot"></span> Multi-Member Frame (<code class="mono">node</code> + <code class="mono">member</code> + <code class="mono">joint</code>)</span>
+                  <span class="doc-code-lang">.rcam</span>
+                </div>
+                <pre><code>units mm
+machine grblhal
+process plasma
+preview tie
+
+node FL (-375, 0, 0)
+node FR (375, 0, 0)
+node APEX (0, 0, 620)
+
+member leg_l tube 48.3x3.2mm from FL to APEX
+member leg_r tube 48.3x3.2mm from FR to APEX
+member tie   tube 33.7x2.6mm from leg_l@45% to leg_r@45%:
+  hole dia=10mm x=120mm clock=0deg
+
+joint auto at APEX
+joint cope tie.start -> leg_l gap=1.0mm
+joint cope tie.end   -> leg_r gap=1.0mm</code></pre>
+              </div>
+            </div>
+
+            <div class="doc-callout tip" style="margin-top: 1rem;">
+              <div class="doc-callout-title">Tip: How Single-Part <code class="mono">stock</code> Desugars</div>
+              <p style="margin-bottom: 0;">
+                A file with <code class="mono">stock</code> automatically builds a single member named <code class="mono">main</code> running along <code class="mono">+X</code> from <code class="mono">(0, 0, 0)</code> to <code class="mono">(L, 0, 0)</code> (or on the <code class="mono">xy</code> plane for flat plates). Top-level features attach directly to <code class="mono">main</code>.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- ==================================================================
+             SECTION 2: HEADER DIRECTIVES & VARIABLES
+             ================================================================== -->
+        <article class="doc-step-card" id="directives">
+          <div class="doc-step-header">
+            <span class="doc-step-badge">02</span>
+            <h2 class="doc-step-title">Header Directives &amp; Parametric Variables</h2>
+          </div>
+
+          <div class="doc-step-body">
+            <p>
+              Header directives configure your units, plasma post-processor, material, chuck keepout, and active preview member. They control CAM output without mutating 3D STEP geometry.
+            </p>
+
+            <div class="table-wrap" style="margin: 0.75rem 0 1.25rem;">
+              <table class="doc-table">
+                <thead>
+                  <tr>
+                    <th style="min-width: 210px;">Directive</th>
+                    <th style="min-width: 190px;">Values / Example</th>
+                    <th>What It Sets</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><code class="mono">units &lt;mm|in&gt;</code></td>
+                    <td><code class="mono">units in</code> or <code class="mono">units mm</code></td>
+                    <td>Default unit for bare lengths and <code class="mono">(x, y, z)</code> coordinates. Emits <code class="mono">G20</code> (in) or <code class="mono">G21</code> (mm).</td>
+                  </tr>
+                  <tr>
+                    <td><code class="mono">machine &lt;dialect&gt;</code></td>
+                    <td><code class="mono">machine simcnc</code></td>
+                    <td>Selects one of the 19 plasma Lua 5.4 post-processors (alias: <code class="mono">dialect</code>).</td>
+                  </tr>
+                  <tr>
+                    <td><code class="mono">process plasma</code></td>
+                    <td><code class="mono">process plasma</code></td>
+                    <td>Selects plasma cut-chart rules, kerf lead-ins, and THC locking in the Live Editor.</td>
+                  </tr>
+                  <tr>
+                    <td><code class="mono">material &lt;id&gt;</code></td>
+                    <td><code class="mono">a36</code>, <code class="mono">a992</code>, <code class="mono">mild_steel</code>, <code class="mono">4130_chromoly</code>, <code class="mono">304_ss</code>, <code class="mono">6061_t6</code></td>
+                    <td>Sets alloy family for sheet gauge lookup (carbon steel, stainless, or aluminum) and cut defaults.</td>
+                  </tr>
+                  <tr>
+                    <td><code class="mono">chuck &lt;left|right&gt;</code></td>
+                    <td><code class="mono">chuck left keepout=3in</code></td>
+                    <td>Places chuck jaws at <code class="mono">MinX</code> (<code class="mono">left</code>) or <code class="mono">MaxX</code> (<code class="mono">right</code>) with a tail keepout zone.</td>
+                  </tr>
+                  <tr>
+                    <td><code class="mono">preview &lt;member&gt;</code></td>
+                    <td><code class="mono">preview diag</code></td>
+                    <td>Sets which assembly member compiles to G-code and loads in 1D Stick simulation.</td>
+                  </tr>
+                  <tr>
+                    <td><code class="mono">kerf</code> / <code class="mono">feed</code> / <code class="mono">pierce_height</code> / <code class="mono">cut_height</code></td>
+                    <td><code class="mono">kerf 1.5mm</code>, <code class="mono">cut_height 0.06in</code></td>
+                    <td>Optional overrides for kerf width, cut speed, pierce height, and cut height.</td>
+                  </tr>
+                  <tr>
+                    <td><code class="mono">let &lt;var&gt; = &lt;expr&gt;</code></td>
+                    <td><code class="mono">let half_w = span / 2</code></td>
+                    <td>Reusable math variable supporting <code class="mono">+</code>, <code class="mono">-</code>, <code class="mono">*</code>, <code class="mono">/</code>, parentheses, and mixed units.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3 style="color: var(--ink-strong); font-size: 1.05rem; margin-top: 1.25rem; margin-bottom: 0.5rem;">19 Supported Plasma Controllers (<code class="mono">machine &lt;id&gt;</code>)</h3>
+            <p>
+              Five flagship plasma controllers appear as quick-switch pills in the Live Editor G-code pane, with all 19 available in the controller dropdown:
+            </p>
+
+            <div class="table-wrap" style="margin: 0.75rem 0 0;">
+              <table class="doc-table">
+                <thead>
+                  <tr>
+                    <th style="min-width: 195px;">Dialect ID</th>
+                    <th style="min-width: 220px;">Controller</th>
+                    <th style="min-width: 75px;">Ext</th>
+                    <th>Tier in Live Editor</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td><code class="mono">simcnc</code></td><td>CSLab SimCNC (3.5 / 3.6+)</td><td><code class="mono">.nc</code></td><td><strong>Flagship Pill</strong></td></tr>
+                  <tr><td><code class="mono">shopsabre_wincnc</code></td><td>ShopSabre WinCNC + SideKick</td><td><code class="mono">.tap</code></td><td><strong>Flagship Pill</strong></td></tr>
+                  <tr><td><code class="mono">mach4_ess</code></td><td>ArtSoft Mach4 + ESS / TMC3in1</td><td><code class="mono">.tap</code></td><td><strong>Flagship Pill</strong></td></tr>
+                  <tr><td><code class="mono">linuxcnc_qtplasmac</code></td><td>LinuxCNC 2.9+ QTPlasmaC</td><td><code class="mono">.ngc</code></td><td><strong>Flagship Pill</strong></td></tr>
+                  <tr><td><code class="mono">langmuir_firecontrol</code></td><td>Langmuir FireControl</td><td><code class="mono">.tap</code></td><td><strong>Flagship Pill</strong></td></tr>
+                  <tr><td><code class="mono">candcnc_commandcnc</code></td><td>CandCNC CommandCNC (DTHC)</td><td><code class="mono">.ngc</code></td><td>All 19 Selector</td></tr>
+                  <tr><td><code class="mono">centroid_acorn</code></td><td>Centroid Acorn CNC12</td><td><code class="mono">.nc</code></td><td>All 19 Selector</td></tr>
+                  <tr><td><code class="mono">edingcnc</code></td><td>EdingCNC Plasma</td><td><code class="mono">.nc</code></td><td>All 19 Selector</td></tr>
+                  <tr><td><code class="mono">flashcut</code></td><td>FlashCut CNC Plasma</td><td><code class="mono">.nc</code></td><td>All 19 Selector</td></tr>
+                  <tr><td><code class="mono">generic_g94</code></td><td>Generic RS-274 G94</td><td><code class="mono">.nc</code></td><td>All 19 Selector</td></tr>
+                  <tr><td><code class="mono">grblhal</code></td><td>grblHAL 32-Bit Plasma</td><td><code class="mono">.nc</code></td><td>All 19 Selector</td></tr>
+                  <tr><td><code class="mono">hypertherm_eia</code></td><td>Hypertherm EDGE Connect EIA</td><td><code class="mono">.cnc</code></td><td>All 19 Selector</td></tr>
+                  <tr><td><code class="mono">mach3</code></td><td>ArtSoft Mach3</td><td><code class="mono">.tap</code></td><td>All 19 Selector</td></tr>
+                  <tr><td><code class="mono">masso_g3</code></td><td>MASSO G3 + DTHC</td><td><code class="mono">.nc</code></td><td>All 19 Selector</td></tr>
+                  <tr><td><code class="mono">myplasm_cnc</code></td><td>Proma MyPlasm PRO / CNC</td><td><code class="mono">.tap</code></td><td>All 19 Selector</td></tr>
+                  <tr><td><code class="mono">planetcnc</code></td><td>PlanetCNC TNG Plasma</td><td><code class="mono">.nc</code></td><td>All 19 Selector</td></tr>
+                  <tr><td><code class="mono">starfire_fangling</code></td><td>Starfire / Fangling Plasma</td><td><code class="mono">.nc</code></td><td>All 19 Selector</td></tr>
+                  <tr><td><code class="mono">torchmate_vmd</code></td><td>Lincoln Torchmate VMD</td><td><code class="mono">.fgc</code></td><td>All 19 Selector</td></tr>
+                  <tr><td><code class="mono">uccnc</code></td><td>CNCdrive UCCNC</td><td><code class="mono">.nc</code></td><td>All 19 Selector</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </article>
+
+        <!-- ==================================================================
+             SECTION 3: UNITS, FRACTIONS, GAUGES & CATALOGS
+             ================================================================== -->
+        <article class="doc-step-card" id="units-catalogs">
+          <div class="doc-step-header">
+            <span class="doc-step-badge">03</span>
+            <h2 class="doc-step-title">Units, Shop Fractions, Gauges &amp; Built-In Catalogs</h2>
+          </div>
+
+          <div class="doc-step-body">
+            <p>
+              Write dimensions the way your print shows them. Explicit unit suffixes override <code class="mono">units mm</code> or <code class="mono">units in</code> on any number or tuple.
+            </p>
+
+            <ul class="doc-bullet-list">
+              <li><strong>Length &amp; angle suffixes:</strong> <code class="mono">mm</code>, <code class="mono">cm</code>, <code class="mono">m</code>, <code class="mono">in</code>, <code class="mono">"</code>, <code class="mono">ft</code>, <code class="mono">deg</code>, <code class="mono">&deg;</code>, <code class="mono">rad</code>, and station percentages like <code class="mono">50%</code>.</li>
+              <li><strong>Shop fractions:</strong> <code class="mono">3/8in</code>, <code class="mono">1/4"</code>, <code class="mono">13/16in</code>, <code class="mono">1-3/4in</code>, <code class="mono">1-3/4"</code>. Keep zero spaces around <code class="mono">/</code> and include <code class="mono">in</code> or <code class="mono">"</code>. A bare mixed number like <code class="mono">1-3/4</code> triggers safety error <code class="mono">E0014</code> instead of silently subtracting.</li>
+              <li><strong>Sheet gauges (<code class="mono">7ga..24ga</code>):</strong> <code class="mono">11ga</code> resolves to <code class="mono">3.038 mm</code> for mild steel, <code class="mono">3.175 mm</code> for stainless (<code class="mono">304_ss</code>), and <code class="mono">2.305 mm</code> for aluminum (<code class="mono">6061_t6</code>).</li>
+              <li><strong>Dimension tuples:</strong> <code class="mono">1.75x0.120in</code> (round OD &times; wall), <code class="mono">50.8x50.8x3.05mm</code> (HSS W &times; H &times; wall), <code class="mono">4.5x1.25in</code> (cope length &times; depth). A trailing unit applies to every bare number in the tuple.</li>
+            </ul>
+
+            <h3 style="color: var(--ink-strong); font-size: 1.05rem; margin-top: 1.25rem; margin-bottom: 0.5rem;">Built-In Structural &amp; Pipe Catalogs</h3>
+            <div class="table-wrap" style="margin: 0.5rem 0 0;">
+              <table class="doc-table">
+                <thead>
+                  <tr>
+                    <th style="min-width: 150px;">Family</th>
+                    <th style="min-width: 240px;">Standard Ranges</th>
+                    <th>Examples</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>AISC / EN I-Beams</strong></td>
+                    <td><code class="mono">W4..W24</code>, <code class="mono">S3..S12</code>, <code class="mono">HP8..HP14</code>, <code class="mono">IPE80..400</code>, <code class="mono">HEA/HEB100..300</code></td>
+                    <td><code class="mono">stock W8x18 len 96in</code>, <code class="mono">stock IPE160 len 1800mm</code></td>
+                  </tr>
+                  <tr>
+                    <td><strong>AISC / EN Channels</strong></td>
+                    <td><code class="mono">C3..C15</code>, <code class="mono">MC3..MC18</code>, <code class="mono">UPN80..300</code>, <code class="mono">UPE80..300</code>, <code class="mono">PFC100..300</code></td>
+                    <td><code class="mono">channel C8x11.5</code>, <code class="mono">stock C10x15.3 len 64in</code></td>
+                  </tr>
+                  <tr>
+                    <td><strong>AISC / EN Angles</strong></td>
+                    <td><code class="mono">L2x2x1/8..L8x6x1</code>, <code class="mono">L40x40x4..L150x150x15</code></td>
+                    <td><code class="mono">angle L3x3x1/4</code>, <code class="mono">angle L4x3x3/8</code></td>
+                  </tr>
+                  <tr>
+                    <td><strong>AISC HSS</strong></td>
+                    <td><code class="mono">HSS1x1x1/8..HSS16x8x1/2</code> (or custom <code class="mono">WxHxWall</code>)</td>
+                    <td><code class="mono">stock HSS4x4x1/4 len 54in</code>, <code class="mono">hss 3x2x0.120in</code></td>
+                  </tr>
+                  <tr>
+                    <td><strong>ASME / EN Pipe</strong></td>
+                    <td>NPS <code class="mono">1/8"..24"</code> / <code class="mono">DN6..DN600</code> (<code class="mono">SCH5</code>, <code class="mono">SCH10</code>, <code class="mono">SCH40</code>, <code class="mono">STD</code>, <code class="mono">SCH80</code>, <code class="mono">XS</code>, <code class="mono">SCH160</code>, <code class="mono">XXS</code>)</td>
+                    <td><code class="mono">pipe 2" SCH40</code>, <code class="mono">pipe 4" SCH40</code>, <code class="mono">pipe DN50 SCH40</code></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </article>
+
+        <!-- ==================================================================
+             SECTION 4: PROFILES & ORIENTATION
+             ================================================================== -->
+        <article class="doc-step-card" id="profiles">
+          <div class="doc-step-header">
+            <span class="doc-step-badge">04</span>
+            <h2 class="doc-step-title">All 6 Stock Profiles, Placement &amp; Face Addressing</h2>
+          </div>
+
+          <div class="doc-step-body">
+            <p>
+              Every profile maps into RotaryCAM's right-handed beamline frame (<code class="mono">+X</code> from <code class="mono">start</code> to <code class="mono">end</code>). Use <code class="mono">front</code> (<code class="mono">-Y</code>, facing the operator) and <code class="mono">back</code> (<code class="mono">+Y</code>) instead of <code class="mono">left</code>/<code class="mono">right</code>, which are reserved strictly for <code class="mono">chuck left</code> / <code class="mono">chuck right</code>.
+            </p>
+
+            <div class="table-wrap" style="margin: 0.75rem 0 1rem;">
+              <table class="doc-table">
+                <thead>
+                  <tr>
+                    <th style="min-width: 135px;">Profile Keywords</th>
+                    <th style="min-width: 245px;">Syntax &amp; Orientation Keys</th>
+                    <th>Valid <code class="mono">face=</code> / Addressing</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><code class="mono">tube</code>, <code class="mono">pipe</code>, <code class="mono">round</code></td>
+                    <td><code class="mono">tube 1.75x0.120in</code>, <code class="mono">pipe 3" SCH40</code>, or <code class="mono">round od=2in wall=0.120in</code></td>
+                    <td><code class="mono">clock=0deg</code> (<code class="mono">top</code>), <code class="mono">90deg</code> (<code class="mono">front</code>), <code class="mono">180deg</code> (<code class="mono">bottom</code>), <code class="mono">270deg</code> (<code class="mono">back</code>).</td>
+                  </tr>
+                  <tr>
+                    <td><code class="mono">hss</code>, <code class="mono">rect</code>, <code class="mono">box</code>, <code class="mono">shs</code>, <code class="mono">rhs</code></td>
+                    <td><code class="mono">hss 50.8x76.2x3.05mm corner_mode=astm_a500|sharp</code> (optional <code class="mono">r=</code>)</td>
+                    <td><code class="mono">top</code>, <code class="mono">bottom</code>, <code class="mono">front</code>, <code class="mono">back</code> (<code class="mono">y=0</code> is face center).</td>
+                  </tr>
+                  <tr>
+                    <td><code class="mono">channel</code>, <code class="mono">c_channel</code>, <code class="mono">u_channel</code></td>
+                    <td><code class="mono">channel C8x11.5 toes=+y|-y|+z|-z</code> (or <code class="mono">h= b= tw= tf=</code>)</td>
+                    <td><code class="mono">web</code> (<code class="mono">y=0</code> center), <code class="mono">top_flange</code>, <code class="mono">bottom_flange</code> (<code class="mono">gage</code> from outer web heel).</td>
+                  </tr>
+                  <tr>
+                    <td><code class="mono">ibeam</code>, <code class="mono">wbeam</code>, <code class="mono">hbeam</code>, <code class="mono">beam</code></td>
+                    <td><code class="mono">ibeam W8x18 web=vertical|horizontal</code> (or bare <code class="mono">stock W10x22</code>)</td>
+                    <td><code class="mono">web</code>, <code class="mono">web_front</code>, <code class="mono">web_back</code>, <code class="mono">top_flange</code>, <code class="mono">bottom_flange</code>.</td>
+                  </tr>
+                  <tr>
+                    <td><code class="mono">angle</code>, <code class="mono">l_angle</code></td>
+                    <td><code class="mono">angle L4x3x3/8 legs=-z,-y</code> (world directions from heel along <code class="mono">leg_a,leg_b</code>)</td>
+                    <td><code class="mono">leg_a</code>, <code class="mono">leg_b</code> (<code class="mono">gage</code> measured from outer heel corner).</td>
+                  </tr>
+                  <tr>
+                    <td><code class="mono">plate</code>, <code class="mono">flat</code>, <code class="mono">sheet</code></td>
+                    <td><code class="mono">stock plate 11ga</code> + <code class="mono">outline poly [(x,y), ...] r=6mm</code> (or <code class="mono">outline rect WxH</code> / <code class="mono">outline gusset</code>)</td>
+                    <td><code class="mono">top</code>, <code class="mono">bottom</code>, <code class="mono">edge_left</code>, <code class="mono">edge_right</code>, <code class="mono">edge_top</code>, <code class="mono">edge_bottom</code>, <code class="mono">edge_a</code>, <code class="mono">edge_b</code>.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="doc-callout info">
+              <div class="doc-callout-title">Placement &amp; Station Anchors</div>
+              <p style="margin-bottom: 0;">
+                Place multi-member parts with <code class="mono">from A to B</code>, <code class="mono">at A dir (1, 0, 0) len 36in</code>, or <code class="mono">on between arm and post origin=crotch</code> for flat gussets. Anchor a branch directly along an existing member with <code class="mono">stringer@36in</code>, <code class="mono">leg_l@45%</code>, or <code class="mono">post@mid</code>.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- ==================================================================
+             SECTION 5: FEATURES & END CUTS
+             ================================================================== -->
+        <article class="doc-step-card" id="features">
+          <div class="doc-step-header">
+            <span class="doc-step-badge">05</span>
+            <h2 class="doc-step-title">Member Features &amp; End Cuts</h2>
+          </div>
+
+          <div class="doc-step-body">
+            <p>
+              Indent feature lines under any <code class="mono">member ...:</code> block, or place them at top level in a single-part <code class="mono">stock</code> file.
+            </p>
+
+            <div class="table-wrap" style="margin: 0.75rem 0 0;">
+              <table class="doc-table">
+                <thead>
+                  <tr>
+                    <th style="min-width: 155px;">Statement</th>
+                    <th style="min-width: 260px;">Key Parameters</th>
+                    <th>Example</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><code class="mono">hole</code></td>
+                    <td><code class="mono">dia=</code>, <code class="mono">x=</code>, <code class="mono">y=</code>, <code class="mono">clock=</code> (round), <code class="mono">face=</code>, <code class="mono">gage=</code></td>
+                    <td><code class="mono">hole dia=3/8in x=12in clock=0deg</code></td>
+                  </tr>
+                  <tr>
+                    <td><code class="mono">bolts</code></td>
+                    <td><code class="mono">face=</code>, <code class="mono">x=</code>, <code class="mono">y=</code>, <code class="mono">nx=</code>, <code class="mono">ny=</code>, <code class="mono">grid=NxM</code>, <code class="mono">pitch=</code>, <code class="mono">gage=</code>, <code class="mono">gage_pitch=</code>, <code class="mono">stagger=</code>, <code class="mono">dia=</code></td>
+                    <td><code class="mono">bolts face=web x=2in grid=2x3 pitch=2.5in gage_pitch=2.5in dia=13/16in</code></td>
+                  </tr>
+                  <tr>
+                    <td><code class="mono">slot</code></td>
+                    <td><code class="mono">face=</code>, <code class="mono">x=</code>, <code class="mono">y=</code>, <code class="mono">len=</code>, <code class="mono">w=</code>, <code class="mono">gage=</code>, <code class="mono">clock=</code>, <code class="mono">angle=</code></td>
+                    <td><code class="mono">slot face=bottom_flange x=15in gage=1.375in len=1.5in w=9/16in</code></td>
+                  </tr>
+                  <tr>
+                    <td><code class="mono">cutout</code></td>
+                    <td>Shapes: <code class="mono">circle</code>, <code class="mono">rect</code>, <code class="mono">slot</code>, <code class="mono">poly</code> + <code class="mono">face=</code>, <code class="mono">x=</code>, <code class="mono">y=</code>, <code class="mono">dia=</code> / <code class="mono">w= h= r=</code></td>
+                    <td><code class="mono">cutout circle face=web x=26in y=0in dia=4.0in</code></td>
+                  </tr>
+                  <tr>
+                    <td><code class="mono">notch</code></td>
+                    <td><code class="mono">face=</code>, <code class="mono">at=start|end</code>, <code class="mono">len=</code>, <code class="mono">depth=</code>, <code class="mono">r=</code></td>
+                    <td><code class="mono">notch face=leg_b at=start len=2.0in depth=1.25in r=0.25in</code></td>
+                  </tr>
+                  <tr>
+                    <td><code class="mono">startcut</code> / <code class="mono">endcut</code></td>
+                    <td><code class="mono">straight</code>, <code class="mono">miter angle=</code>, <code class="mono">cope</code>, <code class="mono">saddle</code>, <code class="mono">box_cope</code>, <code class="mono">beam_cope top_cope= bottom_cope= r=</code></td>
+                    <td><code class="mono">startcut beam_cope top_cope=4.5x1.25in bottom_cope=4.5x1.25in r=0.5in</code></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </article>
+
+        <!-- ==================================================================
+             SECTION 6: TWO-SIDED JOINTS
+             ================================================================== -->
+        <article class="doc-step-card" id="joints">
+          <div class="doc-step-header">
+            <span class="doc-step-badge">06</span>
+            <h2 class="doc-step-title">Two-Sided Assembly Joints</h2>
+          </div>
+
+          <div class="doc-step-body">
+            <p>
+              Assembly <code class="mono">joint</code> statements solve intersection geometry automatically between two members or around a shared node, with zero manual trig. Use <code class="mono">-&gt;</code> when one branch copes into a host and <code class="mono">&lt;-&gt;</code> for symmetric miter or fold pairs.
+            </p>
+
+            <div class="table-wrap" style="margin: 0.75rem 0 0;">
+              <table class="doc-table">
+                <thead>
+                  <tr>
+                    <th style="min-width: 245px;">Joint Syntax</th>
+                    <th style="min-width: 195px;">Common Parameters</th>
+                    <th>Result in 3D &amp; G-Code</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><code class="mono">joint auto at &lt;node&gt;</code></td>
+                    <td><code class="mono">through=&lt;member&gt;</code>, <code class="mono">gap=</code></td>
+                    <td>Resolves degree-2 corners to bisecting miters and 3+ clusters to saddles around the through-member.</td>
+                  </tr>
+                  <tr>
+                    <td><code class="mono">joint cope a.end -&gt; b</code></td>
+                    <td><code class="mono">gap=</code>, <code class="mono">clearance_mode=branch_radial</code></td>
+                    <td>Computes exact outer + inner 3D saddle or box cope with weld-gap setback and zero-bevel envelope.</td>
+                  </tr>
+                  <tr>
+                    <td><code class="mono">joint miter a.end &lt;-&gt; b.start</code></td>
+                    <td><code class="mono">gap=</code></td>
+                    <td>Bisects the 3D angle between both members with matching conjugate miter planes.</td>
+                  </tr>
+                  <tr>
+                    <td><code class="mono">joint beam_cope a.start -&gt; b</code></td>
+                    <td><code class="mono">top_cope=LxD</code>, <code class="mono">bottom_cope=LxD</code>, <code class="mono">r=</code>, <code class="mono">gap=</code></td>
+                    <td>Cuts top and/or bottom flange copes with AISC J1.6 inside fillet radii (<code class="mono">r &ge; 0.5in</code>) to clear the host flange.</td>
+                  </tr>
+                  <tr>
+                    <td><code class="mono">joint fold a.end &lt;-&gt; b.start</code></td>
+                    <td><code class="mono">style=arc_slot_wedge|sharp_v_notch</code>, <code class="mono">r=</code>, <code class="mono">k=0.42</code></td>
+                    <td>Merges connected HSS sticks into one continuous bend-and-weld stick with K-factor fold relief notches.</td>
+                  </tr>
+                  <tr>
+                    <td><code class="mono">joint tab_slot a.edge_a -&gt; b</code></td>
+                    <td><code class="mono">tabs=</code>, <code class="mono">width=</code>, <code class="mono">depth=flush</code>, <code class="mono">clearance=</code>, <code class="mono">relief=dogbone</code></td>
+                    <td>Adds protruding tenons on a plate edge and matching kerf-cleared mortise slots on the receiving member.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </article>
+
+        <!-- ==================================================================
+             SECTION 7: COPY-PASTE MINI-EXAMPLES
+             ================================================================== -->
+        <article class="doc-step-card" id="examples">
+          <div class="doc-step-header">
+            <span class="doc-step-badge">07</span>
+            <h2 class="doc-step-title">Copy-Paste Examples (Open Directly in Live Editor)</h2>
+          </div>
+
+          <div class="doc-step-body">
+            <p>
+              Every example below compiles live in browser WebAssembly with zero warnings and verified G-code. Click any button to load it straight into the workbench, scrub numbers with <code class="mono">Alt+Drag</code>, or switch between all 19 plasma controllers.
+            </p>
+
+            <!-- Example A -->
+            <div class="doc-code-block" style="margin-top: 1.1rem;">
+              <div class="doc-code-bar">
+                <span class="doc-code-title"><span class="dot"></span> 1. Single-Part Fast Path: 3" SCH40 Pipe Stub (SimCNC)</span>
+                <span class="doc-code-lang">.rcam</span>
+              </div>
+              <pre><code># Single-part fast path: 3in SCH40 process pipe stub with 30deg miter and ports
+units in
+machine simcnc
+process plasma
+material a36
+chuck left keepout=3in
+
+stock pipe 3" SCH40 len 32in
+
+startcut miter angle=30deg
+endcut straight
+hole dia=9/16in x=6in clock=0deg
+hole dia=9/16in x=26in clock=180deg
+slot face=front x=16in len=2.5in w=5/8in</code></pre>
+            </div>
+            <p style="margin-top: 0.6rem; margin-bottom: 1.5rem;">
+              <a href="../live-editor/#v1=ZZBBTgMxDEX3OYUFa2g7Q6uClBUb9j2ByXgmVjNJlDgqx8cTUFmwsSL__-3nPMKF4xLoKWMRmLEKZBT_BiNHuLx_vOwhl-SoVsicCaq0T7ixeBj3Ey2wslABjBPkVKSaFlkqcDQrOs9RA7y66Mx9SMC6oqoaYwyA48k439wVAs0CV6KcmljdbkyVpP2-dnz4hQkUYRx-VCV2Te4IeoXtUIbitAlVCvLixfgUCCZG-7o7nPSuL7tVF3S87YH_huHPcTh3Tw1p-yBHdi4pinq6VYHs8HzU180ed2cl-wY" class="compare-btn-primary">Try in Live Editor &rarr;</a>
+            </p>
+
+            <!-- Example B -->
+            <div class="doc-code-block">
+              <div class="doc-code-bar">
+                <span class="doc-code-title"><span class="dot cyan"></span> 2. Multi-Member Metric A-Frame Stand (grblHAL)</span>
+                <span class="doc-code-lang">.rcam</span>
+              </div>
+              <pre><code># Multi-member metric round tube A-frame stand with auto apex miter and coped cross-tie
+units mm
+machine grblhal
+process plasma
+material mild_steel
+chuck left keepout=75mm
+preview tie
+
+let half_w = 375mm
+let height = 620mm
+
+node FL (-half_w, 0, 0)
+node FR (half_w, 0, 0)
+node APEX (0, 0, height)
+
+member leg_l tube 48.3x3.2mm from FL to APEX
+member leg_r tube 48.3x3.2mm from FR to APEX
+member tie   tube 33.7x2.6mm from leg_l@45% to leg_r@45%:
+  hole dia=10mm x=120mm clock=0deg
+
+joint auto at APEX
+joint cope tie.start -> leg_l gap=1.0mm
+joint cope tie.end   -> leg_r gap=1.0mm</code></pre>
+            </div>
+            <p style="margin-top: 0.6rem; margin-bottom: 1.5rem;">
+              <a href="../live-editor/#v1=dZHNasMwEITveoqBUkigNk6cn1JwaQ7tqYWSU29BsTe2Gsky8rrJ41eyHQihBSPw7Lcz7O4dPjrNKjJk9uRgiJ3K4WxXF-BuT9hEBycNoWXppZPiCrJjC9nQGUaxbwqF3DbkX2fbNmJFoqsVtzBGGJlXqiaUbq8rqUXjbE5ti0bL1khf9g5Kam-li13LRFrkVZcfoenAOBI1tuNsvfRWjaMfRScEf6GJ4f0OuxMypH29l0iVFXtpNU-8JGpbEN7eMYkG-AGJ_6ajvsXkD3nz-fqFSdJrg99UiHFBmsqdHjazeIzTcxrPjcHBWRNS_F5C8zXs_oG3t7CfChjgNI3X53m8usB96MtieR96etPw8ySAympCoWQ289PinM3C1Mi1zY9ZUlApxLdVNY8n4yFwkMLFQmjsL-sY0fM4WymbbBaH5d1w5M-MC-euuF8" class="compare-btn-primary">Try in Live Editor &rarr;</a>
+            </p>
+
+            <!-- Example C -->
+            <div class="doc-code-block">
+              <div class="doc-code-bar">
+                <span class="doc-code-title"><span class="dot"></span> 3. W6x15 Girder + Coped C6x8.2 Cross-Channel (Mach4 ESS)</span>
+                <span class="doc-code-lang">.rcam</span>
+              </div>
+              <pre><code># Structural W6x15 girder with coped C6x8.2 cross-channel and bolt grids
+units in
+machine mach4_ess
+process plasma
+material a992
+chuck left keepout=4in
+preview spur
+
+node G0 (0, 0, 0)
+node G1 (60in, 0, 0)
+node B1 (30in, 28in, 0)
+
+member girder ibeam W6x15 from G0 to G1 web=vertical:
+  bolts face=top_flange x=10in nx=3 ny=2 pitch=20in gage=3.5in dia=11/16in
+
+member spur channel C6x8.2 from girder@30in to B1 toes=+x:
+  bolts face=web x=3.5in nx=1 ny=2 gage_pitch=2.5in dia=11/16in
+  endcut straight
+
+joint beam_cope spur.start -> girder top_cope=3.5x0.75in bottom_cope=3.5x0.75in r=0.5in gap=0.375in</code></pre>
+            </div>
+            <p style="margin-top: 0.6rem; margin-bottom: 1.5rem;">
+              <a href="../live-editor/#v1=ZZHNTsMwEITvfoqVuLSChvy0oUUyQnDgAThwrBxnm5gmtmVv2vD22Gl6gEqWbI2tmW_Wd_BJbpA0ONHBVzlmG2iUq9HBWVEL0lis4b0ct0kO0hnvV7IVWmMHQtdQmY6gcar2bNCKPCjNeiFbpRHivt6j98w6I8MOthO-F-EBoVMhTux2OZPtII_Q4YHgiGjNQHwdXKzDk8IzeDs4xrSpET5SWKQPENdyVjJYlKnSf8S3IBaTmG-nqyVjPfZVqDQ3UxWKfi57cKaPzmSi2xkrfkJHSorumcHUz8NBSORk7P7QCd0gjDwL_qBHXoD-4TlYRbLleRQb0SAvkk041krwLHvMylDnShDrwHWC81gnhAvaawSPLKEEGfT8fvyHEQhD_iUgAGQXgJi6nylusgFQ13Ig8OSEalpi7NsoTRDHsI8_PGElnoQjWL1cxxQbx9uYNqbJU_StDJHpb2TH0ym2ETaciqixXw" class="compare-btn-primary">Try in Live Editor &rarr;</a>
+            </p>
+
+            <!-- Example D -->
+            <div class="doc-code-block">
+              <div class="doc-code-bar">
+                <span class="doc-code-title"><span class="dot cyan"></span> 4. True-Shape 11ga L-Bracket Flat Plate (Langmuir FireControl)</span>
+                <span class="doc-code-lang">.rcam</span>
+              </div>
+              <pre><code># True-shape 11ga L-bracket flat plate with polygon outline, bore, and mounting bolts
+units mm
+machine langmuir_firecontrol
+process plasma
+material mild_steel
+
+stock plate 11ga
+outline poly [(0, 0), (260, 0), (260, 90), (110, 90), (110, 210), (0, 210)] r=10mm
+cutout circle x=55mm y=155mm dia=42mm
+bolts face=top x=35mm y=45mm nx=3 pitch=95mm dia=10.5mm</code></pre>
+            </div>
+            <p style="margin-top: 0.6rem; margin-bottom: 0;">
+              <a href="../live-editor/#v1=VY89bsMwDEZ3nYJAlxRwCstNCmTQDTp2K4qAkRmbiP4gUWhz-8quO2Qhn4Qn8tMTfORK-zJjItB6QnjfXzLaGwlcHQqkVgi-WWZI0d2nGCBWcRyog0vMrWIYwccahMPUrpwUVQNLAe-VRzs3FRyGyVfO5ytnsjFIjk6lHC2VsqwoHpsrlBkdeHbjuQiRU6pItLctxBJPbcvXMPC56zvonzvYDW8PdFpR60cc9MobfUE2um8hbZU2FSxn6wh-zPHoPdyNXvvIaA5Ds9afwRUtGYmpaa9_2mFpoR0hsdjZnP5f6f6lofoF" class="compare-btn-primary">Try in Live Editor &rarr;</a>
+            </p>
+          </div>
+        </article>
+{% endblock %}

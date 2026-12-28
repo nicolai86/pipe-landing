@@ -67,6 +67,19 @@ In the walk-up wizard UI, you can add individual round holes on any wall directl
 
 Every generated solid is extruded along `+X` in the exact canonical frame expected by RotaryCAM's 4-axis Beamline Emulation. Cope depth is clamped mathematically to preserve at least `max(2 * t_w, 12 mm)` of remaining web height, and corner transitions enforce generous re-entrant radii to prevent stress risers and sharp plasma corner dwell: AISC J1.6 (`r >= max(10 mm, 1.5 * t_f)`) on I-Beams, and `r >= 6.35 mm` on Angle Iron and C-Channel.
 
+<div class="blog-inline-cta" role="region" aria-label="Try Angle Iron, C-Channel, and I-Beam structural parts in the RotaryCAM Live Editor">
+  <div class="blog-inline-cta-copy">
+    <span class="blog-inline-cta-kicker">LIVE EDITOR IN YOUR BROWSER</span>
+    <strong class="blog-inline-cta-title">Build Angle Iron, C-Channel, and I-Beam parts with zero CAD</strong>
+    <span class="blog-inline-cta-text">Open a pre-loaded AISC structural part right in your browser, edit bolt gages, miters, or beam copes, and inspect live 4-axis plasma G-code and STEP export immediately.</span>
+  </div>
+  <div class="blog-inline-cta-footer">
+    <a href="../../live-editor/#v1=hZLLTsMwEEX3_oqR2IAgJY-WlzASYoXEAgmxrqbJNDF17GA7NPD1jNuUt4SUxeja587ccfbg0dBzjzrRVMP17cMN3E2HYiiOz6BVgRxV4BvSS1g4LFcUYK1CAw2RTmqsCRZWBw9oKogGxoayEb1RrCkjWiwbZQha9N7O60J0zpbkPXQafYt8zh0UasDiRJRNX67YZRlgRdTZPsiCPTpHL4rWgK4VQvMAXMw1GZAwTfk8Stx6lPIzloSxFcF9CvvpEcTvYFQy2B_p73r-XR_tDoRoqV2Qiy05Yq3pczlLZ9vYIthoy4SXydtR8nohYNzJEkuS0QphkFNlwAxyBp3iDUmeEuL6ZD6ZcVkplFl2nJ3w8L_wBeOzLT4d8fMdnk1Od_z5Dt-8wVccg_QBXVyT4YZpBKgLDdN5pJ1MN8VH3DVqPY_P-WfmbJM532Y-HP7NXPwc-q_MZKqyD-CDQ1U3QYgnq0zY_oJx_RO-AJfJ1cdsk22kGjuePo0m7w" class="blog-cta-primary blog-inline-cta-btn">Open L4x3x3/8 Angle Brace in Live Editor</a>
+    <a href="../../live-editor/#v1=jZBBboQwDEX3OYWlSl1VdALMVKqUVQ-CTPBANCFBsdFw_CaAuumiXdl68f_x9wt86cumr1UD_HAD2BSZZ5p7Sp8wxLX3BHePYSSwcSF-gyf1wBNhgj56YXgFDHaKCdhHYbUGl6ELakY7uUBQatsRs1pStLnC4pFnzANCyaEHbG7KTqt9gKe7wINoiauYNpsolpj5z46eAtzOB0xiV4GecO7KbiBx2RvTVHm80vXVhbykSJx_82QuVa7qCHFHS6Yk20xbMIzJDabealic2KkoC8SRugO0OxgcGt2861s2KvEPn_PL82ybqetTa_TunUPk7qO0T6P1X_K2_YecwlCOwZLQjZOobw" class="blog-inline-cta-price">Also try: C10x15.3 Crossmember &rarr;</a>
+    <a href="../../live-editor/#v1=nZE9bsMwDIV3nYJAgU79sxMHTQGdo2Mgy7RNRKZciWrt25eOM3TuQkBPTx8fqQf4PC1VAz6GMjFkKe0HVE2HA0icocVvDM8TCaYn6IPjAaF1WUsMkuERfrCFIhRIVtUSmsKkF8Rmcn4kRgjEZfHsL18yB5dVNnOKHnOG_axOxZML4M7n2vix-CsE7AWuiHMsYhvFmSxR9T1tQIbj-666JL6IJk-OhlHMnqx3Hq1OcLmHXuyJGHixNfCqZSbxoz3UKg5uQHt40SbQkbNV9Vqp9y-njSJx-j9K8-kY4Cn5gDty25sSjupc7dvdX28vDXK3DXRbOmjHgPb2IeYX" class="blog-inline-cta-price">W6x15 Column Stub &rarr;</a>
+  </div>
+</div>
+
 Custom dimensions work just as cleanly as catalog presets. When you enter a non-standard angle, channel, or beam size, RotaryCAM passes the profile type directly into the geometry loader so the part is recognized natively as Angle Iron, C-Channel, or I-Beam instead of falling back to a generic flat or unrecognized solid. That guarantees proper 4-axis beamline indexing, face orientation, and torch collision clearances even on custom-sized stock.
 
 ## Multi-Bend LRA Tube Wizard: From Bend Card to Analytic STEP

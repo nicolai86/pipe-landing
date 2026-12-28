@@ -102,6 +102,17 @@ What that means next to your plasma table:
 
 See the [machine configuration docs](../../docs/machine-configuration.html) to pair 4-axis PGU with any of RotaryCAM's 19 CNC plasma controller post-processors.
 
+<div class="blog-inline-cta" role="region" aria-label="Try an asymmetric 3x2x0.120 in rectangular HSS bumper corner in the RotaryCAM Live Editor">
+  <div class="blog-inline-cta-copy">
+    <span class="blog-inline-cta-kicker">LIVE EDITOR IN YOUR BROWSER</span>
+    <strong class="blog-inline-cta-title">Inspect 4-axis PGU corner subdivision on a 3x2x0.120 in HSS bumper corner</strong>
+    <span class="blog-inline-cta-text">Switch to 1D Stick view to scrub the torch around the asymmetric rectangular tube corners, then toggle between SimCNC, LinuxCNC, Mach4, and MASSO dialects live.</span>
+  </div>
+  <div class="blog-inline-cta-footer">
+    <a href="../../live-editor/#v1=lZFPb9swDMXv_hQEdkmx1JXttFuLqdhO27FAsbMhy0zC1foDSW7cbz8qjtvm1gKCAT3y8fdMfYFf8cUYTIE0NFM9ibKqBVkIqJOyu3FQAf48PkI3Go8BtAsWwx1sLtVEER5-_z1JEMeup2eK5GwxWkoRyBZG6T1ZhEhGW1344DTGCH5Q0SiuJgykBlDNTaH3o36CAbcJnhC9G5NseIIP-Ex4gAPZXVEMmECjZVt7AAnNhjuylqttPwFr1fcz7eWoVawV1vUIDwJWYg35XJyUClbLzPNC_VaArwtjvQx-19jAqrohu4b5y3ph0HR5X7M_KBpgz3_-fsXz4lrDI6SKybTqWgjYBmdyyuQ42V0B0LmBl7lVGmVyHibJDLCT3ICnpPfyG197UvL2KtMXcA75KWJ1JNaZGAeXZiCXbGLkLZsHtLIp85iDbK42b6hE2HaKHy_j6g_imozLIX9WIj_OP0dMMpTOl1ai7eHH5f2xtYxJhQQ75aUoxTXbZpd2Hl9THB0nw9Kaw_4H" class="blog-cta-primary blog-inline-cta-btn">Open 3x2 HSS Bumper Corner in Live Editor</a>
+  </div>
+</div>
+
 ## References
 
 - Lu, Z., et al. (2026). *"Third-Order Peak Localization of Tool-Axis Orientation Error for NC Densification in A-C Five-Axis Machining."* *Machines* (MDPI), Vol. 14, Issue 11, Article 1263. [doi:10.3390/machines14111263](https://doi.org/10.3390/machines14111263).

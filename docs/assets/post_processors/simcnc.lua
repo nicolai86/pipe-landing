@@ -949,6 +949,18 @@ end
 function on_tab(ctx)
     local ops = {}
     local updates = {}
+    -- F-02g/h: Lock THC BEFORE extinguishing the arc across the tab so THC stays strictly
+    -- locked across M35 (torch off), pierce-height lift, tab rapid, M33 (torch on), and the
+    -- post-tab Z plunge to cut height.
+    if ctx.enable_dynamic_thc then
+        if ctx.thc_output_mode == "digitalOutput" then
+            table.insert(ops, { kind = "line", text = "M63 P" .. tostring(ctx.thc_digital_output_pin or 0) .. " ; Lock THC (tab transition)" })
+            updates.thc_locked = true
+        elseif not (ctx.thc_locked == true) then
+            table.insert(ops, { kind = "line", text = thc_lock_code(ctx, "Lock THC (tab transition)", false) })
+            updates.thc_locked = true
+        end
+    end
     table.insert(ops, { kind = "line", text = "M" .. tostring(ctx.m_code_tab_torch_off or 35) .. " ; torch off (tab)" })
 
     local pierce_delta = math.max(0.0, ctx.pierce_height - ctx.cut_height)
@@ -976,16 +988,6 @@ function on_tab(ctx)
 
     table.insert(ops, { kind = "line", text = "M" .. tostring(ctx.m_code_tab_torch_on or 33) .. " ; torch on (tab)" })
     table.insert(ops, { kind = "invalidate", z_expr = true, g_word = true, f_string = true })
-
-    if ctx.enable_dynamic_thc then
-        if ctx.thc_output_mode == "digitalOutput" then
-            table.insert(ops, { kind = "line", text = "M63 P" .. tostring(ctx.thc_digital_output_pin or 0) .. " ; Lock THC (post-tab re-pierce)" })
-            updates.thc_locked = true
-        elseif not (ctx.thc_locked == true) then
-            table.insert(ops, { kind = "line", text = thc_lock_code(ctx, "Lock THC (post-tab re-pierce)", false) })
-            updates.thc_locked = true
-        end
-    end
 
     if rel_pierce_zm > (ctx.next_rel_zm or 0.0) + 1e-4 then
         if ctx.active_feed_is_g93 == true then

@@ -95,4 +95,15 @@ Because native Rust owns per-segment motion in RotaryCAM's `api_version = 2` Lua
 
 Whether you run `grblHAL` with `Plugin_plasma`, `LinuxCNC 2.9.10` QtPlasmaC, or a custom Lua post migrated from SheetCam, controller dialect mismatches belong in a 3-millisecond pre-flight check, not on the shop floor.
 
+<div class="blog-inline-cta" role="region" aria-label="Inspect live grblHAL and LinuxCNC QTPlasmaC Lua 5.4 output on a 2 in SCH40 bollard brace in the RotaryCAM Live Editor">
+  <div class="blog-inline-cta-copy">
+    <span class="blog-inline-cta-kicker">LIVE EDITOR IN YOUR BROWSER</span>
+    <strong class="blog-inline-cta-title">Compare grblHAL and LinuxCNC QTPlasmaC Lua 5.4 posts live</strong>
+    <span class="blog-inline-cta-text">This 2" SCH40 bollard and 30-degree knee brace runs the exact unmodified grblhal.lua post inside Wasmoon Lua 5.4 in your browser. Switch to QTPlasmaC in one click to compare headers and arc output.</span>
+  </div>
+  <div class="blog-inline-cta-footer">
+    <a href="../../live-editor/#v1=hZFRS8MwFIXf8ysu-qKgXdrO4QYVdS-D-aDMP3Cb3rWxaRKSdPrzTWtXEAQhD-Hk8J3ccy8hkxoO292SQ2mUQlcB6gpyXlENrSaC0qEgMBpqV6rd08sGhOksOhqFBlWieoSTh7f3V4W-wy3rtQwepGYdikbq2cmsM4K8Bzsa43MgJ1EB5ismml60oOgYoCWypg_FMiKso5Okz59vMKZNRfDM4YrfwHCuJyU9K0su9STuoy2LjLOTddSV5OZBrbQE2cU0_tGZbiAHE2kbBtAYRVBJLNaLdBVb-iryCAOhjGiLoZ__POn96JpjxyL_CN2PodOvHrPI-RWfLrKRnGYzeT3F-4AuiD7Ei0NZN4GxDyN1iCuy0-YSiuu8fZiHrtEWPOF3sdpv" class="blog-cta-primary blog-inline-cta-btn">Open 2" SCH40 Bollard Brace in Live Editor</a>
+  </div>
+</div>
+
 Load your own STEP assemblies or DXF nests into RotaryCAM offline, dial in `G187` corner blending, inspect per-hook Lua telemetry in the Post Template Editor, and verify clean G-code before you ever strike an arc. [Download the Free Trial](../../download/thanks.html)

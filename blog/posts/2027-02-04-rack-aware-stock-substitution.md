@@ -99,4 +99,15 @@ In 3D, a translucent substituted-stock envelope ghost overlays the base CAD mesh
 
 The next time a metric STEP assembly hits your inbox and your rack is full of imperial A500, skip the CAD rebuild. Test RotaryCAM offline on your own STEP and DXF files, inspect real 4-axis toolpaths and cut-chart previews, and see how it handles your toughest miters and copes.
 
+<div class="blog-inline-cta" role="region" aria-label="Swap metric 60x40x3 mm RHS conveyor stand to imperial 2.5x1.5x1/8 in live in the RotaryCAM Live Editor">
+  <div class="blog-inline-cta-copy">
+    <span class="blog-inline-cta-kicker">LIVE EDITOR IN YOUR BROWSER</span>
+    <strong class="blog-inline-cta-title">Swap a 60x40x3 mm metric RHS conveyor stand to imperial 2.5x1.5x1/8 in live</strong>
+    <span class="blog-inline-cta-text">Open this metric conveyor portal in your browser, change 60x40x3mm to 63.5x38.1x3.175mm, and watch every miter, lower stretcher cope, and bolt row re-unwrap in milliseconds.</span>
+  </div>
+  <div class="blog-inline-cta-footer">
+    <a href="../../live-editor/#v1=lZLbjtsgEIbveYqRerMrtS7EcZquStXLXmxv0geICJ7EdDlYQBL37Tv4oETVVupaWIJ_Pn5mBt7BD8zRaNjwYc2H2jnYff8JOvgL_g4RUla-fYJ0VT3kAJu6aoZ6W4mhrsSnhuiHFSmi_B-3xj-CNRdkZ29yAueYU7ozHiEZp71mfQwaU4LequQURTNGoyw4Y9t9yoiW6e6sX8DiMcMLYh_OWW45OfURLwavcEDlGLOY4Wra3AFI-NwUoEgdmlOXSdquisR8aBGeOTzw91DG46yIRZk2zPKO5NH0lRC_D5EPc-gOGCnR095C-Tqq69ZEHaLHuHe0WaqU3V41nMMxBlfyoU4-i8WiVARvtBDFYieeGMAhWOr1UWmUOfQwSFHaAX6QDfQm606KTRFao6QQ5U5umce3Hbvj07GLRcoR6QCa_bfF2K9vq3XJiLzGJKZlqSXZkKdSCPaZilmPj8yil_WGJlcpVuVifwVDYWfycgUV-ha-fPg6drOiVxsznFQvRVX4e3wECj3iYwLT8m9chx5vJc6e8xY70_xf9Oi40PGO_gM" class="blog-cta-primary blog-inline-cta-btn">Open 60x40 RHS Conveyor Stand in Live Editor</a>
+  </div>
+</div>
+
 [Download the Free Trial](../../download/thanks.html)

@@ -46,6 +46,18 @@ Software specs do not pay the shop rent; finished frames do. Expect practical gu
 
 If you are setting up a table or evaluating RotaryCAM for your shop:
 
+- Open the browser [RotaryCAM Live Editor](../../live-editor/) to write tube and structural steel code, inspect 3D copes, and compile live G-code across 19 plasma controller dialects with zero install.
 - Browse the step-by-step [Documentation Hub](../../docs/) for controller setup, cut charts, and rotary/flat-sheet workflows.
 - Inspect the open specs on the [10 kHz Hardware THC](../../plasma-thc.html) page.
 - Check the [Public Roadmap](../../changelog.html#roadmap) to see what is coming next, or subscribe to the [RSS feed](../feed.xml) to catch new engineering posts as they drop.
+
+<div class="blog-inline-cta" role="region" aria-label="Try a 4130 chromoly Baja shock-tower tripod in the RotaryCAM Live Editor">
+  <div class="blog-inline-cta-copy">
+    <span class="blog-inline-cta-kicker">LIVE EDITOR IN YOUR BROWSER</span>
+    <strong class="blog-inline-cta-title">Inspect a 4130 chromoly Baja shock-tower tripod and live SimCNC G-code</strong>
+    <span class="blog-inline-cta-text">Edit tube diameters, compound-angle saddle copes, or any of 19 plasma controller dialects in browser WASM and watch the 3D model and G-code update in milliseconds.</span>
+  </div>
+  <div class="blog-inline-cta-footer">
+    <a href="../../live-editor/#v1=pZFLT9xAEITv8ytKygUkdrGXRxIkR4IDp0hEiLvVHveuh52HNTPOwr9P28HsrhCXRLL8qJ6qdn_9BXf0TLhdUHQ4R-qC3i5y2HFEjqYP7Q3K5fXq6qVYFt-vjMdleVFAdzG4YF-hg-vD4NsF-Y1l-ey5hbZDyhzV4E1OMF450p3xjGSc9lr1MWhOCb2l5EiqctiQnaLrOVrpbtBbWF5nbJmlS64uJKuP_NvwDinHIdfrXauU5YyGEtepJ48Kq2s5N4rTHHUHjOJKROVDy_hZ4KQ4w3id_lUeRXlPOKrc3j_hpJTGZygvx_tceHr4NRcm_a3XqVKOXSP4pryGIpCHhoXi1xFiuSoEItYy5PgfOUjv2fE-0uw45H7gkNY3CuiCEG8NVeW5zIaXqvwmD21lg1XR8uY4Nnbp09jHOfbYQoL-M8vI5c2jnoPxedr9foRlyhQzFj8OOGyoryREcH20yO_9i4V9K9sVy57d3iIsmCJ5zbWTlVXN-N7VkQSa_Zgn4_5P3h8" class="blog-cta-primary blog-inline-cta-btn">Open Shock-Tower Tripod in Live Editor</a>
+  </div>
+</div>

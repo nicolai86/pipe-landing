@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#0d0f12" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#f8fafc" media="(prefers-color-scheme: light)" />
+  <title>Automatic Egg-Crate Welding Jigs for Arbitrary STEP Weldments | RotaryCAM Blog</title>
+  <meta name="description" content="How RotaryCAM synthesizes flat-pack egg-crate welding jigs from any 3D STEP assembly with dual-pose thermal shrinkage relief, 40 mm weld-toe keep-out shifting, Poka-Yoke half-lap slots, and swept-OBB lift-out verification." />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <link rel="canonical" href="https://rotarycam.app/blog/automatic-egg-crate-welding-jigs-for-step-files/" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://rotarycam.app/blog/automatic-egg-crate-welding-jigs-for-step-files/" />
+  <meta property="og:site_name" content="RotaryCAM" />
+  <meta property="og:title" content="Automatic Egg-Crate Welding Jigs for Arbitrary STEP Weldments | RotaryCAM Blog" />
+  <meta property="og:description" content="How RotaryCAM synthesizes flat-pack egg-crate welding jigs from any 3D STEP assembly with dual-pose thermal shrinkage relief, 40 mm weld-toe keep-out shifting, Poka-Yoke half-lap slots, and swept-OBB lift-out verification." />
+  <meta property="og:image" content="https://rotarycam.app/blog/assets/egg-crate-welding-jigs-og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Automatic Egg-Crate Welding Jigs for Arbitrary STEP Weldments" />
+
+  <!-- Twitter / X -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Automatic Egg-Crate Welding Jigs for Arbitrary STEP Weldments | RotaryCAM Blog" />
+  <meta name="twitter:description" content="How RotaryCAM synthesizes flat-pack egg-crate welding jigs from any 3D STEP assembly with dual-pose thermal shrinkage relief, 40 mm weld-toe keep-out shifting, Poka-Yoke half-lap slots, and swept-OBB lift-out verification." />
+  <meta name="twitter:image" content="https://rotarycam.app/blog/assets/egg-crate-welding-jigs-og.png" />
+
+  <!-- Favicon -->
+  <link rel="icon" href="../../favicon.ico" sizes="any" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='14' fill='%2314171d' stroke='%23f59e0b' stroke-width='2'/><path d='M16 6v20M6 16h20' stroke='%2306b6d4' stroke-width='2' stroke-linecap='round'/><circle cx='16' cy='16' r='4' fill='%23f59e0b'/></svg>" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../../apple-touch-icon.png" />
+
+  <!-- Theme Tokens (Pure CSS, 0ms FOUC) -->
+  <link rel="stylesheet" href="../../assets/theme.css?v=20261228b" />
+
+  
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": ["BlogPosting", "TechArticle"],
+    "headline": "Automatic Egg-Crate Welding Jigs for Arbitrary STEP Weldments",
+    "description": "How RotaryCAM synthesizes flat-pack egg-crate welding jigs from any 3D STEP assembly with dual-pose thermal shrinkage relief, 40 mm weld-toe keep-out shifting, Poka-Yoke half-lap slots, and swept-OBB lift-out verification.",
+    "url": "https://rotarycam.app/blog/automatic-egg-crate-welding-jigs-for-step-files/",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://rotarycam.app/blog/automatic-egg-crate-welding-jigs-for-step-files/"
+    },
+    "datePublished": "2026-12-25",
+    "dateModified": "2026-12-25",
+    "wordCount": 1203,
+    "keywords": "rust, welding-jigs, step, fabrication, cad, algorithms",
+    "author": {
+      "@type": "Person",
+      "name": "Raphael Randschau"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "RotaryCAM",
+      "url": "https://rotarycam.app/"
+    },
+    "image": "https://rotarycam.app/blog/assets/egg-crate-welding-jigs-og.png"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "RotaryCAM",
+        "item": "https://rotarycam.app/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Blog",
+        "item": "https://rotarycam.app/blog/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Automatic Egg-Crate Welding Jigs for Arbitrary STEP Weldments",
+        "item": "https://rotarycam.app/blog/automatic-egg-crate-welding-jigs-for-step-files/"
+      }
+    ]
+  }
+  </script>
+
+  
+  <link rel="alternate" type="application/rss+xml" title="RotaryCAM Blog RSS" href="https://rotarycam.app/blog/feed.xml" />
+  <link rel="stylesheet" href="../blog.css?v=20261228b" />
+
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="../../docs/docs.css?v=20261228b" />
+  <style>
+    .site-header { position: sticky; top: 0; z-index: 1000; background: var(--header); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--border-subtle); width: 100%; box-sizing: border-box; }
+    .site-header nav { max-width: 1240px; margin: 0 auto; padding: 0.85rem 1.5rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; box-sizing: border-box; min-width: 0; }
+    
+    .site-header-left { display: flex; align-items: center; gap: 0.85rem; flex-shrink: 0; }
+    .site-header .brand { display: inline-flex; align-items: center; gap: 0.45rem; font-size: 1.15rem; font-weight: 700; color: var(--ink-strong); text-decoration: none; font-family: 'Space Grotesk', sans-serif; white-space: nowrap; }
+    .site-header .brand-tag { font-size: 0.65rem; background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent-border); padding: 2px 6px; border-radius: 4px; letter-spacing: 0.5px; white-space: nowrap; line-height: 1.2; font-family: 'JetBrains Mono', monospace; font-weight: 600; }
+    .site-header .nav-back-link { color: var(--muted) !important; font-size: 0.78rem; text-decoration: none; display: inline-flex; align-items: center; gap: 0.25rem; transition: color 0.15s ease; white-space: nowrap; }
+    .site-header .nav-back-link:hover { color: var(--accent) !important; }
+    .site-header .nav-divider { width: 1px; height: 16px; background: var(--border-subtle); }
+
+    .site-header .nav-links { display: flex; align-items: center; gap: 0.9rem; flex-shrink: 0; }
+    .site-header .nav-links > a { position: relative; color: var(--muted); text-decoration: none; font-size: 0.82rem; line-height: 1.2; white-space: nowrap; transition: color 0.15s ease; padding: 0.35rem 0; font-weight: 500; }
+    .site-header .nav-links > a:hover { color: var(--ink-strong); }
+    .site-header .nav-links > a.active { color: var(--ink-strong); font-weight: 600; }
+    .site-header .nav-links > a.active::after { content: ''; position: absolute; bottom: -4px; left: 0; width: 100%; height: 2px; background: var(--accent); border-radius: 2px; box-shadow: 0 0 8px var(--accent-glow); }
+
+    /* Interactive Tutorials Dropdown (Popover API + CSS Anchor Positioning) */
+    .nav-dropdown { position: relative; display: inline-flex; align-items: center; }
+    .nav-dropdown-trigger { background: transparent; border: none; color: var(--muted); font-size: 0.82rem; font-family: inherit; font-weight: 500; display: inline-flex; align-items: center; gap: 0.4rem; cursor: pointer; padding: 0.35rem 0; transition: color 0.15s ease; }
+    .nav-dropdown-trigger:hover, .nav-dropdown-trigger.active { color: var(--ink-strong); }
+    .nav-dropdown-trigger.active { font-weight: 600; }
+    .nav-dropdown-trigger .dropdown-caret { transition: transform 0.2s ease; opacity: 0.75; }
+    .nav-dropdown:has(:popover-open) .dropdown-caret { transform: rotate(180deg); opacity: 1; color: var(--accent); }
+    .nav-active-badge { font-family: 'JetBrains Mono', monospace; font-size: 0.65rem; background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent-border); padding: 1px 5px; border-radius: 4px; font-weight: 700; line-height: 1.2; }
+    .nav-count-badge { font-family: 'JetBrains Mono', monospace; font-size: 0.65rem; background: var(--chip-bg); color: var(--muted); border: 1px solid var(--border-subtle); padding: 1px 5px; border-radius: 4px; font-weight: 600; line-height: 1.2; }
+
+    .nav-dropdown-menu { background: var(--dropdown-bg); border: 1px solid var(--border-subtle); border-radius: 10px; box-shadow: var(--shadow-elevated); padding: 0.75rem; width: 560px; max-width: calc(100vw - 2rem); color: var(--ink); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
+    @supports (position-area: block-end) {
+      .nav-dropdown-menu { inset: auto; margin: 0.65rem 0 0 0; position-area: block-end center; position-try-fallbacks: flip-inline, flip-block; }
+    }
+    @supports not (position-area: block-end) {
+      .nav-dropdown-menu { margin: 4.5rem auto auto auto; }
+    }
+    .nav-dropdown-header { display: flex; align-items: center; justify-content: space-between; padding: 0.35rem 0.55rem 0.6rem; border-bottom: 1px solid var(--border-subtle); margin-bottom: 0.45rem; font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--dim); font-weight: 700; }
+    .nav-dropdown-count { color: var(--accent); }
+    .nav-dropdown-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.3rem 0.5rem; max-height: 380px; overflow-y: auto; }
+    .nav-dropdown-item { display: flex; align-items: center; gap: 0.65rem; padding: 0.45rem 0.6rem; border-radius: 6px; text-decoration: none; color: var(--ink); transition: background 0.15s ease, color 0.15s ease; position: relative; }
+    .nav-dropdown-item:hover { background: var(--row-hover); color: var(--ink-strong); }
+    .nav-dropdown-item.active { background: var(--accent-soft); color: var(--accent); font-weight: 600; border: 1px solid var(--accent-border); }
+    .nav-dropdown-num { font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; color: var(--dim); background: var(--chip-bg); padding: 2px 5px; border-radius: 4px; font-weight: 600; flex-shrink: 0; }
+    .nav-dropdown-item.active .nav-dropdown-num { color: var(--accent); background: var(--accent-soft); }
+    .nav-dropdown-content { display: flex; flex-direction: column; gap: 0.1rem; flex: 1; min-width: 0; }
+    .nav-dropdown-title { font-size: 0.78rem; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .nav-dropdown-sub { font-size: 0.66rem; color: var(--dim); line-height: 1.2; }
+    .nav-dropdown-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 6px var(--accent-glow); flex-shrink: 0; }
+
+    /* Right Section */
+    .site-header-right { display: flex; align-items: center; gap: 0.65rem; flex-shrink: 0; }
+    .site-header .nav-cta { display: inline-flex; align-items: center; background: var(--surface); border: 1px solid var(--border-subtle); color: var(--ink); padding: 0.42rem 0.85rem; border-radius: 8px; font-size: 0.8rem; line-height: 1.2; text-decoration: none; white-space: nowrap; transition: all 0.2s ease; font-weight: 500; }
+    .site-header .nav-cta:hover { border-color: var(--accent); color: var(--ink-strong); }
+    
+    .nav-mobile-toggle { display: none; background: var(--surface); border: 1px solid var(--border-subtle); color: var(--muted); border-radius: 8px; width: 36px; height: 36px; align-items: center; justify-content: center; cursor: pointer; transition: all 0.15s ease; padding: 0; }
+    .nav-mobile-toggle:hover { color: var(--ink-strong); border-color: var(--accent); }
+
+    /* Mobile Drawer */
+    .docs-mobile-drawer { display: none; position: fixed; inset: 0; top: 57px; background: var(--drawer-bg); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); z-index: 999; padding: 1.5rem; overflow-y: auto; flex-direction: column; gap: 1.25rem; }
+    .docs-mobile-drawer.open { display: flex; }
+    .docs-mobile-section-title { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--dim); font-weight: 700; margin-bottom: 0.5rem; }
+    .docs-mobile-list { display: flex; flex-direction: column; gap: 0.35rem; }
+    .docs-mobile-link { display: flex; align-items: center; gap: 0.75rem; padding: 0.65rem 0.85rem; border-radius: 8px; text-decoration: none; color: var(--ink); background: var(--surface); border: 1px solid var(--border-subtle); font-size: 0.88rem; }
+    .docs-mobile-link:hover, .docs-mobile-link.active { background: var(--accent-soft); border-color: var(--accent-border); color: var(--accent); }
+
+    @media (max-width: 960px) {
+      .site-header .nav-links { display: none; }
+      .site-header .nav-divider { display: none; }
+      .nav-mobile-toggle { display: inline-flex; }
+    }
+  </style>
+  <script src="../../webmcp.js" defer></script>
+  <script type="speculationrules">
+    {
+      "prefetch": [
+        {
+          "where": {
+            "and": [
+              { "href_matches": "/*" },
+              { "not": { "href_matches": "/*.zip" } },
+              { "not": { "href_matches": "/*.lua" } },
+              { "not": { "href_matches": "/*.gz" } }
+            ]
+          },
+          "eagerness": "moderate"
+        }
+      ]
+    }
+  </script>
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <!-- ========================================================================
+       NAVIGATION (Generated by scripts/build_docs.py)
+       ======================================================================== -->
+  <header class="site-header" id="navbar">
+    <nav aria-label="Documentation Navigation">
+      <div class="site-header-left">
+        <a href="../../" class="brand" aria-label="RotaryCAM Home">
+          <span>RotaryCAM</span>
+          <span class="brand-tag">v1.0.7</span>
+        </a>
+        <div class="nav-divider" aria-hidden="true"></div>
+        <a href="../../" class="nav-back-link">← rotarycam.app</a>
+      </div>
+
+      <div class="nav-links">
+        <a href="../../docs/">Overview</a>
+
+        <!-- Tutorials Dropdown -->
+        <div class="nav-dropdown">
+          <button type="button" class="nav-dropdown-trigger" popovertarget="navTutorialsMenu">
+            <span>Tutorials</span>
+            
+            <span class="nav-count-badge">28</span>
+            
+            <svg class="dropdown-caret" width="10" height="6" viewBox="0 0 10 6" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+
+          <div class="nav-dropdown-menu" id="navTutorialsMenu" popover="auto" aria-label="All Workflows and Tutorials">
+            <div class="nav-dropdown-header">
+              <span>All Workflows &amp; Tutorials</span>
+              <span class="nav-dropdown-count">28 Guides</span>
+            </div>
+            <div class="nav-dropdown-grid">
+              
+              <a href="../../docs/machine-configuration.html" class="nav-dropdown-item">
+                <span class="nav-dropdown-num">1.1</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Machine Configuration</span>
+                  <span class="nav-dropdown-sub">SETUP • 7 Steps</span>
+                </span>
+                
+              </a>
+              
+              <a href="../../docs/cut-charts-and-features.html" class="nav-dropdown-item">
+                <span class="nav-dropdown-num">1.2</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Cut Charts & Feature Toggles</span>
+                  <span class="nav-dropdown-sub">SETUP • 7 Steps • Visual Guide</span>
+                </span>
+                
+              </a>
+              
+              <a href="../../docs/rotary-and-sheet-feedrates.html" class="nav-dropdown-item">
+                <span class="nav-dropdown-num">1.3</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">G94, G93 & G20/G21 Feeds</span>
+                  <span class="nav-dropdown-sub">SETUP • 5 Sections</span>
+                </span>
+                
+              </a>
+              
+              <a href="../../docs/simcnc-motion-sync.html" class="nav-dropdown-item">
+                <span class="nav-dropdown-num">1.4</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">SimCNC Motion-Sync & 3D Ramp</span>
+                  <span class="nav-dropdown-sub">SETUP • 12 Steps • Technical Guide</span>
+                </span>
+                
+              </a>
+              
+              <a href="../../docs/custom-post-processors.html" class="nav-dropdown-item">
+                <span class="nav-dropdown-num">1.5</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Custom Post-Processors (Lua)</span>
+                  <span class="nav-dropdown-sub">SETUP • 6 Steps • Lua 5.4 Guide</span>
+                </span>
+                
+              </a>
+              
+              <a href="../../docs/kerf-taper-calibration-coupon.html" class="nav-dropdown-item">
+                <span class="nav-dropdown-num">1.6</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Kerf & Taper Calibration</span>
+                  <span class="nav-dropdown-sub">SETUP • 5 Steps</span>
+                </span>
+                
+              </a>
+              
+              <a href="../../docs/parametric-timeline.html" class="nav-dropdown-item">
+                <span class="nav-dropdown-num">1.7</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Parametric CAM Timeline</span>
+                  <span class="nav-dropdown-sub">SETUP • 4 Steps</span>
+                </span>
+                
+              </a>
+              
+              <a href="../../docs/dxf-svg-flat-sheet.html" class="nav-dropdown-item">
+                <span class="nav-dropdown-num">2.1</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">DXF/SVG & Imperial Units</span>
+                  <span class="nav-dropdown-sub">FLAT SHEET • 5 Steps</span>
+                </span>
+                
+              </a>
+              
+              <a href="../../docs/flat-plate-pro-cutting.html" class="nav-dropdown-item">
+                <span class="nav-dropdown-num">2.2</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Flat Pro Primitives</span>
+                  <span class="nav-dropdown-sub">FLAT SHEET • 4 Steps</span>
+                </span>
+                
+              </a>
+              
+              <a href="../../docs/sheet-indexing-and-g68-alignment.html" class="nav-dropdown-item">
+                <span class="nav-dropdown-num">2.3</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Sheet Indexing & G68 Align</span>
+                  <span class="nav-dropdown-sub">FLAT SHEET • 5 Steps</span>
+                </span>
+                
+              </a>
+              
+              <a href="../../docs/interactive-canvas-controls.html" class="nav-dropdown-item">
+                <span class="nav-dropdown-num">2.4</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Interactive Canvas Controls</span>
+                  <span class="nav-dropdown-sub">FLAT SHEET • 4 Steps</span>
+                </span>
+                
+              </a>
+              
+              <a href="../../docs/sheet-metal-unfolding.html" class="nav-dropdown-item">
+                <span class="nav-dropdown-num">2.5</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Sheet Metal Unfolding (Pro)</span>
+                  <span class="nav-dropdown-sub">FLAT SHEET • 4 Steps</span>
+                </span>
+                
+              </a>
+              
+              <a href="../../docs/photo-remnant-nesting.html" class="nav-dropdown-item">
+                <span class="nav-dropdown-num">2.6</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Photo-to-Remnant Nesting (Pro)</span>
+                  <span class="nav-dropdown-sub">FLAT SHEET • 4 Steps</span>
+                </span>
+                
+              </a>
+              
+              <a href="../../docs/cut-path-configuration.html" class="nav-dropdown-item">
+                <span class="nav-dropdown-num">3.1</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">UI & Cut Path Config</span>
+                  <span class="nav-dropdown-sub">ROTARY • 8 Steps</span>
+                </span>
+                
+              </a>
+              
+              <a href="../../docs/ai-autodetection.html" class="nav-dropdown-item">
+                <span class="nav-dropdown-num">3.2</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Fusion 360 & AI Autodetect</span>
+                  <span class="nav-dropdown-sub">ROTARY • 8 Steps • 11 Screenshots</span>
+                </span>
+                
+              </a>
+              
+              <a href="../../docs/no-cad-wizard-and-tube-frames.html" class="nav-dropdown-item">
+                <span class="nav-dropdown-num">3.3</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">No-CAD & 3D Tube Frames</span>
+                  <span class="nav-dropdown-sub">ROTARY • 7 Steps</span>
+                </span>
+                
+              </a>
+              
+              <a href="../../docs/nesting.html" class="nav-dropdown-item">
+                <span class="nav-dropdown-num">3.4</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Multi-Part Stick Nesting</span>
+                  <span class="nav-dropdown-sub">ROTARY • 6 Steps</span>
+                </span>
+                
+              </a>
+              
+              <a href="../../docs/bending.html" class="nav-dropdown-item">
+                <span class="nav-dropdown-num">3.5</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Bending HSS & HSS-O</span>
+                  <span class="nav-dropdown-sub">ROTARY • 8 Steps</span>
+                </span>
+                
+              </a>
+              
+              <a href="../../docs/tube-wrap-and-open-profiles.html" class="nav-dropdown-item">
+                <span class="nav-dropdown-num">3.6</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Tube Wrap & Open Beams</span>
+                  <span class="nav-dropdown-sub">ROTARY • 5 Steps</span>
+                </span>
+                
+              </a>
+              
+              <a href="../../docs/tutorial-smart-cam.html" class="nav-dropdown-item">
+                <span class="nav-dropdown-num">3.7</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Fabrication-Aware Smart CAM</span>
+                  <span class="nav-dropdown-sub">ROTARY • 4 Steps • Pro Shop</span>
+                </span>
+                
+              </a>
+              
+              <a href="../../docs/tab-and-slot-joinery.html" class="nav-dropdown-item">
+                <span class="nav-dropdown-num">3.8</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Auto Tab & Slot Joinery</span>
+                  <span class="nav-dropdown-sub">ROTARY • 5 Steps • Pro Shop</span>
+                </span>
+                
+              </a>
+              
+              <a href="../../docs/weldment-fabrication-synthesis.html" class="nav-dropdown-item">
+                <span class="nav-dropdown-num">3.9</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Weldment Fab Synthesis & Fit-Up</span>
+                  <span class="nav-dropdown-sub">ROTARY • 10 Steps • Pro Shop</span>
+                </span>
+                
+              </a>
+              
+              <a href="../../docs/rotaryscript-syntax.html" class="nav-dropdown-item">
+                <span class="nav-dropdown-num">3.10</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">RotaryScript (.rcam) Syntax</span>
+                  <span class="nav-dropdown-sub">ROTARY • 7 Sections • Language Reference</span>
+                </span>
+                
+              </a>
+              
+              <a href="../../docs/shop-suite-quoting-and-batch.html" class="nav-dropdown-item">
+                <span class="nav-dropdown-num">4.1</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Shop Suite: Quote & Batch</span>
+                  <span class="nav-dropdown-sub">SHOP • 5 Steps</span>
+                </span>
+                
+              </a>
+              
+              <a href="../../docs/recent-search-and-metadata.html" class="nav-dropdown-item">
+                <span class="nav-dropdown-num">4.2</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Recent Search & Metadata</span>
+                  <span class="nav-dropdown-sub">SHOP • 3 Steps</span>
+                </span>
+                
+              </a>
+              
+              <a href="../../docs/mcp-offline-workflows.html" class="nav-dropdown-item">
+                <span class="nav-dropdown-num">4.3</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Offline MCP & AI Automation</span>
+                  <span class="nav-dropdown-sub">SHOP • 11 Steps • Integration Guide</span>
+                </span>
+                
+              </a>
+              
+              <a href="../../docs/changelog.html" class="nav-dropdown-item">
+                <span class="nav-dropdown-num">4.4</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Build Info & Changelog</span>
+                  <span class="nav-dropdown-sub">SHOP • 3 Steps • Diagnostics & Storage</span>
+                </span>
+                
+              </a>
+              
+              <a href="../../docs/diagnostics-and-bug-reports.html" class="nav-dropdown-item">
+                <span class="nav-dropdown-num">4.5</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Diagnostics & Bug Reports</span>
+                  <span class="nav-dropdown-sub">SHOP • 4 Steps • Support Guide</span>
+                </span>
+                
+              </a>
+              
+            </div>
+          </div>
+        </div>
+
+        <a href="../../#pricing">Pricing</a>
+        <a href="../../live-editor/">Live Editor</a>
+        <a href="../../plasma-thc.html">Hardware THC</a>
+        <a href="../../hardware-ohmic.html">Ohmic Sensor</a>
+        <a href="../../build-guide.html">Machine Blueprint</a>
+        <a href="../../changelog.html">Changelog</a>
+        <a href="../../blog/" class="active">Blog</a>
+      </div>
+
+      <div class="site-header-right">
+        <a href="../../#download" class="nav-cta">Download v1.0.7</a>
+        <button type="button" class="nav-mobile-toggle" id="navMobileToggle" aria-label="Toggle Mobile Menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M3 5H17M3 10H17M3 15H17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="docs-mobile-drawer" id="docsMobileDrawer" aria-label="Mobile Navigation">
+    <div class="docs-mobile-section-title">Navigation</div>
+    <div class="docs-mobile-list">
+      <a href="../../" class="docs-mobile-link">← Return to RotaryCAM Home</a>
+      <a href="../../#pricing" class="docs-mobile-link">Pricing &amp; Offline Licenses</a>
+      <a href="../../docs/" class="docs-mobile-link">Documentation Hub Overview</a>
+      <a href="../../live-editor/" class="docs-mobile-link">Live Editor (Browser Tube CAM DSL)</a>
+      <a href="../../plasma-thc.html" class="docs-mobile-link">10 kHz Hardware THC ($249&ndash;$299 USD)</a>
+      <a href="../../hardware-ohmic.html" class="docs-mobile-link">Smart Ohmic Sensor</a>
+      <a href="../../build-guide.html" class="docs-mobile-link">Machine Build Guide Blueprint</a>
+      <a href="../../changelog.html" class="docs-mobile-link">Release Notes &amp; Downloads</a>
+      <a href="../../blog/" class="docs-mobile-link active">Engineering Blog</a>
+    </div>
+
+    
+    <div class="docs-mobile-section-title" style="margin-top: 1rem;">1. Machine Setup & G-Code</div>
+    <div class="docs-mobile-list">
+      
+      <a href="../../docs/machine-configuration.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">1.1</span>
+        <span>Machine Configuration</span>
+      </a>
+      
+      <a href="../../docs/cut-charts-and-features.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">1.2</span>
+        <span>Cut Charts & Feature Toggles</span>
+      </a>
+      
+      <a href="../../docs/rotary-and-sheet-feedrates.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">1.3</span>
+        <span>G94, G93 & G20/G21 Feeds</span>
+      </a>
+      
+      <a href="../../docs/simcnc-motion-sync.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">1.4</span>
+        <span>SimCNC Motion-Sync & 3D Ramp</span>
+      </a>
+      
+      <a href="../../docs/custom-post-processors.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">1.5</span>
+        <span>Custom Post-Processors (Lua)</span>
+      </a>
+      
+      <a href="../../docs/kerf-taper-calibration-coupon.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">1.6</span>
+        <span>Kerf & Taper Calibration</span>
+      </a>
+      
+      <a href="../../docs/parametric-timeline.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">1.7</span>
+        <span>Parametric CAM Timeline</span>
+      </a>
+      
+    </div>
+    
+    <div class="docs-mobile-section-title" style="margin-top: 1rem;">2. Flat Sheet Cutting</div>
+    <div class="docs-mobile-list">
+      
+      <a href="../../docs/dxf-svg-flat-sheet.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">2.1</span>
+        <span>DXF/SVG & Imperial Units</span>
+      </a>
+      
+      <a href="../../docs/flat-plate-pro-cutting.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">2.2</span>
+        <span>Flat Pro Primitives</span>
+      </a>
+      
+      <a href="../../docs/sheet-indexing-and-g68-alignment.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">2.3</span>
+        <span>Sheet Indexing & G68 Align</span>
+      </a>
+      
+      <a href="../../docs/interactive-canvas-controls.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">2.4</span>
+        <span>Interactive Canvas Controls</span>
+      </a>
+      
+      <a href="../../docs/sheet-metal-unfolding.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">2.5</span>
+        <span>Sheet Metal Unfolding (Pro)</span>
+      </a>
+      
+      <a href="../../docs/photo-remnant-nesting.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">2.6</span>
+        <span>Photo-to-Remnant Nesting (Pro)</span>
+      </a>
+      
+    </div>
+    
+    <div class="docs-mobile-section-title" style="margin-top: 1rem;">3. Rotary & 3D Tube Cutting</div>
+    <div class="docs-mobile-list">
+      
+      <a href="../../docs/cut-path-configuration.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">3.1</span>
+        <span>UI & Cut Path Config</span>
+      </a>
+      
+      <a href="../../docs/ai-autodetection.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">3.2</span>
+        <span>Fusion 360 & AI Autodetect</span>
+      </a>
+      
+      <a href="../../docs/no-cad-wizard-and-tube-frames.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">3.3</span>
+        <span>No-CAD & 3D Tube Frames</span>
+      </a>
+      
+      <a href="../../docs/nesting.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">3.4</span>
+        <span>Multi-Part Stick Nesting</span>
+      </a>
+      
+      <a href="../../docs/bending.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">3.5</span>
+        <span>Bending HSS & HSS-O</span>
+      </a>
+      
+      <a href="../../docs/tube-wrap-and-open-profiles.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">3.6</span>
+        <span>Tube Wrap & Open Beams</span>
+      </a>
+      
+      <a href="../../docs/tutorial-smart-cam.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">3.7</span>
+        <span>Fabrication-Aware Smart CAM</span>
+      </a>
+      
+      <a href="../../docs/tab-and-slot-joinery.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">3.8</span>
+        <span>Auto Tab & Slot Joinery</span>
+      </a>
+      
+      <a href="../../docs/weldment-fabrication-synthesis.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">3.9</span>
+        <span>Weldment Fab Synthesis & Fit-Up</span>
+      </a>
+      
+      <a href="../../docs/rotaryscript-syntax.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">3.10</span>
+        <span>RotaryScript (.rcam) Syntax</span>
+      </a>
+      
+    </div>
+    
+    <div class="docs-mobile-section-title" style="margin-top: 1rem;">4. Shop Management & Automation</div>
+    <div class="docs-mobile-list">
+      
+      <a href="../../docs/shop-suite-quoting-and-batch.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">4.1</span>
+        <span>Shop Suite: Quote & Batch</span>
+      </a>
+      
+      <a href="../../docs/recent-search-and-metadata.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">4.2</span>
+        <span>Recent Search & Metadata</span>
+      </a>
+      
+      <a href="../../docs/mcp-offline-workflows.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">4.3</span>
+        <span>Offline MCP & AI Automation</span>
+      </a>
+      
+      <a href="../../docs/changelog.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">4.4</span>
+        <span>Build Info & Changelog</span>
+      </a>
+      
+      <a href="../../docs/diagnostics-and-bug-reports.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">4.5</span>
+        <span>Diagnostics & Bug Reports</span>
+      </a>
+      
+    </div>
+    
+
+    <div style="margin-top: 1rem;">
+      <a href="../../#download" class="primary-btn" style="width: 100%; justify-content: center; text-decoration: none;">Download v1.0.7 ↗</a>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      // Mobile drawer toggle
+      const toggle = document.getElementById('navMobileToggle');
+      const drawer = document.getElementById('docsMobileDrawer');
+      if (toggle && drawer) {
+        toggle.addEventListener('click', function () {
+          const isOpen = drawer.classList.toggle('open');
+          toggle.setAttribute('aria-expanded', isOpen);
+          document.body.style.overflow = isOpen ? 'hidden' : '';
+        });
+        drawer.addEventListener('click', function (e) {
+          if (e.target.tagName === 'A') {
+            drawer.classList.remove('open');
+            toggle.setAttribute('aria-expanded', 'false');
+            document.body.style.overflow = '';
+          }
+        });
+      }
+
+      // Desktop/tablet dropdown uses native Popover API (popover="auto" + popovertarget)
+    })();
+  </script>
+
+  <main>
+
+  <article class="blog-article-wrap">
+    <nav class="blog-breadcrumb" aria-label="Breadcrumb">
+      <a href="../../">RotaryCAM</a>
+      <span>/</span>
+      <a href="../">Blog</a>
+      <span>/</span>
+      <span>Automatic Egg-Crate Welding Jigs for Arbitrary STEP Weldments</span>
+    </nav>
+
+    <header class="blog-article-header">
+      <h1>Automatic Egg-Crate Welding Jigs for Arbitrary STEP Weldments</h1>
+      <p class="blog-article-lead">How RotaryCAM synthesizes flat-pack egg-crate welding jigs from any 3D STEP assembly with dual-pose thermal shrinkage relief, 40 mm weld-toe keep-out shifting, Poka-Yoke half-lap slots, and swept-OBB lift-out verification.</p>
+      <div class="blog-article-meta">
+        <span>By <strong>Raphael Randschau</strong></span>
+        <span>&bull;</span>
+        <time datetime="2026-12-25">December 25, 2026</time>
+        <span>&bull;</span>
+        <span>5 min read</span>
+      </div>
+      <div class="blog-tag-strip">
+        
+        <span class="blog-tag">#rust</span>
+        
+        <span class="blog-tag">#welding-jigs</span>
+        
+        <span class="blog-tag">#step</span>
+        
+        <span class="blog-tag">#fabrication</span>
+        
+        <span class="blog-tag">#cad</span>
+        
+        <span class="blog-tag">#algorithms</span>
+        
+      </div>
+    </header>
+
+    <div class="blog-prose">
+      <p>Building a custom fixture table for a one-off or small-batch tube weldment usually takes longer than cutting the parts themselves. A fabricator opens CAD, projects half a dozen cross-sections onto flat plate sketches, manually trims U-notches around bent tubes, adds half-lap egg-crate slots, forgets to shift one rib clear of a weld joint, cuts the fixture on the plasma table, and discovers <em>after</em> welding the frame that thermal shrinkage locked the assembly tightly inside the jig.</p>
+
+<p>RotaryCAM eliminates that entire ritual with <strong>one-click flat-pack egg-crate welding jig synthesis</strong> directly from any 3D STEP assembly. Drop in a headache rack, bumper, roll-cage hoop, or multi-tier structural tower, and the engine emits nest-ready flat-plate ribs, spines, baseplates, and riser shelves in pure Rust with zero manual CAD modeling.</p>
+
+<figure class="blog-figure">
+  <a class="blog-figure-link" href="../assets/egg-crate-welding-jigs-overview.png" target="_blank" rel="noopener noreferrer" title="Click to open full-size image">
+    <img src="../assets/egg-crate-welding-jigs-overview.png" alt="Three-panel architecture diagram showing weld-toe keep-out rib station planning, dual-pose cold-fit and post-weld shrinkage U-notch cradles with 60x40 mm F-clamp windows, and swept-OBB lift-out verification" loading="lazy" />
+  </a>
+  <figcaption>Automatic egg-crate welding jig synthesis (click to zoom). Left: auto plate sizing and 40 mm weld-toe keep-out shifting. Center: dual-pose cold-registration and post-weld shrinkage U-notches with 3-5 deg release draft and F-clamp windows. Right: swept-OBB extraction verification along the lift axis.</figcaption>
+</figure>
+
+<aside class="blog-inline-cta blog-inline-cta--rotary" aria-label="Download the Free Trial">
+  <div class="blog-inline-cta-copy">
+    <span class="blog-inline-cta-kicker">EGG-CRATE WELD JIGS IN ROTARYCAM v1.0</span>
+    <strong class="blog-inline-cta-title">Build a weld jig for your next frame without opening CAD</strong>
+    <span class="blog-inline-cta-text">Load the STEP weldment, check the rib slots and lift-out in 3D, and nest the jig plates for your plasma table.</span>
+  </div>
+  <div class="blog-inline-cta-footer">
+    <a href="../../download/thanks.html" class="blog-cta-primary blog-inline-cta-btn">Download the Free Trial</a>
+    
+    <a href="../../#pricing" class="blog-inline-cta-price">Launch pricing until Jan 4: $199 Maker / $399 Pro (then $249 / $499).</a>
+  </div>
+</aside>
+
+<h2 id="1-plate-sizing-weld-toe-keep-out-poka-yoke-half-lap-slots">1. Plate Sizing, Weld-Toe Keep-Out &amp; Poka-Yoke Half-Lap Slots</h2>
+
+<p>A useful shop-floor jig has to survive real welding heat and assemble without a blueprint. Before cutting a single cradle notch, the planner locks in four physical shop constraints:</p>
+
+<ul>
+  <li><strong>Automatic plate thickness:</strong> Light and medium weldments default to <code class="mono">3/16 in</code> (<code class="mono">4.76 mm</code>, or <code class="mono">5 mm</code> metric) plate; whenever total weldment mass exceeds <code class="mono">330 lb</code> (<code class="mono">150 kg</code>), the synthesizer automatically steps up to <code class="mono">1/4 in</code> (<code class="mono">6.35 mm</code>, or <code class="mono">6 mm</code> metric) plate, with manual thickness override available for whatever drops sit on your rack.</li>
+  <li><strong>Strict weld-toe keep-out shifting (<code class="mono">&gt;= 30 mm</code>, default <code class="mono">40 mm</code>):</strong> Every candidate rib station is checked against the assembly contact graph's joint centroids from <a href="../../docs/weldment-fabrication-synthesis.html">Weldment Fabrication Synthesis</a>. If a rib lands inside the <code class="mono">40 mm</code> (<code class="mono">1.57 in</code>) keep-out zone around a miter or saddle weld, it automatically shifts clear so the welder has full torch access and never accidentally fuses the jig to the frame.</li>
+  <li><strong>Plasma-ready Poka-Yoke half-lap slots:</strong> Spines and ribs interlock with configurable slip-fit half-lap slots (<code class="mono">0.010 in</code> / <code class="mono">0.25 mm</code> default clearance, tuned alongside <a href="../../docs/kerf-taper-calibration-coupon.html">Kerf &amp; Taper Calibration</a> so ISO 9013 plasma bevel never causes binding). Every slot automatically adds a <strong>45 deg Flared Bell-Root relief</strong> at the bottom so rounded plasma kerf corners never stop mating ribs from seating dead-flat, plus <strong>45 deg entry chamfers</strong> on slot openings and male tabs while SmartCAM keeps pierces and lead-ins off datum corners. Slots are offset asymmetrically by at least <code class="mono">15 mm</code> (<code class="mono">0.59 in</code>) so it is physically impossible to assemble a rib backward or upside down, and every plate carries single-stroke station scribes for pneumatic markers or low-amp plasma marking (and on tables without scribing enabled, the asymmetric Poka-Yoke offsets still physically prevent swapping ribs).</li>
+  <li><strong>Modular welding table pin registration:</strong> Optional table-pin registration holes and horizontal pin feet snap directly to <strong><code class="mono">5/8 in</code> on <code class="mono">2 in</code> (<code class="mono">50.8 mm</code>) centers</strong> (BuildPro / CertiFlat / Langmuir), <strong><code class="mono">16 mm</code> (D16) on <code class="mono">50 mm</code> centers</strong>, and <strong><code class="mono">28 mm</code> (D28) on <code class="mono">100 mm</code> centers</strong> (Siegmund / Demmeler), with plasma exit-conicity-compensated hole diameters and radial thermal-expansion obround slots centered on the primary datum pin.</li>
+  <li><strong>Selectable world build planes:</strong> Operators can leave the build plane on <code class="mono">Auto</code> or lock the jig base directly to world <code class="mono">XY</code> (<code class="mono">+Z</code> lift), <code class="mono">XZ</code> (<code class="mono">+Y</code> lift), or <code class="mono">YZ</code> (<code class="mono">+X</code> lift) right in the Egg-Crate Jig Fixture Guide window:</li>
+</ul>
+
+<figure class="blog-figure">
+  <a class="blog-figure-link" href="../../docs/assets/weldment-synth-05-jig-fixture-window.png" target="_blank" rel="noopener noreferrer" title="Click to open full-size image">
+    <img src="../../docs/assets/weldment-synth-05-jig-fixture-window.png" alt="RotaryCAM Egg-Crate Jig Fixture Guide showing a 14-plate multi-tier fixture generated for a truck headache rack with build-plane selector, 40 mm weld-toe keep-out, 4 deg draft, and live Lift-Out Extraction slider" loading="lazy" />
+  </a>
+  <figcaption>Live Egg-Crate Jig Fixture Guide in RotaryCAM (click to zoom): 4 cradle ribs, 2 longitudinal spines, and 8 removable Tier-2 risers generated in 3/16 in (4.76 mm) plate for a truck headache rack, with verified 40.2 mm weld-toe clearance and an interactive Lift-Out Extraction slider.</figcaption>
+</figure>
+
+<h2 id="2-dual-pose-cradles-cold-registration-post-weld-shrinkage-relief">2. Dual-Pose Cradles: Cold Registration + Post-Weld Shrinkage Relief</h2>
+
+<p>Here is the single biggest trap in CAD-generated welding jigs: <strong>weld shrinkage</strong>. When you weld a closed rectangular frame or a multi-bay rack, transverse weld contraction pulls the side rails inward by <code class="mono">0.5</code> to <code class="mono">2.0 mm</code>. If every U-notch was cut to a tight <code class="mono">0.010 in</code> (<code class="mono">0.25 mm</code>) cold fit, the welded frame clamps itself onto the inner walls of the jig and has to be beaten free with a dead-blow hammer.</p>
+
+<p>RotaryCAM estimates <code class="mono">s_pull</code> automatically per joint from Blodgett's empirical transverse weld shrinkage model solved across the closed frame (with both a global shrinkage multiplier and per-joint overrides so pulsed MIG on thin-wall chromoly and heavy multi-pass spray-transfer HSS can be dialed in accurately), and profiles every U-notch against <strong>two poses simultaneously</strong>:</p>
+
+<ul>
+  <li><strong>Cold pre-weld pose (<code class="mono">+0.5 mm</code> registration):</strong> Outer datum walls hold the raw tack-up steel squarely in position before welding.</li>
+  <li><strong>Post-weld shrinkage pose (<code class="mono">max(1.0 mm, s_pull + 0.5 mm)</code> relief):</strong> Inner-loop cradle walls open smoothly to accommodate predicted weld contraction, combined with a monotonic <strong><code class="mono">3 deg</code> to <code class="mono">5 deg</code></strong> (default <code class="mono">4 deg</code>) upward release draft so the finished weldment lifts straight out without binding.</li>
+  <li><strong>F-clamp pass-through windows:</strong> Directly <code class="mono">25 mm</code> (<code class="mono">1.0 in</code>) below each saddle, the synthesizer punches a <code class="mono">60 x 40 mm</code> (<code class="mono">2.36 x 1.57 in</code>) rounded-corner F-clamp window, automatically verifying a minimum <code class="mono">12 mm</code> (<code class="mono">0.47 in</code>) structural steel ligament floor so the rib never buckles under clamp force.</li>
+</ul>
+
+<h2 id="3-swept-obb-extraction-multi-tier-risers">3. Swept-OBB Extraction &amp; Multi-Tier Risers</h2>
+
+<p>A flat-pack jig is useless if a diagonal gusset, bent-tube arch, or upper rail traps the finished weldment underneath an overhanging rib.</p>
+
+<p>Before finalizing any plate contour, the engine runs a <strong>universal multi-plane slab clearance profiler</strong> followed by a <strong>swept <a href="https://en.wikipedia.org/wiki/Minimum_bounding_box#Oriented_minimum_bounding_box" target="_blank" rel="noopener noreferrer">oriented bounding box (OBB)</a> interference check</strong> along <code class="mono">+lift_axis_world</code>:</p>
+
+<ul>
+  <li><strong>Bent-tube hoops &amp; arches:</strong> Instead of wrapping a curved roll-bar hoop in one giant coarse bounding box, each bent tube is decomposed into a per-spine-segment OBB collision chain so ribs cradle the real tube geometry tightly while guaranteeing zero interference on upward extraction.</li>
+  <li><strong>Stacked multi-tier weldments:</strong> When a headache rack or tower has upper-tier rails stacked directly above lower rails, single-piece ribs cannot reach the upper tier without trapping the lower tier. The planner automatically emits <strong>two-stage removable upper-tier riser shelves</strong> and optional axial end stops (skipping redundant stops to respect <a href="https://en.wikipedia.org/wiki/Kinematic_coupling" target="_blank" rel="noopener noreferrer">3-2-1 kinematic locating</a> without over-constraining the frame).</li>
+</ul>
+
+<p>The entire synthesis pass generates a 14-plate multi-tier rack fixture, verifies lift-out clearance, and drops every flat plate into the 2D nester in under <code class="mono">0.2</code> seconds, 100% offline.</p>
+
+<details class="blog-details">
+  <summary>Under the hood: dual-pose cradle bounds, swept-OBB extraction, build-plane types, and clean-room architecture</summary>
+  <div class="blog-details-body">
+<p>RotaryCAM's egg-crate welding jig synthesizer, dual-pose U-notch profiler, multi-tier riser planner, and swept-OBB interference verifier are independent, clean-room Rust implementations written from scratch with zero OpenCASCADE dependency (all 23 welding jig unit tests covering dual-pose thermal relief, <code class="mono">40 mm</code> weld-toe keep-out shifting, bent-tube hoops, 4-level stacked towers, F-clamp ligament checks, table-pin grids, and swept-OBB extraction pass in <code class="mono">0.15 s</code>), based on the published computational-geometry and fixture-design principles cited below:</p>
+
+<pre><code class="language-rust"><span class="tok-attr">#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]</span>
+<span class="tok-kw">pub</span> <span class="tok-kw">enum</span> <span class="tok-ty">EggCrateBuildPlane</span> {
+    <span class="tok-attr">#[default]</span>
+    <span class="tok-ty">Auto</span>,
+    <span class="tok-ty">Xy</span>, <span class="tok-cm">// base plane XY, lift normal +Z</span>
+    <span class="tok-ty">Xz</span>, <span class="tok-cm">// base plane XZ, lift normal +Y</span>
+    <span class="tok-ty">Yz</span>, <span class="tok-cm">// base plane YZ, lift normal +X</span>
+}
+
+<span class="tok-kw">impl</span> <span class="tok-ty">EggCrateBuildPlane</span> {
+    <span class="tok-attr">#[must_use]</span>
+    <span class="tok-kw">pub</span> <span class="tok-kw">const</span> <span class="tok-kw">fn</span> lift_axis_world(<span class="tok-kw">self</span>) -&gt; <span class="tok-ty">Option</span>&lt;[<span class="tok-ty">f64</span>; <span class="tok-num">3</span>]&gt; {
+        <span class="tok-kw">match</span> <span class="tok-kw">self</span> {
+            <span class="tok-kw">Self</span>::<span class="tok-ty">Auto</span> =&gt; <span class="tok-ty">None</span>,
+            <span class="tok-kw">Self</span>::<span class="tok-ty">Xy</span> =&gt; <span class="tok-ty">Some</span>([<span class="tok-num">0.0</span>, <span class="tok-num">0.0</span>, <span class="tok-num">1.0</span>]),
+            <span class="tok-kw">Self</span>::<span class="tok-ty">Xz</span> =&gt; <span class="tok-ty">Some</span>([<span class="tok-num">0.0</span>, <span class="tok-num">1.0</span>, <span class="tok-num">0.0</span>]),
+            <span class="tok-kw">Self</span>::<span class="tok-ty">Yz</span> =&gt; <span class="tok-ty">Some</span>([<span class="tok-num">1.0</span>, <span class="tok-num">0.0</span>, <span class="tok-num">0.0</span>]),
+        }
+    }
+}</code></pre>
+
+<ol>
+<li><strong>Swept-OBB lift-out verification:</strong> Every jig plate is decomposed into axis-aligned 2D slab collision blocks extruded by plate thickness <code>t_plate</code>. To prove the finished weldment lifts clear along unit vector <code>u_lift</code>, each member's post-weld OBB (or per-segment spine OBB chain for bent tubes) is swept along <code>+u_lift</code> and tested against every jig plate block via the 3D <a href="https://en.wikipedia.org/wiki/Hyperplane_separation_theorem" target="_blank" rel="noopener noreferrer">Separating Axis Theorem (SAT)</a>.</li>
+<li><strong>Monotonic release draft &amp; adjacent rail merging:</strong> Each cradle side wall is tilted outward by <code>theta_draft in [3 deg, 5 deg]</code> and verified to widen monotonically with increasing height along <code>+u_lift</code>. When two parallel rails sit close enough that their U-notches overlap, the top-profile boolean merges them into a single continuous drafted pocket without creating thin fragile steel slivers.</li>
+<li><strong>Plasma bell-root slot relief &amp; radial pin elongation:</strong> Half-lap slots flare into a <code>45 deg</code> bell-root relief (<code>e = clamp(0.90 * kerf, 1.25, 1.60 mm)</code>) with <code>45 deg</code> entry chamfers so plasma kerf corner radii never keep mating ribs from seating flush. Modular table pins apply plasma exit-conicity hole compensation and radial thermal-expansion obround elongation <code>E_slot(L) = clamp(2.0 + 0.0035 * L, 6.0, 12.0) mm</code> centered on the primary datum pin.</li>
+<li><strong>3-2-1 non-overconstraint axial stops &amp; flat-sheet emission:</strong> On open-ended frames, axial end stops register one datum end along the primary axis while leaving the opposite thermal-expansion end free so the frame never binds lengthwise during cooling. Every emitted jig plate is a counter-clockwise closed outer contour with clockwise interior clamp windows and single-stroke scribe paths ready for 2D true-shape nesting on <code>3/16 in</code> or <code>1/4 in</code> stock.</li>
+</ol>
+  </div>
+</details>
+
+<h2 id="cut-the-fixture-before-you-strike-an-arc">Cut the Fixture Before You Strike an Arc</h2>
+
+<p>Instead of burning half a day laying out chalk lines on a weld table, or burning a fresh <code class="mono">4x8</code> sheet on a one-off fixture, drop the customer STEP assembly in, generate the egg-crate jig plates alongside the weldment's own flat gussets, and pack them straight onto shop-floor scrap drops using <a href="../../docs/photo-remnant-nesting.html">Photo-to-Remnant Nesting</a>. The slots lock together one way only, the clamps drop straight through the <code class="mono">60 x 40 mm</code> windows, and the finished frame lifts cleanly out of the drafted cradles as soon as the welds cool.</p>
+
+<h2 id="references">References</h2>
+
+<ol>
+  <li><strong>Gottschalk, S., Lin, M. C., &amp; Manocha, D. (1996).</strong> <em>OBBTree: A Hierarchical Structure for Rapid Interference Detection.</em> Proceedings of SIGGRAPH '96, pp. 171-180. <a href="https://doi.org/10.1145/237170.237244" target="_blank" rel="noopener noreferrer">DOI: 10.1145/237170.237244</a></li>
+  <li><strong>Boyes, W. E. (1989).</strong> <em>Handbook of Jig and Fixture Design</em> (2nd ed., 3-2-1 Locating Principles). Society of Manufacturing Engineers.</li>
+  <li><strong>Blodgett, O. W. (1966).</strong> <em>Design of Welded Structures</em> (Transverse &amp; Longitudinal Weld Shrinkage Mechanics). James F. Lincoln Arc Welding Foundation.</li>
+</ol>
+    </div>
+
+    <aside class="blog-cta-box" aria-label="Try RotaryCAM">
+      <h3>Put RotaryCAM on your own plasma table</h3>
+      <p>Drop in 3D STEP sheet-metal parts, tube weldments, or 2D DXF/SVG sheets, simulate every pierce and rapid move, and export G-code for 19 CNC controllers offline.</p>
+      <div class="blog-cta-links">
+        <a href="../../download/thanks.html" class="blog-cta-primary">Download the Free Trial</a>
+        <a href="../../plasma-thc.html" class="blog-cta-secondary">Explore 10 kHz Hardware THC</a>
+        <a href="../../docs/" class="blog-cta-secondary">Browse Documentation</a>
+      </div>
+    </aside>
+
+    <nav class="blog-post-nav" aria-label="Post navigation">
+      
+      <a href="../implementing-a-parametric-cam-timeline-in-rust/" class="blog-post-nav-card">
+        <span class="blog-post-nav-label">&larr; Newer Post</span>
+        <span class="blog-post-nav-title">Boring, Hard, and Worth It: Implementing a Parametric CAM Timeline in Rust</span>
+      </a>
+      
+      
+      <a href="../spatial-safety-linter-separation-logic/" class="blog-post-nav-card">
+        <span class="blog-post-nav-label">Older Post &rarr;</span>
+        <span class="blog-post-nav-title">Catching Post-Processor Torch Crashes Before Cycle Start</span>
+      </a>
+      
+      <a href="../" class="blog-post-nav-card">
+        <span class="blog-post-nav-label">Archive</span>
+        <span class="blog-post-nav-title">All Blog Posts &amp; RSS Feed</span>
+      </a>
+    </nav>
+  </article>
+
+  </main>
+
+
+
+  <!-- ========================================================================
+       FOOTER (Generated by scripts/build_docs.py)
+       ======================================================================== -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a href="../../" class="brand">
+          <span class="brand-icon">R</span>
+          <span class="brand-name">RotaryCAM</span>
+          <span class="brand-badge">XYZA</span>
+        </a>
+        <p class="footer-tagline">
+          4-Axis Rotary Tube &amp; Pipe CNC Plasma CAM System.<br />
+          From STEP assembly to shop-ready G-code in seconds.
+        </p>
+      </div>
+
+      <div class="footer-links">
+        <div class="footer-col">
+          <h4>Documentation</h4>
+          <a href="../../docs/">Documentation Overview</a>
+          
+          <a href="../../docs/machine-configuration.html">1.1 Machine Configuration</a>
+          
+          <a href="../../docs/cut-charts-and-features.html">1.2 Cut Charts & Feature Toggles</a>
+          
+          <a href="../../docs/rotary-and-sheet-feedrates.html">1.3 Rotary & Sheet Feedrates</a>
+          
+          <a href="../../docs/simcnc-motion-sync.html">1.4 SimCNC Motion-Sync & Ramp</a>
+          
+          <a href="../../docs/custom-post-processors.html">1.5 Custom Post-Processors (Lua)</a>
+          
+          <a href="../../docs/kerf-taper-calibration-coupon.html">1.6 Kerf & Taper Calibration</a>
+          
+          <a href="../../docs/parametric-timeline.html">1.7 Parametric CAM Timeline</a>
+          
+          <a href="../../docs/dxf-svg-flat-sheet.html">2.1 DXF/SVG Flat-Sheet CAM</a>
+          
+          <a href="../../docs/flat-plate-pro-cutting.html">2.2 Flat Pro Primitives</a>
+          
+          <a href="../../docs/sheet-indexing-and-g68-alignment.html">2.3 Sheet Indexing & G68 Align</a>
+          
+          <a href="../../docs/interactive-canvas-controls.html">2.4 Interactive Canvas Controls</a>
+          
+          <a href="../../docs/sheet-metal-unfolding.html">2.5 Sheet Metal Unfolding</a>
+          
+          <a href="../../docs/photo-remnant-nesting.html">2.6 Photo-to-Remnant Nesting</a>
+          
+          <a href="../../docs/cut-path-configuration.html">3.1 Cut Path Configuration</a>
+          
+          <a href="../../docs/ai-autodetection.html">3.2 Fusion 360 & AI Autodetect</a>
+          
+          <a href="../../docs/no-cad-wizard-and-tube-frames.html">3.3 No-CAD & 3D Tube Frames</a>
+          
+          <a href="../../docs/nesting.html">3.4 Multi-Part Nesting</a>
+          
+          <a href="../../docs/bending.html">3.5 Bending HSS & HSS-O</a>
+          
+          <a href="../../docs/tube-wrap-and-open-profiles.html">3.6 Tube Wrap & Open Beams</a>
+          
+          <a href="../../docs/tutorial-smart-cam.html">3.7 Fabrication-Aware Smart CAM</a>
+          
+          <a href="../../docs/tab-and-slot-joinery.html">3.8 Auto Tab & Slot Joinery</a>
+          
+          <a href="../../docs/weldment-fabrication-synthesis.html">3.9 Weldment Fab Synthesis & Fit-Up</a>
+          
+          <a href="../../docs/rotaryscript-syntax.html">3.10 RotaryScript (.rcam) Syntax</a>
+          
+          <a href="../../docs/shop-suite-quoting-and-batch.html">4.1 Shop Suite: Quote & Batch</a>
+          
+          <a href="../../docs/recent-search-and-metadata.html">4.2 Recent Search & Metadata</a>
+          
+          <a href="../../docs/mcp-offline-workflows.html">4.3 Offline MCP & AI Automation</a>
+          
+          <a href="../../docs/changelog.html">4.4 Build Info & Changelog</a>
+          
+          <a href="../../docs/diagnostics-and-bug-reports.html">4.5 Diagnostics & Bug Reports</a>
+          
+        </div>
+        <div class="footer-col">
+          <h4>Product</h4>
+          <a href="../../#showcase">Showcase</a>
+          <a href="../../#features">Capabilities</a>
+          <a href="../../#kinematics">4-Axis Kinematics</a>
+          <a href="../../plasma-thc.html">10 kHz Hardware THC ($249&ndash;$299 USD)</a>
+          <a href="../../hardware-ohmic.html">Smart Ohmic Sensor</a>
+          <a href="../../build-guide.html">Build Your Own Table</a>
+          <a href="../../changelog.html">Release Changelog &amp; Downloads</a>
+          <a href="../../blog/">Engineering Blog</a>
+        </div>
+        <div class="footer-col">
+          <h4>Compare</h4>
+          
+          <a href="../../compare/sheetcam/">RotaryCAM vs. SheetCAM</a>
+          
+          <a href="../../compare/pronest/">RotaryCAM vs. ProNest</a>
+          
+          <a href="../../compare/rotary-tube-pro/">RotaryCAM vs. Rotary Tube Pro</a>
+          
+          <a href="../../compare/fusion-360/">RotaryCAM vs. Fusion 360</a>
+          
+          <a href="../../compare/gc-maker/">RotaryCAM vs. GCmaker</a>
+          
+          <a href="../../compare/gcnester/">RotaryCAM vs. GCnester</a>
+          
+          <a href="../../compare/bend-tech-dragon/">RotaryCAM vs. Bend-Tech Dragon</a>
+          
+          <a href="../../compare/sigmatube/">RotaryCAM vs. SigmaTUBE</a>
+          
+          <a href="../../compare/tubest/">RotaryCAM vs. TubesT</a>
+          
+          <a href="../../compare/flashcut/">RotaryCAM vs. FlashCut</a>
+          
+          <a href="../../compare/lantek-flex3d/">RotaryCAM vs. Lantek Flex3d</a>
+          
+          <a href="../../compare/fastcam/">RotaryCAM vs. FastCAM</a>
+          
+          <a href="../../compare/almacam-tube/">RotaryCAM vs. AlmaCAM Tube</a>
+          
+          <a href="../../compare/qcad/">RotaryCAM vs. QCAD/CAM</a>
+          
+        </div>
+        <div class="footer-col">
+          <h4>Application</h4>
+          <a href="https://rotarycam.app/#download">Download Desktop App</a>
+          <a href="https://rotarycam.app/#pricing">Maker &amp; Pro Shop Pricing</a>
+          <a href="https://rotarycam.app/docs/">Documentation Hub</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <span>&copy; 2026 RotaryCAM. Dedicated 4-axis rotary CNC plasma CAM.</span>
+      <span class="mono">G93 + G94 • G20/G21 • ZERO-BEVEL • CUT-AND-BEND • 1D STICK & 2D DXF/SVG NESTING</span>
+    </div>
+  </footer>
+
+
+</body>
+</html>
