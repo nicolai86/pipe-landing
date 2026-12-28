@@ -518,34 +518,57 @@ function on_pierce(ctx)
             and (not (ctx.is_center_mark == true))
             and (ctx.stock_profile == "flat")
     elseif p == "edge_start_ihs" then
-        local dx = ctx.pierce_x - ctx.cut_start_x
-        local dy = ctx.pierce_y - ctx.cut_start_y
-        local dist = math.sqrt(dx * dx + dy * dy)
-        local max_lip = 0.5
-        local target_x
-        local target_y
-        local comment
-        if dist > max_lip + 1e-4 then
-            local scale = max_lip / dist
-            target_x = ctx.cut_start_x + dx * scale
-            target_y = ctx.cut_start_y + dy * scale
-            comment = "rapid to edge-start lip (clamped <= 0.5 mm for SimCNC M3 IHS)"
+        local ops = {}
+        local updates = {}
+        if ctx.has_emitted_previous_flat_cut == true then
+            local dx = ctx.pierce_x - ctx.cut_start_x
+            local dy = ctx.pierce_y - ctx.cut_start_y
+            local dist = math.sqrt(dx * dx + dy * dy)
+            local max_lip = 0.5
+            local target_x
+            local target_y
+            local comment
+            if dist > max_lip + 1e-4 then
+                local scale = max_lip / dist
+                target_x = ctx.cut_start_x + dx * scale
+                target_y = ctx.cut_start_y + dy * scale
+                comment = "rapid to edge-start lip (clamped <= 0.5 mm; reusing saved #1123 Z)"
+            else
+                target_x = ctx.pierce_x
+                target_y = ctx.pierce_y
+                comment = "rapid to edge-start pierce location (XY; reusing saved #1123 Z)"
+            end
+            table.insert(ops, {
+                kind = "motion",
+                g = "G0",
+                x = target_x,
+                y = target_y,
+                uninv = ctx.pierce_uninv,
+                comment = " ; " .. comment,
+            })
+            if not (ctx.allow_flat_plate_z_reuse == true) then
+                table.insert(ops, {
+                    kind = "line",
+                    text = "#1124=1 ; Reuse saved plate Z for edge-start",
+                })
+                updates.edge_start_plate_z_reuse_active = true
+            end
         else
-            target_x = ctx.pierce_x
-            target_y = ctx.pierce_y
-            comment = "rapid to edge-start pierce location (XY)"
+            local probe_x = ctx.edge_start_probe_x or ctx.cut_start_x
+            local probe_y = ctx.edge_start_probe_y or ctx.cut_start_y
+            local probe_uninv = ctx.edge_start_probe_uninv or ctx.pierce_uninv
+            table.insert(ops, {
+                kind = "motion",
+                g = "G0",
+                x = probe_x,
+                y = probe_y,
+                uninv = probe_uninv,
+                comment = " ; rapid to on-plate edge-start IHS location (solid plate)",
+            })
         end
         return {
-            ops = {
-                {
-                    kind = "motion",
-                    g = "G0",
-                    x = target_x,
-                    y = target_y,
-                    uninv = ctx.pierce_uninv,
-                    comment = " ; " .. comment,
-                },
-            },
+            ops = ops,
+            updates = updates,
         }
     elseif p == "pre_pierce_move" then
         local ops = {}
@@ -773,6 +796,10 @@ function on_torch_off(ctx)
             table.insert(ops, { kind = "line", text = "M5" })
             updates.m5_fired = true
             updates.synchronized_torch_off_fired = false
+        end
+        if ctx.edge_start_plate_z_reuse_active == true then
+            table.insert(ops, { kind = "line", text = "#1124=0 ; Restore full IHS after edge-start" })
+            updates.edge_start_plate_z_reuse_active = false
         end
         if ctx.is_hardware_kerf_active then
             table.insert(ops, { kind = "line", text = "G40 ; cancel hardware kerf compensation" })

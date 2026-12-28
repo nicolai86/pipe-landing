@@ -350,6 +350,9 @@ function on_scribe(ctx)
         if ctx.settings.generic_g94_dry_run then
             return {}
         end
+        if not has_explicit_touch_off(ctx.settings) then
+            return {}
+        end
         local surf_z = ctx.entry_surface_zm or 0.0
         if math.abs(surf_z) > 1e-6 then
             ctx.emit_explicit_probe(surf_z)

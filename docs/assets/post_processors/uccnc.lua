@@ -153,8 +153,10 @@ function on_capabilities(ctx)
     local prof = ctx.stock.profile
     local is_structural_4d = (prof ~= "flat" and prof ~= "round")
     return {
-        sim_z_model = "EXPLICIT",
+        sim_z_model = neuron and "CONTROLLER" or "EXPLICIT",
         uses_external_z_datum = neuron,
+        should_omit_safe_z_retract = neuron,
+        emits_program_end_safe_z_before_footer = not neuron,
         dwell_unit = (s.uccnc_dwell_units == "milliseconds") and "milliseconds" or "seconds",
         g94_restore_line = g94_restore_line(ctx),
         splits_final_cut_segment_before_m5 = not neuron,
@@ -365,6 +367,12 @@ function on_thc(ctx)
     local p = ctx.phase
     if p == "lock" then
         if is_neuron_lite(ctx.settings) then
+            return {}
+        end
+        local reason = tostring(ctx.reason or "")
+        if reason == "4D Z tracking" or string.find(reason, "4D", 1, true) ~= nil or string.find(reason, "dynamic", 1, true) ~= nil then
+            ctx.set_state("thc_bilateral_locked", true)
+            ctx.emit("M206 (THC Bilateral Lock)")
             return {}
         end
         ctx.emit("M211 (THC Anti-Dive On)")

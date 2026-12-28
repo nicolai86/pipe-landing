@@ -147,7 +147,11 @@ local function emit_explicit_g38_probe(ctx, surface_z)
     local probe_feed = math.max(50.0, s.probe_feed_rate_mm_min or 1000.0)
     local settle_feed = math.min(300.0, probe_feed)
     local z_origin = z_origin_offset_mm(ctx.stock, opts)
-    local float_offset = math.max(0.0, s.float_switch_offset_mm or 0.0)
+    local float_offset = math.max(
+        0.0,
+        s.effective_float_switch_offset_mm
+            or (math.max(0.0, s.float_switch_offset_mm or 0.0) + math.max(0.0, s.ihs_springback_mm or 0.0))
+    )
     local start_z = ctx.emitted_z or ctx.safe_z or 25.0
     local drop_to_surf = math.max(0.0, start_z - (z_origin + surface_z))
     local req_stroke = math.max(search_dist, drop_to_surf + math.max(15.0, float_offset + 10.0))
@@ -199,6 +203,7 @@ function on_capabilities(ctx)
         sim_z_model = "EXPLICIT",
         should_omit_safe_z_retract = false,
         can_modulate_mid_contour_thc = (not feat_dyn_z) or is_structural_4d,
+        post_ramp_thc_unlock = "constant_z_first_segment",
         cut_z_mode = "surface_plus_cut_with_z_origin",
         uses_explicit_ihs_for_edge_start = true,
         hardware_kerf_format = "dynamic_diameter",

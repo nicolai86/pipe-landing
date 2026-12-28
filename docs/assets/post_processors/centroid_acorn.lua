@@ -148,6 +148,9 @@ end
 function on_capabilities(ctx)
     local s = ctx.settings
     local regime_b = uses_regime_b(ctx)
+    local prof = ctx.stock.profile
+    local is_structural_4d = (prof ~= "flat" and prof ~= "round")
+    local feat_dyn_z = (ctx.feat_dynamic_z == true)
     return {
         z_origin_offset_mm = z_origin_offset_mm(ctx.stock, s),
         sim_z_model = regime_b and "EXPLICIT" or "PIERCE_DELTA",
@@ -155,7 +158,8 @@ function on_capabilities(ctx)
         g94_restore_line = g94_restore_line(ctx),
         should_omit_safe_z_retract = not regime_b,
         uses_explicit_ihs_for_edge_start = regime_b,
-        can_modulate_mid_contour_thc = false,
+        can_modulate_mid_contour_thc = (not feat_dyn_z) or is_structural_4d,
+        post_ramp_thc_unlock = "constant_z_first_segment",
         cut_z_mode = regime_b and "surface_plus_cut_with_z_origin" or "none",
     }
 end
@@ -203,8 +207,10 @@ function on_program(ctx)
                 ctx.emit("G0 Z" .. fmt_u(ctx, ctx.safe_z))
                 ctx.set_state("emitted_z", ctx.safe_z)
             end
+            if not ctx.has_executed_first_plasma_pierce then
+                ctx.emit("M35 ; Release ATHC")
+            end
         end
-        ctx.emit("M37 ; Reset THC/scribe output at program end")
         ctx.emit("G64 OFF ; Centroid CNC12 Plasma Smoothing OFF")
         if ctx.pause_at_program_end then
             ctx.emit("M0 ; Pause")
@@ -252,7 +258,7 @@ function on_pierce(ctx)
         local post_probe_offset_mm = math.max(0.0, s.acorn_post_probe_z_offset_mm or 0.0)
 
         ctx.emit(macro .. " ; Touch-off macro")
-        ctx.emit("G92 Z" .. fmt_u(ctx, z_origin + ctx.pierce_surface_z + post_probe_offset_mm))
+        ctx.emit("G92 Z" .. fmt_u(ctx, z_origin + ctx.pierce_surface_z - post_probe_offset_mm))
         local fire_h = ctx.has_edge_start_move and s.cut_height or s.pierce_height
         local fire_z = z_origin + (ctx.fire_surface_z or ctx.pierce_surface_z) + fire_h
         ctx.emit("G0 Z" .. fmt_u(ctx, fire_z))
@@ -298,7 +304,10 @@ function on_torch_off(ctx)
             ctx.set_state("invalidate_modal", true)
         end
         ctx.emit("M5")
-        return { thc_locked = true }
+        if ctx.thc_locked == true then
+            ctx.emit("M35 ; Release ATHC")
+        end
+        return { thc_locked = false }
     end
     return nil
 end
@@ -340,17 +349,12 @@ function on_scribe(ctx)
         local offset_mm = math.max(0.0, s.acorn_post_probe_z_offset_mm or 0.0)
         local surf_z = z_origin_offset_mm(ctx.stock, s) + (ctx.entry_surface_zm or 0.0)
         ctx.emit(macro .. " ; Touch-off macro")
-        ctx.emit("G92 Z" .. fmt_u(ctx, surf_z + offset_mm))
+        ctx.emit("G92 Z" .. fmt_u(ctx, surf_z - offset_mm))
         ctx.set_state("invalidate_modal", true)
         ctx.set_state("emitted_z", surf_z)
         return {}
     elseif p == "coaxial_postamble" then
-        -- Executed post-retract (after G0 Z<safe_z>): cancel coaxial scribe G92 Z offset on flat
-        -- sheet before M0 / Regime A M61 (never on rotary where G92.1 wipes G92 A0.000).
-        if ctx.is_flat then
-            ctx.emit("G92.1 ; Cancel coaxial scribe Z offset")
-            ctx.set_state("invalidate_modal", true)
-        end
+        -- Centroid CNC12 does not support G92.1/G92.2/G92.3; never emit them.
         return {}
     elseif p == "pneumatic_on" then
         ctx.emit("M39 ; Pneumatic Scribe ON")

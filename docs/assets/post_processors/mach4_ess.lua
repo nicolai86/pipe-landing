@@ -161,7 +161,11 @@ local function emit_mach4_surface_probe(ctx, datum_zm)
     local search_dist = math.max(5.0, s.probe_search_distance_mm or 75.0)
     local probe_feed = math.max(50.0, s.probe_feed_rate_mm_min or 1000.0)
     local probe_idx = normalize_probe_index(s.mach4_probe_index)
-    local switch_offset_mm = math.max(0.0, s.float_switch_offset_mm or 0.0)
+    local switch_offset_mm = math.max(
+        0.0,
+        s.effective_float_switch_offset_mm
+            or (math.max(0.0, s.float_switch_offset_mm or 0.0) + math.max(0.0, s.ihs_springback_mm or 0.0))
+    )
     local min_margin = math.max(15.0, switch_offset_mm + 10.0)
 
     local current_z = ctx.emitted_z or ctx.safe_z

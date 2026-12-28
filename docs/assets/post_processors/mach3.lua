@@ -117,6 +117,7 @@ function on_capabilities(ctx)
         forces_g31_before_every_pierce = (mode == "ess_proma_sd"),
         splits_final_cut_segment_before_m5 = (mode == "m11_m10_sync"),
         can_modulate_mid_contour_thc = can_mod,
+        post_ramp_thc_unlock = "constant_z_first_segment",
         g94_restore_line = g94_restore_line(ctx),
         hardware_kerf_format = "inline_radius",
         cut_z_mode = "surface_plus_cut",

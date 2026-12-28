@@ -135,7 +135,11 @@ local function emit_tube_cut_surface_probe(ctx, surface_z)
     local probe_feed = math.max(50.0, s.probe_feed_rate_mm_min or 1000.0)
     local settle_feed = math.min(300.0, probe_feed)
     local z_origin = z_origin_offset_mm(ctx.stock, s)
-    local float_offset = math.max(0.0, s.float_switch_offset_mm or 0.0)
+    local float_offset = math.max(
+        0.0,
+        s.effective_float_switch_offset_mm
+            or (math.max(0.0, s.float_switch_offset_mm or 0.0) + math.max(0.0, s.ihs_springback_mm or 0.0))
+    )
     local start_z = ctx.emitted_z or ctx.safe_z
     local drop_to_surf = math.max(0.0, start_z - (z_origin + surface_z))
     local req_stroke = math.max(search_dist, drop_to_surf + math.max(15.0, float_offset + 10.0))
@@ -199,7 +203,7 @@ function on_program(ctx)
             local fr_val = ctx.is_imperial and (s.feed_rate / 25.4) or s.feed_rate
             local fr_str = tostring(math.floor(rc.round(math.max(1.0, fr_val))))
             local kw_str = fmt_u(ctx, s.kerf_width)
-            local th_en = s.enable_dynamic_thc and 1 or 0
+            local th_en = (s.thc_output_mode ~= "none") and 1 or 0
             local ca_int = math.floor(rc.round(math.max(10.0, ctx.amps or 0.0)))
             local cv_int = math.floor(rc.round(math.max(0.0, ctx.arc_volts or 0.0)))
             ctx.emit("(o=0, ph=" .. ph_str .. ", pd=" .. pd_str .. ", ch=" .. ch_str .. ", fr=" .. fr_str .. ", kw=" .. kw_str .. ", th=" .. tostring(th_en) .. ", ca=" .. tostring(ca_int) .. ", cv=" .. tostring(cv_int) .. ")")
@@ -325,6 +329,8 @@ function on_pierce(ctx)
                     ctx.emit("F#<_hal[plasmac.cut-feed-rate]>")
                     ctx.set_state("qtplasmac_hal_feed_dirty", false)
                 elseif is_mark then
+                    local mark_feed = (ctx.plasma_mark_feed_rate and ctx.plasma_mark_feed_rate > 0.0) and ctx.plasma_mark_feed_rate or 3500.0
+                    ctx.emit("F" .. fmt_feed(ctx, mark_feed))
                     ctx.set_state("qtplasmac_hal_feed_dirty", true)
                 end
                 ctx.set_state("invalidate_modal", true)
@@ -391,6 +397,8 @@ function on_pierce(ctx)
             ctx.emit("F#<_hal[plasmac.cut-feed-rate]>")
             ctx.set_state("qtplasmac_hal_feed_dirty", false)
         elseif is_mark then
+            local mark_feed = (ctx.plasma_mark_feed_rate and ctx.plasma_mark_feed_rate > 0.0) and ctx.plasma_mark_feed_rate or 3500.0
+            ctx.emit("F" .. fmt_feed(ctx, mark_feed))
             ctx.set_state("qtplasmac_hal_feed_dirty", true)
         end
         if ctx.is_rotary_g93 and (not s.qtplasmac_optimize_lookahead) then
@@ -517,7 +525,11 @@ function on_scribe(ctx)
         local search_dist = math.max(5.0, s.probe_search_distance_mm or 50.0)
         local probe_feed = math.max(50.0, s.probe_feed_rate_mm_min or 1000.0)
         local settle_feed = math.min(300.0, probe_feed)
-        local float_offset = math.max(0.0, s.float_switch_offset_mm or 0.0)
+        local float_offset = math.max(
+        0.0,
+        s.effective_float_switch_offset_mm
+            or (math.max(0.0, s.float_switch_offset_mm or 0.0) + math.max(0.0, s.ihs_springback_mm or 0.0))
+    )
         local min_margin = math.max(15.0, float_offset + 10.0)
         local current_z = ctx.emitted_z or ctx.safe_z
         if (current_z - datum_z) > (search_dist - min_margin) then
