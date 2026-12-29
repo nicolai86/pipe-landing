@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#0d0f12" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#f8fafc" media="(prefers-color-scheme: light)" />
+  <title>Hunting 1-in-50,000 G-Code Bugs: How We Stress-Tested 300,000+ CNC Plasma Programs | RotaryCAM Blog</title>
+  <meta name="description" content="How we crash-tested over 300,000 compiled CNC plasma programs across 19 controllers, randomized virtual tables, and 600 procedurally generated wild STEP and dirty-DXF parts before they ever hit Cycle Start." />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <link rel="canonical" href="https://rotarycam.app/blog/validating-200000-cnc-plasma-gcode-programs/" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://rotarycam.app/blog/validating-200000-cnc-plasma-gcode-programs/" />
+  <meta property="og:site_name" content="RotaryCAM" />
+  <meta property="og:title" content="Hunting 1-in-50,000 G-Code Bugs: How We Stress-Tested 300,000+ CNC Plasma Programs | RotaryCAM Blog" />
+  <meta property="og:description" content="How we crash-tested over 300,000 compiled CNC plasma programs across 19 controllers, randomized virtual tables, and 600 procedurally generated wild STEP and dirty-DXF parts before they ever hit Cycle Start." />
+  <meta property="og:image" content="https://rotarycam.app/assets/og-cad-inspection.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Hunting 1-in-50,000 G-Code Bugs: How We Stress-Tested 300,000+ CNC Plasma Programs" />
+
+  <!-- Twitter / X -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Hunting 1-in-50,000 G-Code Bugs: How We Stress-Tested 300,000+ CNC Plasma Programs | RotaryCAM Blog" />
+  <meta name="twitter:description" content="How we crash-tested over 300,000 compiled CNC plasma programs across 19 controllers, randomized virtual tables, and 600 procedurally generated wild STEP and dirty-DXF parts before they ever hit Cycle Start." />
+  <meta name="twitter:image" content="https://rotarycam.app/assets/og-cad-inspection.jpg" />
+
+  <!-- Favicon -->
+  <link rel="icon" href="../../favicon.ico" sizes="any" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='14' fill='%2314171d' stroke='%23f59e0b' stroke-width='2'/><path d='M16 6v20M6 16h20' stroke='%2306b6d4' stroke-width='2' stroke-linecap='round'/><circle cx='16' cy='16' r='4' fill='%23f59e0b'/></svg>" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../../apple-touch-icon.png" />
+
+  <!-- Theme Tokens (Pure CSS, 0ms FOUC) -->
+  <link rel="stylesheet" href="../../assets/theme.css?v=20261228b" />
+
+  
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": ["BlogPosting", "TechArticle"],
+    "headline": "Hunting 1-in-50,000 G-Code Bugs: How We Stress-Tested 300,000+ CNC Plasma Programs",
+    "description": "How we crash-tested over 300,000 compiled CNC plasma programs across 19 controllers, randomized virtual tables, and 600 procedurally generated wild STEP and dirty-DXF parts before they ever hit Cycle Start.",
+    "url": "https://rotarycam.app/blog/validating-200000-cnc-plasma-gcode-programs/",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://rotarycam.app/blog/validating-200000-cnc-plasma-gcode-programs/"
+    },
+    "datePublished": "2026-12-29",
+    "dateModified": "2026-12-29",
+    "wordCount": 2773,
+    "keywords": "cnc-plasma, g-code, verification, fuzzing, mutation-testing, post-processor, engineering",
+    "author": {
+      "@type": "Person",
+      "name": "Raphael Randschau"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "RotaryCAM",
+      "url": "https://rotarycam.app/"
+    },
+    "image": "https://rotarycam.app/assets/og-cad-inspection.jpg"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "RotaryCAM",
+        "item": "https://rotarycam.app/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Blog",
+        "item": "https://rotarycam.app/blog/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Hunting 1-in-50,000 G-Code Bugs: How We Stress-Tested 300,000+ CNC Plasma Programs",
+        "item": "https://rotarycam.app/blog/validating-200000-cnc-plasma-gcode-programs/"
+      }
+    ]
+  }
+  </script>
+
+  
+  <link rel="alternate" type="application/rss+xml" title="RotaryCAM Blog RSS" href="https://rotarycam.app/blog/feed.xml" />
+  <link rel="stylesheet" href="../blog.css?v=20261228b" />
+
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="../../docs/docs.css?v=20261228b" />
+  <style>
+    .site-header { position: sticky; top: 0; z-index: 1000; background: var(--header); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--border-subtle); width: 100%; box-sizing: border-box; }
+    .site-header nav { max-width: 1240px; margin: 0 auto; padding: 0.85rem 1.5rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; box-sizing: border-box; min-width: 0; }
+    
+    .site-header-left { display: flex; align-items: center; gap: 0.85rem; flex-shrink: 0; }
+    .site-header .brand { display: inline-flex; align-items: center; gap: 0.45rem; font-size: 1.15rem; font-weight: 700; color: var(--ink-strong); text-decoration: none; font-family: 'Space Grotesk', sans-serif; white-space: nowrap; }
+    .site-header .brand-tag { font-size: 0.65rem; background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent-border); padding: 2px 6px; border-radius: 4px; letter-spacing: 0.5px; white-space: nowrap; line-height: 1.2; font-family: 'JetBrains Mono', monospace; font-weight: 600; }
+    .site-header .nav-back-link { color: var(--muted) !important; font-size: 0.78rem; text-decoration: none; display: inline-flex; align-items: center; gap: 0.25rem; transition: color 0.15s ease; white-space: nowrap; }
+    .site-header .nav-back-link:hover { color: var(--accent) !important; }
+    .site-header .nav-divider { width: 1px; height: 16px; background: var(--border-subtle); }
+
+    .site-header .nav-links { display: flex; align-items: center; gap: 0.9rem; flex-shrink: 0; }
+    .site-header .nav-links > a { position: relative; color: var(--muted); text-decoration: none; font-size: 0.82rem; line-height: 1.2; white-space: nowrap; transition: color 0.15s ease; padding: 0.35rem 0; font-weight: 500; }
+    .site-header .nav-links > a:hover { color: var(--ink-strong); }
+    .site-header .nav-links > a.active { color: var(--ink-strong); font-weight: 600; }
+    .site-header .nav-links > a.active::after { content: ''; position: absolute; bottom: -4px; left: 0; width: 100%; height: 2px; background: var(--accent); border-radius: 2px; box-shadow: 0 0 8px var(--accent-glow); }
+
+    /* Interactive Tutorials Dropdown (Popover API + CSS Anchor Positioning) */
+    .nav-dropdown { position: relative; display: inline-flex; align-items: center; }
+    .nav-dropdown-trigger { background: transparent; border: none; color: var(--muted); font-size: 0.82rem; font-family: inherit; font-weight: 500; display: inline-flex; align-items: center; gap: 0.4rem; cursor: pointer; padding: 0.35rem 0; transition: color 0.15s ease; }
+    .nav-dropdown-trigger:hover, .nav-dropdown-trigger.active { color: var(--ink-strong); }
+    .nav-dropdown-trigger.active { font-weight: 600; }
+    .nav-dropdown-trigger .dropdown-caret { transition: transform 0.2s ease; opacity: 0.75; }
+    .nav-dropdown:has(:popover-open) .dropdown-caret { transform: rotate(180deg); opacity: 1; color: var(--accent); }
+    .nav-active-badge { font-family: 'JetBrains Mono', monospace; font-size: 0.65rem; background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent-border); padding: 1px 5px; border-radius: 4px; font-weight: 700; line-height: 1.2; }
+    .nav-count-badge { font-family: 'JetBrains Mono', monospace; font-size: 0.65rem; background: var(--chip-bg); color: var(--muted); border: 1px solid var(--border-subtle); padding: 1px 5px; border-radius: 4px; font-weight: 600; line-height: 1.2; }
+
+    .nav-dropdown-menu { background: var(--dropdown-bg); border: 1px solid var(--border-subtle); border-radius: 10px; box-shadow: var(--shadow-elevated); padding: 0.75rem; width: 560px; max-width: calc(100vw - 2rem); color: var(--ink); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
+    @supports (position-area: block-end) {
+      .nav-dropdown-menu { inset: auto; margin: 0.65rem 0 0 0; position-area: block-end center; position-try-fallbacks: flip-inline, flip-block; }
+    }
+    @supports not (position-area: block-end) {
+      .nav-dropdown-menu { margin: 4.5rem auto auto auto; }
+    }
+    .nav-dropdown-header { display: flex; align-items: center; justify-content: space-between; padding: 0.35rem 0.55rem 0.6rem; border-bottom: 1px solid var(--border-subtle); margin-bottom: 0.45rem; font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--dim); font-weight: 700; }
+    .nav-dropdown-count { color: var(--accent); }
+    .nav-dropdown-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.3rem 0.5rem; max-height: 380px; overflow-y: auto; }
+    .nav-dropdown-item { display: flex; align-items: center; gap: 0.65rem; padding: 0.45rem 0.6rem; border-radius: 6px; text-decoration: none; color: var(--ink); transition: background 0.15s ease, color 0.15s ease; position: relative; }
+    .nav-dropdown-item:hover { background: var(--row-hover); color: var(--ink-strong); }
+    .nav-dropdown-item.active { background: var(--accent-soft); color: var(--accent); font-weight: 600; border: 1px solid var(--accent-border); }
+    .nav-dropdown-num { font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; color: var(--dim); background: var(--chip-bg); padding: 2px 5px; border-radius: 4px; font-weight: 600; flex-shrink: 0; }
+    .nav-dropdown-item.active .nav-dropdown-num { color: var(--accent); background: var(--accent-soft); }
+    .nav-dropdown-content { display: flex; flex-direction: column; gap: 0.1rem; flex: 1; min-width: 0; }
+    .nav-dropdown-title { font-size: 0.78rem; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .nav-dropdown-sub { font-size: 0.66rem; color: var(--dim); line-height: 1.2; }
+    .nav-dropdown-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 6px var(--accent-glow); flex-shrink: 0; }
+
+    /* Right Section */
+    .site-header-right { display: flex; align-items: center; gap: 0.65rem; flex-shrink: 0; }
+    .site-header .nav-cta { display: inline-flex; align-items: center; background: var(--surface); border: 1px solid var(--border-subtle); color: var(--ink); padding: 0.42rem 0.85rem; border-radius: 8px; font-size: 0.8rem; line-height: 1.2; text-decoration: none; white-space: nowrap; transition: all 0.2s ease; font-weight: 500; }
+    .site-header .nav-cta:hover { border-color: var(--accent); color: var(--ink-strong); }
+    
+    .nav-mobile-toggle { display: none; background: var(--surface); border: 1px solid var(--border-subtle); color: var(--muted); border-radius: 8px; width: 36px; height: 36px; align-items: center; justify-content: center; cursor: pointer; transition: all 0.15s ease; padding: 0; }
+    .nav-mobile-toggle:hover { color: var(--ink-strong); border-color: var(--accent); }
+
+    /* Mobile Drawer */
+    .docs-mobile-drawer { display: none; position: fixed; inset: 0; top: 57px; background: var(--drawer-bg); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); z-index: 999; padding: 1.5rem; overflow-y: auto; flex-direction: column; gap: 1.25rem; }
+    .docs-mobile-drawer.open { display: flex; }
+    .docs-mobile-section-title { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--dim); font-weight: 700; margin-bottom: 0.5rem; }
+    .docs-mobile-list { display: flex; flex-direction: column; gap: 0.35rem; }
+    .docs-mobile-link { display: flex; align-items: center; gap: 0.75rem; padding: 0.65rem 0.85rem; border-radius: 8px; text-decoration: none; color: var(--ink); background: var(--surface); border: 1px solid var(--border-subtle); font-size: 0.88rem; }
+    .docs-mobile-link:hover, .docs-mobile-link.active { background: var(--accent-soft); border-color: var(--accent-border); color: var(--accent); }
+
+    @media (max-width: 960px) {
+      .site-header .nav-links { display: none; }
+      .site-header .nav-divider { display: none; }
+      .nav-mobile-toggle { display: inline-flex; }
+    }
+  </style>
+  <script src="../../webmcp.js" defer></script>
+  <script type="speculationrules">
+    {
+      "prefetch": [
+        {
+          "where": {
+            "and": [
+              { "href_matches": "/*" },
+              { "not": { "href_matches": "/*.zip" } },
+              { "not": { "href_matches": "/*.lua" } },
+              { "not": { "href_matches": "/*.gz" } }
+            ]
+          },
+          "eagerness": "moderate"
+        }
+      ]
+    }
+  </script>
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <!-- ========================================================================
+       NAVIGATION (Generated by scripts/build_docs.py)
+       ======================================================================== -->
+  <header class="site-header" id="navbar">
+    <nav aria-label="Documentation Navigation">
+      <div class="site-header-left">
+        <a href="../../" class="brand" aria-label="RotaryCAM Home">
+          <span>RotaryCAM</span>
+          <span class="brand-tag">v1.0.7.1</span>
+        </a>
+        <div class="nav-divider" aria-hidden="true"></div>
+        <a href="../../" class="nav-back-link">← rotarycam.app</a>
+      </div>
+
+      <div class="nav-links">
+        <a href="../../docs/">Overview</a>
+
+        <!-- Tutorials Dropdown -->
+        <div class="nav-dropdown">
+          <button type="button" class="nav-dropdown-trigger" popovertarget="navTutorialsMenu">
+            <span>Tutorials</span>
+            
+            <span class="nav-count-badge">28</span>
+            
+            <svg class="dropdown-caret" width="10" height="6" viewBox="0 0 10 6" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+
+          <div class="nav-dropdown-menu" id="navTutorialsMenu" popover="auto" aria-label="All Workflows and Tutorials">
+            <div class="nav-dropdown-header">
+              <span>All Workflows &amp; Tutorials</span>
+              <span class="nav-dropdown-count">28 Guides</span>
+            </div>
+            <div class="nav-dropdown-grid">
+              
+              <a href="../../docs/machine-configuration.html" class="nav-dropdown-item">
+                <span class="nav-dropdown-num">1.1</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Machine Configuration</span>
+                  <span class="nav-dropdown-sub">SETUP • 7 Steps</span>
+                </span>
+                
+              </a>
+              
+              <a href="../../docs/cut-charts-and-features.html" class="nav-dropdown-item">
+                <span class="nav-dropdown-num">1.2</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Cut Charts & Feature Toggles</span>
+                  <span class="nav-dropdown-sub">SETUP • 7 Steps • Visual Guide</span>
+                </span>
+                
+              </a>
+              
+              <a href="../../docs/rotary-and-sheet-feedrates.html" class="nav-dropdown-item">
+                <span class="nav-dropdown-num">1.3</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">G94, G93 & G20/G21 Feeds</span>
+                  <span class="nav-dropdown-sub">SETUP • 5 Sections</span>
+                </span>
+                
+              </a>
+              
+              <a href="../../docs/simcnc-motion-sync.html" class="nav-dropdown-item">
+                <span class="nav-dropdown-num">1.4</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">SimCNC Motion-Sync & 3D Ramp</span>
+                  <span class="nav-dropdown-sub">SETUP • 12 Steps • Technical Guide</span>
+                </span>
+                
+              </a>
+              
+              <a href="../../docs/custom-post-processors.html" class="nav-dropdown-item">
+                <span class="nav-dropdown-num">1.5</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Custom Post-Processors (Lua)</span>
+                  <span class="nav-dropdown-sub">SETUP • 6 Steps • Lua 5.4 Guide</span>
+                </span>
+                
+              </a>
+              
+              <a href="../../docs/kerf-taper-calibration-coupon.html" class="nav-dropdown-item">
+                <span class="nav-dropdown-num">1.6</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Kerf & Taper Calibration</span>
+                  <span class="nav-dropdown-sub">SETUP • 5 Steps</span>
+                </span>
+                
+              </a>
+              
+              <a href="../../docs/parametric-timeline.html" class="nav-dropdown-item">
+                <span class="nav-dropdown-num">1.7</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Parametric CAM Timeline</span>
+                  <span class="nav-dropdown-sub">SETUP • 4 Steps</span>
+                </span>
+                
+              </a>
+              
+              <a href="../../docs/dxf-svg-flat-sheet.html" class="nav-dropdown-item">
+                <span class="nav-dropdown-num">2.1</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">DXF/SVG & Imperial Units</span>
+                  <span class="nav-dropdown-sub">FLAT SHEET • 5 Steps</span>
+                </span>
+                
+              </a>
+              
+              <a href="../../docs/flat-plate-pro-cutting.html" class="nav-dropdown-item">
+                <span class="nav-dropdown-num">2.2</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Flat Pro Primitives</span>
+                  <span class="nav-dropdown-sub">FLAT SHEET • 4 Steps</span>
+                </span>
+                
+              </a>
+              
+              <a href="../../docs/sheet-indexing-and-g68-alignment.html" class="nav-dropdown-item">
+                <span class="nav-dropdown-num">2.3</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Sheet Indexing & G68 Align</span>
+                  <span class="nav-dropdown-sub">FLAT SHEET • 5 Steps</span>
+                </span>
+                
+              </a>
+              
+              <a href="../../docs/interactive-canvas-controls.html" class="nav-dropdown-item">
+                <span class="nav-dropdown-num">2.4</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Interactive Canvas Controls</span>
+                  <span class="nav-dropdown-sub">FLAT SHEET • 4 Steps</span>
+                </span>
+                
+              </a>
+              
+              <a href="../../docs/sheet-metal-unfolding.html" class="nav-dropdown-item">
+                <span class="nav-dropdown-num">2.5</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Sheet Metal Unfolding (Pro)</span>
+                  <span class="nav-dropdown-sub">FLAT SHEET • 4 Steps</span>
+                </span>
+                
+              </a>
+              
+              <a href="../../docs/photo-remnant-nesting.html" class="nav-dropdown-item">
+                <span class="nav-dropdown-num">2.6</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Photo-to-Remnant Nesting (Pro)</span>
+                  <span class="nav-dropdown-sub">FLAT SHEET • 4 Steps</span>
+                </span>
+                
+              </a>
+              
+              <a href="../../docs/cut-path-configuration.html" class="nav-dropdown-item">
+                <span class="nav-dropdown-num">3.1</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">UI & Cut Path Config</span>
+                  <span class="nav-dropdown-sub">ROTARY • 8 Steps</span>
+                </span>
+                
+              </a>
+              
+              <a href="../../docs/ai-autodetection.html" class="nav-dropdown-item">
+                <span class="nav-dropdown-num">3.2</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Fusion 360 & AI Autodetect</span>
+                  <span class="nav-dropdown-sub">ROTARY • 8 Steps • 11 Screenshots</span>
+                </span>
+                
+              </a>
+              
+              <a href="../../docs/no-cad-wizard-and-tube-frames.html" class="nav-dropdown-item">
+                <span class="nav-dropdown-num">3.3</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">No-CAD & 3D Tube Frames</span>
+                  <span class="nav-dropdown-sub">ROTARY • 7 Steps</span>
+                </span>
+                
+              </a>
+              
+              <a href="../../docs/nesting.html" class="nav-dropdown-item">
+                <span class="nav-dropdown-num">3.4</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Multi-Part Stick Nesting</span>
+                  <span class="nav-dropdown-sub">ROTARY • 6 Steps</span>
+                </span>
+                
+              </a>
+              
+              <a href="../../docs/bending.html" class="nav-dropdown-item">
+                <span class="nav-dropdown-num">3.5</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Bending HSS & HSS-O</span>
+                  <span class="nav-dropdown-sub">ROTARY • 8 Steps</span>
+                </span>
+                
+              </a>
+              
+              <a href="../../docs/tube-wrap-and-open-profiles.html" class="nav-dropdown-item">
+                <span class="nav-dropdown-num">3.6</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Tube Wrap & Open Beams</span>
+                  <span class="nav-dropdown-sub">ROTARY • 5 Steps</span>
+                </span>
+                
+              </a>
+              
+              <a href="../../docs/tutorial-smart-cam.html" class="nav-dropdown-item">
+                <span class="nav-dropdown-num">3.7</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Fabrication-Aware Smart CAM</span>
+                  <span class="nav-dropdown-sub">ROTARY • 4 Steps • Pro Shop</span>
+                </span>
+                
+              </a>
+              
+              <a href="../../docs/tab-and-slot-joinery.html" class="nav-dropdown-item">
+                <span class="nav-dropdown-num">3.8</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Auto Tab & Slot Joinery</span>
+                  <span class="nav-dropdown-sub">ROTARY • 5 Steps • Pro Shop</span>
+                </span>
+                
+              </a>
+              
+              <a href="../../docs/weldment-fabrication-synthesis.html" class="nav-dropdown-item">
+                <span class="nav-dropdown-num">3.9</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Weldment Fab Synthesis & Fit-Up</span>
+                  <span class="nav-dropdown-sub">ROTARY • 10 Steps • Pro Shop</span>
+                </span>
+                
+              </a>
+              
+              <a href="../../docs/rotaryscript-syntax.html" class="nav-dropdown-item">
+                <span class="nav-dropdown-num">3.10</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">RotaryScript (.rcam) Syntax</span>
+                  <span class="nav-dropdown-sub">ROTARY • 7 Sections • Language Reference</span>
+                </span>
+                
+              </a>
+              
+              <a href="../../docs/shop-suite-quoting-and-batch.html" class="nav-dropdown-item">
+                <span class="nav-dropdown-num">4.1</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Shop Suite: Quote & Batch</span>
+                  <span class="nav-dropdown-sub">SHOP • 5 Steps</span>
+                </span>
+                
+              </a>
+              
+              <a href="../../docs/recent-search-and-metadata.html" class="nav-dropdown-item">
+                <span class="nav-dropdown-num">4.2</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Recent Search & Metadata</span>
+                  <span class="nav-dropdown-sub">SHOP • 3 Steps</span>
+                </span>
+                
+              </a>
+              
+              <a href="../../docs/mcp-offline-workflows.html" class="nav-dropdown-item">
+                <span class="nav-dropdown-num">4.3</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Offline MCP & AI Automation</span>
+                  <span class="nav-dropdown-sub">SHOP • 11 Steps • Integration Guide</span>
+                </span>
+                
+              </a>
+              
+              <a href="../../docs/changelog.html" class="nav-dropdown-item">
+                <span class="nav-dropdown-num">4.4</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Build Info & Changelog</span>
+                  <span class="nav-dropdown-sub">SHOP • 3 Steps • Diagnostics & Storage</span>
+                </span>
+                
+              </a>
+              
+              <a href="../../docs/diagnostics-and-bug-reports.html" class="nav-dropdown-item">
+                <span class="nav-dropdown-num">4.5</span>
+                <span class="nav-dropdown-content">
+                  <span class="nav-dropdown-title">Diagnostics & Bug Reports</span>
+                  <span class="nav-dropdown-sub">SHOP • 4 Steps • Support Guide</span>
+                </span>
+                
+              </a>
+              
+            </div>
+          </div>
+        </div>
+
+        <a href="../../#pricing">Pricing</a>
+        <a href="../../live-editor/">Live Editor</a>
+        <a href="../../plasma-thc.html">Hardware THC</a>
+        <a href="../../hardware-ohmic.html">Ohmic Sensor</a>
+        <a href="../../build-guide.html">Machine Blueprint</a>
+        <a href="../../changelog.html">Changelog</a>
+        <a href="../../blog/" class="active">Blog</a>
+      </div>
+
+      <div class="site-header-right">
+        <a href="../../#download" class="nav-cta">Download v1.0.7.1</a>
+        <button type="button" class="nav-mobile-toggle" id="navMobileToggle" aria-label="Toggle Mobile Menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M3 5H17M3 10H17M3 15H17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="docs-mobile-drawer" id="docsMobileDrawer" aria-label="Mobile Navigation">
+    <div class="docs-mobile-section-title">Navigation</div>
+    <div class="docs-mobile-list">
+      <a href="../../" class="docs-mobile-link">← Return to RotaryCAM Home</a>
+      <a href="../../#pricing" class="docs-mobile-link">Pricing &amp; Offline Licenses</a>
+      <a href="../../docs/" class="docs-mobile-link">Documentation Hub Overview</a>
+      <a href="../../live-editor/" class="docs-mobile-link">Live Editor (Browser Tube CAM DSL)</a>
+      <a href="../../plasma-thc.html" class="docs-mobile-link">10 kHz Hardware THC ($249&ndash;$299 USD)</a>
+      <a href="../../hardware-ohmic.html" class="docs-mobile-link">Smart Ohmic Sensor</a>
+      <a href="../../build-guide.html" class="docs-mobile-link">Machine Build Guide Blueprint</a>
+      <a href="../../changelog.html" class="docs-mobile-link">Release Notes &amp; Downloads</a>
+      <a href="../../blog/" class="docs-mobile-link active">Engineering Blog</a>
+    </div>
+
+    
+    <div class="docs-mobile-section-title" style="margin-top: 1rem;">1. Machine Setup & G-Code</div>
+    <div class="docs-mobile-list">
+      
+      <a href="../../docs/machine-configuration.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">1.1</span>
+        <span>Machine Configuration</span>
+      </a>
+      
+      <a href="../../docs/cut-charts-and-features.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">1.2</span>
+        <span>Cut Charts & Feature Toggles</span>
+      </a>
+      
+      <a href="../../docs/rotary-and-sheet-feedrates.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">1.3</span>
+        <span>G94, G93 & G20/G21 Feeds</span>
+      </a>
+      
+      <a href="../../docs/simcnc-motion-sync.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">1.4</span>
+        <span>SimCNC Motion-Sync & 3D Ramp</span>
+      </a>
+      
+      <a href="../../docs/custom-post-processors.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">1.5</span>
+        <span>Custom Post-Processors (Lua)</span>
+      </a>
+      
+      <a href="../../docs/kerf-taper-calibration-coupon.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">1.6</span>
+        <span>Kerf & Taper Calibration</span>
+      </a>
+      
+      <a href="../../docs/parametric-timeline.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">1.7</span>
+        <span>Parametric CAM Timeline</span>
+      </a>
+      
+    </div>
+    
+    <div class="docs-mobile-section-title" style="margin-top: 1rem;">2. Flat Sheet Cutting</div>
+    <div class="docs-mobile-list">
+      
+      <a href="../../docs/dxf-svg-flat-sheet.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">2.1</span>
+        <span>DXF/SVG & Imperial Units</span>
+      </a>
+      
+      <a href="../../docs/flat-plate-pro-cutting.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">2.2</span>
+        <span>Flat Pro Primitives</span>
+      </a>
+      
+      <a href="../../docs/sheet-indexing-and-g68-alignment.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">2.3</span>
+        <span>Sheet Indexing & G68 Align</span>
+      </a>
+      
+      <a href="../../docs/interactive-canvas-controls.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">2.4</span>
+        <span>Interactive Canvas Controls</span>
+      </a>
+      
+      <a href="../../docs/sheet-metal-unfolding.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">2.5</span>
+        <span>Sheet Metal Unfolding (Pro)</span>
+      </a>
+      
+      <a href="../../docs/photo-remnant-nesting.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">2.6</span>
+        <span>Photo-to-Remnant Nesting (Pro)</span>
+      </a>
+      
+    </div>
+    
+    <div class="docs-mobile-section-title" style="margin-top: 1rem;">3. Rotary & 3D Tube Cutting</div>
+    <div class="docs-mobile-list">
+      
+      <a href="../../docs/cut-path-configuration.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">3.1</span>
+        <span>UI & Cut Path Config</span>
+      </a>
+      
+      <a href="../../docs/ai-autodetection.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">3.2</span>
+        <span>Fusion 360 & AI Autodetect</span>
+      </a>
+      
+      <a href="../../docs/no-cad-wizard-and-tube-frames.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">3.3</span>
+        <span>No-CAD & 3D Tube Frames</span>
+      </a>
+      
+      <a href="../../docs/nesting.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">3.4</span>
+        <span>Multi-Part Stick Nesting</span>
+      </a>
+      
+      <a href="../../docs/bending.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">3.5</span>
+        <span>Bending HSS & HSS-O</span>
+      </a>
+      
+      <a href="../../docs/tube-wrap-and-open-profiles.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">3.6</span>
+        <span>Tube Wrap & Open Beams</span>
+      </a>
+      
+      <a href="../../docs/tutorial-smart-cam.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">3.7</span>
+        <span>Fabrication-Aware Smart CAM</span>
+      </a>
+      
+      <a href="../../docs/tab-and-slot-joinery.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">3.8</span>
+        <span>Auto Tab & Slot Joinery</span>
+      </a>
+      
+      <a href="../../docs/weldment-fabrication-synthesis.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">3.9</span>
+        <span>Weldment Fab Synthesis & Fit-Up</span>
+      </a>
+      
+      <a href="../../docs/rotaryscript-syntax.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">3.10</span>
+        <span>RotaryScript (.rcam) Syntax</span>
+      </a>
+      
+    </div>
+    
+    <div class="docs-mobile-section-title" style="margin-top: 1rem;">4. Shop Management & Automation</div>
+    <div class="docs-mobile-list">
+      
+      <a href="../../docs/shop-suite-quoting-and-batch.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">4.1</span>
+        <span>Shop Suite: Quote & Batch</span>
+      </a>
+      
+      <a href="../../docs/recent-search-and-metadata.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">4.2</span>
+        <span>Recent Search & Metadata</span>
+      </a>
+      
+      <a href="../../docs/mcp-offline-workflows.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">4.3</span>
+        <span>Offline MCP & AI Automation</span>
+      </a>
+      
+      <a href="../../docs/changelog.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">4.4</span>
+        <span>Build Info & Changelog</span>
+      </a>
+      
+      <a href="../../docs/diagnostics-and-bug-reports.html" class="docs-mobile-link">
+        <span class="nav-dropdown-num">4.5</span>
+        <span>Diagnostics & Bug Reports</span>
+      </a>
+      
+    </div>
+    
+
+    <div style="margin-top: 1rem;">
+      <a href="../../#download" class="primary-btn" style="width: 100%; justify-content: center; text-decoration: none;">Download v1.0.7.1 ↗</a>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      // Mobile drawer toggle
+      const toggle = document.getElementById('navMobileToggle');
+      const drawer = document.getElementById('docsMobileDrawer');
+      if (toggle && drawer) {
+        toggle.addEventListener('click', function () {
+          const isOpen = drawer.classList.toggle('open');
+          toggle.setAttribute('aria-expanded', isOpen);
+          document.body.style.overflow = isOpen ? 'hidden' : '';
+        });
+        drawer.addEventListener('click', function (e) {
+          if (e.target.tagName === 'A') {
+            drawer.classList.remove('open');
+            toggle.setAttribute('aria-expanded', 'false');
+            document.body.style.overflow = '';
+          }
+        });
+      }
+
+      // Desktop/tablet dropdown uses native Popover API (popover="auto" + popovertarget)
+    })();
+  </script>
+
+  <main>
+
+  <article class="blog-article-wrap">
+    <nav class="blog-breadcrumb" aria-label="Breadcrumb">
+      <a href="../../">RotaryCAM</a>
+      <span>/</span>
+      <a href="../">Blog</a>
+      <span>/</span>
+      <span>Hunting 1-in-50,000 G-Code Bugs: How We Stress-Tested 300,000+ CNC Plasma Programs</span>
+    </nav>
+
+    <header class="blog-article-header">
+      <h1>Hunting 1-in-50,000 G-Code Bugs: How We Stress-Tested 300,000+ CNC Plasma Programs</h1>
+      <p class="blog-article-lead">How we crash-tested over 300,000 compiled CNC plasma programs across 19 controllers, randomized virtual tables, and 600 procedurally generated wild STEP and dirty-DXF parts before they ever hit Cycle Start.</p>
+      <div class="blog-article-meta">
+        <span>By <strong>Raphael Randschau</strong></span>
+        <span>&bull;</span>
+        <time datetime="2026-12-29">December 29, 2026</time>
+        <span>&bull;</span>
+        <span>13 min read</span>
+      </div>
+      <div class="blog-tag-strip">
+        
+        <span class="blog-tag">#cnc-plasma</span>
+        
+        <span class="blog-tag">#g-code</span>
+        
+        <span class="blog-tag">#verification</span>
+        
+        <span class="blog-tag">#fuzzing</span>
+        
+        <span class="blog-tag">#mutation-testing</span>
+        
+        <span class="blog-tag">#post-processor</span>
+        
+        <span class="blog-tag">#engineering</span>
+        
+      </div>
+    </header>
+
+    <div class="blog-prose">
+      <p>A single bad line of <a href="https://en.wikipedia.org/wiki/G-code" target="_blank" rel="noopener noreferrer">G-code</a> on a CNC plasma table is never just a software bug. A forgotten Torch Height Control (THC) lock dives the torch straight into a <code class="mono">1/2 in (12.7 mm)</code> plate and destroys a <code class="mono">$90</code> stack of consumables. A flipped cut direction puts the plasma swirl bevel on your finished part instead of the drop, turning a <code class="mono">$300</code> stick of 4130 chromoly into scrap. A stray <code class="mono">Z</code> move on a table wired to an external standalone THC faults the controller halfway through a rush job.</p>
+
+<p>When we shipped <a href="../../">RotaryCAM</a> v1.0 across <strong>19 plasma CNC controller dialects</strong> (SimCNC, LinuxCNC QTPlasmaC, Mach4 ESS, Mach3, MASSO G3, Centroid Acorn, Langmuir FireControl, EdingCNC, FlashCut, UCCNC, grblHAL, ShopSabre WinCNC, PlanetCNC, CandCNC CommandCNC, Torchmate VMD, MyPlasm, Hypertherm EIA, Starfire/Fangling, and Portable RS-274), standard software tests were nowhere near enough. Real fabrication shops do not run textbook demo setups. One shop puts the rotary chuck on the left in inches with a float switch; the next puts it on the right in millimeters with an inverted A-axis motor and an external standalone THC.</p>
+
+<p>So we built an independent, clean-room G-code verification pipeline and ran <strong>over 300,000 real compiled CNC plasma programs</strong> (<code class="mono">200,830</code> across randomized shop preferences and virtual tables, plus <code class="mono">100,000</code> across <code class="mono">600</code> freshly generated wild 3D STEP parts and intentionally dirty 2D DXFs) on a single local workstation. Here is how the suite works, the real 1-in-50,000 bugs it caught before they ever reached a torch, and what that means if you run a cutting table or build plasma machines for customers.</p>
+
+<aside class="blog-inline-cta blog-inline-cta--default" aria-label="Download the Free Trial">
+  <div class="blog-inline-cta-copy">
+    <span class="blog-inline-cta-kicker">TRY ALL 19 PLASMA POST-PROCESSORS LIVE</span>
+    <strong class="blog-inline-cta-title">Inspect real compiled G-code in your browser</strong>
+    <span class="blog-inline-cta-text">Write a tube cope, miter, or flat-plate nest in plain text and compare compiled G-code across all 19 plasma CNC controllers with zero installation.</span>
+  </div>
+  <div class="blog-inline-cta-footer">
+    <a href="../../download/thanks.html" class="blog-cta-primary blog-inline-cta-btn">Download the Free Trial</a>
+    
+    <a href="../../#pricing" class="blog-inline-cta-price">Launch pricing until Jan 4: $199 Maker / $399 Pro (then $249 / $499).</a>
+  </div>
+</aside>
+
+<h2 id="1-why-looks-good-in-a-backplotter-still-wrecks-steel">1. Why "Looks Good in a Backplotter" Still Wrecks Steel</h2>
+
+<p>Most CAM software is tested two ways: comparing output text against saved golden files, or eyeballing a 3D backplot. Both miss the failures that actually cost shops money on the floor:</p>
+
+<ul>
+  <li><strong>Saved text diffs are blind to physics.</strong> If a baseline file started with the wrong plasma swirl direction on an inverted rotary axis, a text diff happily locks that bug in forever.</li>
+  <li><strong>Visual backplotters ignore controller hardware rules.</strong> A generic path preview draws a clean green line even when G-code follows a Mach4 Ethernet SmoothStepper synchronized <code class="mono">M63</code> output straight into a <code class="mono">G0</code> rapid, emits <code class="mono">G0 Z</code> on a table whose external THC owns the Z-axis, or triggers an ohmic touch-off <code class="mono">3 mm (1/8 in)</code> past the edge of the plate. The preview looks great; your table faults or crashes.</li>
+</ul>
+
+<p>Instead of comparing text, we test every compiled program against <strong>cutting physics, 3D part geometry, and each controller's exact runtime rules</strong>.</p>
+
+<h2 id="2-the-five-layer-verification-stack">2. The Five-Layer Verification Stack</h2>
+
+<p>Every program in the gauntlet passes through five independent checks built cleanly from scratch around published CNC standards (Kramer, Proctor, &amp; Messina, 2000) and controller manuals:</p>
+
+<ol>
+  <li><strong>Controller Grammar and Modal State Linting:</strong> A strict modal G-code parser tracks active units (<code class="mono">G20</code>/<code class="mono">G21</code>), absolute vs incremental mode (<code class="mono">G90</code>/<code class="mono">G91</code>), feed mode (<code class="mono">G93</code> inverse-time vs <code class="mono">G94</code> units-per-minute), arc center mode (<code class="mono">G90.1</code>/<code class="mono">G91.1</code>), torch ignition state, THC lock/unlock pairing, and controller-specific rules (such as SimCNC <code class="mono">#1124</code> probe reuse, Mach4 ESS synchronized <code class="mono">M62</code>/<code class="mono">M63</code> vs immediate <code class="mono">M64</code>/<code class="mono">M65</code>, Centroid Acorn <code class="mono">M35</code>/<code class="mono">M36</code> balance, and LinuxCNC QTPlasmaC <code class="mono">M3 $0</code>/<code class="mono">M3 $2</code> channels).</li>
+  <li><strong>External Upstream CNC Interpreter Execution:</strong> Representative programs run directly through upstream open-source CNC interpreters as black-box test oracles (LinuxCNC's C++ RS-274NGC interpreter, QTPlasmaC's native filter, and the <code class="mono">grblHAL</code> simulator in check mode). Parse errors, arc-radius tolerance faults, and modal errors get caught by the exact firmware logic running on real tables.</li>
+  <li><strong>3D Part Geometry Replay:</strong> Rather than trusting what the CAM planner <em>thinks</em> it emitted, our verifier reconstructs the swept 3D kerf trajectory directly from the G-code coordinates and checks it against the original 3D <a href="https://en.wikipedia.org/wiki/Boundary_representation" target="_blank" rel="noopener noreferrer">boundary representation</a> (extending the same philosophy behind our built-in <a href="../spatial-safety-linter-separation-logic/">Spatial Safety Linter</a>). That proves the pierce lands in scrap, the kerf sits on the right side of the line, plasma swirl stays correct (clockwise on outer contours, counter-clockwise on interior holes relative to the outward normal), and rapids never gouge kept steel.</li>
+  <li><strong>Before-and-After Feature Proving:</strong> Every shop-floor toggle (3D ramp lead-in, edge-start pierce, corner loops, holding tabs, 1D rotary daisy-chain cutting, 2D common-line cutting, mid-cut recovery, and <a href="../bolt-ready-hole-physics-scrap-pocket-solver-evolving-stock-guardrails/">SmartCAM</a> auto-policies) compiles twice: once on, once off. An automated diff proves the setting actually changed the emitted motion or I/O so no checkbox silently stops working.</li>
+  <li><strong>Calibrated Blind Machinist Audits:</strong> Alongside deterministic checks, we run blinded G-code audits mixed with two-sided control cases (clean programs alongside realistic planted shop defects like wrong kerf side, missing THC lock across a hole void, or firing over empty air). Reviewer accuracy is scored with <a href="https://en.wikipedia.org/wiki/Youden%27s_J_statistic" target="_blank" rel="noopener noreferrer">Youden's J statistic</a> (<code class="mono">J = sensitivity + specificity - 1</code>; Youden, 1950), requiring <code class="mono">J = 1.000</code> (zero missed defects and zero false alarms) before accepting any pass.</li>
+</ol>
+
+<h2 id="3-sabotaging-our-own-programs-100-mutation-kill-rate">3. Sabotaging Our Own Programs: 100% Mutation Kill Rate</h2>
+
+<p>A giant test run means nothing if the checks quietly let real bugs slip past. To prove our checks have teeth, we use <a href="https://en.wikipedia.org/wiki/Mutation_testing" target="_blank" rel="noopener noreferrer">mutation testing</a> (Jia &amp; Harman, 2011): we deliberately sabotage clean G-code with <strong>45 realistic shop-floor mistakes</strong> and require the suite to catch every single one (<code class="mono">45 / 45 = 100.0%</code> kill rate):</p>
+
+<ul>
+  <li>Stripping <code class="mono">G20</code>/<code class="mono">G21</code> unit headers or leaking millimeter constants into an inch program</li>
+  <li>Forgetting to lock THC before a corner slowdown or small bolt hole</li>
+  <li>Flipping clockwise vs counter-clockwise plasma swirl so the beveled edge lands on the good part</li>
+  <li>Leaving the torch active across a <code class="mono">G0</code> rapid traverse</li>
+  <li>Sneaking a <code class="mono">Z</code>-axis move into a controller wired to an external standalone THC</li>
+  <li>Corrupting <code class="mono">G93</code> inverse-time feedrates on coupled 4-axis rotary cuts</li>
+  <li>Shifting a pierce into kept steel, breaking paired macros, or emitting <code class="mono">F0.0</code></li>
+</ul>
+
+<p>Every time a new edge case shows up, it gets both a permanent engine test and a new sabotaged mutant so that failure class cannot sneak back in.</p>
+
+<h2 id="4-running-200830-programs-across-randomized-virtual-tables">4. Running 200,830 Programs Across Randomized Virtual Tables</h2>
+
+<p>Because RotaryCAM's geometry, nesting, kinematics, and Lua 5.4 post-processor engine are compiled Rust, we ran the entire <strong>200,830-program matrix locally on a single laptop CPU</strong> across 8 worker threads:</p>
+
+<ul>
+  <li><strong>Throughput:</strong> ~<code class="mono">31 to 38</code> compiled and verified programs per second (~1 hour 47 minutes total).</li>
+  <li><strong>Tight Resource Budget:</strong> Streaming verdicts with automatic cleanup of passing <code class="mono">.nc</code> files kept peak RAM under <code class="mono">150 MB</code> and disk under <code class="mono">100 MB</code>. Every flagged case saved its full G-code, machine profile, and settings snapshot for fast root-cause debugging.</li>
+  <li><strong>What Got Randomized:</strong>
+<ul>
+  <li><strong>46,830 preference-wave runs (35 waves):</strong> Sweeping cut-chart overrides, lead-in strategies, holding-tab rules, nesting modes, and SmartCAM policies across 136 curated 3D STEP, 2D DXF, and SVG fabrication parts.</li>
+  <li><strong>154,000 randomized virtual tables:</strong> Generated via <a href="https://en.wikipedia.org/wiki/Monte_Carlo_method" target="_blank" rel="noopener noreferrer">Monte Carlo sampling</a> and property-based <a href="https://en.wikipedia.org/wiki/Fuzzing" target="_blank" rel="noopener noreferrer">fuzzing</a> (Claessen &amp; Hughes, 2000) across our 19 plasma controllers: random table sizes, left vs right chucks, inverted X/Y/A motor directions, rotary feedrate modes (<code class="mono">G93</code>, modal <code class="mono">G94</code>, blended 4D), metric vs imperial output, ohmic vs float-switch IHS offsets, external vs software Z control, and custom I/O pin numbers.</li>
+</ul>
+  </li>
+</ul>
+
+<h2 id="5-real-1-in-50000-bugs-the-200k-gauntlet-caught-and-fixed">5. Real 1-in-50,000 Bugs the 200k Gauntlet Caught and Fixed</h2>
+
+<p>Across <strong>154,000 randomized virtual tables</strong>, over <strong>99.99%</strong> of compiled programs passed every check cleanly. The tiny fraction that failed paid for the entire run by exposing rare bugs manual testing would practically never hit:</p>
+
+<ul>
+  <li><strong>Holding tabs landing in mid-air inside corner loops:</strong> When 4-tab holding tabs and 270-degree corner rollout loops were enabled together on a square plate, the tab placer missed the rounded loop apexes and put all four tabs out in the scrap loops instead of on straight plate edges. Rollout-loop detection that works at any part angle now keeps every tab anchored on real steel.</li>
+  <li><strong>Auto-scribed part labels probing off the edge of a blank plate (<code class="mono">2 in 154,000</code>):</strong> On an unperforated flat plate with no interior holes, the part-label placer fell back to centering text at <code class="mono">Y = 0</code> (<code class="mono">-3 mm</code> to <code class="mono">+3 mm</code>), putting a SimCNC full ohmic touch-off (<code class="mono">#1124=0</code>) <code class="mono">3 mm (1/8 in)</code> off the sheet into thin air. Clamping the fallback bounds keeps every scribe inside the sheet.</li>
+  <li><strong>External-Z retract leak (<code class="mono">1 in 46,830</code>):</strong> Under one randomized preference combination on a UCCNC external-Z standalone THC setup (where software <code class="mono">Z</code> moves are strictly forbidden), a single <code class="mono">G00 Z25.000</code> retract leaked on line 958. Gating that retract hook closed the leak for both UCCNC Neuron Lite and MASSO G3 external-Z modes.</li>
+  <li><strong>Unpaired synchronized torch-off on Mach4 ESS (<code class="mono">1 in 154,000</code>):</strong> On Mach4 with a Warp9 Ethernet SmoothStepper, synchronized <code class="mono">M63 P#</code> outputs only fire on the next feed move (<code class="mono">G1</code>/<code class="mono">G2</code>/<code class="mono">G3</code>); emitting <code class="mono">M63</code> right before <code class="mono">M5</code> and a <code class="mono">G0</code> retract leaves the THC inhibit state unreliable. Switching torch-off to immediate <code class="mono">M65</code>/<code class="mono">M64</code> fixed it cleanly.</li>
+  <li><strong>PlanetCNC THC unlock misread as a 360-degree arc (<code class="mono">1 in 154,000</code>):</strong> On one random machine, <code class="mono">M54 P1 Q1390.4 R1 ; Unlock THC</code> followed a modal <code class="mono">G2</code> arc and tripped the arc linter on the <code class="mono">R1</code> parameter. Tightening how the linter tracks active <code class="mono">G2</code>/<code class="mono">G3</code> cutting arcs cleared the false alarm while keeping real illegal-arc checks intact.</li>
+  <li><strong>Inch-mode <code class="mono">F0.0</code> feedrate underflow (<code class="mono">1 in 13,400</code>, caught in our 20k warm-up run):</strong> An extremely slow imperial move rounded to <code class="mono">F0.0</code> under one <code class="mono">G20</code> formatting path, which stalls a CNC controller immediately. Enforcing a strict positive unit-aware feed floor eliminated <code class="mono">F0.0</code> across all 19 plasma controllers.</li>
+</ul>
+
+<p>Not one of those bugs tripped our standard regression tests. Every one showed up once we crossed tens of thousands of randomized table and preference combinations, and every one now has a permanent regression test.</p>
+
+<details class="blog-details">
+  <summary>Under the hood: clean-room boundaries, matrix accounting, and calibration</summary>
+  <div class="blog-details-body">
+<p>RotaryCAM's verification harness (modal linter, 3D geometry replay, feature-proving diff harness, and 45-mutant suite) is an <strong>independent, clean-room implementation</strong> written from scratch based on published CNC standards (Kramer, Proctor, &amp; Messina, 2000), controller manuals, and the testing methods cited below:</p>
+
+<ol>
+<li><strong>External oracle boundary:</strong> Upstream open-source CNC interpreters (LinuxCNC's C++ RS-274NGC interpreter, QTPlasmaC's filter, and the <code>grblHAL</code> simulator) run strictly as isolated external test oracles during CI and local verification. None of their code is embedded in or ported into RotaryCAM.</li>
+<li><strong>Matrix accounting:</strong> <code>46,830</code> preference-wave compilations (35 randomized shop-preference waves over 136 curated STEP, DXF, and SVG parts) + <code>154,000</code> Monte Carlo virtual tables + <code>100,000</code> procedural wild-geometry programs across <code>600</code> newly generated random STEP and dirty-DXF parts (two independent 50,000-program seeds) = <code>300,830</code> total verified programs. Failing cases persist their exact seed, geometry, machine profile, settings snapshot, and emitted <code>.nc</code> file for single-command deterministic replay.</li>
+<li><strong>Two-sided audit calibration:</strong> Blind review passes mix clean verified programs with planted defects and require <code>J = sensitivity + specificity - 1 = 1.000</code> (Youden, 1950), ensuring zero missed defects and zero false-positive noise on clean G-code.</li>
+</ol>
+  </div>
+</details>
+
+<h2 id="6-why-this-matters-to-fabricators-and-table-builders">6. Why This Matters to Fabricators and Table Builders</h2>
+
+<p>All of those numbers only matter if they show up as better steel and fewer headaches on the shop floor:</p>
+
+<h3 id="if-you-run-a-plasma-table-or-fab-shop">If You Run a Plasma Table or Fab Shop</h3>
+
+<ul>
+  <li><strong>First-cut confidence on expensive stock:</strong> When you load a <code class="mono">20 ft (6096 mm)</code> stick of chromoly or a fresh <code class="mono">4 ft x 8 ft (1220 x 2440 mm)</code> sheet of <code class="mono">1/2 in (12.7 mm)</code> plate, the costly bugs are rarely obvious crashes. They are subtle slips like a flipped bevel on an inverted rotary axis, a tab dropped into a corner loop, or a pierce <code class="mono">2 mm (0.08 in)</code> inside the good part. Replaying every cut against the 3D solid catches those before a single spark flies.</li>
+  <li><strong>No Notepad babysitting when you switch setups:</strong> Switching from metric to imperial, turning on daisy-chain nesting, adding holding tabs, or tweaking cut charts should not mean reading 2,000 lines of G-code with a highlighter to check for a missing THC lock or <code class="mono">F0.0</code>.</li>
+  <li><strong>Your shop quirks are already in the mix:</strong> Real shops adjust defaults, swap consumable amps, add custom chuck dead zones, and run non-standard axis directions. Randomizing preferences and virtual tables exercises those combinations continuously instead of finding them on a Friday rush order.</li>
+</ul>
+
+<h3 id="if-you-build-or-retrofit-cnc-plasma-tables">If You Build or Retrofit CNC Plasma Tables</h3>
+
+<ul>
+  <li><strong>Controller-native code, not hacked generic posts:</strong> Mach4 ESS treats <code class="mono">M62</code>/<code class="mono">M63</code> differently from <code class="mono">M64</code>/<code class="mono">M65</code>. External standalone THCs (like UCCNC Neuron Lite or standalone DTHC setups) fault or crash on software <code class="mono">G0 Z</code> moves. SimCNC <code class="mono">#1124</code> probe skipping needs to know whether the torch is actually over steel. Testing all 19 dialects against their exact rules and upstream interpreters means clean, native code out of the box.</li>
+  <li><strong>Fewer support calls after delivery:</strong> Half of post-delivery table calls sound like <em>"my machine stalled on line 412"</em> or <em>"the torch dived into the slats on the last cut."</em> Catching 1-in-50,000 post-processor quirks up front cuts start-up calls and commissioning headaches on turnkey rotary and flat tables.</li>
+  <li><strong>Built for real customer wiring:</strong> Left chuck, right chuck, inverted X/Y/A polarity, <code class="mono">G93</code> vs <code class="mono">G94</code>, custom output pins, ohmic vs float switch: every wiring setup is tested directly, not treated as an afterthought.</li>
+</ul>
+
+<h2 id="7-randomizing-the-steel-itself-100000-wild-procedural-step-and-dirty-dxf-programs">7. Randomizing the Steel Itself: 100,000 Wild Procedural STEP and Dirty-DXF Programs</h2>
+
+<p>Even 200,830 programs hides a blind spot if you are not honest about what was randomized. In that first run, <strong>machine kinematics, controller dialects, and shop preferences</strong> were heavily randomized, but the <strong>input CAD files</strong> still came from a curated library of 136 parts. Real customers bring wilder steel: thin-wall tubing next to heavy schedule pipe, steep saddle copes, bolt holes packed tight against corners, 3D STEP files exported at odd angles meters from the origin, and messy DXFs full of <code class="mono">0.05 mm (0.002 in)</code> micro-gaps, duplicate lines, and tiny overlapping slivers.</p>
+
+<p>So we built a <strong>procedural wild-geometry generator</strong> that synthesizes brand-new 3D STEP parts (random round tubes with miters, copes, and holes; rectangular HSS; open C-channels, angles, and I-beams; flat plates rotated and translated in 3D space) plus intentionally dirty 2D DXFs on every seed, then ran <strong>two full 50,000-program sweeps</strong> (<code class="mono">100,000</code> wild-geometry programs across <code class="mono">600</code> never-before-seen parts, ~20 minutes per 50,000-program run at <code class="mono">43 to 44</code> programs/sec on 8 local threads).</p>
+
+<p>Randomizing the steel immediately paid for itself by uncovering seven real-world fabrication edge cases that zero curated test parts had ever triggered:</p>
+
+<ul>
+  <li><strong>Filleted mounting plates falsely flagged as hardware:</strong> An ordinary rectangular flat plate with rounded <code class="mono">8.7 mm (0.34 in)</code> outside corners and a larger <code class="mono">10.05 mm (0.40 in)</code> internal bolt hole tricked the cylindrical-feature check into treating the corner radius as a stepped turned shaft and quarantining the plate as reference hardware. Separating inward hole cylinders from outward convex rims eliminated the false quarantine while keeping real bolts and nuts out of the cut list.</li>
+  <li><strong>Thin circular mounting flanges misclassified on wide aspect ratios:</strong> A <code class="mono">341 mm (13.4 in)</code> OD circular flange only <code class="mono">8.3 mm (0.33 in)</code> thick looked like a round tube to the initial detector before downstream dimension checks rejected it as unknown. Enforcing the physical length-to-diameter elongation rule up front fixed thin circular flanges and large washers cleanly.</li>
+  <li><strong>Non-catalog tube and channel sizes falling between standard chart rows:</strong> Two elongated structural parts (<code class="mono">57.1 mm</code> C-channel flange and <code class="mono">57.6 mm</code> rectangular HSS width) landed in the narrow <code class="mono">1.5 mm</code> gap between <code class="mono">55 mm</code> and <code class="mono">60 mm</code> metric catalog rows (<code class="mono">±3%</code>) and fell back to unknown despite unmistakable hollow and channel 3D geometry. Letting geometrically proven elongated sections bypass discrete catalog gaps closed that blind spot.</li>
+  <li><strong>Steep 45-degree rotary saddle-cope lead-out stretch:</strong> On steep oblique tube copes and miters, adding the axial scrap clearance on top of the steep contour slope stretched a requested <code class="mono">3.9 mm (0.15 in)</code> linear lead-out to <code class="mono">9.0 mm (0.35 in)</code>. Re-normalizing the scrap-directed exit vector to exact surface length kept every rotary lead-out tightly bounded.</li>
+  <li><strong>Overlapping dirty-DXF slivers blowing up on inward kerf offset:</strong> When a messy DXF contained a tiny <code class="mono">1.2 mm x 4.0 mm</code> overlapping circle-and-slot lens narrower than the <code class="mono">2.47 mm (0.097 in)</code> plasma kerf, inward kerf compensation inverted outward to <code class="mono">3.7x</code> the original area. Adding an area-contraction guard collapses sub-kerf slivers safely to a centerline pass while leaving valid small bolt holes untouched.</li>
+  <li><strong>Off-sheet ohmic touch-off on clean blank perimeters (<code class="mono">1 in 50,000</code>):</strong> On a flat blank with no prior interior plasma cut whose perimeter arc lead-in pierced <code class="mono">7 mm (0.28 in)</code> outside the plate edge, SimCNC fired a full ohmic touch-off (<code class="mono">#1124=0</code>) into thin air past the edge of the steel. Removing the prior-cut gate fixed both native and Lua SimCNC post paths.</li>
+  <li><strong>Negative-zero (<code class="mono">X-0.0000</code>) formatting in inch mode (<code class="mono">1 in 50,000</code>):</strong> One imperial coordinate shift rounded <code class="mono">-0.00002 in</code> into a literal <code class="mono">X-0.0000</code>. Tightening the unit-aware zero sanitizer closed it across all formatted axes.</li>
+</ul>
+
+<p>After fixing every finding with permanent regression tests, both 50,000-program wild-geometry seeds (plus the full curated matrix) re-verified <strong>100.0% green</strong> (<code class="mono">0</code> failures across all <code class="mono">600</code> random wild geometries). Next up, the same local workstation is scaling the procedural wild-geometry gauntlet straight to <strong>1,000,000 compiled programs</strong> across <code class="mono">1,000</code> freshly generated wild parts.</p>
+
+<p>Want to see the same Rust CAM engine and Lua 5.4 post-processors across all 19 plasma controllers right now? Open the <a href="../../live-editor/">RotaryCAM Live Editor</a> in your browser and compare compiled G-code for tubes, structural profiles, and flat-plate nests in real time.</p>
+
+<h2 id="references">References</h2>
+
+<ol>
+  <li><strong>Kramer, T. R., Proctor, F. M., &amp; Messina, E. (2000).</strong> <em>The NIST RS274NGC Interpreter - Version 3</em> (NISTIR 6556). National Institute of Standards and Technology.</li>
+  <li><strong>Jia, Y., &amp; Harman, M. (2011).</strong> <em>An Analysis and Survey of the Development of Mutation Testing</em>. IEEE Transactions on Software Engineering, 37(5), 649-678.</li>
+  <li><strong>Youden, W. J. (1950).</strong> <em>Index for rating diagnostic tests</em>. Cancer, 3(1), 32-35.</li>
+  <li><strong>Claessen, K., &amp; Hughes, J. (2000).</strong> <em>QuickCheck: A Lightweight Tool for Random Testing of Haskell Programs</em>. ACM SIGPLAN Notices (ICFP 2000).</li>
+</ol>
+    </div>
+
+    <aside class="blog-cta-box" aria-label="Try RotaryCAM">
+      <h3>Put RotaryCAM on your own plasma table</h3>
+      <p>Drop in 3D STEP sheet-metal parts, tube weldments, or 2D DXF/SVG sheets, simulate every pierce and rapid move, and export G-code for 19 CNC controllers offline.</p>
+      <div class="blog-cta-links">
+        <a href="../../download/thanks.html" class="blog-cta-primary">Download the Free Trial</a>
+        <a href="../../plasma-thc.html" class="blog-cta-secondary">Explore 10 kHz Hardware THC</a>
+        <a href="../../docs/" class="blog-cta-secondary">Browse Documentation</a>
+      </div>
+    </aside>
+
+    <nav class="blog-post-nav" aria-label="Post navigation">
+      
+      
+      <a href="../implementing-a-parametric-cam-timeline-in-rust/" class="blog-post-nav-card">
+        <span class="blog-post-nav-label">Older Post &rarr;</span>
+        <span class="blog-post-nav-title">Boring, Hard, and Worth It: Implementing a Parametric CAM Timeline in Rust</span>
+      </a>
+      
+      <a href="../" class="blog-post-nav-card">
+        <span class="blog-post-nav-label">Archive</span>
+        <span class="blog-post-nav-title">All Blog Posts &amp; RSS Feed</span>
+      </a>
+    </nav>
+  </article>
+
+  </main>
+
+
+
+  <!-- ========================================================================
+       FOOTER (Generated by scripts/build_docs.py)
+       ======================================================================== -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a href="../../" class="brand">
+          <span class="brand-icon">R</span>
+          <span class="brand-name">RotaryCAM</span>
+          <span class="brand-badge">XYZA</span>
+        </a>
+        <p class="footer-tagline">
+          4-Axis Rotary Tube &amp; Pipe CNC Plasma CAM System.<br />
+          From STEP assembly to shop-ready G-code in seconds.
+        </p>
+      </div>
+
+      <div class="footer-links">
+        <div class="footer-col">
+          <h4>Documentation</h4>
+          <a href="../../docs/">Documentation Overview</a>
+          
+          <a href="../../docs/machine-configuration.html">1.1 Machine Configuration</a>
+          
+          <a href="../../docs/cut-charts-and-features.html">1.2 Cut Charts & Feature Toggles</a>
+          
+          <a href="../../docs/rotary-and-sheet-feedrates.html">1.3 Rotary & Sheet Feedrates</a>
+          
+          <a href="../../docs/simcnc-motion-sync.html">1.4 SimCNC Motion-Sync & Ramp</a>
+          
+          <a href="../../docs/custom-post-processors.html">1.5 Custom Post-Processors (Lua)</a>
+          
+          <a href="../../docs/kerf-taper-calibration-coupon.html">1.6 Kerf & Taper Calibration</a>
+          
+          <a href="../../docs/parametric-timeline.html">1.7 Parametric CAM Timeline</a>
+          
+          <a href="../../docs/dxf-svg-flat-sheet.html">2.1 DXF/SVG Flat-Sheet CAM</a>
+          
+          <a href="../../docs/flat-plate-pro-cutting.html">2.2 Flat Pro Primitives</a>
+          
+          <a href="../../docs/sheet-indexing-and-g68-alignment.html">2.3 Sheet Indexing & G68 Align</a>
+          
+          <a href="../../docs/interactive-canvas-controls.html">2.4 Interactive Canvas Controls</a>
+          
+          <a href="../../docs/sheet-metal-unfolding.html">2.5 Sheet Metal Unfolding</a>
+          
+          <a href="../../docs/photo-remnant-nesting.html">2.6 Photo-to-Remnant Nesting</a>
+          
+          <a href="../../docs/cut-path-configuration.html">3.1 Cut Path Configuration</a>
+          
+          <a href="../../docs/ai-autodetection.html">3.2 Fusion 360 & AI Autodetect</a>
+          
+          <a href="../../docs/no-cad-wizard-and-tube-frames.html">3.3 No-CAD & 3D Tube Frames</a>
+          
+          <a href="../../docs/nesting.html">3.4 Multi-Part Nesting</a>
+          
+          <a href="../../docs/bending.html">3.5 Bending HSS & HSS-O</a>
+          
+          <a href="../../docs/tube-wrap-and-open-profiles.html">3.6 Tube Wrap & Open Beams</a>
+          
+          <a href="../../docs/tutorial-smart-cam.html">3.7 Fabrication-Aware Smart CAM</a>
+          
+          <a href="../../docs/tab-and-slot-joinery.html">3.8 Auto Tab & Slot Joinery</a>
+          
+          <a href="../../docs/weldment-fabrication-synthesis.html">3.9 Weldment Fab Synthesis & Fit-Up</a>
+          
+          <a href="../../docs/rotaryscript-syntax.html">3.10 RotaryScript (.rcam) Syntax</a>
+          
+          <a href="../../docs/shop-suite-quoting-and-batch.html">4.1 Shop Suite: Quote & Batch</a>
+          
+          <a href="../../docs/recent-search-and-metadata.html">4.2 Recent Search & Metadata</a>
+          
+          <a href="../../docs/mcp-offline-workflows.html">4.3 Offline MCP & AI Automation</a>
+          
+          <a href="../../docs/changelog.html">4.4 Build Info & Changelog</a>
+          
+          <a href="../../docs/diagnostics-and-bug-reports.html">4.5 Diagnostics & Bug Reports</a>
+          
+        </div>
+        <div class="footer-col">
+          <h4>Product</h4>
+          <a href="../../#showcase">Showcase</a>
+          <a href="../../#features">Capabilities</a>
+          <a href="../../#kinematics">4-Axis Kinematics</a>
+          <a href="../../plasma-thc.html">10 kHz Hardware THC ($249&ndash;$299 USD)</a>
+          <a href="../../hardware-ohmic.html">Smart Ohmic Sensor</a>
+          <a href="../../build-guide.html">Build Your Own Table</a>
+          <a href="../../changelog.html">Release Changelog &amp; Downloads</a>
+          <a href="../../blog/">Engineering Blog</a>
+        </div>
+        <div class="footer-col">
+          <h4>Compare</h4>
+          
+          <a href="../../compare/sheetcam/">RotaryCAM vs. SheetCAM</a>
+          
+          <a href="../../compare/pronest/">RotaryCAM vs. ProNest</a>
+          
+          <a href="../../compare/rotary-tube-pro/">RotaryCAM vs. Rotary Tube Pro</a>
+          
+          <a href="../../compare/fusion-360/">RotaryCAM vs. Fusion 360</a>
+          
+          <a href="../../compare/gc-maker/">RotaryCAM vs. GCmaker</a>
+          
+          <a href="../../compare/gcnester/">RotaryCAM vs. GCnester</a>
+          
+          <a href="../../compare/bend-tech-dragon/">RotaryCAM vs. Bend-Tech Dragon</a>
+          
+          <a href="../../compare/sigmatube/">RotaryCAM vs. SigmaTUBE</a>
+          
+          <a href="../../compare/tubest/">RotaryCAM vs. TubesT</a>
+          
+          <a href="../../compare/flashcut/">RotaryCAM vs. FlashCut</a>
+          
+          <a href="../../compare/lantek-flex3d/">RotaryCAM vs. Lantek Flex3d</a>
+          
+          <a href="../../compare/fastcam/">RotaryCAM vs. FastCAM</a>
+          
+          <a href="../../compare/almacam-tube/">RotaryCAM vs. AlmaCAM Tube</a>
+          
+          <a href="../../compare/qcad/">RotaryCAM vs. QCAD/CAM</a>
+          
+        </div>
+        <div class="footer-col">
+          <h4>Application</h4>
+          <a href="https://rotarycam.app/#download">Download Desktop App</a>
+          <a href="https://rotarycam.app/#pricing">Maker &amp; Pro Shop Pricing</a>
+          <a href="https://rotarycam.app/docs/">Documentation Hub</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <span>&copy; 2026 RotaryCAM. Dedicated 4-axis rotary CNC plasma CAM.</span>
+      <span class="mono">G93 + G94 • G20/G21 • ZERO-BEVEL • CUT-AND-BEND • 1D STICK & 2D DXF/SVG NESTING</span>
+    </div>
+  </footer>
+
+
+</body>
+</html>
