@@ -466,6 +466,7 @@ function on_feature(ctx)
         return { ops = ops, updates = updates }
     elseif p == "consumable_swap" then
         local ops = {}
+        local updates = {}
         local is_coaxial_easy_scribe = (ctx.is_scribe == true)
             and (ctx.scribe_mode == "mark")
             and (ctx.scribe_hardware_mode == "coaxial_easyscribe")
@@ -484,6 +485,10 @@ function on_feature(ctx)
                     })
                 end
                 table.insert(ops, { kind = "line", text = "M0 ; Install EasyScribe / remove plasma consumables" })
+                if ctx.stock_profile == "flat" then
+                    table.insert(ops, { kind = "line", text = "#1123=0 ; Clear saved Z after consumable swap" })
+                    updates.has_emitted_previous_flat_cut = false
+                end
                 table.insert(ops, { kind = "invalidate", g_word = true })
             end
             active = "easy_scribe"
@@ -499,11 +504,16 @@ function on_feature(ctx)
                     })
                 end
                 table.insert(ops, { kind = "line", text = "M0 ; Install plasma consumables / remove EasyScribe" })
+                if ctx.stock_profile == "flat" then
+                    table.insert(ops, { kind = "line", text = "#1123=0 ; Clear saved Z after consumable swap" })
+                    updates.has_emitted_previous_flat_cut = false
+                end
                 table.insert(ops, { kind = "invalidate", g_word = true })
             end
             active = "plasma"
         end
-        return { ops = ops, updates = { active_consumable = active } }
+        updates.active_consumable = active
+        return { ops = ops, updates = updates }
     elseif p == "end_label_plate_z_reuse" then
         ctx.emit("#1124=0 ; Restore full IHS after Part-ID label")
     end
