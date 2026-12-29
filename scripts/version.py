@@ -20,7 +20,7 @@ from pathlib import Path
 MAIN_REMOTE = "https://github.com/nicolai86/pipe-macos.git"
 ROOT = Path(__file__).resolve().parent.parent
 LOCAL_SMART_THC_VERSION_FILE = ROOT.parent / "plasma-z-axis" / "tools" / "smart-thc" / "VERSION"
-TAG_RE = re.compile(r"^refs/tags/v(\d+)\.(\d+)(?:\.(\d+))?$")
+TAG_RE = re.compile(r"^refs/tags/v(\d+)\.(\d+)(?:\.(\d+))?(?:\.(\d+))?$")
 SMART_THC_RE = re.compile(r"^v?\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$")
 FALLBACK = "0.0.0-dev"
 SMART_THC_FALLBACK = "v0.5.0"
@@ -47,10 +47,12 @@ def resolve_version(remote=MAIN_REMOTE):
                 continue
             m = TAG_RE.match(fields[1].replace("^{}", ""))
             if m:
-                maj, min_, pat = m.group(1), m.group(2), m.group(3) or "0"
-                candidates.append((int(maj), int(min_), int(pat)))
+                maj, min_, pat = int(m.group(1)), int(m.group(2)), int(m.group(3) or "0")
+                hotfix = int(m.group(4)) if m.group(4) is not None else 0
+                has_hotfix = m.group(4) is not None
+                candidates.append(((maj, min_, pat, hotfix), f"{maj}.{min_}.{pat}.{hotfix}" if has_hotfix else f"{maj}.{min_}.{pat}"))
         if candidates:
-            return ".".join(map(str, max(candidates)))
+            return max(candidates, key=lambda item: item[0])[1]
     except Exception:
         pass
 
@@ -123,7 +125,7 @@ def write_js(path, v=None, st=None):
     print(f"[stamp] Wrote {path}: {beta_label(v)} | smart-thc {st}")
 
 
-_SEMVER_RE = r"\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?"
+_SEMVER_RE = r"\d+\.\d+\.\d+(?:\.\d+)?(?:-[0-9A-Za-z.-]+)?"
 _STATIC_VERSION_RULES = {
     "index.html": [
         (re.compile(rf'("softwareVersion"\s*:\s*")({_SEMVER_RE})(")'), lambda m, v, lbl: f"{m.group(1)}{v}{m.group(3)}"),
@@ -224,7 +226,7 @@ def verify_version_consistency(root_dir=ROOT, v=None, lbl=None):
             check_files.append(root / conv)
 
     brand_rx = re.compile(r'<span class="brand-tag">(v\d+\.\d+[^<]*)</span>')
-    dl_rx = re.compile(r'class="nav-cta"[^>]*>[\s\S]*?Download (v\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?)')
+    dl_rx = re.compile(rf'class="nav-cta"[^>]*>[\s\S]*?Download (v{_SEMVER_RE})')
     sw_rx = re.compile(r'"softwareVersion"\s*:\s*"([^"]+)"')
     for f in check_files:
         txt = f.read_text(encoding="utf-8")
@@ -288,6 +290,7 @@ def verify_version_consistency(root_dir=ROOT, v=None, lbl=None):
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--write-js", metavar="PATH", default=str(ROOT / "version.js"))
+    ap.add_argument("--sync-static", action="store_true")
     ap.add_argument("--print", action="store_true")
     args = ap.parse_args()
 
@@ -295,6 +298,8 @@ def main() -> int:
         v = resolve_version()
         st = resolve_smart_thc_version()
         print(f"{v} {beta_label(v)} {st}")
+    elif args.sync_static:
+        sync_static_versions()
     else:
         write_js(args.write_js)
     return 0

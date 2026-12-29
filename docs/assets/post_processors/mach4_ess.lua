@@ -82,6 +82,16 @@ local function thc_lock_command(s)
     return mcode .. " P" .. tostring(pin) .. " (" .. label .. ")"
 end
 
+-- Immediate (non-motion-synchronized) THC lock (`M65`/`M64`) for stationary contexts
+-- (pre-pierce in `m3_m5` mode, end-of-cut torch-off before `M5`/`M65` + `G0` retract)
+-- where no subsequent feed move will execute a motion-synchronized `M62`/`M63`.
+local function thc_lock_immediate_command(s)
+    local pin = inhibit_pin(s)
+    local mcode = s.mach4_thc_inhibit_active_low and "M65" or "M64"
+    local label = (s.mach4_thc_mode == "warp9_tmc3in1") and "THC AD2 Lock" or "THC Lock"
+    return mcode .. " P" .. tostring(pin) .. " (" .. label .. ")"
+end
+
 local function thc_unlock_command(s)
     local pin = inhibit_pin(s)
     local mcode = s.mach4_thc_inhibit_active_low and "M62" or "M63"
@@ -510,7 +520,9 @@ function on_torch_off(ctx)
 
         local locked = ctx.thc_locked == true
         if not locked then
-            ctx.emit(thc_lock_command(s))
+            -- Use immediate M65/M64 (never motion-synchronized M63/M62) before torch-off + G0
+            -- retract because no intervening feed move follows to fire a synchronized output.
+            ctx.emit(thc_lock_immediate_command(s))
             locked = true
         end
         if torch_mode == "m62_m63" then
