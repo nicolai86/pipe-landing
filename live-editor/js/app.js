@@ -25,7 +25,7 @@ import { CncSimulator } from '../sim/simulator.js';
 const COMPILE_DEBOUNCE_MS = 16;
 const WATCHDOG_TIMEOUT_MS = 750;
 const MAX_CONSECUTIVE_WORKER_CRASHES = 3;
-const WASM_URL = './vendor/rotary_live_editor.wasm';
+const WASM_URL = './vendor/rotary_live_editor.wasm?v=20261229a';
 const LUA_WASM_URL = './vendor/wasmoon-glue.wasm';
 const SIM_WASM_URL = './sim/rotary_cam.wasm';
 const POSTS_BASE_URL = './assets/post_processors/';
