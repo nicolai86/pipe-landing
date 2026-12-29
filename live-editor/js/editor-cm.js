@@ -61,6 +61,7 @@ const RCAM_PROFILES_AND_OPS = new Set([
 const NEST_STRATEGY_COMPLETIONS = [
   { label: 'daisy_chain', type: 'keyword', detail: '1D stick & 2D sheet continuous daisy-chain cutting' },
   { label: 'common_line', type: 'keyword', detail: '1D stick & 2D sheet shared common-line severing' },
+  { label: 'common_line daisy_chain', type: 'keyword', detail: '1D stick: share matching cuts, daisy-chain remaining gaps' },
   { label: 'bridge', type: 'keyword', detail: '2D flat-sheet Eulerian micro-bridge tabs' },
   { label: 'standard', type: 'keyword', detail: 'Separate pierces per nested part' },
   { label: 'off', type: 'keyword', detail: 'Disable auto-nesting (active member only)' },
@@ -152,14 +153,14 @@ const rotaryScriptLanguage = StreamLanguage.define({
       return 'number';
     }
 
-    // Operators & arrows
-    if (stream.match(/^(?:<->|->|@|[,:=()[\]])/)) {
-      return 'operator';
-    }
-
     // Axis vectors (+x, -y, +z, -z)
     if (stream.match(/^[+-][xyz]\b/i)) {
       return 'atom';
+    }
+
+    // Operators & arrows
+    if (stream.match(/^(?:<->|->|@|[+,:=()[\]])/)) {
+      return 'operator';
     }
 
     // Identifiers, attribute keys (`key=`), keywords, faces
@@ -264,8 +265,34 @@ function rcamCompletions(context) {
     };
   }
 
-  // Contextual: `nest <strategy> gap=...`
-  if (/^\s*nest\s+(?:daisy_chain|common_line|bridge|standard|off)\s+[a-z0-9_]*$/i.test(before)) {
+  // Contextual: `nest common_line <daisy_chain | gap=...>`
+  if (/^\s*nest\s+common_line\s+[a-z0-9_]*$/i.test(before)) {
+    return {
+      from: word.from,
+      options: [
+        { label: 'daisy_chain', type: 'keyword', detail: 'Combine with 1D daisy-chain cutting on remaining gaps' },
+        { label: 'gap=', type: 'property', detail: 'Inter-part nesting gap (2 to 200 mm)' },
+      ],
+    };
+  }
+
+  // Contextual: `nest daisy_chain <common_line | gap=...>`
+  if (/^\s*nest\s+daisy_chain\s+[a-z0-9_]*$/i.test(before)) {
+    return {
+      from: word.from,
+      options: [
+        { label: 'common_line', type: 'keyword', detail: 'Combine with 1D common-line severing on matching cuts' },
+        { label: 'gap=', type: 'property', detail: 'Inter-part nesting gap (2 to 200 mm)' },
+      ],
+    };
+  }
+
+  // Contextual: `nest <strategy> gap=...` (including combined 1D forms)
+  if (
+    /^\s*nest\s+(?:common_line(?:\s*\+\s*|\s+)daisy_chain|daisy_chain(?:\s*\+\s*|\s+)common_line|bridge|standard|off)\s+[a-z0-9_]*$/i.test(
+      before
+    )
+  ) {
     return {
       from: word.from,
       options: [

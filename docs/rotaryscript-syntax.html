@@ -1144,8 +1144,8 @@ joint cope tie.end   -> leg_r gap=1.0mm</code></pre>
                   </tr>
                   <tr>
                     <td><code class="mono">nest &lt;strategy&gt; [gap=...]</code></td>
-                    <td><code class="mono">nest daisy_chain gap=0.5in</code></td>
-                    <td>Controls 1D stick and 2D flat-sheet auto-nesting strategy: <code class="mono">daisy_chain</code>, <code class="mono">common_line</code>, <code class="mono">bridge</code> (2D micro-bridges), <code class="mono">standard</code>, or <code class="mono">off</code> (active member only). Optional <code class="mono">gap=</code> is clamped to <code class="mono">2 mm</code> to <code class="mono">200 mm</code>.</td>
+                    <td><code class="mono">nest daisy_chain gap=0.5in</code><br><code class="mono">nest common_line daisy_chain</code></td>
+                    <td>Controls 1D stick and 2D flat-sheet auto-nesting strategy: <code class="mono">daisy_chain</code>, <code class="mono">common_line</code>, <code class="mono">common_line daisy_chain</code> (1D rotary sticks only: merges complementary square/miter junctions via zero-gap common-line severing and daisy-chains any remaining gapped/coped junctions on the same stick; also accepts <code class="mono">daisy_chain common_line</code>, <code class="mono">common_line+daisy_chain</code>, or <code class="mono">daisy_chain+common_line</code>; falls back to <code class="mono">common_line</code> with a warning on 2D flat sheets), <code class="mono">bridge</code> (2D micro-bridges), <code class="mono">standard</code>, or <code class="mono">off</code> (active member only). Optional <code class="mono">gap=</code> is clamped to <code class="mono">2 mm</code> to <code class="mono">200 mm</code>.</td>
                   </tr>
                   <tr>
                     <td><code class="mono">qty=&lt;1..6&gt;</code> (on <code class="mono">stock</code> / <code class="mono">member</code>)</td>

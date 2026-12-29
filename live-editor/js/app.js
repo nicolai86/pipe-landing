@@ -22,10 +22,11 @@ import { GcodePane } from './gcode-pane.js';
 import { deflateRawBase64Url, inflateRawBase64Url } from './url-codec.js';
 import { CncSimulator } from '../sim/simulator.js';
 
-const COMPILE_DEBOUNCE_MS = 16;
-const WATCHDOG_TIMEOUT_MS = 750;
-const MAX_CONSECUTIVE_WORKER_CRASHES = 3;
-const WASM_URL = './vendor/rotary_live_editor.wasm?v=20261229a';
+const COMPILE_DEBOUNCE_MS = 120;
+const SLOW_COMPILE_PILL_MS = 400;
+const WATCHDOG_TIMEOUT_MS = 12000;
+const MAX_CONSECUTIVE_WORKER_CRASHES = 2;
+const WASM_URL = './vendor/rotary_live_editor.wasm?v=20261229b';
 const LUA_WASM_URL = './vendor/wasmoon-glue.wasm';
 const SIM_WASM_URL = './sim/rotary_cam.wasm';
 const POSTS_BASE_URL = './assets/post_processors/';
@@ -36,6 +37,8 @@ class LiveEditorApp {
   constructor() {
     this.worker = null;
     this.workerReady = false;
+    this._compileInFlight = false;
+    this._compileQueued = false;
     this.workerRespawns = 0;
     this.consecutiveWorkerCrashes = 0;
     this._respawnedAfterError = false;
@@ -45,6 +48,9 @@ class LiveEditorApp {
     this.pendingStepSeq = 0;
     this.debounceTimer = 0;
     this.watchdogTimer = 0;
+    this._slowPillTimer = 0;
+    this._compileInFlight = false;
+    this._compileQueued = false;
 
     this.loadedPosts = new Map();
     this.inflightPostFetches = new Map();
@@ -719,6 +725,8 @@ class LiveEditorApp {
       }
     }
     this.workerReady = false;
+    this._compileInFlight = false;
+    this._compileQueued = false;
 
     const workerUrl = new URL('./worker/compile-worker.js', import.meta.url);
     this.worker = new Worker(workerUrl, { type: 'module' });
@@ -729,6 +737,7 @@ class LiveEditorApp {
 
     this.worker.addEventListener('error', (event) => {
       this._clearWatchdog();
+      this._compileInFlight = false;
       const msg = event.message || 'Compile worker crashed';
       this._recordRuntimeError('worker', msg);
       this._setStatus('error', 'Worker error');
@@ -753,10 +762,16 @@ class LiveEditorApp {
 
     if (msg.type === 'ready') {
       this.workerReady = true;
+      this._compileInFlight = false;
       if (this._respawnedAfterError) {
         this._respawnedAfterError = false;
         this._setViewportLoader(false);
-        this._setStatus('error', 'Compile failed (worker reset)');
+        if (this.consecutiveWorkerCrashes >= MAX_CONSECUTIVE_WORKER_CRASHES) {
+          this._setStatus('error', 'Compile failed (worker reset)');
+          return;
+        }
+        // Auto-retry once on a fresh worker before surfacing a hard failure
+        this._dispatchCompile();
         return;
       }
       if (msg.engineMissing) {
@@ -771,13 +786,17 @@ class LiveEditorApp {
     }
 
     if (msg.type === 'compileResult') {
-      if (msg.seq !== this.latestCompileSeq) {
-        return; // Drop stale reply
-      }
-      this.consecutiveWorkerCrashes = 0;
+      this._compileInFlight = false;
       this._clearWatchdog();
-      this._setViewportLoader(false);
-      this._applyCompileResult(msg.payload);
+      if (msg.seq === this.latestCompileSeq) {
+        this.consecutiveWorkerCrashes = 0;
+        this._setViewportLoader(false);
+        this._applyCompileResult(msg.payload);
+      }
+      if (this._compileQueued) {
+        this._compileQueued = false;
+        this._dispatchCompile();
+      }
       return;
     }
 
@@ -802,6 +821,7 @@ class LiveEditorApp {
 
     if (msg.type === 'fatalError') {
       this._clearWatchdog();
+      this._compileInFlight = false;
       this._recordRuntimeError('worker', msg.message || 'Unknown worker fatal error');
       this._setStatus('error', 'Compile failed');
       this._respawnWorkerAfterFailure();
@@ -832,11 +852,32 @@ class LiveEditorApp {
 
   async _dispatchCompile() {
     if (!this.worker || !this.workerReady) return;
+    if (this._compileInFlight) {
+      // Single-flight coalescing: never flood the synchronous Web Worker queue
+      this._compileQueued = true;
+      return;
+    }
+    this._compileInFlight = true;
+    this._compileQueued = false;
     const source = this.editor.getValue();
     this._syncDialectFromSource(source);
 
     if (!this.loadedPosts.has(this.currentDialectId)) {
-      await this._fetchLuaPost(this.currentDialectId);
+      try {
+        await this._fetchLuaPost(this.currentDialectId);
+      } catch (err) {
+        this._compileInFlight = false;
+        this._recordRuntimeError(
+          'post',
+          `Post-processor load failed: ${err && err.message ? err.message : String(err)}`
+        );
+        this._setStatus('error', 'Post load failed');
+        return;
+      }
+      if (!this.worker || !this.workerReady) {
+        this._compileInFlight = false;
+        return;
+      }
     }
 
     this.seq += 1;
@@ -860,13 +901,19 @@ class LiveEditorApp {
 
   _armWatchdog(reqSeq) {
     this._clearWatchdog();
+    this._slowPillTimer = setTimeout(() => {
+      if (this.latestCompileSeq === reqSeq && this._compileInFlight) {
+        this._setStatus('compiling', 'Compiling...');
+      }
+    }, SLOW_COMPILE_PILL_MS);
     this.watchdogTimer = setTimeout(() => {
       if (this.latestCompileSeq !== reqSeq) return;
+      this._compileInFlight = false;
       this.workerRespawns += 1;
       this._setViewportLoader(false);
       this._recordRuntimeError(
         'watchdog',
-        `Compile exceeded ${WATCHDOG_TIMEOUT_MS} ms timeout; worker reset (#${this.workerRespawns}). Edit source to re-compile.`
+        `Compile exceeded ${WATCHDOG_TIMEOUT_MS} ms timeout; worker reset (#${this.workerRespawns}).`
       );
       this._setStatus('warn', 'Watchdog reset...');
       this._respawnWorkerAfterFailure();
@@ -874,6 +921,10 @@ class LiveEditorApp {
   }
 
   _clearWatchdog() {
+    if (this._slowPillTimer) {
+      clearTimeout(this._slowPillTimer);
+      this._slowPillTimer = 0;
+    }
     if (this.watchdogTimer) {
       clearTimeout(this.watchdogTimer);
       this.watchdogTimer = 0;
