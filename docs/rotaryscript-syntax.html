@@ -1143,6 +1143,16 @@ joint cope tie.end   -> leg_r gap=1.0mm</code></pre>
                     <td>Places chuck jaws at <code class="mono">MinX</code> (<code class="mono">left</code>) or <code class="mono">MaxX</code> (<code class="mono">right</code>) with a tail keepout zone.</td>
                   </tr>
                   <tr>
+                    <td><code class="mono">nest &lt;strategy&gt; [gap=...]</code></td>
+                    <td><code class="mono">nest daisy_chain gap=0.5in</code></td>
+                    <td>Controls 1D stick and 2D flat-sheet auto-nesting strategy: <code class="mono">daisy_chain</code>, <code class="mono">common_line</code>, <code class="mono">bridge</code> (2D micro-bridges), <code class="mono">standard</code>, or <code class="mono">off</code> (active member only). Optional <code class="mono">gap=</code> is clamped to <code class="mono">2 mm</code> to <code class="mono">200 mm</code>.</td>
+                  </tr>
+                  <tr>
+                    <td><code class="mono">qty=&lt;1..6&gt;</code> (on <code class="mono">stock</code> / <code class="mono">member</code>)</td>
+                    <td><code class="mono">stock 2x0.120in len=14in qty=4</code></td>
+                    <td>Packs <code class="mono">1</code> to <code class="mono">6</code> copies of a <code class="mono">stock</code> or <code class="mono">member</code> onto the nested 1D stick or 2D sheet (total packed piece count capped at <code class="mono">6</code> in the Live Editor).</td>
+                  </tr>
+                  <tr>
                     <td><code class="mono">preview &lt;member&gt;</code></td>
                     <td><code class="mono">preview diag</code></td>
                     <td>Sets which assembly member compiles to G-code and loads in 1D Stick simulation.</td>
@@ -1324,9 +1334,9 @@ joint cope tie.end   -> leg_r gap=1.0mm</code></pre>
             </div>
 
             <div class="doc-callout info">
-              <div class="doc-callout-title">Placement &amp; Station Anchors</div>
+              <div class="doc-callout-title">Placement, Station Anchors &amp; Nesting Quantity</div>
               <p style="margin-bottom: 0;">
-                Place multi-member parts with <code class="mono">from A to B</code>, <code class="mono">at A dir (1, 0, 0) len 36in</code>, or <code class="mono">on between arm and post origin=crotch</code> for flat gussets. Anchor a branch directly along an existing member with <code class="mono">stringer@36in</code>, <code class="mono">leg_l@45%</code>, or <code class="mono">post@mid</code>.
+                Place multi-member parts with <code class="mono">from A to B</code>, <code class="mono">at A dir (1, 0, 0) len 36in</code>, or <code class="mono">on between arm and post origin=crotch</code> for flat gussets. Anchor a branch directly along an existing member with <code class="mono">stringer@36in</code>, <code class="mono">leg_l@45%</code>, or <code class="mono">post@mid</code>. Append <code class="mono">qty=2..6</code> to any <code class="mono">stock</code> or <code class="mono">member</code> header and pair with <code class="mono">nest daisy_chain</code>, <code class="mono">nest common_line</code>, or <code class="mono">nest bridge</code> to pack multiple pieces onto one stick or sheet.
               </p>
             </div>
           </div>

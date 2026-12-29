@@ -42,7 +42,7 @@ import {
 import { ALL_DIALECTS } from './examples.js';
 
 const RCAM_KEYWORDS = new Set([
-  'units', 'machine', 'process', 'material', 'chuck', 'preview', 'let',
+  'units', 'machine', 'process', 'material', 'chuck', 'nest', 'preview', 'let',
   'node', 'member', 'joint', 'stock', 'startcut', 'endcut',
   'hole', 'bolts', 'slot', 'cutout', 'notch', 'label', 'outline',
   'from', 'to', 'on', 'between', 'and', 'at', 'len', 'auto',
@@ -53,9 +53,18 @@ const RCAM_PROFILES_AND_OPS = new Set([
   'cope', 'fold', 'beam_cope', 'miter', 'tab_slot', 'straight',
   'circle', 'poly', 'rect', 'obround',
   'plasma',
+  'daisy_chain', 'common_line', 'bridge', 'standard', 'off',
   'left', 'right', 'witness', 'cut', 'flush', 'dogbone', 'tbone',
   'arc_slot_wedge', 'astm_a500', 'branch_radial', 'crotch', 'true', 'false',
 ]);
+
+const NEST_STRATEGY_COMPLETIONS = [
+  { label: 'daisy_chain', type: 'keyword', detail: '1D stick & 2D sheet continuous daisy-chain cutting' },
+  { label: 'common_line', type: 'keyword', detail: '1D stick & 2D sheet shared common-line severing' },
+  { label: 'bridge', type: 'keyword', detail: '2D flat-sheet Eulerian micro-bridge tabs' },
+  { label: 'standard', type: 'keyword', detail: 'Separate pierces per nested part' },
+  { label: 'off', type: 'keyword', detail: 'Disable auto-nesting (active member only)' },
+];
 
 const RCAM_FACES = new Set([
   'top', 'bottom', 'front', 'back', 'web', 'top_flange', 'bottom_flange', 'leg_a', 'leg_b',
@@ -247,6 +256,24 @@ function rcamCompletions(context) {
     };
   }
 
+  // Contextual: `nest <strategy>`
+  if (/^\s*nest\s+[a-z0-9_]*$/i.test(before)) {
+    return {
+      from: word.from,
+      options: NEST_STRATEGY_COMPLETIONS,
+    };
+  }
+
+  // Contextual: `nest <strategy> gap=...`
+  if (/^\s*nest\s+(?:daisy_chain|common_line|bridge|standard|off)\s+[a-z0-9_]*$/i.test(before)) {
+    return {
+      from: word.from,
+      options: [
+        { label: 'gap=', type: 'property', detail: 'Inter-part nesting gap (2 to 200 mm)' },
+      ],
+    };
+  }
+
   // Contextual: `face=<face>`
   if (/face=[a-z_]*$/i.test(before)) {
     const eqIdx = word.text.lastIndexOf('=');
@@ -269,6 +296,8 @@ function rcamCompletions(context) {
   const options = [
     ...Array.from(RCAM_KEYWORDS).map((k) => ({ label: k, type: 'keyword' })),
     ...Array.from(RCAM_PROFILES_AND_OPS).map((k) => ({ label: k, type: 'type' })),
+    { label: 'qty=', type: 'property', detail: 'Nested piece quantity on stock/member (1 to 6)' },
+    { label: 'gap=', type: 'property', detail: 'Inter-part nesting gap (2 to 200 mm)' },
     ...CATALOG_COMPLETIONS,
   ];
   return { from: word.from, options };

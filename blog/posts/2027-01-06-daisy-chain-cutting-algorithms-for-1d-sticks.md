@@ -103,14 +103,14 @@ Run the numbers on our opening `30 in` (`762 mm`) 45° mitered `2" x 2"` HSS han
 - **Naive `6 mm` gap bounding-box nesting:** `768 mm` per picket fits **7 pickets per stick** (needing 3 sticks for 20 pickets), firing **40 sever pierces** and dropping **17 loose wedge slugs** into the bed.
 - **RotaryCAM 1D common-line interlocking (`2.12 mm` oblique `kerf / cos(45°)` pitch):** Interlocking flipped miters cuts pitch to `713.3 mm`, fitting **8 pickets per stick** (+1 full picket recovered per stick), dropping sever pierces from **40 down to 23**, and eliminating **every single loose wedge slug**, all computed in milliseconds right at the table, 100% offline.
 
-<div class="blog-inline-cta" role="region" aria-label="Try a 35-degree mitered 1.5x1.5 HSS gate picket in the RotaryCAM Live Editor">
+<div class="blog-inline-cta" role="region" aria-label="Try 1D rotary stick daisy-chain nesting in the RotaryCAM Live Editor">
   <div class="blog-inline-cta-copy">
     <span class="blog-inline-cta-kicker">LIVE EDITOR IN YOUR BROWSER</span>
-    <strong class="blog-inline-cta-title">Inspect a 35-degree mitered 1.5x1.5 in HSS gate picket on a 1D stick</strong>
-    <span class="blog-inline-cta-text">Open this 38 in ASTM A500 gate railing picket in 3D, click 1D Stick to scrub both opposing miter severs and bolt rows, and check WinCNC or SimCNC G-code live.</span>
+    <strong class="blog-inline-cta-title">Run 1D stick daisy-chain cutting on four 2" mitered tubes right now</strong>
+    <span class="blog-inline-cta-text">Open this 10-line <code class="mono">nest daisy_chain</code> + <code class="mono">qty=4</code> rotary stick in 3D, click 1D Stick to watch 3 inter-part sever pierces drop out (9 pierces vs 12 standard), and inspect blended X/A SimCNC G93 G-code live.</span>
   </div>
   <div class="blog-inline-cta-footer">
-    <a href="../../live-editor/#v1=bVC7bsMwDNz1FQS6J1Zc9zFo638YtExbQmRKkGjEn1-66VR0IPg6Ho98AXsZjtO6i711kWFFIagYU-QVSvR3EnhECZBLye0s9sNMK2xRqDZYcgX7BU0UCUzqeTU7R2kQ2WzoQ2SCFnJpOFUaH5E9e1Nq9tQalIRtQ8UpWcQE2L8ZH3blSrQI3IlK3sW9KpdpkrUedOqv5kQM_YcGPlemOm55JodNthGHrjsnsYrf5SkakNdE7ucMQzz_35hy0hsW9OSWmlngcO-6gQ_X61vEB2dvms8RXX_V3SbkRE_8hKrzcPbzt2-vijTf" class="blog-cta-primary blog-inline-cta-btn">Open Mitered 1.5" HSS Picket in Live Editor</a>
+    <a href="../../live-editor/#v1=FY1NDsJACIX3cwpOoG010c2cxRAGO0RKa6GJ3l7cvLzkez-HSTiIlQWpizG4LGRUtn0ldodN0RdMGrwLKiyi7eHBrIX6QS9Qfga8mLf1iHrJIWMPaCj-fVBHMZhxq2OC4rFmYfoMp3EaEihbHa9p3vGt18S4Bx2RH3kGaLNynYbGc2Frf-Cxo8w9Sl-VoQnWy_me_U-9pZLmfP3nfw" class="blog-cta-primary blog-inline-cta-btn">Open 4x 1D Daisy-Chain Stick in Live Editor</a>
   </div>
 </div>
 

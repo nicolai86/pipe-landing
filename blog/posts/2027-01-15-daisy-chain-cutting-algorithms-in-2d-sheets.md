@@ -88,6 +88,17 @@ RotaryCAM's serpentine scrap-margin runner planner, Eulerian tree-walk micro-bri
 
 Piercing `1/2 in` plate is the single most violent event in a plasma torch's life. Combining serpentine scrap runners for heavy plate, Eulerian spanning-tree micro-bridges for small anti-tip-up parts, and Matryoshka part-in-hole sibling chaining cuts pierce counts by 70 to 90% on dense flat nests, protects your THC at every transition, and stretches every nozzle and electrode set across dramatically more feet of steel.
 
+<div class="blog-inline-cta" role="region" aria-label="Try 2D flat-sheet daisy-chain and micro-bridge nesting in the RotaryCAM Live Editor">
+  <div class="blog-inline-cta-copy">
+    <span class="blog-inline-cta-kicker">LIVE EDITOR IN YOUR BROWSER</span>
+    <strong class="blog-inline-cta-title">Daisy-chain four 3/8 in A36 gussets in one outer pierce</strong>
+    <span class="blog-inline-cta-text">Open this 4-part <code class="mono">nest daisy_chain</code> + <code class="mono">qty=4</code> flat sheet in Flat Sheet view (5 total pierces vs 8 standard), or switch to <code class="mono">nest bridge</code> to inspect twin-rail micro-bridges live.</span>
+  </div>
+  <div class="blog-inline-cta-footer">
+    <a href="../../live-editor/#v1=TY1BCsIwEEX3OcUsK5SaWq26yElEZEiDHUyT2EnB3N6kduFq3ufz5y2OIgM5MaEeyRlgmrTTIsxeG2YIFnnC3EYzE1rArhfOcIQBidNDj0gOnhiUbLrzKf8RHL1-lV000O0vuX7HpI7CL9EWQfA2wa2SNchdDVXe_FPb5FPSCjVsSf7oDnMWHYpn9NbAQKiu-7bPko9q1wLSBl8" class="blog-cta-primary blog-inline-cta-btn">Open 4x 2D Daisy-Chain Sheet in Live Editor</a>
+  </div>
+</div>
+
 ## References
 
 1. **Hierholzer, C., & Wiener, C. (1873).** *Ueber die Moeglichkeit, einen Linienzug ohne Wiederholung und ohne Unterbrechung zu umfahren (Eulerian Tours).* Mathematische Annalen, 6(1), 30-32. [DOI: 10.1007/BF01442866](https://doi.org/10.1007/BF01442866)
