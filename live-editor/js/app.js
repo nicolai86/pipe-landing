@@ -19,6 +19,7 @@ import { EXAMPLES, FLAGSHIP_DIALECT_IDS, DIALECT_BY_ID } from './examples.js';
 import { RotaryScriptEditor } from './editor-cm.js';
 import { LiveViewport3D } from './viewport-3d.js';
 import { GcodePane } from './gcode-pane.js';
+import { DesktopHandoffModal } from './handoff-modal.js';
 import { deflateRawBase64Url, inflateRawBase64Url } from './url-codec.js';
 import { CncSimulator } from '../sim/simulator.js';
 
@@ -96,6 +97,8 @@ class LiveEditorApp {
     this.gcodePaneHintEl = document.getElementById('gcodePaneHint');
     this.exportStepBtn = document.getElementById('exportStepBtn');
     this.shareUrlBtn = document.getElementById('shareUrlBtn');
+    this.openDesktopBtn = document.getElementById('openDesktopBtn');
+    this.desktopHandoffDialogEl = document.getElementById('desktopHandoffModal');
 
     this.statusPillEl = document.getElementById('compileStatusPill');
     this.timingReadoutEl = document.getElementById('timingReadout');
@@ -180,6 +183,16 @@ class LiveEditorApp {
         this._recordRuntimeError('gcode', msg);
       },
     });
+
+    // 5. "Open in RotaryCAM" Desktop Handoff Modal
+    this.handoffModal = new DesktopHandoffModal(this.desktopHandoffDialogEl, {
+      onExportStep: () => {
+        this._requestStepExport();
+      },
+      onError: (msg) => {
+        this._recordRuntimeError('handoff', msg);
+      },
+    });
   }
 
   _wireToolbar() {
@@ -233,6 +246,20 @@ class LiveEditorApp {
         } catch (err) {
           this._recordRuntimeError('share', `Share URL failed: ${err.message}`);
         }
+      });
+    }
+
+    if (this.openDesktopBtn) {
+      this.openDesktopBtn.addEventListener('click', () => {
+        if (!this.handoffModal) return;
+        const exampleSlug = (this.currentExample && this.currentExample.id) || this.currentMember || 'rotarycam-model';
+        this.handoffModal.open({
+          source: this.editor.getValue(),
+          dialect: this.currentDialectId,
+          process: this.currentProcess,
+          member: this.currentMember,
+          name: exampleSlug,
+        });
       });
     }
 

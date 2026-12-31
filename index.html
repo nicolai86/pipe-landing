@@ -575,6 +575,55 @@
       display: flex;
     }
 
+    .track-picker-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.35rem;
+      padding-bottom: 0.45rem;
+      margin-bottom: 0.1rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .track-picker-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.1rem;
+      padding: 0.45rem 0.6rem;
+      border-radius: 6px;
+      border: 1px solid var(--surface-border);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-align: left;
+    }
+
+    .track-picker-btn strong {
+      color: var(--ink-strong);
+      font-size: 0.75rem;
+    }
+
+    .track-picker-btn:hover {
+      border-color: var(--accent-border);
+      color: var(--ink-strong);
+    }
+
+    .track-picker-btn.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .track-picker-btn.preview:hover,
+    .track-picker-btn.preview.active {
+      border-color: var(--info);
+      background: var(--info-soft);
+      color: var(--info);
+    }
+
     /* Platform selector chips & Quick Run Notes */
     .platform-chips {
       display: flex;
@@ -1835,13 +1884,23 @@
               <span aria-hidden="true">▾</span>
             </button>
             <div class="os-picker-menu" id="os-picker-menu" role="menu">
-              <a href="download/thanks.html?os=windows" class="platform-chip active" id="chip-windows" onclick="selectPlatform('windows', event)" style="padding: 0.6rem 0.85rem; justify-content: space-between;">
-                <span>🪟 Windows (64-bit)</span><span style="color: var(--text-dim);">.zip</span>
+              <div class="track-picker-row" role="group" aria-label="Release track">
+                <button type="button" class="track-picker-btn active" id="track-chip-10" onclick="selectTrack('1.0', event)" aria-pressed="true">
+                  <strong>Track 1.0</strong>
+                  <span id="track-ver-10">v1.0.7.1 Stable</span>
+                </button>
+                <button type="button" class="track-picker-btn preview" id="track-chip-11" onclick="selectTrack('1.1', event)" aria-pressed="false">
+                  <strong>Track 1.1 RC1</strong>
+                  <span id="track-ver-11">v1.1.0-rc1 Preview</span>
+                </button>
+              </div>
+              <a href="download/thanks.html?os=windows&amp;track=1.0" class="platform-chip active" id="chip-windows" onclick="selectPlatform('windows', event)" style="padding: 0.6rem 0.85rem; justify-content: space-between;">
+                <span>🪟 Windows (64-bit)</span><span id="chip-windows-ext" style="color: var(--text-dim);">.zip</span>
               </a>
-              <a href="download/thanks.html?os=macos" class="platform-chip" id="chip-macos" onclick="selectPlatform('macos', event)" style="padding: 0.6rem 0.85rem; justify-content: space-between;">
+              <a href="download/thanks.html?os=macos&amp;track=1.0" class="platform-chip" id="chip-macos" onclick="selectPlatform('macos', event)" style="padding: 0.6rem 0.85rem; justify-content: space-between;">
                 <span>🍎 macOS (Apple Silicon)</span><span style="color: var(--text-dim);">.dmg</span>
               </a>
-              <a href="download/thanks.html?os=linux" class="platform-chip" id="chip-linux" onclick="selectPlatform('linux', event)" style="padding: 0.6rem 0.85rem; justify-content: space-between;">
+              <a href="download/thanks.html?os=linux&amp;track=1.0" class="platform-chip" id="chip-linux" onclick="selectPlatform('linux', event)" style="padding: 0.6rem 0.85rem; justify-content: space-between;">
                 <span>🐧 Linux (64-bit)</span><span style="color: var(--text-dim);">.zip</span>
               </a>
               <div class="platform-notes-box" id="platform-run-notes" style="margin-top: 0.2rem;">
@@ -1862,7 +1921,7 @@
           </a>
         </div>
 
-        <div class="sub-cta mono" style="text-align: left; margin-top: 0.2rem;">v1.0.7.1 is live &bull; Free offline evaluation (full sample G-code) &bull; $199 Maker / $399 Pro until Jan 4</div>
+        <div class="sub-cta mono" style="text-align: left; margin-top: 0.2rem;">v1.0.7.1 is live &bull; <a href="changelog.html#downloads-track-11" style="color: var(--cyan-arc); text-decoration: none; font-weight: 600;">Track 1.1 RC1 (v1.1.0-rc1) preview &rarr;</a> &bull; Free offline evaluation</div>
 
         <div data-email-capture="home-mobile" data-copy-url="https://rotarycam.app/#download"></div>
       </div>
@@ -3610,18 +3669,20 @@
         sections.forEach((sec) => observer.observe(sec));
       }
 
-      // 3. OS Detection & Platform Switching
+      // 3. OS Detection, Track Switching (Track 1.0 Stable / Track 1.1 RC1) & Platform Switching
       const releaseVer = (window.ROTARYCAM_VERSION || '1.0.7.1').replace(/^v/, '');
-      const releaseBase = `https://rotarycam.app/releases/v${releaseVer}`;
-      const downloadUrls = {
-        macos: `${releaseBase}/RotaryCam-macOS-v${releaseVer}.dmg`,
-        windows: `${releaseBase}/RotaryCam-Windows-v${releaseVer}.zip`,
-        linux: `${releaseBase}/RotaryCam-Linux-v${releaseVer}.zip`
+      const previewVer = (window.ROTARYCAM_TRACK_11_VERSION || '1.1.0-rc1').replace(/^v/, '');
+      const trackConfig = {
+        '1.0': { version: releaseVer, windowsExt: '.zip', shortTag: '' },
+        '1.1': { version: previewVer, windowsExt: '.exe', shortTag: ' · 1.1 RC1' }
       };
-      ['macos', 'windows', 'linux'].forEach(c => {
-        const chip = document.getElementById('chip-' + c);
-        if (chip) chip.href = 'download/thanks.html?os=' + c;
-      });
+      let activeOs = 'windows';
+      let activeTrack = '1.0';
+
+      const trackVer10 = document.getElementById('track-ver-10');
+      const trackVer11 = document.getElementById('track-ver-11');
+      if (trackVer10) trackVer10.textContent = `v${releaseVer} Stable`;
+      if (trackVer11) trackVer11.textContent = `v${previewVer} Preview`;
 
       const splitDownload = document.getElementById('hero-split-download');
       const pickerToggle = document.getElementById('os-picker-toggle');
@@ -3646,25 +3707,65 @@
         });
       }
 
-      function updateHeroPlatform(os) {
+      function syncHeroDownloadUI() {
         const btn = document.getElementById('hero-download-btn');
         const text = document.getElementById('hero-download-text');
+        const winExtEl = document.getElementById('chip-windows-ext');
+        const winNoteEl = document.getElementById('note-windows');
+        const cfg = trackConfig[activeTrack] || trackConfig['1.0'];
         const chips = ['macos', 'windows', 'linux'];
 
-        if (downloadUrls[os] && btn && text) {
-          btn.href = 'download/thanks.html?os=' + os;
-          const osName = os === 'macos' ? 'macOS' : (os === 'windows' ? 'Windows' : 'Linux');
-          text.textContent = 'Download Free Trial';
-          if (pickerLabel) pickerLabel.textContent = osName;
+        chips.forEach(c => {
+          const chip = document.getElementById('chip-' + c);
+          const note = document.getElementById('note-' + c);
+          if (chip) {
+            chip.href = `download/thanks.html?os=${c}&track=${activeTrack}`;
+            chip.classList.toggle('active', c === activeOs);
+          }
+          if (note) note.style.display = (c === activeOs) ? 'block' : 'none';
+        });
 
-          chips.forEach(c => {
-            const chip = document.getElementById('chip-' + c);
-            const note = document.getElementById('note-' + c);
-            if (chip) chip.classList.toggle('active', c === os);
-            if (note) note.style.display = (c === os) ? 'block' : 'none';
-          });
+        if (winExtEl) winExtEl.textContent = cfg.windowsExt;
+        if (winNoteEl) {
+          winNoteEl.innerHTML = cfg.windowsExt === '.exe'
+            ? '<strong>Windows:</strong> Run the signed <code>.exe</code> installer (installs to <code>C:\\Program Files\\RotaryCAM</code>).'
+            : '<strong>Windows:</strong> Extract the <code>.zip</code> and launch <code>RotaryCAM.exe</code> (Authenticode signed).';
+        }
+
+        const chip10 = document.getElementById('track-chip-10');
+        const chip11 = document.getElementById('track-chip-11');
+        if (chip10) {
+          chip10.classList.toggle('active', activeTrack === '1.0');
+          chip10.setAttribute('aria-pressed', activeTrack === '1.0' ? 'true' : 'false');
+        }
+        if (chip11) {
+          chip11.classList.toggle('active', activeTrack === '1.1');
+          chip11.setAttribute('aria-pressed', activeTrack === '1.1' ? 'true' : 'false');
+        }
+
+        if (btn && text) {
+          btn.href = `download/thanks.html?os=${activeOs}&track=${activeTrack}`;
+          const osName = activeOs === 'macos' ? 'macOS' : (activeOs === 'windows' ? 'Windows' : 'Linux');
+          text.textContent = activeTrack === '1.1' ? 'Download 1.1 RC1' : 'Download Free Trial';
+          if (pickerLabel) pickerLabel.textContent = osName + cfg.shortTag;
         }
       }
+
+      function updateHeroPlatform(os) {
+        if (os === 'macos' || os === 'windows' || os === 'linux') {
+          activeOs = os;
+          syncHeroDownloadUI();
+        }
+      }
+
+      window.selectTrack = function(trackId, e) {
+        if (e) {
+          e.preventDefault();
+          e.stopPropagation();
+        }
+        activeTrack = trackId === '1.1' ? '1.1' : '1.0';
+        syncHeroDownloadUI();
+      };
 
       window.selectPlatform = function(os, e) {
         if (e) {

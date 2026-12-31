@@ -69,18 +69,20 @@ local function format_target_z(ctx, rel_zm)
     return (offset > 0) and ("Z[#3 + " .. mag_str .. "]") or ("Z[#3 - " .. mag_str .. "]")
 end
 
-local function thc_lock_code(ctx, comment, semicolon_after_value)
+-- In CS-Lab SimCNC RS274NGC syntax, `;` starts an end-of-line comment (NOT a statement
+-- separator), so `#50 = #4061` and `#4061 = 100` MUST be emitted on two separate lines.
+local function append_thc_lock_ops(ops, ctx, comment, semicolon_after_value)
     local c = comment and (" ; " .. comment) or ""
     local mode = ctx.thc_output_mode
     if mode == "simCNC" then
         local semi = semicolon_after_value and ";" or ""
-        return "#50 = #4061; #4061 = 100" .. semi .. c
+        table.insert(ops, { kind = "line", text = "#50 = #4061" })
+        table.insert(ops, { kind = "line", text = "#4061 = 100" .. semi .. c })
     elseif mode == "digitalOutput" then
-        return "M63 P" .. tostring(ctx.thc_digital_output_pin or 0) .. c
+        table.insert(ops, { kind = "line", text = "M63 P" .. tostring(ctx.thc_digital_output_pin or 0) .. c })
     elseif mode == "customMCode" then
-        return "M" .. tostring(ctx.m_code_thc_lock or 0) .. c
+        table.insert(ops, { kind = "line", text = "M" .. tostring(ctx.m_code_thc_lock or 0) .. c })
     end
-    return ""
 end
 
 local function format_dwell_ms(seconds, comment)
@@ -699,13 +701,13 @@ function on_pierce(ctx)
         if is_simcnc_36_param_thc(ctx) and (not ctx.is_center_mark)
             and (ctx.is_scribe or ctx.enable_dynamic_thc or ctx.eccentric_round_lock or ctx.stock_profile ~= "flat" or ctx.is_ramped) then
             if ctx.is_scribe then
-                table.insert(ops, { kind = "line", text = thc_lock_code(ctx, "Lock THC (Scribe)", false) })
+                append_thc_lock_ops(ops, ctx, "Lock THC (Scribe)", false)
             elseif ctx.eccentric_round_lock then
-                table.insert(ops, { kind = "line", text = thc_lock_code(ctx, "Lock THC (Eccentric)", false) })
+                append_thc_lock_ops(ops, ctx, "Lock THC (Eccentric)", false)
             elseif ctx.is_small_hole then
-                table.insert(ops, { kind = "line", text = thc_lock_code(ctx, "Lock THC (Small Hole)", true) })
+                append_thc_lock_ops(ops, ctx, "Lock THC (Small Hole)", true)
             else
-                table.insert(ops, { kind = "line", text = thc_lock_code(ctx, "Lock THC (lead-in)", false) })
+                append_thc_lock_ops(ops, ctx, "Lock THC (lead-in)", false)
             end
             state_updates.thc_locked = true
             if ctx.stock_profile == "flat" then
@@ -730,25 +732,25 @@ function on_pierce(ctx)
         local ops = {}
         local state_updates = {}
         if ctx.is_scribe then
-            table.insert(ops, { kind = "line", text = thc_lock_code(ctx, "Lock THC (Scribe)", false) })
+            append_thc_lock_ops(ops, ctx, "Lock THC (Scribe)", false)
             state_updates.thc_locked = true
             if ctx.stock_profile == "flat" then
                 table.insert(ops, { kind = "invalidate", g_word = true })
             end
         elseif ctx.enable_dynamic_thc then
             if ctx.eccentric_round_lock then
-                table.insert(ops, { kind = "line", text = thc_lock_code(ctx, "Lock THC (Eccentric)", false) })
+                append_thc_lock_ops(ops, ctx, "Lock THC (Eccentric)", false)
             elseif ctx.is_small_hole then
-                table.insert(ops, { kind = "line", text = thc_lock_code(ctx, "Lock THC (Small Hole)", true) })
+                append_thc_lock_ops(ops, ctx, "Lock THC (Small Hole)", true)
             else
-                table.insert(ops, { kind = "line", text = thc_lock_code(ctx, "Lock THC (lead-in)", false) })
+                append_thc_lock_ops(ops, ctx, "Lock THC (lead-in)", false)
             end
             state_updates.thc_locked = true
             if ctx.stock_profile == "flat" then
                 table.insert(ops, { kind = "invalidate", g_word = true })
             end
         elseif ctx.eccentric_round_lock then
-            table.insert(ops, { kind = "line", text = thc_lock_code(ctx, "Lock THC (Eccentric)", false) })
+            append_thc_lock_ops(ops, ctx, "Lock THC (Eccentric)", false)
             state_updates.thc_locked = true
         end
         return { ops = ops, updates = state_updates }
@@ -764,7 +766,7 @@ function on_torch_off(ctx)
         if ctx.kind == "zero_overburn" then
             if ctx.arc_control_mode == "motion_sync_pin" then
                 if not ctx.thc_locked then
-                    table.insert(ops, { kind = "line", text = thc_lock_code(ctx, "Lock THC (early extinguish)", false) })
+                    append_thc_lock_ops(ops, ctx, "Lock THC (early extinguish)", false)
                     updates.thc_locked = true
                 end
                 table.insert(ops, { kind = "line", text = "M63 P" .. tostring(ctx.torch_digital_output_pin or 1) .. " ; early arc extinguish (synchronized)" })
@@ -775,7 +777,7 @@ function on_torch_off(ctx)
                 return { ops = ops, updates = updates, should_break = false }
             else
                 if not ctx.thc_locked then
-                    table.insert(ops, { kind = "line", text = thc_lock_code(ctx, "Lock THC (early extinguish)", false) })
+                    append_thc_lock_ops(ops, ctx, "Lock THC (early extinguish)", false)
                     updates.thc_locked = true
                 end
                 table.insert(ops, { kind = "line", text = "M5 ; early torch-out" })
@@ -914,7 +916,7 @@ function on_scribe(ctx)
 
         if is_simcnc_36_param_thc(ctx) then
             if not current_thc_locked then
-                table.insert(ops, { kind = "line", text = thc_lock_code(ctx, "Lock THC (Scribe)", false) })
+                append_thc_lock_ops(ops, ctx, "Lock THC (Scribe)", false)
                 updates.thc_locked = true
             end
             table.insert(ops, { kind = "line", text = "M3 S1                         ; torch on" })
@@ -929,7 +931,7 @@ function on_scribe(ctx)
                 table.insert(ops, { kind = "invalidate", g_word = true })
             end
             if ctx.enable_dynamic_thc then
-                table.insert(ops, { kind = "line", text = thc_lock_code(ctx, "Lock THC (Scribe)", false) })
+                append_thc_lock_ops(ops, ctx, "Lock THC (Scribe)", false)
                 updates.thc_locked = true
             end
         end
@@ -967,7 +969,7 @@ function on_tab(ctx)
             table.insert(ops, { kind = "line", text = "M63 P" .. tostring(ctx.thc_digital_output_pin or 0) .. " ; Lock THC (tab transition)" })
             updates.thc_locked = true
         elseif not (ctx.thc_locked == true) then
-            table.insert(ops, { kind = "line", text = thc_lock_code(ctx, "Lock THC (tab transition)", false) })
+            append_thc_lock_ops(ops, ctx, "Lock THC (tab transition)", false)
             updates.thc_locked = true
         end
     end

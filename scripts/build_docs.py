@@ -46,9 +46,10 @@ TEMPLATES_DIR = ROOT_DIR / "templates" / "docs"
 PAGES_TEMPLATE_DIR = TEMPLATES_DIR / "pages"
 DOCS_OUT_DIR = ROOT_DIR / "docs"
 
-CSS_VERSION = "20261228b"
+CSS_VERSION = "20261231a"
 VERSION = version.resolve_version()
 BETA_LABEL = version.beta_label(VERSION)
+PREVIEW_VERSION = version.resolve_preview_version(stable_version=VERSION)
 FOOTER_TECH_STRIP = "G93 + G94 • G20/G21 • ZERO-BEVEL • CUT-AND-BEND • 1D STICK & 2D DXF/SVG NESTING"
 
 COMPARE_PAGES = [
@@ -661,6 +662,7 @@ def build_all_docs(include_future: bool = False):
         "total_profiles": total_profiles,
         "css_version": CSS_VERSION,
         "version": VERSION,
+        "preview_version": PREVIEW_VERSION,
         "beta_label": BETA_LABEL,
         "footer_tech_strip": FOOTER_TECH_STRIP,
     }
@@ -678,7 +680,7 @@ def build_all_docs(include_future: bool = False):
     # 4. Generate sitemap.xml covering all pages
     generate_sitemap(controllers, blog_posts)
     # 5. Sync canonical version across version.js & static top-level pages
-    version.sync_static_versions(ROOT_DIR, VERSION, BETA_LABEL)
+    version.sync_static_versions(ROOT_DIR, VERSION, BETA_LABEL, preview=PREVIEW_VERSION)
     return blog_posts
 
 
@@ -894,5 +896,5 @@ if __name__ == "__main__":
         verify_controller_lua_posts()
         live_editor_sync.verify_live_editor_lua_posts(ROOT_DIR)
         live_editor_sync.verify_live_editor_simulator(ROOT_DIR)
-        version.verify_version_consistency(ROOT_DIR, VERSION, BETA_LABEL)
+        version.verify_version_consistency(ROOT_DIR, VERSION, BETA_LABEL, preview=PREVIEW_VERSION)
         blog_builder.verify_blog(ROOT_DIR, built_blog_posts, SITE_BASE)

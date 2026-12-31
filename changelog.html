@@ -486,6 +486,82 @@
       word-break: break-all;
     }
 
+    .track-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .track-title-group {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .track-title-group h3 {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--ink-strong);
+    }
+
+    .track-pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 5px;
+      letter-spacing: 0.03em;
+    }
+
+    .track-pill.stable {
+      background: var(--ok-soft);
+      color: var(--ok);
+      border: 1px solid var(--ok-border);
+    }
+
+    .track-pill.rc {
+      background: var(--info-soft);
+      color: var(--info);
+      border: 1px solid var(--info-border);
+    }
+
+    .track-rc-section {
+      margin-top: 2rem;
+      padding-top: 1.75rem;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .track-rc-lead {
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      line-height: 1.55;
+      margin-bottom: 1.25rem;
+      max-width: 860px;
+    }
+
+    .download-card.rc-card:hover {
+      border-color: var(--info-border);
+    }
+
+    .download-card.rc-card.highlight {
+      border-color: var(--info);
+      background: linear-gradient(180deg, var(--info-soft) 0%, var(--surface) 100%);
+    }
+
+    .download-btn.rc-btn {
+      background: var(--info);
+      color: var(--accent-ink);
+      box-shadow: 0 4px 16px rgba(6, 182, 212, 0.28);
+    }
+
+    .download-btn.rc-btn:hover {
+      filter: brightness(1.08);
+    }
+
     /* License Token Block */
     .license-block {
       background: var(--surface-alt);
@@ -1127,7 +1203,13 @@
         </svg>
         Downloads (v1.0.7.1)
       </a>
-      <a href="#roadmap" class="jump-pill highlight">
+      <a href="#downloads-track-11" class="jump-pill highlight">
+        <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+        </svg>
+        Track 1.1 RC1 (v1.1.0-rc1)
+      </a>
+      <a href="#roadmap" class="jump-pill">
         <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/>
         </svg>
@@ -1188,7 +1270,16 @@
         </div>
       </div>
 
-      <!-- Download Buttons Grid -->
+      <!-- Track 1.0 Stable Downloads -->
+      <div class="track-header-row" id="downloads-track-10">
+        <div class="track-title-group">
+          <h3>Track 1.0: Stable Production Build</h3>
+          <span class="track-pill stable">v1.0.7.1 &bull; STABLE</span>
+        </div>
+        <span class="mono" style="font-size: 0.76rem; color: var(--text-dim);">Recommended for daily shop production</span>
+      </div>
+
+      <!-- Download Buttons Grid (Track 1.0) -->
       <div class="download-grid">
         <!-- macOS -->
         <div class="download-card" id="card-macos">
@@ -1209,11 +1300,11 @@
             </p>
           </div>
           <div>
-            <a href="download/thanks.html?os=macos" class="download-btn" id="btn-macos">
+            <a href="download/thanks.html?os=macos&amp;track=1.0" class="download-btn" id="btn-macos">
               <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
               </svg>
-              Download for macOS (.dmg)
+              Download macOS 1.0 (.dmg)
             </a>
             <div class="download-note">
               <strong>macOS:</strong> Open the <code>.dmg</code> and drag <code>RotaryCAM.app</code> to Applications.
@@ -1240,11 +1331,11 @@
             </p>
           </div>
           <div>
-            <a href="download/thanks.html?os=windows" class="download-btn" id="btn-windows">
+            <a href="download/thanks.html?os=windows&amp;track=1.0" class="download-btn" id="btn-windows">
               <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
               </svg>
-              Download for Windows (.zip)
+              Download Windows 1.0 (.zip)
             </a>
             <div class="download-note">
               <strong>Windows note:</strong> Extract the <code>.zip</code> and launch <code>RotaryCAM.exe</code> (Authenticode signed).
@@ -1271,14 +1362,123 @@
             </p>
           </div>
           <div>
-            <a href="download/thanks.html?os=linux" class="download-btn" id="btn-linux">
+            <a href="download/thanks.html?os=linux&amp;track=1.0" class="download-btn" id="btn-linux">
               <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
               </svg>
-              Download for Linux (.zip)
+              Download Linux 1.0 (.zip)
             </a>
             <div class="download-note">
               <strong>Shell note:</strong> Extract and run <code>chmod +x RotaryCAM</code> before starting.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Track 1.1 RC1 Preview Downloads -->
+      <div class="track-rc-section" id="downloads-track-11">
+        <div class="track-header-row">
+          <div class="track-title-group">
+            <h3>Track 1.1: Release Candidate Preview</h3>
+            <span class="track-pill rc">v1.1.0-rc1 &bull; PREVIEW</span>
+          </div>
+          <span class="mono" style="font-size: 0.76rem; color: var(--info);">Early preview build &bull; Dry-run on steel before production</span>
+        </div>
+        <p class="track-rc-lead">
+          Test the upcoming v1.1 release early: signed Windows <code>.exe</code> installer, 2-point plate skew alignment, interactive micro-bridges and scrap cuts, tip-up avoidance, DXF bend intelligence, tracked remnants, dross-sweep calibration coupon, in-app auto-updater, steel and consumable rate cards, and QuickBooks/Xero export. Uses your existing <code>rotarycam.lic</code> key.
+        </p>
+
+        <div class="download-grid">
+          <!-- macOS 1.1 RC1 -->
+          <div class="download-card rc-card" id="card-macos-11">
+            <div>
+              <div class="download-os-header">
+                <div class="download-os-icon">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.37c.64-.78 1.08-1.86.96-2.95-1 .04-2.16.66-2.84 1.45-.58.67-1.1 1.76-.96 2.82 1.11.09 2.22-.56 2.84-1.32z"/>
+                  </svg>
+                </div>
+                <div>
+                  <div class="download-os-title">macOS (1.1 RC1)</div>
+                  <div class="download-os-sub">Apple Silicon (arm64) &bull; v1.1.0-rc1</div>
+                </div>
+              </div>
+              <p style="color: var(--text-muted); font-size: 0.82rem; line-height: 1.45;">
+                Signed and notarized Apple Silicon build on Track 1.1 with in-app auto-updater support.
+              </p>
+            </div>
+            <div>
+              <a href="download/thanks.html?os=macos&amp;track=1.1" class="download-btn rc-btn" id="btn-macos-11">
+                <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+                </svg>
+                Download macOS 1.1 RC1 (.dmg)
+              </a>
+              <div class="download-note">
+                <strong>macOS:</strong> Open the <code>.dmg</code> and drag <code>RotaryCAM.app</code> to Applications.
+              </div>
+            </div>
+          </div>
+
+          <!-- Windows 1.1 RC1 -->
+          <div class="download-card rc-card" id="card-windows-11">
+            <div>
+              <div class="download-os-header">
+                <div class="download-os-icon">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M0 3.449L9.75 2.1v9.451H0m10.949-9.602L24 0v11.4H10.949M0 12.6h9.75v9.451L0 20.699M10.949 12.6H24V24l-12.9-1.801"/>
+                  </svg>
+                </div>
+                <div>
+                  <div class="download-os-title">Windows (1.1 RC1)</div>
+                  <div class="download-os-sub">64-bit Installer (x64) &bull; v1.1.0-rc1</div>
+                </div>
+              </div>
+              <p style="color: var(--text-muted); font-size: 0.82rem; line-height: 1.45;">
+                Authenticode-signed Windows setup wizard with clean in-place upgrades and Start Menu shortcut.
+              </p>
+            </div>
+            <div>
+              <a href="download/thanks.html?os=windows&amp;track=1.1" class="download-btn rc-btn" id="btn-windows-11">
+                <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+                </svg>
+                Download Windows 1.1 RC1 (.exe)
+              </a>
+              <div class="download-note">
+                <strong>Windows installer:</strong> Run the signed <code>.exe</code> to install RotaryCAM into <code>C:\Program Files\RotaryCAM</code>.
+              </div>
+            </div>
+          </div>
+
+          <!-- Linux 1.1 RC1 -->
+          <div class="download-card rc-card" id="card-linux-11">
+            <div>
+              <div class="download-os-header">
+                <div class="download-os-icon">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12.001 2c-3.14 0-5.69 2.55-5.69 5.69 0 1.25.4 2.41 1.08 3.36C5.55 12.18 4 14.86 4 18c0 .55.45 1 1 1h14c.55 0 1-.45 1-1 0-3.14-1.55-5.82-3.39-6.95.68-.95 1.08-2.11 1.08-3.36 0-3.14-2.55-5.69-5.69-5.69zm0 2.28c1.88 0 3.41 1.53 3.41 3.41 0 .61-.17 1.18-.45 1.68-.78-.44-1.81-.68-2.96-.68s-2.18.24-2.96.68c-.28-.5-.45-1.07-.45-1.68 0-1.88 1.53-3.41 3.41-3.41zM6.22 17c.56-2.58 2.87-4.5 5.78-4.5s5.22 1.92 5.78 4.5H6.22z"/>
+                  </svg>
+                </div>
+                <div>
+                  <div class="download-os-title">Linux (1.1 RC1)</div>
+                  <div class="download-os-sub">x86_64 (x64) &bull; v1.1.0-rc1</div>
+                </div>
+              </div>
+              <p style="color: var(--text-muted); font-size: 0.82rem; line-height: 1.45;">
+                Standalone x86_64 preview archive for LinuxCNC and industrial touchscreen PCs.
+              </p>
+            </div>
+            <div>
+              <a href="download/thanks.html?os=linux&amp;track=1.1" class="download-btn rc-btn" id="btn-linux-11">
+                <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+                </svg>
+                Download Linux 1.1 RC1 (.zip)
+              </a>
+              <div class="download-note">
+                <strong>Shell note:</strong> Extract and run <code>chmod +x RotaryCAM</code> before starting.
+              </div>
             </div>
           </div>
         </div>
@@ -1295,7 +1495,7 @@
           </div>
         </div>
         <div class="license-helper">
-          Every macOS <code class="mono" style="color: var(--ink-strong);">.dmg</code>, Windows <code class="mono" style="color: var(--ink-strong);">.zip</code>, and Linux <code class="mono" style="color: var(--ink-strong);">.zip</code> installer starts in Restricted Trial (Guest) mode with zero internet or account required: inspect any STEP/DXF/SVG file in 3D, run full nesting and simulation, and export complete G-code for built-in Quick CAD samples. To unlock full G-code and healed DXF/SVG export on your own files, grab a perpetual <a href="./#pricing" style="color: var(--plasma-amber); text-decoration: none; font-weight: 600;">Maker ($199) or Pro Shop ($399) license &rarr;</a> before introductory prices go up on January 4th, then paste your <code class="mono" style="color: var(--ink-strong);">rotarycam.lic</code> key on the <code class="mono" style="color: var(--ink-strong);">/login</code> screen or drop <code class="mono" style="color: var(--ink-strong);">rotarycam.lic</code> into <code class="mono" style="color: var(--ink-strong);">~/Library/Application Support/RotaryCAM/rotarycam.lic</code> (macOS) or next to the executable (Windows/Linux).
+          Every macOS <code class="mono" style="color: var(--ink-strong);">.dmg</code>, Windows <code class="mono" style="color: var(--ink-strong);">.zip</code> / <code class="mono" style="color: var(--ink-strong);">.exe</code>, and Linux <code class="mono" style="color: var(--ink-strong);">.zip</code> build starts in Restricted Trial (Guest) mode with zero internet or account required: inspect any STEP/DXF/SVG file in 3D, run full nesting and simulation, and export complete G-code for built-in Quick CAD samples. To unlock full G-code and healed DXF/SVG export on your own files, grab a perpetual <a href="./#pricing" style="color: var(--plasma-amber); text-decoration: none; font-weight: 600;">Maker ($199) or Pro Shop ($399) license &rarr;</a> before introductory prices go up on January 4th, then paste your <code class="mono" style="color: var(--ink-strong);">rotarycam.lic</code> key on the <code class="mono" style="color: var(--ink-strong);">/login</code> screen or drop <code class="mono" style="color: var(--ink-strong);">rotarycam.lic</code> into <code class="mono" style="color: var(--ink-strong);">~/Library/Application Support/RotaryCAM/rotarycam.lic</code> (macOS), <code class="mono" style="color: var(--ink-strong);">%APPDATA%\RotaryCAM\rotarycam.lic</code> (Windows), or next to the executable (Linux).
         </div>
       </div>
     </div>
@@ -1312,19 +1512,19 @@
       </div>
       <h2>Public <span>Roadmap</span></h2>
       <p class="roadmap-lead">
-        Here is what is planned across upcoming RotaryCAM releases for <strong>Plasma and Fiber Laser</strong> shops. Only v1.0 is shipped today. No dates are promised until each release passes testing on real steel.
+        Here is what is planned across upcoming RotaryCAM releases for <strong>Plasma and Fiber Laser</strong> shops. Track 1.0 is the stable production release, and <a href="#downloads-track-11" style="color: var(--info); text-decoration: none; font-weight: 600;">Track 1.1 RC1 (v1.1.0-rc1)</a> is available above for early testing. No final dates are promised until each release passes testing on real steel.
       </p>
     </div>
 
     <div class="roadmap-grid">
-      <!-- v1.1 Card: Upcoming -->
+      <!-- v1.1 Card: RC1 Preview -->
       <div class="roadmap-card upcoming">
         <div class="roadmap-card-header">
           <div>
             <span class="roadmap-milestone-tag">v1.1 &bull; Flat Sheet &amp; Controls</span>
             <div class="roadmap-card-title">Alignment, Sequencing &amp; Remnants</div>
           </div>
-          <span class="roadmap-status-pill">Upcoming &bull; v1.1</span>
+          <a href="#downloads-track-11" class="roadmap-status-pill" style="text-decoration: none;">RC1 Preview &bull; v1.1.0-rc1 &uarr;</a>
         </div>
         <div class="roadmap-features">
           <div class="roadmap-feat-item">
@@ -2769,10 +2969,13 @@
 
       if (platform.includes('mac') || ua.includes('macintosh')) {
         document.getElementById('card-macos')?.classList.add('highlight');
+        document.getElementById('card-macos-11')?.classList.add('highlight');
       } else if (platform.includes('win') || ua.includes('windows')) {
         document.getElementById('card-windows')?.classList.add('highlight');
+        document.getElementById('card-windows-11')?.classList.add('highlight');
       } else if (platform.includes('linux') || ua.includes('linux')) {
         document.getElementById('card-linux')?.classList.add('highlight');
+        document.getElementById('card-linux-11')?.classList.add('highlight');
       }
     });
   </script>
